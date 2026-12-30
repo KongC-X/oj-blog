@@ -1,433 +1,650 @@
-<!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>GESP C++二级 · 程序设计语言的特点</title>
-<link rel="stylesheet" href="/vendor/highlight/atom-one-dark.min.css">
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>GESP二级培训 · 程序设计语言的特点</title>
 <style>
-:root {
-    --bg: #fafbfc; --surface: #ffffff; --surface-alt: #f8f9fb;
-    --text: #1a1d28; --text-secondary: #5a6072; --text-tertiary: #8b8fa3;
-    --border: #e4e7ed; --border-light: #eef0f4;
-    --primary: #4f6ef7; --primary-light: #eef2ff; --primary-dark: #3b54d4;
-    --accent: #f59e0b; --accent-light: #fffbeb; --accent-dark: #d97706;
-    --success: #10b981; --success-light: #ecfdf5;
-    --danger: #ef4444; --danger-light: #fef2f2;
-    --font-mono: 'SF Mono','Cascadia Code','Consolas','Monaco',monospace;
-    --font-sans: -apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;
-    --purple: #8b5cf6; --purple-light: #f5f3ff; --purple-dark: #6d28d9;
-    --pink: #ec4899; --pink-light: #fdf2f8; --pink-dark: #be185d;
-    --teal: #14b8a6; --teal-light: #f0fdfa; --teal-dark: #0d9488;
-    --orange: #f97316; --orange-light: #fff7ed; --orange-dark: #c2410c;
-    --indigo: #6366f1; --indigo-light: #eef2ff; --indigo-dark: #4338ca;
-    --gray-50: #f8fafc; --gray-100: #f1f5f9; --gray-200: #e2e8f0;
-    --gray-700: #334155; --gray-800: #1e293b;
-    --shadow-sm: 0 1px 2px rgba(0,0,0,.05);
-    --shadow-md: 0 4px 12px rgba(0,0,0,.08);
-    --shadow-lg: 0 8px 24px rgba(0,0,0,.12);
-}
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:var(--font-sans);background:var(--bg);color:var(--text);line-height:1.7;display:flex;flex-direction:row;min-height:100vh}
-
+:root{--bg:#fafbfc;--surface:#ffffff;--surface-alt:#f8f9fb;--text:#1a1d28;--text-secondary:#5a6072;--text-tertiary:#8b8fa3;--border:#e4e7ed;--border-light:#eef0f4;--primary:#4f6ef7;--primary-light:#eef2ff;--primary-dark:#3b54d4;--accent:#f59e0b;--accent-light:#fffbeb;--accent-dark:#d97706;--success:#10b981;--success-light:#ecfdf5;--danger:#ef4444;--danger-light:#fef2f2;--font-mono:'SF Mono','Cascadia Code','Consolas','Monaco',monospace;--font-sans:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;--purple:#8b5cf6;--purple-light:#f5f3ff;--purple-dark:#6d28d9;--pink:#ec4899;--pink-light:#fdf2f8;--pink-dark:#be185d;--teal:#14b8a6;--teal-light:#f0fdfa;--teal-dark:#0d9488;--orange:#f97316;--orange-light:#fff7ed;--orange-dark:#c2410c;--indigo:#6366f1;--indigo-light:#eef2ff;--indigo-dark:#4338ca;--gray-50:#f8fafc;--gray-100:#f1f5f9;--gray-800:#1e293b;--shadow-sm:0 1px 2px rgba(0,0,0,.05);--shadow-md:0 4px 12px rgba(0,0,0,.08);--shadow-lg:0 8px 24px rgba(0,0,0,.12)}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}body{font-family:var(--font-sans);background:var(--bg);color:var(--text);line-height:1.7;display:flex;flex-direction:row;min-height:100vh}
 nav.sidebar{position:fixed;top:0;left:0;width:236px;height:100vh;overflow-y:auto;background:var(--surface);border-right:1px solid var(--border);padding:20px 0;z-index:100;flex-shrink:0}
-.sidebar-logo{display:flex;align-items:center;gap:10px;padding:0 20px 16px;border-bottom:1px solid var(--border);margin-bottom:12px;font-weight:700;font-size:15px;color:var(--primary)}
-.nav-section{margin-bottom:8px}
-.nav-section-title{padding:6px 20px;font-size:11px;text-transform:uppercase;letter-spacing:0.5px;color:var(--text-tertiary);font-weight:600}
+.sidebar-logo{display:flex;align-items:center;gap:10px;padding:0 20px 16px;border-bottom:1px solid var(--border);margin-bottom:12px;font-weight:700;font-size:15px;color:var(--primary)}.sidebar-logo .icon{font-size:22px}
+.nav-section{margin-bottom:8px}.nav-section-title{padding:6px 20px;font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--text-tertiary);font-weight:600}
 .nav-link{display:block;padding:7px 20px 7px 24px;font-size:13.5px;color:var(--text-secondary);text-decoration:none;border-left:3px solid transparent;transition:all .15s;cursor:pointer}
-.nav-link:hover,.nav-link.active{color:var(--primary);background:var(--primary-light)}
-.nav-link.active{border-left-color:var(--primary);font-weight:600}
-
-main.main-content{margin-left:236px;flex:1;min-width:0}
-.content-wrapper{max-width:880px;margin:0 auto;padding:40px 48px 80px}
-
-h1{font-size:2.2rem;font-weight:800;line-height:1.3;margin-bottom:4px;color:var(--text)}
-h2.section-num{font-size:1.35rem;font-weight:700;margin:44px 0 16px;padding:12px 0 10px 16px;color:var(--text);display:flex;align-items:center;gap:10px;background:linear-gradient(to right,var(--primary-light),transparent);border-left:4px solid var(--primary);border-radius:0 8px 8px 0}
+.nav-link:hover{color:var(--primary);background:var(--surface-alt)}.nav-link.active{color:var(--primary);border-left-color:var(--primary);background:var(--primary-light);font-weight:600}
+main.main-content{margin-left:236px;flex:1;min-width:0}.content-wrapper{max-width:880px;margin:0 auto;padding:40px 48px 80px}
+h1{font-size:2.2rem;font-weight:800;line-height:1.3;margin-bottom:4px;color:var(--text)}h1 .sub{display:block;font-size:1rem;font-weight:400;color:var(--text-secondary);margin-top:6px}
+.subtitle-main{color:var(--text-tertiary);font-size:15px;margin-bottom:32px;padding-bottom:20px;border-bottom:1px solid var(--border)}
+h2.section-num{font-size:1.35rem;font-weight:700;margin:44px 0 16px;color:var(--text);display:flex;align-items:center;gap:10px;background:linear-gradient(to right,var(--primary-light),transparent);padding-left:16px;border-left:4px solid var(--primary);border-bottom:none;padding-bottom:0}
 h2 .num-badge{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:8px;background:var(--primary);color:#fff;font-size:14px;font-weight:700;flex-shrink:0}
-h3{font-size:1.1rem;font-weight:600;margin:28px 0 10px;color:var(--text)}
-h4{font-size:1rem;font-weight:600;margin:20px 0 8px;color:var(--text-secondary)}
-p{margin-bottom:14px;color:var(--text-secondary)}
-strong{color:var(--text);font-weight:600}
-ul,ol{margin:8px 0 16px;padding-left:24px;color:var(--text-secondary)}
-li{margin-bottom:6px}
-
-.card{border-radius:12px;padding:18px 22px;margin:20px 0;border:1.5px solid;transition:transform .15s,box-shadow .15s}
-.card:not(.flat):hover{transform:translateY(-1px);box-shadow:var(--shadow-md)}
-.card.accent{background:var(--accent-light);border-color:var(--accent)} .card.accent .card-title{color:var(--accent-dark)}
-.card.primary{background:var(--primary-light);border-color:var(--primary)} .card.primary .card-title{color:var(--primary-dark)}
-.card.success{background:var(--success-light);border-color:var(--success)} .card.success .card-title{color:#047857}
-.card.danger{background:var(--danger-light);border-color:var(--danger)} .card.danger .card-title{color:#b91c1c}
-.card.purple{background:var(--purple-light);border-color:var(--purple)} .card.purple .card-title{color:var(--purple-dark)}
-.card.pink{background:var(--pink-light);border-color:var(--pink)} .card.pink .card-title{color:var(--pink-dark)}
-.card.teal{background:var(--teal-light);border-color:var(--teal)} .card.teal .card-title{color:var(--teal-dark)}
-.card.indigo{background:var(--indigo-light);border-color:var(--indigo)} .card.indigo .card-title{color:var(--indigo-dark)}
-.card.orange{background:var(--orange-light);border-color:var(--orange)} .card.orange .card-title{color:var(--orange-dark)}
-.card.flat{background:var(--surface);border-color:var(--border);box-shadow:var(--shadow-sm)} .card.flat .card-title{color:var(--text-secondary)}
-.card-title{font-weight:700;font-size:14px;margin-bottom:8px;text-transform:uppercase;letter-spacing:0.3px}
-
-.highlight-box{border-radius:10px;padding:16px 20px;margin:18px 0;border-left:4px solid;font-size:14.5px}
-.highlight-box.blue{background:linear-gradient(135deg,var(--primary-light),#fff);border-color:var(--primary)}
-.highlight-box.green{background:linear-gradient(135deg,var(--success-light),#fff);border-color:var(--success)}
-.highlight-box.yellow{background:linear-gradient(135deg,var(--accent-light),#fff);border-color:var(--accent)}
-.highlight-box.purple{background:linear-gradient(135deg,var(--purple-light),#fff);border-color:var(--purple)}
-.highlight-box.red{background:linear-gradient(135deg,var(--danger-light),#fff);border-color:var(--danger)}
-.highlight-box .hb-title{font-weight:700;font-size:14px;margin-bottom:6px;display:flex;align-items:center;gap:6px}
-
-.warning-box{background:var(--danger-light);border:1.5px solid var(--danger);border-radius:10px;padding:14px 18px;margin:18px 0;font-size:14px;color:#991b1b}
-.warning-box .wb-title{font-weight:700;font-size:14px;margin-bottom:4px;display:flex;align-items:center;gap:6px;color:#b91c1c}
-.tip-box{background:linear-gradient(135deg,var(--accent-light),#fff);border:1.5px solid var(--accent);border-radius:10px;padding:14px 18px;margin:18px 0;font-size:14px}
-.goal-box{background:linear-gradient(135deg,var(--primary-light),#fff);border:1.5px solid var(--primary);border-radius:12px;padding:18px 22px;margin:20px 0}
-.think-box{background:linear-gradient(135deg,#f0f4ff,#fff);border:1.5px dashed var(--indigo);border-radius:12px;padding:16px 20px;margin:18px 0}
-.formula-box{background:var(--gray-800);color:#e2e8f0;border-radius:8px;padding:14px 18px;margin:14px 0;font-family:var(--font-mono);font-size:14px;text-align:center}
-
+h3{font-size:1.1rem;font-weight:600;margin:28px 0 10px;color:var(--text)}h4{font-size:1rem;font-weight:600;margin:20px 0 8px;color:var(--text-secondary)}
+p{margin-bottom:14px;color:var(--text-secondary)}strong{color:var(--text);font-weight:600}
+ul,ol{margin:8px 0 16px;padding-left:24px;color:var(--text-secondary)}li{margin-bottom:6px}
+.card{border-radius:12px;padding:18px 22px;margin:20px 0;border:1.5px solid}
+.card.accent{background:var(--accent-light);border-color:var(--accent)}.card.accent .card-title{color:var(--accent-dark)}
+.card.primary{background:var(--primary-light);border-color:var(--primary)}.card.primary .card-title{color:var(--primary-dark)}
+.card.success{background:var(--success-light);border-color:var(--success)}.card.success .card-title{color:#047857}
+.card.danger{background:var(--danger-light);border-color:var(--danger)}.card.danger .card-title{color:#b91c1c}
+.card.purple{background:var(--purple-light);border-color:var(--purple)}.card.purple .card-title{color:var(--purple-dark)}
+.card.pink{background:var(--pink-light);border-color:var(--pink)}.card.pink .card-title{color:var(--pink-dark)}
+.card.teal{background:var(--teal-light);border-color:var(--teal)}.card.teal .card-title{color:var(--teal-dark)}
+.card.indigo{background:var(--indigo-light);border-color:var(--indigo)}.card.indigo .card-title{color:var(--indigo-dark)}
+.card.orange{background:var(--orange-light);border-color:var(--orange)}.card.orange .card-title{color:var(--orange-dark)}
+.card.flat{background:var(--surface);border-color:var(--border);box-shadow:var(--shadow-sm)}.card.flat .card-title{color:var(--text-secondary)}
+.highlight-box{border-radius:10px;padding:16px 20px;margin:18px 0;border-left:4px solid;background:linear-gradient(135deg,var(--primary-light),#fff);font-size:14.5px}.highlight-box.green{background:linear-gradient(135deg,var(--success-light),#fff);border-color:var(--success)}.highlight-box.yellow{background:linear-gradient(135deg,var(--accent-light),#fff);border-color:var(--accent)}.highlight-box.purple{background:linear-gradient(135deg,var(--purple-light),#fff);border-color:var(--purple)}.highlight-box.red{background:linear-gradient(135deg,var(--danger-light),#fff);border-color:var(--danger)}.highlight-box .hb-title{font-weight:700;font-size:14px;margin-bottom:6px;display:flex;align-items:center;gap:6px}.highlight-box p:last-child{margin-bottom:0}
+.think-box{background:linear-gradient(135deg,#f0f4ff,#fff);border:1.5px dashed var(--indigo);border-radius:12px;padding:16px 20px;margin:18px 0}.think-box .tb-title{font-weight:700;color:var(--indigo-dark);font-size:14px;margin-bottom:6px;display:flex;align-items:center;gap:6px}.think-box p:last-child{margin-bottom:0}
+.warning-box{background:var(--danger-light);border:1.5px solid var(--danger);border-radius:10px;padding:14px 18px;margin:18px 0;font-size:14px;color:#991b1b}.warning-box .wb-title{font-weight:700;font-size:14px;margin-bottom:4px;display:flex;align-items:center;gap:6px;color:#b91c1c}.warning-box p:last-child{margin-bottom:0}.warning-box .code-block{margin:10px 0}
+.tip-box{background:linear-gradient(135deg,var(--accent-light),#fff);border:1.5px solid var(--accent);border-radius:10px;padding:14px 18px;margin:18px 0;font-size:14px}.tip-box .tip-title{font-weight:700;font-size:14px;margin-bottom:4px;display:flex;align-items:center;gap:6px;color:var(--accent-dark)}.tip-box p:last-child{margin-bottom:0}
+.key-point{display:inline-block;background:linear-gradient(135deg,var(--primary-light),#e0e7ff);color:var(--primary-dark);font-weight:600;padding:1px 10px;border-radius:4px;font-size:inherit}.key-point.success{background:linear-gradient(135deg,var(--success-light),#d1fae5);color:#047857}.key-point.warn{background:linear-gradient(135deg,var(--accent-light),#fef3c7);color:var(--accent-dark)}.key-point.danger{background:linear-gradient(135deg,var(--danger-light),#fee2e2);color:#b91c1c}
+.card-title{font-weight:700;font-size:14px;margin-bottom:8px;text-transform:uppercase;letter-spacing:.3px}.card p:last-child{margin-bottom:0}
+.quote-box{background:var(--accent-light);border-left:4px solid var(--accent);padding:14px 18px;margin:18px 0;border-radius:0 8px 8px 0;font-size:14.5px;color:var(--text-secondary)}
+.table-wrapper{overflow-x:auto;margin:16px 0}table{width:100%;border-collapse:collapse;font-size:14px}
+thead th{background:var(--surface-alt);color:var(--text-secondary);font-weight:600;padding:10px 14px;text-align:left;border-bottom:2px solid var(--border);font-size:13px}
+tbody td{padding:10px 14px;border-bottom:1px solid var(--border-light);color:var(--text-secondary)}tbody tr:hover{background:var(--surface-alt)}
+.mono{font-family:var(--font-mono);color:var(--primary);font-size:13px}
 .code-block{background:#1e293b;border-radius:10px;margin:16px 0;overflow:hidden;position:relative}
 .code-block .lang-tag{position:absolute;top:8px;right:10px;font-size:11px;color:#94a3b8;background:#334155;padding:2px 8px;border-radius:4px;font-family:var(--font-mono)}
 .code-block pre{padding:18px 20px;overflow-x:auto;font-family:var(--font-mono);font-size:13.5px;line-height:1.6;color:#e2e8f0;margin:0}
 
-.table-wrapper{overflow-x:auto;margin:16px 0}
-table{width:100%;border-collapse:collapse;font-size:14px}
-thead th{background:var(--surface-alt);color:var(--text-secondary);font-weight:600;padding:10px 14px;text-align:left;border-bottom:2px solid var(--border);font-size:13px}
-tbody td{padding:10px 14px;border-bottom:1px solid var(--border-light);color:var(--text-secondary)}
-tbody tr:hover{background:var(--surface-alt)}
-.mono{font-family:var(--font-mono);color:var(--primary);font-size:13px}
-
-.key-point{display:inline-block;background:linear-gradient(135deg,var(--primary-light),#e0e7ff);color:var(--primary-dark);font-weight:600;padding:1px 10px;border-radius:4px;font-size:inherit}
-.key-point.success{background:linear-gradient(135deg,var(--success-light),#d1fae5);color:#047857}
-.key-point.warn{background:linear-gradient(135deg,var(--accent-light),#fef3c7);color:var(--accent-dark)}
-.key-point.danger{background:linear-gradient(135deg,var(--danger-light),#fee2e2);color:#b91c1c}
-
-.quote-box{background:var(--accent-light);border-left:4px solid var(--accent);padding:14px 18px;margin:18px 0;border-radius:0 8px 8px 0;font-size:14.5px;color:var(--text-secondary)}
-
-.answer-toggle{display:inline-flex;align-items:center;gap:6px;margin-top:12px;padding:7px 16px;border:1.5px solid var(--primary);border-radius:6px;background:var(--primary-light);color:var(--primary);font-size:13px;font-weight:600;cursor:pointer;transition:all .2s;font-family:var(--font-sans)}
-.answer-toggle:hover{background:var(--primary);color:#fff}
-.answer-content{max-height:0;overflow:hidden;transition:max-height .35s ease-out,opacity .25s;opacity:0}
-.answer-content.open{max-height:800px;opacity:1}
-
-hr.divider{border:none;border-top:1px solid var(--border);margin:32px 0}
+.inline-code{font-family:var(--font-mono);background:var(--surface-alt);padding:2px 6px;border-radius:4px;font-size:13px;color:var(--primary);border:1px solid var(--border-light)}
+hr.divider{border:none;border-top:1px solid var(--border);margin:32px 0}hr.divider.dashed{border-top-style:dashed}
 .back-to-top{position:fixed;bottom:28px;right:28px;width:44px;height:44px;border-radius:50%;background:var(--surface);border:1px solid var(--border);color:var(--text-secondary);font-size:20px;cursor:pointer;display:none;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.08);z-index:200;transition:all .2s}
-.back-to-top:hover{background:var(--primary);color:#fff;border-color:var(--primary)}
-.back-to-top.visible{display:flex}
-
-nav.sidebar::-webkit-scrollbar{width:4px}
-nav.sidebar::-webkit-scrollbar-track{background:transparent}
-nav.sidebar::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px}
-
+.back-to-top:hover{background:var(--primary);color:#fff;border-color:var(--primary)}.back-to-top.visible{display:flex}
+.goal-box{background:linear-gradient(135deg,var(--primary-light),#fff);border:1.5px solid var(--primary);border-radius:12px;padding:18px 22px;margin:20px 0}
+.goal-box h3{color:var(--primary-dark);margin-top:0;font-size:15px}.goal-box ul{margin-bottom:0}
+.tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:4px;font-weight:600;margin-right:4px}
+.tag-blue{background:var(--primary-light);color:var(--primary)}.tag-green{background:var(--success-light);color:var(--success)}.tag-red{background:var(--danger-light);color:var(--danger)}.tag-yellow{background:var(--accent-light);color:var(--accent-dark)}
+.answer-toggle{display:inline-flex;align-items:center;gap:6px;margin-top:12px;padding:7px 16px;border:1.5px solid var(--primary);border-radius:6px;background:var(--primary-light);color:var(--primary);font-size:13px;font-weight:600;cursor:pointer;transition:all .2s;font-family:var(--font-sans)}
+.answer-toggle:hover{background:var(--primary);color:#fff}.answer-toggle .arrow{display:inline-block;transition:transform .25s;font-size:12px}
+.answer-toggle.open .arrow{transform:rotate(90deg)}.answer-content{max-height:0;overflow:hidden;transition:max-height .35s ease-out,opacity .25s;opacity:0}
+.answer-content.open{max-height:600px;opacity:1}.answer-content .quote-box{margin-top:12px;margin-bottom:0}
+.vis{background:linear-gradient(135deg,#f0f4ff,#fff);border:1.5px dashed var(--primary);border-radius:12px;padding:16px;margin:16px 0;text-align:center}
+.vis svg{max-width:100%;height:auto}.vis-caption{font-size:13px;color:var(--text-tertiary);margin-top:8px}
 @media(max-width:900px){
-    nav.sidebar{transform:translateX(-100%);transition:transform .3s}
-    nav.sidebar.open{transform:translateX(0)}
-    .menu-toggle{display:flex!important;position:fixed;top:14px;left:14px;z-index:300;width:40px;height:40px;border-radius:8px;background:var(--surface);border:1px solid var(--border);align-items:center;justify-content:center;font-size:20px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.06)}
-    main.main-content{margin-left:0;padding-top:10px}
-    .content-wrapper{padding:24px 20px 60px}
-    h1{font-size:1.7rem}
-}
+nav.sidebar{transform:translateX(-100%);transition:transform .3s}nav.sidebar.open{transform:translateX(0)}
+.menu-toggle{display:flex!important;position:fixed;top:14px;left:14px;z-index:300;width:40px;height:40px;border-radius:8px;background:var(--surface);border:1px solid var(--border);align-items:center;justify-content:center;font-size:20px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+main.main-content{margin-left:0;padding-top:10px}.content-wrapper{padding:24px 20px 60px}h1{font-size:1.7rem}}
 @media(min-width:901px){.menu-toggle{display:none}}
+nav.sidebar::-webkit-scrollbar{width:4px}nav.sidebar::-webkit-scrollbar-track{background:transparent}nav.sidebar::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}.content-wrapper>*{animation:fadeUp .4s ease-out}
 </style>
-</head>
-<body>
-
-<button class="menu-toggle">☰</button>
-
-<nav class="sidebar">
-  <div class="sidebar-logo">📘 GESP C++二级</div>
-  <div class="nav-section">
-    <div class="nav-section-title">课件导航</div>
-    <a class="nav-link" href="../课件/01-计算机存储与网络.html">01 · 计算机存储与网络</a>
-    <a class="nav-link active" href="#hero-section">02 · 程序设计语言的特点</a>
-    <a class="nav-link" href="../课件/03-数据类型转换.html">03 · 数据类型转换</a>
-  </div>
-  <div class="nav-section">
-    <div class="nav-section-title">本课目录</div>
-    <a class="nav-link" href="#step1">1. 生活引入</a>
-    <a class="nav-link" href="#step2">2. 核心概念</a>
-    <a class="nav-link" href="#step3">3. 代码详解</a>
-    <a class="nav-link" href="#step4">4. 手工模拟</a>
-    <a class="nav-link" href="#step5">5. 常见陷阱</a>
-    <a class="nav-link" href="#step6">6. 真题实战</a>
-    <a class="nav-link" href="#quick-ref">📋 知识速查卡</a>
-  </div>
-</nav>
-
-<main class="main-content">
-<div class="content-wrapper">
-
-<!-- Hero Banner -->
-<div id="hero-section" style="text-align:center;padding:52px 24px 36px;
-  background:linear-gradient(135deg,#1a1d28 0%,#22263a 60%,#1e293b 100%);
-  border-radius:16px;margin-bottom:32px;color:#e2e8f0">
-  <h1 style="color:#ffffff;border:none;background:none;padding:0;margin-bottom:8px">GESP C++二级 · 程序设计语言的特点</h1>
-  <p style="color:#94a3b8;font-size:16px;margin-bottom:20px">Programming Language Features — 流程图、关键字、编译与执行</p>
-  <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap">
-    <span style="background:rgba(255,255,255,.08);padding:6px 16px;border-radius:20px;font-size:13px">⚡ 1道选择题 + 5道判断题</span>
-    <span style="background:rgba(255,255,255,.08);padding:6px 16px;border-radius:20px;font-size:13px">📊 年均出题1~2道</span>
-    <span style="background:rgba(255,255,255,.08);padding:6px 16px;border-radius:20px;font-size:13px">⭐ 占总分约5%</span>
-  </div>
+<link rel="stylesheet" href="/vendor/highlight/atom-one-dark.min.css">
+<script src="/vendor/highlight/highlight.min.js"></script>
+</head><body>
+<button class="menu-toggle" id="menuToggle">☰</button>
+<nav class="sidebar" id="sidebar">
+<div class="sidebar-logo"><span class="icon">🧩</span> GESP 二级 · 程序设计语言的特点</div>
+<div class="nav-section"><div class="nav-section-title">教学流程</div>
+<a class="nav-link active" href="#step1">第一步：生活引入</a>
+<a class="nav-link" href="#step2">第二步：核心概念</a>
+<a class="nav-link" href="#step3">第三步：语法详解</a>
+<a class="nav-link" href="#step4">第四步：手工模拟</a>
+<a class="nav-link" href="#step5">第五步：常见陷阱</a>
+<a class="nav-link" href="#step6">第六步：真题实战</a>
+<a class="nav-link" href="#cheatsheet">速查表</a>
 </div>
-
-<!-- 第一步：生活引入 -->
-<h2 class="section-num" id="step1"><span class="num-badge">1</span> 第一步：生活引入 — 直观比喻</h2>
-
+<div class="nav-section"><div class="nav-section-title">课程导航</div>
+<a class="nav-link" href="01-计算机的存储与网络.html">01 · 计算机的存储与网络</a>
+<a class="nav-link" href="02-程序设计语言的特点.html">02 · 程序设计语言的特点</a>
+<a class="nav-link" href="03-数据类型转换与ASCII编码.html">03 · 数据类型、类型转换与 ASCII 编码</a>
+<a class="nav-link" href="04-算术运算与数学函数.html">04 · 算术运算、表达式求值与常用数学函数</a>
+<a class="nav-link" href="05-关系逻辑与赋值自增.html">05 · 关系逻辑、赋值自增与运算符常识</a>
+<a class="nav-link" href="06-分支结构与循环语法.html">06 · 分支结构与循环语法</a>
+<a class="nav-link" href="07-循环控制.html">07 · 循环控制：break 与 continue</a>
+<a class="nav-link" href="08-循环累加与求和.html">08 · 循环累加与求和</a>
+<a class="nav-link" href="09-循环进阶嵌套数位枚举.html">09 · 循环进阶：嵌套、数位与枚举</a>
+</div></nav>
+<main class="main-content"><div class="content-wrapper">
+<div class="hero-section" style="text-align:center;padding:40px 20px 28px;background:linear-gradient(135deg,#1a1d28 0%,#2a2d3a 60%,#1e293b 100%);border-radius:16px;margin-bottom:28px;border:1px solid #334155;position:relative;overflow:hidden">
+<div style="position:absolute;top:-40px;right:-40px;width:200px;height:200px;background:radial-gradient(circle,var(--primary) 0%,transparent 70%);opacity:.15;border-radius:50%"></div>
+<div style="position:absolute;bottom:-60px;left:-30px;width:180px;height:180px;background:radial-gradient(circle,var(--accent) 0%,transparent 70%);opacity:.1;border-radius:50%"></div>
+<h1 style="font-size:32px;font-weight:800;color:#fff;margin:0 0 6px;letter-spacing:-.5px;position:relative">🧩 GESP C++ 二级 · 程序设计语言的特点</h1>
+<p style="font-size:16px;color:#94a3b8;margin:0 0 20px;position:relative">标识符与关键字、三种程序结构、语句书写规则</p>
+<div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;position:relative">
+<span style="background:rgba(79,110,247,.2);color:#93a5ff;padding:5px 14px;border-radius:20px;font-size:13px;font-weight:600;border:1px solid rgba(79,110,247,.3)">⚡ 选择 15 题 + 判断 17 题</span>
+<span style="background:rgba(245,158,11,.15);color:#fbbf24;padding:5px 14px;border-radius:20px;font-size:13px;font-weight:600;border:1px solid rgba(245,158,11,.25)">📊 16 场考试中 12 场出现</span>
+<span style="background:rgba(16,185,129,.15);color:#34d399;padding:5px 14px;border-radius:20px;font-size:13px;font-weight:600;border:1px solid rgba(16,185,129,.25)">⭐ 本讲占客观题 8.0%</span>
+</div></div>
+<section id="step1">
+<h2 class="section-num"><span class="num-badge">1</span> 一、生活引入</h2>
 <div class="card accent">
-<div class="card-title">🎯 场景比喻：编程语言就像「方言」</div>
-<p>全国各地的人说不同的方言，但最终目的都是<strong>沟通</strong>。编程语言也是如此：C++、Python、Java 虽然语法不同，但最终都要翻译成机器能懂的<strong>机器指令</strong>来执行。C++是<strong>高级语言</strong>（接近人类思维），而机器指令是<strong>低级语言</strong>（接近硬件）。编译器就像一个<strong>翻译官</strong>，把高级语言翻成机器语言。</p>
+<div class="card-title">🎯 本节学习目标</div>
+<ul>
+<li>用三条规则判断一个名字能否作标识符，并分清关键字与库函数名</li>
+<li>说出顺序、分支、循环三种结构各自解决什么问题</li>
+<li>知道缩进只是给人看的，多条语句必须用大括号括起来</li>
+<li>记住 while 可能一次都不执行、do-while 才至少执行一次</li>
+</ul>
 </div>
-
-<div class="card accent">
-<div class="card-title">📐 流程图比喻：做菜的步骤图</div>
-<p>流程图就像菜谱上的步骤图：<strong>椭圆形框</strong> = 开始/结束（「开始做菜」「出锅」）；<strong>平行四边形框</strong> = 输入/输出（「放入食材」「盛出成品」）；<strong>菱形框</strong> = 判断（「熟了吗？」）；<strong>矩形框</strong> = 处理步骤（「翻炒3分钟」）。考试常考<strong>输出语句放在哪种图形框中</strong>→ 平！行！四！边！形！</p>
+<h3>1.1 名字就像学号</h3>
+<p>给变量起名，跟给同学编学号一样有规矩：</p>
+<ul>
+<li>学号只能是数字，不能写「小明-1」——变量名不能有减号、空格；</li>
+<li>学号不能是 001 这种前导零写法——变量名不能以数字开头；</li>
+<li>有些编号被学校占用了（比如「教务处」）——变量名不能占用关键字。</li>
+</ul>
+<p><code class="inline-code">for</code>、<code class="inline-code">if</code>、<code class="inline-code">double</code> 就是被语言占用的名字，你不能再拿来当变量名；而 <code class="inline-code">cout</code>、<code class="inline-code">max</code>、<code class="inline-code">printf</code> 只是「图书馆里的书」，可以借来当名字，只是容易搞混。</p>
+<div class="highlight-box">
+<div class="hb-title">🔑 一句话记住</div>
+<p><strong>字母数字下划线，开头不能是数字，关键字不能占用，大小写各不相同。</strong></p>
 </div>
-
-<!-- 第二步：核心概念 -->
-<h2 class="section-num" id="step2"><span class="num-badge">2</span> 第二步：核心概念</h2>
-
-<div class="card primary">
-<div class="card-title">🔵 程序设计语言分类</div>
-<div class="table-wrapper">
-<table>
-<thead><tr><th>分类</th><th>特点</th><th>例子</th></tr></thead>
+<h3>1.2 缩进是给人看的</h3>
+<p>C++ 编译器读代码时<strong>不看缩进</strong>，只看分号和花括号。所以：</p>
+<div class="code-block"><span class="lang-tag">CPP</span>
+<pre><code class="language-cpp">if (n &gt; 0)
+    a++;
+    b++;        // 缩进看起来在 if 里，其实不在</code></pre></div>
+<p><code class="inline-code">b++</code> 无论 n 是不是正数都会执行。想让两条语句都受 if 控制，必须写 <code class="inline-code">{ a++; b++; }</code>。</p>
+</section>
+<section id="step2">
+<h2 class="section-num"><span class="num-badge">2</span> 二、核心概念</h2>
+<h3>2.1 三种程序结构</h3>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>结构</th>
+<th>一句话</th>
+<th>语句</th>
+</tr></thead>
 <tbody>
-<tr><td><span class="key-point">机器语言</span></td><td>0/1二进制代码，CPU直接执行</td><td>10110000 01100001</td></tr>
-<tr><td><span class="key-point">汇编语言</span></td><td>用助记符代替二进制，需汇编器翻译</td><td>MOV AL, 61h</td></tr>
-<tr><td><span class="key-point">高级语言</span></td><td>接近人类语言和数学表达式</td><td>C++、Python、Java</td></tr>
-</tbody>
-</table>
-</div>
-<p style="margin-top:8px"><strong>关键认识：</strong>C++是<strong>高级语言</strong>，也是<strong>面向对象</strong>的编程语言。高级语言需要通过<strong>编译</strong>（或解释）转换为机器指令才能运行。</p>
-</div>
-
-<div class="card primary">
-<div class="card-title">🔵 流程图基本符号</div>
-<div class="table-wrapper">
-<table>
-<thead><tr><th>符号</th><th>形状</th><th>用途</th><th>记忆口诀</th></tr></thead>
+<tr><td>顺序</td><td>一条接一条</td><td>赋值、输入输出</td></tr>
+<tr><td>分支</td><td>按条件选路</td><td>if / else / switch</td></tr>
+<tr><td>循环</td><td>重复做同一件事</td><td>for / while / do-while</td></tr>
+</tbody></table></div>
+<h3>2.2 标识符三条规则</h3>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>规则</th>
+<th>合法</th>
+<th>非法</th>
+</tr></thead>
 <tbody>
-<tr><td>起止框</td><td>椭圆形/圆角矩形</td><td>程序的开始和结束</td><td>圆圆的开始和结束</td></tr>
-<tr><td><span class="key-point">输入/输出框</span></td><td>平行四边形</td><td>数据的输入和输出</td><td>斜斜的平行四边形</td></tr>
-<tr><td>处理框</td><td>矩形</td><td>计算、赋值等操作</td><td>方方的矩形做处理</td></tr>
-<tr><td>判断框</td><td>菱形</td><td>条件判断（是/否）</td><td>尖尖的菱形做判断</td></tr>
-<tr><td>流程线</td><td>箭头</td><td>表示执行方向</td><td>箭头指向下一步</td></tr>
-</tbody>
-</table>
-</div>
-<p style="margin-top:8px"><strong>考试重点：</strong>输出语句（如 <code class="mono">cout</code>、<code class="mono">printf</code>）属于<strong>输出操作</strong>，应放在<strong>平行四边形框</strong>中！</p>
-</div>
-
-<div class="card primary">
-<div class="card-title">🔵 C++ 关键字（Keyword）</div>
-<p>C++关键字是语言<strong>预留的、有特殊含义的单词</strong>，不能用作变量名。常见关键字包括：</p>
-<div class="formula-box">
-int &nbsp; float &nbsp; double &nbsp; char &nbsp; bool &nbsp; if &nbsp; else &nbsp; for &nbsp; while &nbsp; break &nbsp; continue &nbsp; return &nbsp; void &nbsp; struct &nbsp; class
-</div>
-<p style="margin-top:8px"><strong>重要误区：</strong><code class="mono">scanf</code>、<code class="mono">printf</code>、<code class="mono">cin</code>、<code class="mono">cout</code>、<code class="mono">main</code> <strong>都不是</strong> C++ 关键字！它们是<strong>标准库函数</strong>或<strong>预定义标识符</strong>，理论上可以作为变量名（虽然不推荐）。</p>
-</div>
-
-<div class="card primary">
-<div class="card-title">🔵 main 函数的特殊性</div>
-<p>在C++中，每个程序必须有且仅有一个 <code class="mono">main</code> 函数——这是程序的<strong>入口点</strong>。程序从 <code class="mono">main</code> 的第一条语句开始执行，到 <code class="mono">main</code> 的最后一条语句结束。不能有多个 <code class="mono">main</code> 函数，否则编译器不知道从哪里开始执行。</p>
-</div>
-
-<!-- 第三步：代码详解 -->
-<h2 class="section-num" id="step3"><span class="num-badge">3</span> 第三步：代码详解</h2>
-
-<div class="card success">
-<div class="card-title">📝 C++ 程序基本结构</div>
-<div class="code-block"><div class="lang-tag">cpp</div>
+<tr><td>只用字母、数字、下划线</td><td><code class="inline-code">five_star</code>、<code class="inline-code">_to</code></td><td><code class="inline-code">five-Star</code>、<code class="inline-code">Xing Ming</code></td></tr>
+<tr><td>不以数字开头</td><td><code class="inline-code">Star5</code>、<code class="inline-code">a1</code></td><td><code class="inline-code">5Star</code>、<code class="inline-code">2_from</code></td></tr>
+<tr><td>不是关键字</td><td><code class="inline-code">count</code>、<code class="inline-code">PI</code></td><td><code class="inline-code">for</code>、<code class="inline-code">double</code>、<code class="inline-code">case</code></td></tr>
+</tbody></table></div>
+<h3>2.3 关键字与库名字对照</h3>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>属于关键字</th>
+<th>只是库名字</th>
+</tr></thead>
+<tbody>
+<tr><td>if、else、switch、case、for、while、do、break、continue、return、goto、double、int、char</td><td>cout、cin、endl、max、min、sqrt、abs、printf、scanf、main</td></tr>
+</tbody></table></div>
+<h3>2.4 if 与 for 的书写要求</h3>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>项目</th>
+<th>要求</th>
+</tr></thead>
+<tbody>
+<tr><td>if 条件</td><td>必须用小括号括起来</td></tr>
+<tr><td>多条语句</td><td>必须用 <code class="inline-code">{ }</code> 括起来，缩进不算</td></tr>
+<tr><td>for 结构</td><td>两个分号不能省，可省略中间的条件表示恒真</td></tr>
+<tr><td>语句结尾</td><td>必须有分号</td></tr>
+</tbody></table></div>
+</section>
+<section id="step3">
+<h2 class="section-num"><span class="num-badge">3</span> 三、语法详解</h2>
+<h3>3.1 一个合法的程序：命名与输出</h3>
+<div class="code-block"><span class="lang-tag">CPP</span>
 <pre><code class="language-cpp">#include &lt;iostream&gt;
 using namespace std;
 
-int main() {           // 程序入口，只能有一个！
-    int score = 85;    // 定义变量
-    
-    if (score >= 60)   // 条件判断
-        cout &lt;&lt; "及格";  // 输出语句 → 对应流程图中的平行四边形框
-    
-    return 0;          // 程序正常结束
+int main() {
+    double PI = 3.1415926;      // 合法：字母开头、非关键字
+    int _count = 0;             // 合法：下划线可以开头
+    int Star5 = 5;              // 合法：数字不出现在开头
+    cout &lt;&lt; PI &lt;&lt; " " &lt;&lt; _count &lt;&lt; " " &lt;&lt; Star5 &lt;&lt; endl;
+
+    // int 5Star = 0;           // 非法：数字开头
+    // int for = 0;             // 非法：for 是关键字
+    // int five-Star = 0;       // 非法：减号不是合法字符
+    return 0;
 }</code></pre></div>
-<p><strong>结构拆解：</strong><code class="mono">#include</code> = 引入头文件（工具箱），<code class="mono">main()</code> = 唯一入口（大门），<code class="mono">cout</code> = 输出（显示结果），<code class="mono">return 0</code> = 正常结束（关门）。</p>
+<h3>3.2 while 与 for 的等价改写</h3>
+<div class="code-block"><span class="lang-tag">CPP</span>
+<pre><code class="language-cpp">// 写法一：for
+int sum = 0;
+for (int i = 1; i &lt;= 10; i++)
+    sum += i;
+
+// 写法二：while（与上面完全等价）
+int sum2 = 0;
+int j = 1;              // 初始化搬到循环外
+while (j &lt;= 10) {       // 条件放进 while
+    sum2 += j;
+    j++;                // 更新放到循环体末尾
+}</code></pre></div>
+<h3>3.3 常见编译错误对照</h3>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>报错 / 现象</th>
+<th>原因</th>
+<th>改法</th>
+</tr></thead>
+<tbody>
+<tr><td><code class="inline-code">expected ';' before ...</code></td><td>上一条语句漏了分号</td><td>补 <code class="inline-code">;</code></td></tr>
+<tr><td><code class="inline-code">expected primary-expression before 'for'</code></td><td>把关键字当了变量名</td><td>换个名字</td></tr>
+<tr><td><code class="inline-code">stray '\' in program</code></td><td>变量名里混进了非法字符</td><td>只用字母数字下划线</td></tr>
+<tr><td>if 后面的语句「总是执行」</td><td>多条语句没加大括号</td><td>用 <code class="inline-code">{ }</code> 括起来</td></tr>
+<tr><td><code class="inline-code">'cout' was not declared</code></td><td>忘了 <code class="inline-code">#include &lt;iostream&gt;</code> 或 <code class="inline-code">using namespace std;</code></td><td>补头文件与命名空间</td></tr>
+</tbody></table></div>
+</section>
+<section id="step4">
+<h2 class="section-num"><span class="num-badge">4</span> 四、手工模拟</h2>
+<h3>4.1 推演：这段代码输出什么</h3>
+<div class="code-block"><span class="lang-tag">CPP</span>
+<pre><code class="language-cpp">int n = 5;
+if (n &gt; 0)
+    cout &lt;&lt; "A";
+    cout &lt;&lt; "B";</code></pre></div>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>步骤</th>
+<th>判断</th>
+<th>结果</th>
+</tr></thead>
+<tbody>
+<tr><td>1</td><td><code class="inline-code">n &gt; 0</code> 为真</td><td>执行 if 的下一条语句</td></tr>
+<tr><td>2</td><td>if 只管 <code class="inline-code">cout &lt;&lt; "A";</code></td><td>输出 A</td></tr>
+<tr><td>3</td><td><code class="inline-code">cout &lt;&lt; "B";</code> 与大括号无关，独立执行</td><td>输出 B</td></tr>
+<tr><td>4</td><td>合计</td><td><code class="inline-code">AB</code></td></tr>
+</tbody></table></div>
+<h3>4.2 推演：while 与 for 是否等价</h3>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>步骤</th>
+<th>for 版</th>
+<th>while 版</th>
+</tr></thead>
+<tbody>
+<tr><td>初始化</td><td><code class="inline-code">i = 1</code></td><td>循环外 <code class="inline-code">j = 1</code></td></tr>
+<tr><td>判断</td><td><code class="inline-code">i &lt;= 10</code></td><td><code class="inline-code">j &lt;= 10</code></td></tr>
+<tr><td>循环体</td><td><code class="inline-code">sum += i</code></td><td><code class="inline-code">sum2 += j</code></td></tr>
+<tr><td>更新</td><td><code class="inline-code">i++</code>（写在头部）</td><td><code class="inline-code">j++</code>（写在体末）</td></tr>
+<tr><td>结果</td><td>55</td><td>55</td></tr>
+</tbody></table></div>
+</section>
+<section id="step5">
+<h2 class="section-num"><span class="num-badge">5</span> 五、常见陷阱</h2>
+<div class="warning-box">
+<div class="wb-title">🚨 下划线可以开头</div>
+<p><code class="inline-code">_to</code>、<code class="inline-code">_tnt</code>、<code class="inline-code">_</code> 都是合法标识符。C++ 里<strong>没有</strong>「不能以下划线开头」这条规则（那是某些语言的约定），判断题见到要判错。</p>
 </div>
+<div class="warning-box">
+<div class="wb-title">🚨 缩进不消除二义性</div>
+<p>编译器不看缩进。多条语句要受 if 控制，必须用大括号。只靠缩进，第二条语句会在 if 之外无条件执行。</p>
+</div>
+<div class="warning-box">
+<div class="wb-title">🚨 cout、max、printf 不是关键字</div>
+<p>它们是标准库里的对象或函数。关键字只有语言自带、有固定语法作用的那批词，如 <code class="inline-code">for</code>、<code class="inline-code">double</code>、<code class="inline-code">return</code>。</p>
+</div>
+<div class="warning-box">
+<div class="wb-title">🚨 C++ 没有 foreach</div>
+<p>遍历数组或容器用范围 for：<code class="inline-code">for (int x : a)</code>。写成 <code class="inline-code">foreach</code> 会直接编译报错，选项里出现 foreach 基本就是错的。</p>
+</div>
+<div class="warning-box">
+<div class="wb-title">🚨 while 可能一次都不执行</div>
+<p><code class="inline-code">while</code> 先判断后执行，条件一开始为假就跳过；只有 <code class="inline-code">do-while</code> 保证至少执行一次。这是判断题的高频陷阱。</p>
+</div>
+</section>
+<section id="step6">
+<h2 class="section-num"><span class="num-badge">6</span> 六、真题实战</h2>
+<div class="card primary">
+<div class="card-title">📊 本讲真题概览</div>
+<p style="margin-bottom:4px">覆盖 2023年3月 ~ 2026年3月 共 <strong>12 场</strong>考试，含 <strong>15 道选择题</strong> + <strong>17 道判断题</strong>，共 32 题。</p>
+<p style="margin:0;font-size:14px;color:var(--text-tertiary)">提示：点击「显示答案」按钮查看答案及解析。建议先自己做一遍再看。</p>
+</div>
+<div class="card flat" style="border-left:4px solid var(--purple);background:var(--purple-light)">
+<div class="card-title" style="color:var(--purple-dark)">🔹 标识符与关键字（16 题）</div>
+<p>三条命名规则、一条大小写敏感；关键字表背熟，库函数名不算关键字。</p>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 1（2023年3月第4题）</div>
+<p>下列关于 C++语言的叙述，不正确的是（　　）。</p>
+<p>A. 变量定义后，可以使用赋值语句改变它的值</p>
+<p>B. 变量定义时，必须指定类型</p>
+<p>C. 变量名必须为合法标识符</p>
+<p>D. 合法标识符可以以数字开始</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：D</strong><br>解析：A、B、C 三条都成立：变量定义后可以重新赋值、定义时必须写类型、变量名必须是合法标识符。只有 D 错——标识符不能以数字开头，<code class="inline-code">5Star</code> 非法。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 2（2023年3月第5题）</div>
+<p>以下哪个不是 C++语言的关键字?（　　）</p>
+<p>A. return</p>
+<p>B. max</p>
+<p>C. else</p>
+<p>D. case</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：<code class="inline-code">return</code>、<code class="inline-code">else</code>、<code class="inline-code">case</code> 都是关键字。<code class="inline-code">max</code> 是 <code class="inline-code">&lt;algorithm&gt;</code> 里的函数模板，只是库函数，不是关键字，可以当变量名（虽然不推荐）。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 3（2023年3月判断第4题）</div>
+<p>在 C++语言中，标识符中可以有下划线_,但不能以下划线_开头。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：标识符可以由字母、数字、下划线组成，且<strong>可以以下划线开头</strong>，<code class="inline-code">_count</code> 完全合法。题干说不能以下划线开头，错误。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 4（2023年6月第5题）</div>
+<p>以下哪个是 C++语言的关键字?( )（　　）</p>
+<p>A. main</p>
+<p>B. max</p>
+<p>C. double</p>
+<p>D. sqrt</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：C</strong><br>解析：<code class="inline-code">double</code> 是 C++ 的内置类型关键字。<code class="inline-code">main</code> 是函数名，<code class="inline-code">max</code>、<code class="inline-code">sqrt</code> 是库函数，三者都不是关键字。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 5（2023年6月判断第4题）</div>
+<p>在 C++语言中，标识符中可以有下划线‘_’。同时，‘_’也是 C++语言的运算符。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：前半句对：标识符可以含下划线。后半句错：<code class="inline-code">_</code> 不是 C++ 的运算符，C++ 没有下划线运算符。整体错误。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 6（2023年9月第4题）</div>
+<p>以下不是C++关键字的是（　　）。</p>
+<p>A. continue</p>
+<p>B. cout</p>
+<p>C. break</p>
+<p>D. goto</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：<code class="inline-code">continue</code>、<code class="inline-code">break</code>、<code class="inline-code">goto</code> 都是关键字。<code class="inline-code">cout</code> 是标准库的输出对象，定义在 <code class="inline-code">std</code> 命名空间里，不是关键字。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 7（2023年12月第1题）</div>
+<p>以下不可以做为C++变量的是（　　）。</p>
+<p>A. FiveStar</p>
+<p>B. fiveStar</p>
+<p>C. 5Star</p>
+<p>D. Star5</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：C</strong><br>解析：<code class="inline-code">FiveStar</code>、<code class="inline-code">fiveStar</code>、<code class="inline-code">Star5</code> 都由字母组成且不以数字开头，合法。<code class="inline-code">5Star</code> 以数字开头，不能作变量名。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 8（2024年3月第2题）</div>
+<p>以下选项中不符合 C++变量命名规则的是?( )（　　）</p>
+<p>A. student</p>
+<p>B. 2_from</p>
+<p>C. _to</p>
+<p>D. Text</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：<code class="inline-code">student</code>、<code class="inline-code">_to</code>、<code class="inline-code">Text</code> 都合法。<code class="inline-code">2_from</code> 以数字 2 开头，违反「不能以数字开头」这一条。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 9（2024年3月判断第2题）</div>
+<p>Xyz , xYz , xyZ 是三个不同的变量。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：C++ 区分大小写，<code class="inline-code">Xyz</code>、<code class="inline-code">xYz</code>、<code class="inline-code">xyZ</code> 三个名字的字母大小写位置不同，是三个互不相干的变量。说法正确。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 10（2024年6月第3题）</div>
+<p>在C++中，下列不可做变量的是（　　）。</p>
+<p>A. five-Star</p>
+<p>B. five_star</p>
+<p>C. fiveStar</p>
+<p>D. _fiveStar</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：A</strong><br>解析：<code class="inline-code">five-Star</code> 里有减号，不是合法字符；<code class="inline-code">five_star</code>、<code class="inline-code">fiveStar</code>、<code class="inline-code">_fiveStar</code> 都符合命名规则。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 11（2024年6月判断第5题）</div>
+<p>在C++代码中，不可以将变量命名为scanf,因为scanf是C++语言的关键字。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：<code class="inline-code">scanf</code> 是 C 语言库函数，不是关键字，可以作变量名（只是会遮蔽同名函数，不推荐）。题干说「因为是关键字所以不能」，错误。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 12（2024年9月第3题）</div>
+<p>在C++中，下列不可做变量的是（　　）。</p>
+<p>A. ccf-gesp</p>
+<p>B. ccf_gesp</p>
+<p>C. ccfGesp</p>
+<p>D. _ccfGesp</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：A</strong><br>解析：<code class="inline-code">ccf-gesp</code> 中间的减号非法。<code class="inline-code">ccf_gesp</code>、<code class="inline-code">ccfGesp</code>、<code class="inline-code">_ccfGesp</code> 分别用了下划线连接、驼峰和下划线开头，都合法。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 13（2024年12月判断第6题）</div>
+<p>以下 C++ 代码因为循环变量为 _ 将导致错误，即 _ 不能作为变量名称，不符合 C++ 变量命名规范。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">for (int _ = 0; _ &lt; 10; _++)
+    continue;</code></pre></div>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：<code class="inline-code">_</code> 是合法的标识符：由下划线组成、不以数字开头、不是关键字。所以 <code class="inline-code">for (int _ = 0; _ &lt; 10; _++)</code> 能编译通过，题干说会报错，错误。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 14（2025年9月第3题）</div>
+<p>下面的C++代码用于输入姓名，然后输出姓名，正确的说法是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">string XingMing;
+cout &lt;&lt; "请输入您的姓名：";
+cin &gt;&gt; XingMing;
+cout &lt;&lt; XingMing;</code></pre></div>
+<p>A. XingMing 是汉语拼音，不能作为变量名称</p>
+<p>B. 可以将 XingMing 改为 Xing Ming</p>
+<p>C. 可以将 XingMing 改为 xingming</p>
+<p>D. 可以将 XingMing 改为 Xing-Ming</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：C</strong><br>解析：<code class="inline-code">XingMing</code> 是字母组合，符合命名规则，汉语拼音也能作变量名，A 错。B 有空格、D 有减号，都非法。改成 <code class="inline-code">xingming</code> 合法，C 对。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 15（2025年12月第3题）</div>
+<p>下面有关C++变量的说法，正确的是（　　）。</p>
+<p>A. 不可以用 for 作为变量名，因为 for 是C++的关键字(保留字)。</p>
+<p>B. _tnt 不可以是变量名，因为变量名的第一个字符必须是英文字母。</p>
+<p>C. _tnt_ 不可以是变量名，因为最后一个字符容易与减号混淆。</p>
+<p>D. 可以用 printf 作为变量名，因为 printf 是关键字，但这不是好习惯，因为 printf 有约定的功能与含义。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：A</strong><br>解析：<code class="inline-code">for</code> 是关键字，不能作变量名，A 正确。<code class="inline-code">_tnt</code>、<code class="inline-code">_tnt_</code> 都合法（下划线可以开头，也可以在末尾），B、C 错。<code class="inline-code">printf</code> 不是关键字，D 错。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 16（2026年3月第3题）</div>
+<p>下面 C++ 代码可以执行，有关说法正确的是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">double PI = 3.1415926;
+cout &lt;&lt; (PI);</code></pre></div>
+<p>A. 为了方便初学者，cout &lt;&lt; (PI) 和 cout &lt;&lt; (pi) 效果相同，即变量的大小写不敏感</p>
+<p>B. cout &lt;&lt; (PI) 修改为 cout &lt;&lt; (Pi) 能正常执行</p>
+<p>C. 不能用 PI 做变量名，因为要保存圆周率这个常量</p>
+<p>D. 将程序中全部 PI 都改写为 Pai ,将能正常执行，不会报错</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：D</strong><br>解析：C++ 大小写敏感，<code class="inline-code">PI</code> 与 <code class="inline-code">Pi</code> 是两个变量，只改一处会编译报错，A、B 错；<code class="inline-code">PI</code> 本身是合法变量名，C 错；把三处全部改成 <code class="inline-code">Pai</code> 一致替换，程序正常，D 对。</div></div>
+</div>
+<div class="card flat" style="border-left:4px solid var(--purple);background:var(--purple-light)">
+<div class="card-title" style="color:var(--purple-dark)">🔹 语句规则与程序结构（16 题）</div>
+<p>结构看「要不要重复/选择」，语法看「括号、分号、大括号」，缩进从来不算数。</p>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 17（2023年3月判断第3题）</div>
+<p>在 C++语言中，一个程序不能有多个 main 函数。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：一个 C++ 程序只能有一个 <code class="inline-code">main</code> 函数，它是程序入口，多个会链接失败。说法正确。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 18（2023年3月判断第6题）</div>
+<p>在 if ... else 语句中，else 子句可以嵌套 if ... else 语句，但 if 子句不可以，因为会造成二义性。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：if 子句和 else 子句都可以嵌套 if…else，语言并没有禁止在 if 分支里再写 if。所谓二义性靠「就近匹配 else」和大括号解决，不是靠禁止嵌套。说法错误。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 19（2023年3月判断第7题）</div>
+<p>while 语句的循环体至少会执行一次。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：while 先判断条件再执行，条件一开始就为假时循环体一次都不执行。只有 do-while 才保证至少执行一次。说法错误。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 20（2023年6月第4题）</div>
+<p>下列关于 C++语言的叙述，不正确的是（　　）。</p>
+<p>A. if 语句中的判断条件必须用小括号‘(’和‘)’括起来。</p>
+<p>B. for 语句中两个‘;’之间的循环条件可以省略，表示循环继续执行的条件一直满足。</p>
+<p>C. 循环体包含多条语句时，可以用缩进消除二义性。</p>
+<p>D. 除了“先乘除、后加减”,还有很多运算符优先级。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：C</strong><br>解析：A、B、D 都对：if 条件要加小括号、for 的中间表达式可省略表示恒真、运算符优先级不止乘除加减。C 错——缩进只是排版，多条语句必须用大括号。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 21（2023年6月判断第6题）</div>
+<p>在 if 语句中，如果条件成立时需要执行多条语句，可以使用大括号‘{’和 ‘}’将这些语句括起来。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：条件成立要执行多条语句时，用 <code class="inline-code">{ }</code> 括成复合语句，这是标准写法。说法正确。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 22（2023年6月判断第7题）</div>
+<p>循环语句的循环体有可能无限制地执行下去。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：循环条件恒为真（如 <code class="inline-code">while (1)</code>）或循环变量永不满足退出条件时，循环体会一直执行下去，即死循环。说法正确。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 23（2023年9月第3题）</div>
+<p>如果要找出整数 a 、 b 中较大一个，通常要用下面哪种程序结构?( )（　　）</p>
+<p>A. 顺序结构</p>
+<p>B. 循环结构</p>
+<p>C. 分支结构</p>
+<p>D. 跳转结构</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：C</strong><br>解析：比较 a、b 大小，根据比较结果二选一输出，只需要分支结构。顺序结构不做判断，循环结构负责重复，跳转结构（goto）不是基本结构。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 24（2023年12月判断第10题）</div>
+<p>任何一个 while 循环都可以转化为等价的 for 循环（　　）。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：<code class="inline-code">for (初始化; 条件; 更新)</code> 可以改写成「初始化写在前面 + while(条件) + 更新写在循环体末尾」，两者完全等价。说法正确。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 25（2024年3月第3题）</div>
+<p>以下选项中，不能用于表示分支结构的C++保留字是?( )（　　）</p>
+<p>A. switch</p>
+<p>B. return</p>
+<p>C. else</p>
+<p>D. if</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：<code class="inline-code">switch</code>、<code class="inline-code">else</code>、<code class="inline-code">if</code> 都用于分支。<code class="inline-code">return</code> 用于结束函数并返回值，与分支无关，选它。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 26（2024年3月第4题）</div>
+<p>下列说法错误的是?( )（　　）</p>
+<p>A. while 循环满足循环条件时不断地运行，直到指定的条件不满足为止</p>
+<p>B. if 语句通常用于执行条件判断</p>
+<p>C. 在C++中可以使用 foreach 循环</p>
+<p>D. break 和 continue 语句都可以用在 for 循环和 while 循环中</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：C</strong><br>解析：C++ <strong>没有 foreach 关键字</strong>（范围 for 写作 <code class="inline-code">for (int x : a)</code>，不是 foreach）。A、B、D 的描述都成立，错误的是 C。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 27（2024年3月判断第10题）</div>
+<p>任何一个 for 循环都可以转化为等价的 while 循环（　　）。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：for 可以改写成 while：初始化提前、条件放进 while、更新放到循环体最后。说法正确。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 28（2024年12月判断第5题）</div>
+<p>下面C++代码执行后将输出2*3=6。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int a = 2, b = 3;
+printf("%%a*%%b=%d",a*b);</code></pre></div>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：<code class="inline-code">printf</code> 里 <code class="inline-code">%%</code> 输出一个百分号，<code class="inline-code">%d</code> 输出 6，实际结果是 <code class="inline-code">%a*%b=6</code>，不是 <code class="inline-code">2*3=6</code>。说法错误。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 29（2024年12月判断第10题）</div>
+<p>下面两段 C++ 代码都是用于求 1-10 的和，其运行结果相同。通常说来，for 循环都可以用 while 循环实现。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int tnt;
+int i;
 
-<!-- 第四步：手工模拟 -->
-<h2 class="section-num" id="step4"><span class="num-badge">4</span> 第四步：手工模拟</h2>
-
-<div class="card flat">
-<div class="card-title">🔍 画流程图：判断一个数能否同时被3和5整除</div>
-<p>题目：对整型变量N，如果同时被3和5整除，输出「N是含有至少两个质因数」。请画出流程图。</p>
-<div class="highlight-box blue">
-<div class="hb-title">💡 流程图步骤拆解</div>
+tnt = 0;
+for (i = 1; i &lt; 10 + 1; i++)
+    tnt += i;
+cout &lt;&lt; tnt &lt;&lt; endl;</code></pre></div>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：第一段用 for 从 1 加到 10，第二段用 while 做同样的事，两次输出都是 55，结果相同；for 也确实都能改写成 while。说法正确。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 30（2025年3月判断第1题）</div>
+<p>C++、Python都是高级编程语言，它们的每条语句最终都要通过机器指令来完成。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：C++ 和 Python 都是高级语言，语句最终都要翻译成机器指令由 CPU 执行，只是翻译方式不同（编译 / 解释）。说法正确。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 31（2023年9月判断第10题）</div>
+<p>C++是一种高级程序设计语言。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：C++ 支持面向过程与面向对象两种范式，属于高级程序设计语言，需要通过编译变成机器指令。说法正确。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 32（2024年9月判断第1题）</div>
+<p>小杨最近开始学习C++编程，老师说C++是一门面向对象的编程语言，也是一门高级语言。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：C++ 是面向对象的高级语言，支持类、继承、多态；同时保留面向过程的写法。说法正确。</div></div>
+</div>
+</section>
+<section id="cheatsheet"><hr class="divider">
+<h2 class="section-num"><span class="num-badge">📋</span> 知识速查卡</h2>
+<h3>命名规则速查</h3>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>检查项</th>
+<th>结论</th>
+</tr></thead>
+<tbody>
+<tr><td>含 <code class="inline-code">-</code>、空格、<code class="inline-code">*</code></td><td>非法</td></tr>
+<tr><td>以数字开头</td><td>非法</td></tr>
+<tr><td>是关键字（for、double、case…）</td><td>非法</td></tr>
+<tr><td>以下划线开头</td><td>合法</td></tr>
+<tr><td>只差大小写</td><td>是两个不同的名字</td></tr>
+</tbody></table></div>
+<h3>结构判别速查</h3>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>题目在问什么</th>
+<th>用什么结构</th>
+</tr></thead>
+<tbody>
+<tr><td>比较大小、二选一、多选一</td><td>分支结构</td></tr>
+<tr><td>重复累加、遍历、打印多行</td><td>循环结构</td></tr>
+<tr><td>单纯按顺序计算</td><td>顺序结构</td></tr>
+</tbody></table></div>
+<h3>语句书写速查</h3>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>项目</th>
+<th>规定</th>
+</tr></thead>
+<tbody>
+<tr><td>if 条件</td><td>必须小括号</td></tr>
+<tr><td>多条语句</td><td>必须大括号</td></tr>
+<tr><td>for 分号</td><td>两个都不能少</td></tr>
+<tr><td>每条语句</td><td>分号结尾</td></tr>
+<tr><td>一个程序</td><td>只能有一个 main</td></tr>
+</tbody></table></div>
+<div class="card danger">
+<div class="card-title">🦸 本章黄金法则</div>
 <ol>
-  <li><strong>开始</strong>（椭圆形框）</li>
-  <li><strong>输入N</strong>（平行四边形框 — 输入也是平行四边形！）</li>
-  <li><strong>判断 N % 3 == 0 且 N % 5 == 0</strong>（菱形框）</li>
-  <li>如果成立 → <strong>输出结果</strong>（平行四边形框）</li>
-  <li><strong>结束</strong>（椭圆形框）</li>
+<li>标识符三条规则：只用字母数字下划线、不以数字开头、不占用关键字。</li>
+<li>下划线可以开头，大小写敏感，<code class="inline-code">PI</code> 与 <code class="inline-code">Pi</code> 是两个变量。</li>
+<li>cout、max、sqrt、printf、main 都不是关键字，判断题常见混淆项。</li>
+<li>缩进只是排版，多条语句必须用大括号，否则只有第一条受控制。</li>
+<li>while 可能一次都不执行，do-while 才至少执行一次；for 与 while 可以互相改写。</li>
 </ol>
 </div>
-<p style="margin-top:8px"><strong>核心考点：输出语句在平行四边形框中！</strong>GESP考试反复考查这一知识点。记住：不管输入还是输出，都用平行四边形。</p>
-</div>
-
-<!-- 第五步：常见陷阱 -->
-<h2 class="section-num" id="step5"><span class="num-badge">5</span> 第五步：常见陷阱</h2>
-
-<div class="warning-box">
-<div class="wb-title">⚠️ 陷阱1：scanf 不是关键字！</div>
-<p><code class="mono">scanf</code> 是C语言标准库的<strong>输入函数</strong>，不是C++关键字。你可以把变量命名为 <code class="mono">scanf</code>（虽然不推荐），编译器不会报错。C++真正的关键字是 <code class="mono">int</code>、<code class="mono">if</code>、<code class="mono">for</code>、<code class="mono">return</code> 等。</p>
-</div>
-
-<div class="warning-box">
-<div class="wb-title">⚠️ 陷阱2：GESP等级与编程语言无关</div>
-<p>GESP测试认证的是<strong>编程能力等级</strong>，同一级别的能力要求基本与所选编程语言无关。无论你考C++、Python还是Scratch，同一级别要求的计算思维和编程能力是一致的。</p>
-</div>
-
-<div class="warning-box">
-<div class="wb-title">⚠️ 陷阱3：main函数只能有一个</div>
-<p>一个C++程序中<strong>不能有多个main函数</strong>。main函数是程序的唯一入口点，如果存在多个main，链接器会报错「multiple definition of main」。</p>
-</div>
-
-<div class="warning-box">
-<div class="wb-title">⚠️ 陷阱4：流程图符号不混淆</div>
-<p><strong>平行四边形</strong> = 输入/输出，<strong>菱形</strong> = 判断，<strong>矩形</strong> = 处理，<strong>椭圆形</strong> = 开始/结束。不要记混！输出语句（cout/printf）在平行四边形框中。</p>
-</div>
-
-<!-- 第六步：真题实战 -->
-<h2 class="section-num" id="step6"><span class="num-badge">6</span> 第六步：真题实战</h2>
-
-<h3>📝 选择题</h3>
-
-<!-- 选择题第1题 purple -->
-<div class="card purple">
-<div class="card-title">第1题 · 流程图的输出框（2024/09 第1题）</div>
-<p>对整型变量N，如果它能够同时被3和5整除，则输出「N是含有至少两个质因数」。如果用流程图来描述处理过程，则输出语句应该在哪种图形框中( )。</p>
-<p>A. 圆形框 &nbsp;&nbsp; B. 椭圆形框 &nbsp;&nbsp; C. 平行四边形框 &nbsp;&nbsp; D. 菱形框</p>
-<button class="answer-toggle">▶ 显示答案</button>
-<div class="answer-content"><div class="quote-box">
-<strong>答案：C（平行四边形框）</strong><br>
-流程图中<strong>输出语句</strong>属于输入/输出操作，应放在<strong>平行四边形框</strong>中。圆形框一般不用于标准流程图；椭圆形框表示开始/结束；菱形框表示条件判断。
-</div></div>
-</div>
-
-<h3>📝 判断题</h3>
-
-<!-- 判断题第1题 purple -->
-<div class="card purple">
-<div class="card-title">判断题第1题 · 高级语言与机器指令（2023/12 第1题）</div>
-<p>C++、Python都是高级编程语言，它们的每条语句最终都要通过机器指令来完成。</p>
-<button class="answer-toggle">▶ 显示答案</button>
-<div class="answer-content"><div class="quote-box">
-<strong>答案：✅ 正确</strong><br>
-高级语言编写的程序最终都要经过<strong>编译/解释</strong>转化为机器指令（0/1二进制代码），CPU才能执行。无论C++、Python还是Java，本质都是如此。
-</div></div>
-</div>
-
-<!-- 判断题第2题 pink -->
-<div class="card pink">
-<div class="card-title">判断题第2题 · scanf 不是关键字（2024/06 第2题）</div>
-<p>在C++代码中，不可以将变量命名为scanf，因为scanf是C++语言的关键字。</p>
-<button class="answer-toggle">▶ 显示答案</button>
-<div class="answer-content"><div class="quote-box">
-<strong>答案：❌ 错误</strong><br>
-<code class="mono">scanf</code> 是C语言标准库的<strong>输入函数</strong>，不是C++<strong>关键字</strong>。实际上可以把变量命名为 <code class="mono">scanf</code>，编译器不会报错（虽然这会遮蔽标准库函数，是非常不好的编程习惯）。真正的关键字如 <code class="mono">int</code>、<code class="mono">if</code> 才不能用作变量名。
-</div></div>
-</div>
-
-<!-- 判断题第3题 teal -->
-<div class="card teal">
-<div class="card-title">判断题第3题 · GESP与编程语言无关（2024/12 第3题）</div>
-<p>GESP测试是对认证者的编程能力进行等级认证，同一级别的能力基本上与编程语言无关。</p>
-<button class="answer-toggle">▶ 显示答案</button>
-<div class="answer-content"><div class="quote-box">
-<strong>答案：✅ 正确</strong><br>
-GESP认证的是<strong>计算思维和编程能力</strong>，同一等级的核心能力要求与具体编程语言无关。无论选择C++、Python还是Scratch，所需掌握的逻辑思维和编程概念是相通的。
-</div></div>
-</div>
-
-<!-- 判断题第4题 purple -->
-<div class="card purple">
-<div class="card-title">判断题第4题 · main 函数唯一性（2023/09 第4题）</div>
-<p>在 C++语言中，一个程序不能有多个 main 函数。</p>
-<button class="answer-toggle">▶ 显示答案</button>
-<div class="answer-content"><div class="quote-box">
-<strong>答案：✅ 正确</strong><br>
-每个C++程序有且仅有一个 <code class="mono">main</code> 函数作为<strong>程序入口点</strong>。如果存在多个 <code class="mono">main</code> 函数，编译器/链接器会报错。这是C++语言的基本规则。
-</div></div>
-</div>
-
-<!-- 判断题第5题 pink -->
-<div class="card pink">
-<div class="card-title">判断题第5题 · C++是面向对象的高级语言（2025/03 第5题）</div>
-<p>小杨最近开始学习C++编程，老师说C++是一门面向对象的编程语言，也是一门高级语言。</p>
-<button class="answer-toggle">▶ 显示答案</button>
-<div class="answer-content"><div class="quote-box">
-<strong>答案：✅ 正确</strong><br>
-C++同时具备两个特性：它是<strong>高级语言</strong>（接近人类思维，远离机器码），也是<strong>面向对象</strong>的编程语言（支持类、对象、继承、多态等OOP特性）。这两个描述都是正确的。
-</div></div>
-</div>
-
-<hr class="divider">
-
-<!-- 知识速查卡 -->
-<h2 class="section-num" id="quick-ref"><span class="num-badge">📋</span> 知识速查卡</h2>
-<div class="card indigo" style="margin-top:0">
-<div class="card-title">📋 程序设计语言的特点 · 速查表</div>
-<div class="table-wrapper">
-<table>
-<thead><tr><th>考点</th><th>核心要点</th><th>易错提醒</th></tr></thead>
-<tbody>
-<tr><td><strong>流程图输入/输出框</strong></td><td>平行四边形</td><td>不是菱形！菱形是判断</td></tr>
-<tr><td><strong>流程图判断框</strong></td><td>菱形</td><td>不是平行四边形</td></tr>
-<tr><td><strong>C++语言类型</strong></td><td>高级语言 + 面向对象</td><td>两个属性都正确</td></tr>
-<tr><td><strong>高级→机器</strong></td><td>编译/解释 → 机器指令</td><td>所有高级语言最终都靠机器指令</td></tr>
-<tr><td><strong>scanf 是关键字？</strong></td><td>不是！是库函数</td><td>可以当作变量名(不推荐)</td></tr>
-<tr><td><strong>main 函数个数</strong></td><td>有且仅有 1 个</td><td>不能有多个main</td></tr>
-<tr><td><strong>GESP与语言</strong></td><td>同级别能力与语言无关</td><td>考的是计算思维</td></tr>
-<tr><td><strong>关键字</strong></td><td>int/if/for/return 等</td><td>库函数不是关键字</td></tr>
-</tbody>
-</table>
-</div>
-</div>
-
-</div>
-</main>
-
-<button class="back-to-top" title="回到顶部">↑</button>
-
-<script src="/vendor/highlight/highlight.min.js"></script>
-<script src="/vendor/highlight/cpp.min.js"></script>
+</section>
+</div></main>
+<button class="back-to-top" id="backToTop">↑</button>
 <script>
-hljs.highlightAll();
+const navLinks=document.querySelectorAll('.nav-link');const secs=[];
+navLinks.forEach(l=>{const h=l.getAttribute('href');if(h&&h.startsWith('#')){const e=document.getElementById(h.slice(1));if(e)secs.push({el:e,link:l})}});
+function updateActive(){const sy=window.scrollY+80;let cur=secs[0];for(const s of secs){if(s.el.offsetTop<=sy)cur=s}for(const s of secs)s.link.classList.remove('active');if(cur)cur.link.classList.add('active')}
+window.addEventListener('scroll',updateActive);window.addEventListener('load',updateActive);
+const b=document.getElementById('backToTop');window.addEventListener('scroll',()=>b.classList.toggle('visible',window.scrollY>500));b.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+const mt=document.getElementById('menuToggle'),sb=document.getElementById('sidebar');mt.addEventListener('click',()=>{sb.classList.toggle('open');mt.textContent=sb.classList.contains('open')?'✕':'☰'});navLinks.forEach(l=>{l.addEventListener('click',()=>{if(window.innerWidth<=900){sb.classList.remove('open');mt.textContent='☰'}})});
+function toggleAnswer(b){const c=b.nextElementSibling;const o=c.classList.contains('open');if(o){c.classList.remove('open');b.classList.remove('open');b.innerHTML='<span class=\"arrow\">▶</span> 显示答案'}else{c.classList.add('open');b.classList.add('open');b.innerHTML='<span class=\"arrow\">▶</span> 隐藏答案'}}
 
-document.querySelectorAll('.answer-toggle').forEach(btn => {
-  btn.addEventListener('click', function() {
-    const content = this.nextElementSibling;
-    if (content.classList.contains('open')) {
-      content.classList.remove('open');
-      this.classList.remove('open');
-      this.innerHTML = '▶ 显示答案';
-    } else {
-      content.classList.add('open');
-      this.classList.add('open');
-      this.innerHTML = '▼ 隐藏答案';
-    }
-  });
-});
-
-window.addEventListener('scroll', () => {
-  let current = '';
-  document.querySelectorAll('h2.section-num').forEach(el => {
-    if (window.scrollY >= el.offsetTop - 100) current = el.id;
-  });
-  document.querySelectorAll('.nav-link').forEach(link => {
-    link.classList.toggle('active', link.getAttribute('href') === '#' + current);
-  });
-  document.querySelector('.back-to-top').classList.toggle('visible', window.scrollY > 400);
-});
-
-document.querySelector('.menu-toggle').addEventListener('click', () => {
-  document.querySelector('.sidebar').classList.toggle('open');
-});
-
-document.querySelector('.back-to-top').addEventListener('click', () => {
-  window.scrollTo({top: 0, behavior: 'smooth'});
+// Card Color Cycling
+document.addEventListener('DOMContentLoaded',function(){const colors=['purple','pink','teal','indigo','orange'];const cards=document.querySelectorAll('#step6>.card.success');cards.forEach((card,i)=>{card.classList.remove('success');card.classList.add(colors[i%colors.length])})});
+</script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    document.querySelectorAll('pre code').forEach(function(block) {
+        hljs.highlightElement(block);
+    });
 });
 </script>
-</body>
-</html>
+</body></html>

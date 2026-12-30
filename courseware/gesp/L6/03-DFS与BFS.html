@@ -1,0 +1,1369 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>GESP六级培训 · 搜索算法：DFS 与 BFS</title>
+<style>
+:root{--bg:#fafbfc;--surface:#ffffff;--surface-alt:#f8f9fb;--text:#1a1d28;--text-secondary:#5a6072;--text-tertiary:#8b8fa3;--border:#e4e7ed;--border-light:#eef0f4;--primary:#4f6ef7;--primary-light:#eef2ff;--primary-dark:#3b54d4;--accent:#f59e0b;--accent-light:#fffbeb;--accent-dark:#d97706;--success:#10b981;--success-light:#ecfdf5;--danger:#ef4444;--danger-light:#fef2f2;--font-mono:'SF Mono','Cascadia Code','Consolas','Monaco',monospace;--font-sans:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;--purple:#8b5cf6;--purple-light:#f5f3ff;--purple-dark:#6d28d9;--pink:#ec4899;--pink-light:#fdf2f8;--pink-dark:#be185d;--teal:#14b8a6;--teal-light:#f0fdfa;--teal-dark:#0d9488;--orange:#f97316;--orange-light:#fff7ed;--orange-dark:#c2410c;--indigo:#6366f1;--indigo-light:#eef2ff;--indigo-dark:#4338ca;--gray-50:#f8fafc;--gray-100:#f1f5f9;--gray-800:#1e293b;--shadow-sm:0 1px 2px rgba(0,0,0,.05);--shadow-md:0 4px 12px rgba(0,0,0,.08);--shadow-lg:0 8px 24px rgba(0,0,0,.12)}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}body{font-family:var(--font-sans);background:var(--bg);color:var(--text);line-height:1.7;display:flex;flex-direction:row;min-height:100vh}
+nav.sidebar{position:fixed;top:0;left:0;width:236px;height:100vh;overflow-y:auto;background:var(--surface);border-right:1px solid var(--border);padding:20px 0;z-index:100;flex-shrink:0}
+.sidebar-logo{display:flex;align-items:center;gap:10px;padding:0 20px 16px;border-bottom:1px solid var(--border);margin-bottom:12px;font-weight:700;font-size:15px;color:var(--primary)}.sidebar-logo .icon{font-size:22px}
+.nav-section{margin-bottom:8px}.nav-section-title{padding:6px 20px;font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--text-tertiary);font-weight:600}
+.nav-link{display:block;padding:7px 20px 7px 24px;font-size:13.5px;color:var(--text-secondary);text-decoration:none;border-left:3px solid transparent;transition:all .15s;cursor:pointer}
+.nav-link:hover{color:var(--primary);background:var(--surface-alt)}.nav-link.active{color:var(--primary);border-left-color:var(--primary);background:var(--primary-light);font-weight:600}
+main.main-content{margin-left:236px;flex:1;min-width:0}.content-wrapper{max-width:880px;margin:0 auto;padding:40px 48px 80px}
+h1{font-size:2.2rem;font-weight:800;line-height:1.3;margin-bottom:4px;color:var(--text)}h1 .sub{display:block;font-size:1rem;font-weight:400;color:var(--text-secondary);margin-top:6px}
+.subtitle-main{color:var(--text-tertiary);font-size:15px;margin-bottom:32px;padding-bottom:20px;border-bottom:1px solid var(--border)}
+h2.section-num{font-size:1.35rem;font-weight:700;margin:44px 0 16px;color:var(--text);display:flex;align-items:center;gap:10px;background:linear-gradient(to right,var(--primary-light),transparent);padding-left:16px;border-left:4px solid var(--primary);border-bottom:none;padding-bottom:0}
+h2 .num-badge{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:8px;background:var(--primary);color:#fff;font-size:14px;font-weight:700;flex-shrink:0}
+h3{font-size:1.1rem;font-weight:600;margin:28px 0 10px;color:var(--text)}h4{font-size:1rem;font-weight:600;margin:20px 0 8px;color:var(--text-secondary)}
+p{margin-bottom:14px;color:var(--text-secondary)}strong{color:var(--text);font-weight:600}
+ul,ol{margin:8px 0 16px;padding-left:24px;color:var(--text-secondary)}li{margin-bottom:6px}
+.card{border-radius:12px;padding:18px 22px;margin:20px 0;border:1.5px solid}
+.card.accent{background:var(--accent-light);border-color:var(--accent)}.card.accent .card-title{color:var(--accent-dark)}
+.card.primary{background:var(--primary-light);border-color:var(--primary)}.card.primary .card-title{color:var(--primary-dark)}
+.card.success{background:var(--success-light);border-color:var(--success)}.card.success .card-title{color:#047857}
+.card.danger{background:var(--danger-light);border-color:var(--danger)}.card.danger .card-title{color:#b91c1c}
+.card.purple{background:var(--purple-light);border-color:var(--purple)}.card.purple .card-title{color:var(--purple-dark)}
+.card.pink{background:var(--pink-light);border-color:var(--pink)}.card.pink .card-title{color:var(--pink-dark)}
+.card.teal{background:var(--teal-light);border-color:var(--teal)}.card.teal .card-title{color:var(--teal-dark)}
+.card.indigo{background:var(--indigo-light);border-color:var(--indigo)}.card.indigo .card-title{color:var(--indigo-dark)}
+.card.orange{background:var(--orange-light);border-color:var(--orange)}.card.orange .card-title{color:var(--orange-dark)}
+.card.flat{background:var(--surface);border-color:var(--border);box-shadow:var(--shadow-sm)}.card.flat .card-title{color:var(--text-secondary)}
+.highlight-box{border-radius:10px;padding:16px 20px;margin:18px 0;border-left:4px solid;background:linear-gradient(135deg,var(--primary-light),#fff);font-size:14.5px}.highlight-box.green{background:linear-gradient(135deg,var(--success-light),#fff);border-color:var(--success)}.highlight-box.yellow{background:linear-gradient(135deg,var(--accent-light),#fff);border-color:var(--accent)}.highlight-box.purple{background:linear-gradient(135deg,var(--purple-light),#fff);border-color:var(--purple)}.highlight-box.red{background:linear-gradient(135deg,var(--danger-light),#fff);border-color:var(--danger)}.highlight-box .hb-title{font-weight:700;font-size:14px;margin-bottom:6px;display:flex;align-items:center;gap:6px}.highlight-box p:last-child{margin-bottom:0}
+.think-box{background:linear-gradient(135deg,#f0f4ff,#fff);border:1.5px dashed var(--indigo);border-radius:12px;padding:16px 20px;margin:18px 0}.think-box .tb-title{font-weight:700;color:var(--indigo-dark);font-size:14px;margin-bottom:6px;display:flex;align-items:center;gap:6px}.think-box p:last-child{margin-bottom:0}
+.warning-box{background:var(--danger-light);border:1.5px solid var(--danger);border-radius:10px;padding:14px 18px;margin:18px 0;font-size:14px;color:#991b1b}.warning-box .wb-title{font-weight:700;font-size:14px;margin-bottom:4px;display:flex;align-items:center;gap:6px;color:#b91c1c}.warning-box p:last-child{margin-bottom:0}.warning-box .code-block{margin:10px 0}
+.tip-box{background:linear-gradient(135deg,var(--accent-light),#fff);border:1.5px solid var(--accent);border-radius:10px;padding:14px 18px;margin:18px 0;font-size:14px}.tip-box .tip-title{font-weight:700;font-size:14px;margin-bottom:4px;display:flex;align-items:center;gap:6px;color:var(--accent-dark)}.tip-box p:last-child{margin-bottom:0}
+.key-point{display:inline-block;background:linear-gradient(135deg,var(--primary-light),#e0e7ff);color:var(--primary-dark);font-weight:600;padding:1px 10px;border-radius:4px;font-size:inherit}.key-point.success{background:linear-gradient(135deg,var(--success-light),#d1fae5);color:#047857}.key-point.warn{background:linear-gradient(135deg,var(--accent-light),#fef3c7);color:var(--accent-dark)}.key-point.danger{background:linear-gradient(135deg,var(--danger-light),#fee2e2);color:#b91c1c}
+.card-title{font-weight:700;font-size:14px;margin-bottom:8px;text-transform:uppercase;letter-spacing:.3px}.card p:last-child{margin-bottom:0}
+.quote-box{background:var(--accent-light);border-left:4px solid var(--accent);padding:14px 18px;margin:18px 0;border-radius:0 8px 8px 0;font-size:14.5px;color:var(--text-secondary)}
+.table-wrapper{overflow-x:auto;margin:16px 0}table{width:100%;border-collapse:collapse;font-size:14px}
+thead th{background:var(--surface-alt);color:var(--text-secondary);font-weight:600;padding:10px 14px;text-align:left;border-bottom:2px solid var(--border);font-size:13px}
+tbody td{padding:10px 14px;border-bottom:1px solid var(--border-light);color:var(--text-secondary)}tbody tr:hover{background:var(--surface-alt)}
+.mono{font-family:var(--font-mono);color:var(--primary);font-size:13px}
+.code-block{background:#1e293b;border-radius:10px;margin:16px 0;overflow:hidden;position:relative}
+.code-block .lang-tag{position:absolute;top:8px;right:10px;font-size:11px;color:#94a3b8;background:#334155;padding:2px 8px;border-radius:4px;font-family:var(--font-mono)}
+.code-block pre{padding:18px 20px;overflow-x:auto;font-family:var(--font-mono);font-size:13.5px;line-height:1.6;color:#e2e8f0;margin:0}
+
+.inline-code{font-family:var(--font-mono);background:var(--surface-alt);padding:2px 6px;border-radius:4px;font-size:13px;color:var(--primary);border:1px solid var(--border-light)}
+hr.divider{border:none;border-top:1px solid var(--border);margin:32px 0}hr.divider.dashed{border-top-style:dashed}
+.back-to-top{position:fixed;bottom:28px;right:28px;width:44px;height:44px;border-radius:50%;background:var(--surface);border:1px solid var(--border);color:var(--text-secondary);font-size:20px;cursor:pointer;display:none;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.08);z-index:200;transition:all .2s}
+.back-to-top:hover{background:var(--primary);color:#fff;border-color:var(--primary)}.back-to-top.visible{display:flex}
+.goal-box{background:linear-gradient(135deg,var(--primary-light),#fff);border:1.5px solid var(--primary);border-radius:12px;padding:18px 22px;margin:20px 0}
+.goal-box h3{color:var(--primary-dark);margin-top:0;font-size:15px}.goal-box ul{margin-bottom:0}
+.tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:4px;font-weight:600;margin-right:4px}
+.tag-blue{background:var(--primary-light);color:var(--primary)}.tag-green{background:var(--success-light);color:var(--success)}.tag-red{background:var(--danger-light);color:var(--danger)}.tag-yellow{background:var(--accent-light);color:var(--accent-dark)}
+.answer-toggle{display:inline-flex;align-items:center;gap:6px;margin-top:12px;padding:7px 16px;border:1.5px solid var(--primary);border-radius:6px;background:var(--primary-light);color:var(--primary);font-size:13px;font-weight:600;cursor:pointer;transition:all .2s;font-family:var(--font-sans)}
+.answer-toggle:hover{background:var(--primary);color:#fff}.answer-toggle .arrow{display:inline-block;transition:transform .25s;font-size:12px}
+.answer-toggle.open .arrow{transform:rotate(90deg)}.answer-content{max-height:0;overflow:hidden;transition:max-height .35s ease-out,opacity .25s;opacity:0}
+.answer-content.open{max-height:600px;opacity:1}.answer-content .quote-box{margin-top:12px;margin-bottom:0}
+.vis{background:linear-gradient(135deg,#f0f4ff,#fff);border:1.5px dashed var(--primary);border-radius:12px;padding:16px;margin:16px 0;text-align:center}
+.vis svg{max-width:100%;height:auto}.vis-caption{font-size:13px;color:var(--text-tertiary);margin-top:8px}
+@media(max-width:900px){
+nav.sidebar{transform:translateX(-100%);transition:transform .3s}nav.sidebar.open{transform:translateX(0)}
+.menu-toggle{display:flex!important;position:fixed;top:14px;left:14px;z-index:300;width:40px;height:40px;border-radius:8px;background:var(--surface);border:1px solid var(--border);align-items:center;justify-content:center;font-size:20px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+main.main-content{margin-left:0;padding-top:10px}.content-wrapper{padding:24px 20px 60px}h1{font-size:1.7rem}}
+@media(min-width:901px){.menu-toggle{display:none}}
+nav.sidebar::-webkit-scrollbar{width:4px}nav.sidebar::-webkit-scrollbar-track{background:transparent}nav.sidebar::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}.content-wrapper>*{animation:fadeUp .4s ease-out}
+</style>
+<link rel="stylesheet" href="/vendor/highlight/atom-one-dark.min.css">
+<script src="/vendor/highlight/highlight.min.js"></script>
+</head><body>
+<button class="menu-toggle" id="menuToggle">☰</button>
+<nav class="sidebar" id="sidebar">
+<div class="sidebar-logo"><span class="icon">🧭</span> GESP 六级 · DFS 与 BFS</div>
+<div class="nav-section"><div class="nav-section-title">教学流程</div>
+<a class="nav-link active" href="#step1">第一步：生活引入</a>
+<a class="nav-link" href="#step2">第二步：核心概念</a>
+<a class="nav-link" href="#step3">第三步：语法详解</a>
+<a class="nav-link" href="#step4">第四步：手工模拟</a>
+<a class="nav-link" href="#step5">第五步：常见陷阱</a>
+<a class="nav-link" href="#step6">第六步：真题实战</a>
+<a class="nav-link" href="#cheatsheet">速查表</a>
+</div>
+<div class="nav-section"><div class="nav-section-title">课程导航</div>
+<a class="nav-link" href="01-树与二叉树.html">01 · 树与二叉树</a>
+<a class="nav-link" href="02-哈夫曼与编码.html">02 · 哈夫曼树与编码</a>
+<a class="nav-link" href="03-DFS与BFS.html">03 · 搜索算法：DFS 与 BFS</a>
+<a class="nav-link" href="04-动态规划与背包.html">04 · 动态规划与 0/1 背包</a>
+<a class="nav-link" href="05-面向对象与类.html">05 · 面向对象与类</a>
+<a class="nav-link" href="06-栈与队列.html">06 · 栈、队列与循环队列</a>
+</div></nav>
+<main class="main-content"><div class="content-wrapper">
+<div class="hero-section" style="text-align:center;padding:40px 20px 28px;background:linear-gradient(135deg,#1a1d28 0%,#2a2d3a 60%,#1e293b 100%);border-radius:16px;margin-bottom:28px;border:1px solid #334155;position:relative;overflow:hidden">
+<div style="position:absolute;top:-40px;right:-40px;width:200px;height:200px;background:radial-gradient(circle,var(--primary) 0%,transparent 70%);opacity:.15;border-radius:50%"></div>
+<div style="position:absolute;bottom:-60px;left:-30px;width:180px;height:180px;background:radial-gradient(circle,var(--accent) 0%,transparent 70%);opacity:.1;border-radius:50%"></div>
+<h1 style="font-size:32px;font-weight:800;color:#fff;margin:0 0 6px;letter-spacing:-.5px;position:relative">🧭 GESP C++ 六级 · 搜索算法：DFS 与 BFS</h1>
+<p style="font-size:16px;color:#94a3b8;margin:0 0 20px;position:relative">深度优先与广度优先、栈与队列的配合、搜索路径与复杂度</p>
+<div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;position:relative">
+<span style="background:rgba(79,110,247,.2);color:#93a5ff;padding:5px 14px;border-radius:20px;font-size:13px;font-weight:600;border:1px solid rgba(79,110,247,.3)">⚡ 选择 23 题 + 判断 12 题</span>
+<span style="background:rgba(245,158,11,.15);color:#fbbf24;padding:5px 14px;border-radius:20px;font-size:13px;font-weight:600;border:1px solid rgba(245,158,11,.25)">📊 12 场考试中 12 场出现</span>
+<span style="background:rgba(16,185,129,.15);color:#34d399;padding:5px 14px;border-radius:20px;font-size:13px;font-weight:600;border:1px solid rgba(16,185,129,.25)">⭐ 本讲占客观题 11.9%</span>
+</div></div>
+<section id="step1">
+<h2 class="section-num"><span class="num-badge">1</span> 一、生活引入</h2>
+<div class="card accent">
+<div class="card-title">🎯 本节学习目标</div>
+<ul>
+<li>说清 DFS 与 BFS 的分工：什么时候要「一条路走到黑」，什么时候要「一层一层往外扫」</li>
+<li>写出递归与栈两版 DFS，解释为什么先压右孩子、后压左孩子才能先访问左子树</li>
+<li>写出队列版 BFS，用 <code class="inline-code">q.size()</code> 固定当前层，处理右视图、每层最大值这类分层需求</li>
+<li>手工推出给定树的 DFS、BFS 序列，并说清「序列不唯一」指的是哪一步的自由度</li>
+<li>认出 <code class="inline-code">top</code> 与 <code class="inline-code">front</code>、<code class="inline-code">push</code> 与 <code class="inline-code">pop</code>、递归与栈的常见错配，判断复杂度是几阶</li>
+</ul>
+</div>
+<h3>1.1 摸墙走迷宫与水面涟漪</h3>
+<div class="highlight-box">
+<div class="hb-title">🔑 🎯 本节学习目标</div>
+<ul>
+<li>用一句话说清 DFS 与 BFS 各自适合干什么</li>
+<li>记住「DFS 配栈、BFS 配队列」这一对，不再混</li>
+<li>会写递归和栈两版 DFS，知道先压哪个孩子</li>
+<li>会用 <code class="inline-code">q.size()</code> 卡住一层，算出右视图</li>
+</ul>
+</div>
+<p>先想两个场景。</p>
+<p>第一个：蒙着眼睛走迷宫，规则是右手一直摸着墙。你会顺着通道一直往前，撞墙就贴着墙拐，走不通再退回来换一条。你从不会「先把附近所有岔口都看一遍再挑一个」——你是一条路走到黑，走到死胡同才回头。这就是深度优先。</p>
+<p>第二个：往水池中央扔一颗石子。涟漪一圈一圈荡开，第一圈碰到池壁，然后第二圈、第三圈。每一圈都是同时抵达的，不会出现「某一圈还没走完，外圈就先到」的情况。这就是广度优先。</p>
+<p>两者的区别不在「聪不聪明」，而在<strong>先处理哪个待办</strong>。摸墙走迷宫时，你脑子里记着「回头要走的岔口」，最近记的那个最先用上——后进先出，是栈。看涟漪时，你先记下这一圈要扩散的位置，挨个处理完才轮到下一圈——先进先出，是队列。</p>
+<h3>1.2 一个容器之差</h3>
+<p>把两种搜索的代码并排放，骨架几乎一模一样：取一个待处理结点、输出、把它的孩子放进去、循环。真正的差别只有三处——</p>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>位置</th>
+<th>DFS</th>
+<th>BFS</th>
+</tr></thead>
+<tbody>
+<tr><td>容器</td><td><code class="inline-code">stack</code></td><td><code class="inline-code">queue</code></td></tr>
+<tr><td>取元素</td><td><code class="inline-code">top()</code></td><td><code class="inline-code">front()</code></td></tr>
+<tr><td>孩子的次序</td><td>先右后左</td><td>先左后右</td></tr>
+</tbody></table></div>
+<p>第一处决定算法身份，第二处是语法分，第三处决定序列。33 道题里，绝大多数填空就落在这三行上。</p>
+<h3>1.3 真题长什么样</h3>
+<p>很少有题直接问「请写出 BFS」。更常见的是给一段挖了空的代码，问你横线上填什么；或者给一棵画好的树，问「可能的输出是」。前者考接口记没记牢，后者考能不能按轮次把过程走一遍。</p>
+<p>还有一类是判断题，一句话里埋一个词：「DFS 使用队列」「先压左孩子再压右孩子」。这类题不需要算，只需要把容器名和次序圈出来。本章的 12 道判断题里，有 6 道只错在容器名这一个词上。</p>
+</section>
+<section id="step2">
+<h2 class="section-num"><span class="num-badge">2</span> 二、核心概念</h2>
+<h3>2.1 两种走法摆在一起</h3>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>对比项</th>
+<th>DFS（深度优先）</th>
+<th>BFS（广度优先）</th>
+</tr></thead>
+<tbody>
+<tr><td>待办容器</td><td>栈 / 递归调用栈</td><td>队列</td></tr>
+<tr><td>取用规则</td><td>后进先出</td><td>先进先出</td></tr>
+<tr><td>推进形状</td><td>一条长链，走到底再回头</td><td>一层扇面，逐层外扩</td></tr>
+<tr><td>树上输出</td><td>前序序列</td><td>层序序列</td></tr>
+<tr><td>空间</td><td>树高 O(h)，链状 O(n)</td><td>最宽一层 O(n)</td></tr>
+<tr><td>最短边数</td><td>不保证</td><td>第一次到达即最短</td></tr>
+<tr><td>适合的问题</td><td>深度、叶子数、路径存在性</td><td>层序、右视图、每层最值、最短路</td></tr>
+</tbody></table></div>
+<p>为什么「最短边数」这一行只有 BFS 能打勾？因为它按层推进：第 0 层距离 0，第 1 层距离 1，依此类推。任何一个结点被第一次碰到时，它一定是从上一层过来的，而所有更短的路径都对应更小的层号，早该被处理过了。DFS 就不行——它可能沿着一条很长的分支先摸到目标，那条路径绕了远路。</p>
+<h3>2.2 树上的两条序列</h3>
+<p>同一棵二叉树，根为 1，左 2 右 3，2 的孩子是 4、5，3 的孩子是 6、7。</p>
+<ul>
+<li>DFS 先左后右：1 2 4 5 3 6 7</li>
+<li>BFS 逐层：1 2 3 4 5 6 7</li>
+</ul>
+<p>两串都以 1 开头，之后立刻分道扬镳：DFS 一头扎进左子树，直到 4、5 都访问完才想起 3；BFS 访问完 1 就把 2、3 一起排上，第二层扫完才碰 4。</p>
+<div class="think-box">
+<div class="tk-title">🤔 序列不是树的属性</div>
+<p>同一棵树可以有多个合法的 DFS 序列，取决于代码里先压哪个孩子。所以「对任意树 DFS 序列唯一」是错的说法；只有当实现固定下来，序列才唯一。</p>
+</div>
+</section>
+<section id="step3">
+<h2 class="section-num"><span class="num-badge">3</span> 三、语法详解</h2>
+<h3>3.1 DFS 的两种写法</h3>
+<div class="code-block"><span class="lang-tag">CPP</span>
+<pre><code class="language-cpp">// 递归版：三行有效代码，栈由函数调用隐式提供
+void dfs(TreeNode* root) {
+    if (root == nullptr) return;      // 出口：空结点
+    cout &lt;&lt; root-&gt;val &lt;&lt; " ";         // 访问根，得到前序
+    dfs(root-&gt;left);                  // 整棵左子树
+    dfs(root-&gt;right);                 // 整棵右子树
+}
+
+// 栈版：把递归手工展开
+void dfsStack(TreeNode* root) {
+    if (root == nullptr) return;
+    stack&lt;TreeNode*&gt; s;
+    s.push(root);
+    while (!s.empty()) {
+        TreeNode* node = s.top(); s.pop();     // 取栈顶并弹出
+        cout &lt;&lt; node-&gt;val &lt;&lt; " ";
+        if (node-&gt;right) s.push(node-&gt;right);  // 先压右
+        if (node-&gt;left)  s.push(node-&gt;left);   // 后压左 → 左先出
+    }
+}</code></pre></div>
+<p>递归版的「访问」写在两次递归之间就是中序，写在其后就是后序。栈版也能改成中序，但要多一个指针沿着左链走，六级不要求。</p>
+<h3>3.2 BFS 与分层</h3>
+<div class="code-block"><span class="lang-tag">CPP</span>
+<pre><code class="language-cpp">void bfs(TreeNode* root) {
+    if (root == nullptr) return;
+    queue&lt;TreeNode*&gt; q;
+    q.push(root);
+    while (!q.empty()) {
+        int sz = q.size();                 // 本层结点数，必须先用变量存住
+        for (int i = 0; i &lt; sz; i++) {
+            TreeNode* node = q.front(); q.pop();   // 队头出队
+            cout &lt;&lt; node-&gt;val &lt;&lt; " ";
+            if (node-&gt;left)  q.push(node-&gt;left);
+            if (node-&gt;right) q.push(node-&gt;right);
+        }
+        cout &lt;&lt; endl;                      // 一层结束
+    }
+}
+
+// 把下面这一句放进 for 里、出队之后，就得到右视图
+if (i == sz - 1) res.push_back(node-&gt;val);</code></pre></div>
+<h3>3.3 八种高频错法</h3>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>错误写法</th>
+<th>后果</th>
+<th>正确写法</th>
+</tr></thead>
+<tbody>
+<tr><td>DFS 里写 <code class="inline-code">queue&lt;TreeNode*&gt; s</code></td><td>变成先进先出，走成 BFS 次序</td><td><code class="inline-code">stack&lt;TreeNode*&gt;</code></td></tr>
+<tr><td>BFS 里写 <code class="inline-code">s.top()</code></td><td>queue 没有 top，编译失败</td><td><code class="inline-code">q.front()</code></td></tr>
+<tr><td><code class="inline-code">s.pop(node-&gt;left)</code></td><td>pop 不带参数，编译失败</td><td><code class="inline-code">s.pop()</code> 单独一句</td></tr>
+<tr><td>只 <code class="inline-code">top()</code> 不 <code class="inline-code">pop()</code></td><td>栈顶不动，死循环</td><td>取和弹成对出现</td></tr>
+<tr><td><code class="inline-code">if (node-&gt;left) s.pop(...)</code></td><td>该压栈却弹出，子树丢失</td><td><code class="inline-code">s.push(node-&gt;left)</code></td></tr>
+<tr><td>先压左后压右</td><td>弹出右子树，得「根—右—左」</td><td>先压右、后压左</td></tr>
+<tr><td><code class="inline-code">for (i = 0; i &lt; q.size(); i++)</code></td><td>size 每轮变大，循环失控</td><td>先存 <code class="inline-code">int sz</code></td></tr>
+<tr><td>入队不判空</td><td>空指针入队，取值时崩溃</td><td><code class="inline-code">if (child) q.push(child)</code></td></tr>
+</tbody></table></div>
+</section>
+<section id="step4">
+<h2 class="section-num"><span class="num-badge">4</span> 四、手工模拟</h2>
+<h3>4.1 同一棵树，先用栈走一遍</h3>
+<p>树：根 1，左 2 右 3；2 的孩子 4、5；3 的孩子 6、7。</p>
+<div class="vis">
+<svg viewBox="0 0 680 280" width="680" height="280" role="img" aria-label="同一棵树用栈做深度优先搜索的弹出顺序与栈内变化">
+<rect x="0" y="0" width="680" height="280" fill="#f8fafc"/>
+<text x="340" y="20" text-anchor="middle" font-size="13" fill="#1e293b">DFS：先压右孩子、再压左孩子，弹出顺序就是前序序列</text>
+<line x1="150" y1="55" x2="85" y2="115" stroke="#94a3b8" stroke-width="1.4"/>
+<line x1="150" y1="55" x2="215" y2="115" stroke="#94a3b8" stroke-width="1.4"/>
+<line x1="85" y1="115" x2="55" y2="185" stroke="#94a3b8" stroke-width="1.4"/>
+<line x1="85" y1="115" x2="120" y2="185" stroke="#94a3b8" stroke-width="1.4"/>
+<line x1="215" y1="115" x2="180" y2="185" stroke="#94a3b8" stroke-width="1.4"/>
+<line x1="215" y1="115" x2="245" y2="185" stroke="#94a3b8" stroke-width="1.4"/>
+<circle cx="150" cy="55" r="16" fill="#eef2ff" stroke="#4f6ef7"/>
+<text x="150" y="60" text-anchor="middle" font-size="13" fill="#1e293b">1</text>
+<circle cx="163" cy="42" r="8" fill="#b91c1c"/>
+<text x="163" y="46" text-anchor="middle" font-size="10" fill="#ffffff">1</text>
+<circle cx="85" cy="115" r="16" fill="#eef2ff" stroke="#4f6ef7"/>
+<text x="85" y="120" text-anchor="middle" font-size="13" fill="#1e293b">2</text>
+<circle cx="98" cy="102" r="8" fill="#b91c1c"/>
+<text x="98" y="106" text-anchor="middle" font-size="10" fill="#ffffff">2</text>
+<circle cx="215" cy="115" r="16" fill="#eef2ff" stroke="#4f6ef7"/>
+<text x="215" y="120" text-anchor="middle" font-size="13" fill="#1e293b">3</text>
+<circle cx="228" cy="102" r="8" fill="#b91c1c"/>
+<text x="228" y="106" text-anchor="middle" font-size="10" fill="#ffffff">5</text>
+<circle cx="55" cy="185" r="16" fill="#ecfdf5" stroke="#10b981"/>
+<text x="55" y="190" text-anchor="middle" font-size="13" fill="#047857">4</text>
+<circle cx="68" cy="172" r="8" fill="#b91c1c"/>
+<text x="68" y="176" text-anchor="middle" font-size="10" fill="#ffffff">3</text>
+<circle cx="120" cy="185" r="16" fill="#ecfdf5" stroke="#10b981"/>
+<text x="120" y="190" text-anchor="middle" font-size="13" fill="#047857">5</text>
+<circle cx="133" cy="172" r="8" fill="#b91c1c"/>
+<text x="133" y="176" text-anchor="middle" font-size="10" fill="#ffffff">4</text>
+<circle cx="180" cy="185" r="16" fill="#ecfdf5" stroke="#10b981"/>
+<text x="180" y="190" text-anchor="middle" font-size="13" fill="#047857">6</text>
+<circle cx="193" cy="172" r="8" fill="#b91c1c"/>
+<text x="193" y="176" text-anchor="middle" font-size="10" fill="#ffffff">6</text>
+<circle cx="245" cy="185" r="16" fill="#ecfdf5" stroke="#10b981"/>
+<text x="245" y="190" text-anchor="middle" font-size="13" fill="#047857">7</text>
+<circle cx="258" cy="172" r="8" fill="#b91c1c"/>
+<text x="258" y="176" text-anchor="middle" font-size="10" fill="#ffffff">7</text>
+<text x="150" y="228" text-anchor="middle" font-size="11" fill="#64748b">圈内是结点值，红点是弹出次序</text>
+<rect x="310" y="36" width="350" height="208" rx="8" fill="#eef2ff" stroke="#4f6ef7"/>
+<text x="326" y="58" font-size="12" fill="#3730a3">栈的变化（左为栈底，右为栈顶）</text>
+<text x="326" y="82" font-size="11.5" fill="#1e293b">弹出 1 → 压 3、2，栈：3 2</text>
+<text x="326" y="104" font-size="11.5" fill="#1e293b">弹出 2 → 压 5、4，栈：3 5 4</text>
+<text x="326" y="126" font-size="11.5" fill="#1e293b">弹出 4 → 无孩子，栈：3 5</text>
+<text x="326" y="148" font-size="11.5" fill="#1e293b">弹出 5 → 无孩子，栈：3</text>
+<text x="326" y="170" font-size="11.5" fill="#1e293b">弹出 3 → 压 7、6，栈：7 6</text>
+<text x="326" y="192" font-size="11.5" fill="#1e293b">弹出 6 → 无孩子，栈：7</text>
+<text x="326" y="214" font-size="11.5" fill="#1e293b">弹出 7 → 栈空，结束</text>
+<text x="326" y="234" font-size="12" fill="#b91c1c">输出：1 2 4 5 3 6 7</text>
+</svg>
+<div class="vis-caption">先压右、后压左，左孩子总在栈顶，于是一条左链走到黑，再回头补右子树</div>
+</div>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>轮次</th>
+<th>弹出</th>
+<th>栈内（底→顶）</th>
+<th>已访问</th>
+</tr></thead>
+<tbody>
+<tr><td>1</td><td>1</td><td>3, 2</td><td>1</td></tr>
+<tr><td>2</td><td>2</td><td>3, 5, 4</td><td>1 2</td></tr>
+<tr><td>3</td><td>4</td><td>3, 5</td><td>1 2 4</td></tr>
+<tr><td>4</td><td>5</td><td>3</td><td>1 2 4 5</td></tr>
+<tr><td>5</td><td>3</td><td>7, 6</td><td>1 2 4 5 3</td></tr>
+<tr><td>6</td><td>6</td><td>7</td><td>1 2 4 5 3 6</td></tr>
+<tr><td>7</td><td>7</td><td>空</td><td>1 2 4 5 3 6 7</td></tr>
+</tbody></table></div>
+<p>第 2 轮是关键：弹出 2 时栈里还压着 3，说明右子树「已经登记、稍后再来」。DFS 的全部记忆都在这份栈里，某个结点的右子树从没丢，只是排在了左子树后面。</p>
+<h3>4.2 同一棵树，再用队列走一遍</h3>
+<div class="vis">
+<svg viewBox="0 0 680 280" width="680" height="280" role="img" aria-label="同一棵树用队列做广度优先搜索的出队顺序与队列变化">
+<rect x="0" y="0" width="680" height="280" fill="#f8fafc"/>
+<text x="340" y="20" text-anchor="middle" font-size="13" fill="#1e293b">BFS：先入左、后入右，出队顺序就是层序序列</text>
+<line x1="150" y1="55" x2="85" y2="115" stroke="#94a3b8" stroke-width="1.4"/>
+<line x1="150" y1="55" x2="215" y2="115" stroke="#94a3b8" stroke-width="1.4"/>
+<line x1="85" y1="115" x2="55" y2="185" stroke="#94a3b8" stroke-width="1.4"/>
+<line x1="85" y1="115" x2="120" y2="185" stroke="#94a3b8" stroke-width="1.4"/>
+<line x1="215" y1="115" x2="180" y2="185" stroke="#94a3b8" stroke-width="1.4"/>
+<line x1="215" y1="115" x2="245" y2="185" stroke="#94a3b8" stroke-width="1.4"/>
+<circle cx="150" cy="55" r="16" fill="#eef2ff" stroke="#4f6ef7"/>
+<text x="150" y="60" text-anchor="middle" font-size="13" fill="#1e293b">1</text>
+<circle cx="163" cy="42" r="8" fill="#b91c1c"/>
+<text x="163" y="46" text-anchor="middle" font-size="10" fill="#ffffff">1</text>
+<circle cx="85" cy="115" r="16" fill="#eef2ff" stroke="#4f6ef7"/>
+<text x="85" y="120" text-anchor="middle" font-size="13" fill="#1e293b">2</text>
+<circle cx="98" cy="102" r="8" fill="#b91c1c"/>
+<text x="98" y="106" text-anchor="middle" font-size="10" fill="#ffffff">2</text>
+<circle cx="215" cy="115" r="16" fill="#eef2ff" stroke="#4f6ef7"/>
+<text x="215" y="120" text-anchor="middle" font-size="13" fill="#1e293b">3</text>
+<circle cx="228" cy="102" r="8" fill="#b91c1c"/>
+<text x="228" y="106" text-anchor="middle" font-size="10" fill="#ffffff">3</text>
+<circle cx="55" cy="185" r="16" fill="#ecfdf5" stroke="#10b981"/>
+<text x="55" y="190" text-anchor="middle" font-size="13" fill="#047857">4</text>
+<circle cx="68" cy="172" r="8" fill="#b91c1c"/>
+<text x="68" y="176" text-anchor="middle" font-size="10" fill="#ffffff">4</text>
+<circle cx="120" cy="185" r="16" fill="#ecfdf5" stroke="#10b981"/>
+<text x="120" y="190" text-anchor="middle" font-size="13" fill="#047857">5</text>
+<circle cx="133" cy="172" r="8" fill="#b91c1c"/>
+<text x="133" y="176" text-anchor="middle" font-size="10" fill="#ffffff">5</text>
+<circle cx="180" cy="185" r="16" fill="#ecfdf5" stroke="#10b981"/>
+<text x="180" y="190" text-anchor="middle" font-size="13" fill="#047857">6</text>
+<circle cx="193" cy="172" r="8" fill="#b91c1c"/>
+<text x="193" y="176" text-anchor="middle" font-size="10" fill="#ffffff">6</text>
+<circle cx="245" cy="185" r="16" fill="#ecfdf5" stroke="#10b981"/>
+<text x="245" y="190" text-anchor="middle" font-size="13" fill="#047857">7</text>
+<circle cx="258" cy="172" r="8" fill="#b91c1c"/>
+<text x="258" y="176" text-anchor="middle" font-size="10" fill="#ffffff">7</text>
+<text x="150" y="228" text-anchor="middle" font-size="11" fill="#64748b">圈内是结点值，红点是出队次序</text>
+<rect x="310" y="36" width="350" height="208" rx="8" fill="#ecfdf5" stroke="#10b981"/>
+<text x="326" y="58" font-size="12" fill="#047857">队列的变化（左为队头，右为队尾）</text>
+<text x="326" y="82" font-size="11.5" fill="#1e293b">出队 1 → 入 2、3，队列：2 3</text>
+<text x="326" y="104" font-size="11.5" fill="#1e293b">出队 2 → 入 4、5，队列：3 4 5</text>
+<text x="326" y="126" font-size="11.5" fill="#1e293b">出队 3 → 入 6、7，队列：4 5 6 7</text>
+<text x="326" y="148" font-size="11.5" fill="#1e293b">出队 4 → 无孩子，队列：5 6 7</text>
+<text x="326" y="170" font-size="11.5" fill="#1e293b">出队 5 → 无孩子，队列：6 7</text>
+<text x="326" y="192" font-size="11.5" fill="#1e293b">出队 6 → 无孩子，队列：7</text>
+<text x="326" y="214" font-size="11.5" fill="#1e293b">出队 7 → 队列空，结束</text>
+<text x="326" y="234" font-size="12" fill="#047857">输出：1 2 3 4 5 6 7</text>
+</svg>
+<div class="vis-caption">第 3 轮出队 2 之后，队列里同时压着第 2 层的 3 和第 3 层的 4、5——层与层在队列里首尾相接</div>
+</div>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>轮次</th>
+<th>出队</th>
+<th>队列（队头→队尾）</th>
+<th>已访问</th>
+</tr></thead>
+<tbody>
+<tr><td>1</td><td>1</td><td>2, 3</td><td>1</td></tr>
+<tr><td>2</td><td>2</td><td>3, 4, 5</td><td>1 2</td></tr>
+<tr><td>3</td><td>3</td><td>4, 5, 6, 7</td><td>1 2 3</td></tr>
+<tr><td>4</td><td>4</td><td>5, 6, 7</td><td>1 2 3 4</td></tr>
+<tr><td>5</td><td>5</td><td>6, 7</td><td>1 2 3 4 5</td></tr>
+<tr><td>6</td><td>6</td><td>7</td><td>1 2 3 4 5 6</td></tr>
+<tr><td>7</td><td>7</td><td>空</td><td>1 2 3 4 5 6 7</td></tr>
+</tbody></table></div>
+<p>对比两张表：栈的容量始终不超过 3，队列一度压到 4 个。栈里装的是「回头要走的岔口」，队列里装的是「已经排队的一整层加下一层的开头」。这就是两者空间行为不同的直观来源。</p>
+<h3>4.3 从层序读右视图</h3>
+<p>拿到上面那条层序 1 2 3 4 5 6 7，右视图就是每层最后一个：第 0 层 1，第 1 层 3，第 2 层 7。如果树再深一层，规律不变——<strong>右视图只看层边界落在哪里，跟结点值的大小毫无关系</strong>。</p>
+<p>代码里就两处：先存 <code class="inline-code">sz</code>，再在 <code class="inline-code">i == sz - 1</code> 时记录。不存 <code class="inline-code">sz</code> 而直接写 <code class="inline-code">q.size() - 1</code>，这个值边循环边变，取到的就不知道是哪个点了。</p>
+</section>
+<section id="step5">
+<h2 class="section-num"><span class="num-badge">5</span> 五、常见陷阱</h2>
+<div class="warning-box">
+<div class="wb-title">🚨 陷阱一：DFS 用队列、BFS 用栈</div>
+<p>这两个词互换是最常见的错。记住一句话：DFS 要「回头最近」，栈的后进先出正好；BFS 要「排队等」，队列的先进先出正好。判断题里看到「DFS 使用队列」或「BFS 使用栈」，直接判错。</p>
+</div>
+<div class="warning-box">
+<div class="wb-title">🚨 陷阱二：先压左还是先压右</div>
+<p>栈后进先出，后压的在顶上、先弹出。要前序「根—左—右」，必须<strong>先压右、后压左</strong>，让左孩子压在顶上。写成先左后右，得到的是「根—右—左」，序列整串反过来。两次 <code class="inline-code">push</code> 还都要先用 <code class="inline-code">if</code> 判空，否则空指针进栈，下一轮取 <code class="inline-code">-&gt;val</code> 就崩。</p>
+</div>
+<div class="warning-box">
+<div class="wb-title">🚨 陷阱三：<code class="inline-code">pop</code> 不带参数，取和弹要分两句</div>
+<p>C++ 的 <code class="inline-code">stack::pop()</code>、<code class="inline-code">queue::pop()</code> 都只删除栈顶（队头），既不接受参数也不返回被删的元素。正确写法是 <code class="inline-code">node = s.top(); s.pop();</code>。写成 <code class="inline-code">s.pop(node)</code> 编译不过，写成只有 <code class="inline-code">top()</code> 没有 <code class="inline-code">pop()</code> 就是死循环。</p>
+</div>
+<div class="warning-box">
+<div class="wb-title">🚨 陷阱四：<code class="inline-code">q.size()</code> 会边循环边变</div>
+<p><code class="inline-code">for (int i = 0; i &lt; q.size(); i++)</code> 的条件每轮重新求值，孩子一入队 size 就涨，循环会多跑几轮、把下一层也吃进来。必须在进 for 之前写 <code class="inline-code">int sz = q.size();</code>，之后只用 <code class="inline-code">sz</code>。</p>
+</div>
+<div class="warning-box">
+<div class="wb-title">🚨 陷阱五：DFS 先到不代表最近</div>
+<p>DFS 可能绕一大圈先摸到目标，那条路径未必最短。只有 BFS 按层推进，第一次到达才等于最少边数，<code class="inline-code">dist[v] = dist[u] + 1</code> 才成立。判断「DFS 也能保证最短路径」的一律判错。</p>
+</div>
+</section>
+<section id="step6">
+<h2 class="section-num"><span class="num-badge">6</span> 六、真题实战</h2>
+<div class="card primary">
+<div class="card-title">📊 本讲真题概览</div>
+<p style="margin-bottom:4px">覆盖 2024年3月 ~ 2026年12月 共 <strong>12 场</strong>考试，含 <strong>23 道选择题</strong> + <strong>12 道判断题</strong>，共 35 题。</p>
+<p style="margin:0;font-size:14px;color:var(--text-tertiary)">提示：点击「显示答案」按钮查看答案及解析。建议先自己做一遍再看。</p>
+</div>
+<div class="card flat" style="border-left:4px solid var(--purple);background:var(--purple-light)">
+<div class="card-title" style="color:var(--purple-dark)">🔹 DFS 的辅助结构：递归还是栈（5 题）</div>
+<p>先看容器名，再问它是不是「后进先出」，两个都对才算对。</p>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 1（2024年6月判断第9题）</div>
+<p>在深度优先搜索中，通常使用队列来辅助实现。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：错在「队列」两个字。队列先进先出，弹出的是最早进来的结点，走的是一层一层向外扩展；DFS 要一路向下再回头，必须后进先出，靠栈或递归的调用栈实现。把「队列」换成「栈」，这句话就成立了。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 2（2025年3月判断第3题）</div>
+<p>在树的深度优先搜索(DFS)中，使用队列作为辅助数据结构以实现“先进后出”的访问顺序。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：错了两个地方：容器写成「队列」，访问顺序写成「先进后出」。队列只能先进先出，用它实现出来的是 BFS 的次序；要先进后出必须用栈。一句话里容器和性质同时错位。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 3（2025年6月判断第9题）</div>
+<p>在树的深度优先搜索(DFS)中，使用栈作为辅助数据结构以实现“先进后出”的访问顺序。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：栈只能在一端进出，后压入的先弹出，正好符合 DFS「刚发现的结点立刻深入」的要求。递归写法靠函数调用栈达到同样效果，两种实现本质相同，所以这句话成立。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 4（2025年9月第11题）</div>
+<p>请将下列树的深度优先遍历代码补充完整，横线处应填入（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">struct TreeNode {
+    int val;
+    TreeNode* left;
+    TreeNode* right;
+    TreeNode(int x): val(x), left(nullptr), right(nullptr) {}
+};
+
+void dfs(TreeNode* root) {
+    if (!root) return;
+    ______&lt;TreeNode*&gt; temp; // 在此处填写代码
+    temp.push(root);
+    while (!temp.empty()) {
+        TreeNode* node = temp.top();
+        temp.pop();
+        cout &lt;&lt; node-&gt;val &lt;&lt; " ";
+        if (node-&gt;right) temp.push(node-&gt;right);
+        if (node-&gt;left) temp.push(node-&gt;left);
+    }
+}</code></pre></div>
+<p>A. vector</p>
+<p>B. list</p>
+<p>C. queue</p>
+<p>D. stack</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：D</strong><br>解析：函数体里用的是 <code class="inline-code">temp.top()</code> 取、<code class="inline-code">temp.pop()</code> 弹，这是栈的接口。vector 没有 <code class="inline-code">top</code>，list 的取头接口是 <code class="inline-code">front</code>，queue 则是先进先出。只有 stack 同时提供 push、top、pop 三个成员。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 5（2026年3月第13题）</div>
+<p>下列关于树的深度优先搜索(DFS)的说法中，正确的是（　　）。</p>
+<p>A. 对树进行 DFS 时，一定是按层从上到下依次访问结点</p>
+<p>B. 对任意一棵树进行 DFS,得到的遍历序列唯一</p>
+<p>C. 对一棵树进行 DFS 时，常借助递归或栈实现</p>
+<p>D. DFS 只能用于二叉树，不能用于普通树</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：C</strong><br>解析：DFS 不保证按层，A 描述的是 BFS；序列随孩子访问次序改变，B 错；普通树同样能做 DFS，D 错。递归与栈正是 DFS 的两种标准实现，C 成立。</div></div>
+</div>
+<div class="card flat" style="border-left:4px solid var(--purple);background:var(--purple-light)">
+<div class="card-title" style="color:var(--purple-dark)">🔹 栈实现 DFS：谁先入栈，谁先出栈（7 题）</div>
+<p>栈底到栈顶写清楚，弹出的是最右边那个，次序反了整棵树都变。</p>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 6（2024年12月第11题）</div>
+<p>阅读以下二叉树的深度优先搜索算法，横线上应填写（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">void dfs(TreeNode* root) {
+    if (root == nullptr)
+        return;
+
+    stack&lt;TreeNode*&gt; s;
+    s.push(root);
+    while (!s.empty()) {
+        ———————————————————————— // 在此处填入代码
+        cout &lt;&lt; node-&gt;value &lt;&lt; " ";
+
+        if (node-&gt;right) s.push(node-&gt;right);
+        if (node-&gt;left) s.push(node-&gt;left);
+    }
+}</code></pre></div>
+<p>A. TreeNode* node = s.top();</p>
+<p>B. TreeNode* node = s.top(); s.pop();</p>
+<p>C. TreeNode* node = s.front();</p>
+<p>D. TreeNode* node = s.front(); s.pop();</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：下一行直接用 <code class="inline-code">node</code> 并压孩子，说明这一行要一次完成「取栈顶」和「弹出」。A 只取不弹，循环永不前进；C、D 用了 <code class="inline-code">front</code>，stack 没有这个成员。B 两步合一，正好。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 7（2025年3月第10题）</div>
+<p>以下代码实现了二叉树的深度优先搜索(DFS),并统计叶子结点的数量，则横线上应填写（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int countLeafNodes(TreeNode* root) {
+    if (root == nullptr) return 0;
+
+    stack&lt;TreeNode*&gt; s;
+    s.push(root);
+    int count = 0;
+    while (!s.empty()) {
+        TreeNode* node = s.top();
+        s.pop();
+
+        if (node-&gt;left == nullptr &amp;&amp; node-&gt;right == nullptr) {
+            count++;
+        }
+
+    if (node-&gt;right) s.push(node-&gt;right);
+    ———————————————————————— // 在此处填入代码
+}
+return count;
+}</code></pre></div>
+<p>A. if (node-&gt;left) s.push(node-&gt;left);</p>
+<p>B. if (node-&gt;left) s.pop(node-&gt;left);</p>
+<p>C. if (node-&gt;left) s.front(node-&gt;left);</p>
+<p>D. if (node-&gt;left) s.push(node-&gt;right);</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：A</strong><br>解析：右孩子已单独压栈，缺的是左孩子。栈后进先出，先压右、后压左，弹出时才先左后右，与先序一致。B、C 的 <code class="inline-code">pop</code>、<code class="inline-code">front</code> 都不接受参数，D 又压了一次右孩子，左子树整棵丢失。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 8（2025年12月第11题）</div>
+<p>下列代码实现了树的深度优先遍历，则横线处应填入（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">struct TreeNode {
+    int val;
+    TreeNode* left;
+    TreeNode* right;
+    TreeNode(int x): val(x), left(nullptr), right(nullptr) {}
+};
+
+void dfs(TreeNode* root) {
+    if (!root) return;
+    stack&lt;TreeNode*&gt; st;
+    st.push(root);
+    while (!st.empty()) {
+        TreeNode* node = st.top(); st.pop();
+        cout &lt;&lt; node-&gt;val &lt;&lt; " ";
+        if (node-&gt;right) st.push(node-&gt;right);
+        ________________________
+    }
+}</code></pre></div>
+<p>A. if (node-&gt;left) st.push(node-&gt;left);</p>
+<p>B. if (node-&gt;left) st.pop(node-&gt;left);</p>
+<p>C. if (node-&gt;left) st.front(node-&gt;left);</p>
+<p>D. if (node-&gt;left) st.push(node-&gt;right);</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：A</strong><br>解析：上一行已压右孩子，这一行补左孩子，弹出次序才是根—左—右。B、C 用带参数的 <code class="inline-code">pop</code>、<code class="inline-code">front</code>，语法上就不成立；D 把右孩子又压了一遍，左子树永远进不了栈。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 9（2026年9月第9题）</div>
+<p>以下代码实现二叉树左子树优先的深度优先搜索算法，则横线上应填写（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">void dfs(TreeNode *root) {
+    if (root == nullptr)
+        return;
+
+    stack&lt;TreeNode *&gt; s;
+    s.push(root);
+    while (!s.empty()) {
+        TreeNode *node = s.top();
+        s.pop();
+        cout &lt;&lt; node-&gt;value &lt;&lt; " ";
+
+        ________________________ // 在此处填入代码
+    }
+}</code></pre></div>
+<p>A. s.push(node-&gt;right);<br>s.push(node-&gt;left);</p>
+<p>B. s.push(node-&gt;left);<br>s.push(node-&gt;right);</p>
+<p>C. if (node-&gt;right)<br> s.push(node-&gt;right);<br>if (node-&gt;left)<br> s.push(node-&gt;left);</p>
+<p>D. if (node-&gt;left)<br> s.push(node-&gt;left);<br>if (node-&gt;right)<br> s.push(node-&gt;right);</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：C</strong><br>解析：左子树优先，要求左孩子先被弹出；栈后进先出，所以右孩子先压、左孩子后压。A、B 不判空，空指针也会入栈；D 的次序相反，先弹出的是右子树，成了右优先。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 10（2026年3月判断第3题）</div>
+<p>对如下结构的树，执行 travel 函数，输出结果是 1 2 3 4 5。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">1
+/ \
+2   3
+/ \
+4   5
+
+struct Node {
+    int val;
+    Node *left, *right;
+    Node(int v) : val(v), left(nullptr), right(nullptr) {}
+};
+
+void travel(Node* root) {
+    if (!root) return;
+    stack&lt;Node*&gt; s;
+    s.push(root);
+
+    while (!s.empty()) {
+        Node* cur = s.top(); s.pop();
+        cout &lt;&lt; cur-&gt;val &lt;&lt; " ";
+
+        if (cur-&gt;right) s.push(cur-&gt;right);
+        if (cur-&gt;left) s.push(cur-&gt;left);
+    }
+}</code></pre></div>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：实走一遍：1 出栈后压 3、2，2 出栈后压 5、4，4 与 5 都没有孩子。序列是 1 2 4 5 3，题中把 3 排到了第四位，4 和 5 反而靠后，次序不对。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 11（2026年3月判断第7题）</div>
+<p>在 C++ 中使用栈来非递归地实现二叉树的前序遍历时，为了保证遍历顺序正确，在处理完当前结点后，应该先将该结点的左孩子压入栈中，然后再将右孩子压入栈中。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：错在入栈次序。先压左再压右，右孩子落在栈顶，下一轮弹出的是右子树，得到「根—右—左」。要得到前序「根—左—右」，必须反着来：先压右、后压左。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 12（2026年6月判断第9题）</div>
+<p>使用栈非递归实现二叉树前序遍历时，若希望先访问左子树，通常应先将右孩子入栈，再将左孩子入栈。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：先压右、后压左，左孩子位于栈顶，下一轮先弹出左子树；左子树整棵走完，才轮到右子树。得到的正是「根—左—右」的前序序列，判断正确。</div></div>
+</div>
+<div class="card flat" style="border-left:4px solid var(--purple);background:var(--purple-light)">
+<div class="card-title" style="color:var(--purple-dark)">🔹 DFS 的输出序列、深度与比较次数（5 题）</div>
+<p>序列题按「弹出、压孩子、记已访问」三轮走，比较次数数的是位次。</p>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 13（2024年6月第14题）</div>
+<p>同上题中的二叉树，阅读以下二叉树的深度优先搜索代码：使用以上算法，在二叉树搜索数值20时，可能的输出是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;stack&gt;
+
+using namespace std;
+
+// 非递归深度优先搜索（DFS）
+TreeNode* dfs(TreeNode* root, int a) {
+    if (root == nullptr) return nullptr;
+
+    stack&lt;TreeNode*&gt; stk;
+    stk.push(root);
+
+    while (!stk.empty()) {
+        TreeNode* node = stk.top();
+        stk.pop();
+        if (node-&gt;val == a)
+            return node;
+
+        cout &lt;&lt; node-&gt;val &lt;&lt; " "; // 访问当前节点
+
+        if (node-&gt;right) stk.push(node-&gt;right); // 先压入右子节点
+        if (node-&gt;left) stk.push(node-&gt;left); // 再压入左子节点
+    }
+return nullptr;
+}</code></pre></div>
+<p>A. 5 2 -4 3 17 9</p>
+<p>B. -4 2 3 5 9 17</p>
+<p>C. 5 2 17 -4 3 9</p>
+<p>D. 以上都不对</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：A</strong><br>解析：代码先压右后压左，走的是先序：5，左支 2、−4、3，右支 17、9，得 5 2 −4 3 17 9。B 是按数值升序排的，C 是先左后右的层序，都与栈的弹出次序不符。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 14（2024年6月第15题）</div>
+<p>在上题的树中搜索数值3时，采用深度优先搜索一共比较的节点数为（　　）。</p>
+<p>A. 2</p>
+<p>B. 3</p>
+<p>C. 4</p>
+<p>D. 5</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：C</strong><br>解析：比较次数就是目标在序列中的位次。先序是 5 2 −4 3 17 9，前三个都不等于 3，第四次读到 3 命中即返回，共比较 4 个结点。A、B 数少了，D 把命中之后的 17 也算了进去。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 15（2024年9月第10题）</div>
+<p>二叉树的深度定义为从根结点到叶结点的最长路径上的结点数，则以下基于二叉树的深度优先搜索实现的深度计算函数中横线上应填写（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">// 定义二叉树的结点结构
+struct tree_node {
+    int val;
+    tree_node* left;
+    tree_node* right;
+
+    tree_node(int x) : val(x), left(nullptr), right(nullptr) {}
+};
+
+// 计算二叉树的深度
+int max_depth(tree_node* root) {
+    if (root == nullptr) {
+        return 0; // 如果根结点为空，则深度为 0
+    }
+
+int left_depth = max_depth(root-&gt;left);
+int right_depth = max_depth(root-&gt;right);
+
+———————————————————————— // 在此处填入代码
+}</code></pre></div>
+<p>A. return left_depth + right_depth;</p>
+<p>B. return max(left_depth, right_depth);</p>
+<p>C. return max(left_depth, right_depth) + 1;</p>
+<p>D. return left_depth + right_depth + 1;</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：C</strong><br>解析：深度等于左右子树中较深者再加本层这一层，故为 <code class="inline-code">max+1</code>。A 把两支深度相加，那是结点总数的算法；B 漏了加 1，叶结点会算成 0；D 既相加又多加了 1。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 16（2025年6月第11题）</div>
+<p>请将下列 C++ 实现的深度优先搜索(DFS)代码补充完整，横线处应填入（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">struct TreeNode {
+    int val;
+    TreeNode* left;
+    TreeNode* right;
+    TreeNode(int x): val(x), left(nullptr), right(nullptr) {}
+};
+
+void dfs(TreeNode* root, vector&lt;int&gt;&amp; result) {
+    if (root == nullptr) return;
+
+    __________________________
+}</code></pre></div>
+<p>A. result.push_back(root-&gt;val);<br>dfs(root-&gt;left);<br>dfs(root-&gt;right);</p>
+<p>B. result.push_back(root-&gt;left-&gt;val);<br>dfs(root-&gt;right);<br>dfs(root-&gt;left);</p>
+<p>C. result.push_back(root-&gt;left-&gt;val);<br>dfs(root-&gt;left);<br>dfs(root-&gt;right);</p>
+<p>D. result.push_back(root-&gt;right-&gt;val);<br>dfs(root-&gt;right);<br>dfs(root-&gt;left);</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：A</strong><br>解析：先序是根—左—右：先记本结点的值，再递归左子树、右子树。B、C 记的是左孩子的值，根被漏掉；D 换成右子树优先，得到的是根—右—左。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 34（2026年12月第13题）</div>
+<p>下图是一棵包含 5 个结点的树（根 1 的左孩子为 2、右孩子为 3，2 的左孩子为 4、右孩子为 5），以结点 1 为根，根结点的父结点编号用 0 表示。下面的程序使用邻接表存储这棵树，并从根结点开始进行深度优先搜索（DFS）。调用 dfs(1, 0) 后，程序输出的结点序列是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">const int N = 6;
+vector&lt;int&gt; tree[N];
+
+void addEdge(int u, int v) {
+    tree[u].push_back(v);
+    tree[v].push_back(u);
+}
+
+void dfs(int u, int parent) {
+    for (int v : tree[u]) {
+        if (v == parent) continue;
+        dfs(v, u);
+    }
+    cout &lt;&lt; u &lt;&lt; ' ';
+}
+
+int main() {
+    // 建树
+    addEdge(1, 2);
+    addEdge(1, 3);
+    addEdge(2, 4);
+    addEdge(2, 5);
+
+    dfs(1, 0);
+    return 0;
+}</code></pre></div>
+<p>A. 1 2 4 3 5</p>
+<p>B. 1 2 3 4 5</p>
+<p>C. 4 5 2 3 1</p>
+<p>D. 5 3 4 2 1</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：C</strong><br>解析：<code class="inline-code">cout</code> 写在递归之后，输出的是后序：先沿 2 进入 4 输出 4，再进 5 输出 5，回到 2 输出 2；接着处理 3 输出 3，最后输出根 1，得 4 5 2 3 1。A 是先序，B 是层序，D 把 3 提到了 4 前面，都不符合「先走完子树再输出自己」。</div></div>
+</div>
+<div class="card flat" style="border-left:4px solid var(--purple);background:var(--purple-light)">
+<div class="card-title" style="color:var(--purple-dark)">🔹 BFS 的辅助结构：队列与逐层推进（6 题）</div>
+<p>队列先进先出，取头用 front，取出必须跟上 pop。</p>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 17（2024年3月判断第6题）</div>
+<p>在宽度优先搜索中，通常使用队列来辅助实现。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：队列先进先出，先入队的上层结点先出队，天然保证由近及远、按层扩展，这正是 BFS 需要的次序。若换成后进先出的栈，访问次序就退化成 DFS 了，判断正确。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 18（2024年9月判断第8题）</div>
+<p>在非递归实现的树的广度优先搜索中，通常使用栈来辅助实现。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：错在「栈」。非递归的 BFS 要先进先出，靠的是队列；栈是后进先出，弹出的总是刚压入的深层结点，用它走出来的次序已经是 DFS。把「栈」改成「队列」才成立。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 19（2024年12月第12题）</div>
+<p>阅读以下二叉树的广度优先搜索的代码，横线上应填写（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">#include &lt;queue&gt;
+void bfs(TreeNode* root) {
+    if (root == NULL) return;
+
+    queue&lt;TreeNode*&gt; q;
+    q.push(root);
+    while (!q.empty()) {
+        ———————————————————————— // 在此处填入代码
+        cout &lt;&lt; node-&gt;val &lt;&lt; " ";
+        if (node-&gt;left) {
+            q.push(node-&gt;left);
+        }
+    if (node-&gt;right) {
+        q.push(node-&gt;right);
+    }
+}
+}</code></pre></div>
+<p>A. TreeNode* node = q.top();</p>
+<p>B. TreeNode* node = q.top(); q.pop();</p>
+<p>C. TreeNode* node = q.front();</p>
+<p>D. TreeNode* node = q.front(); q.pop();</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：D</strong><br>解析：下一行要用 <code class="inline-code">node</code> 并压孩子，这一行得取队头再出队。queue 取头用 <code class="inline-code">front</code> 而不是 <code class="inline-code">top</code>，取出后还必须 <code class="inline-code">pop</code>，否则队头不动、死循环。A、B 的 <code class="inline-code">top</code> 在 queue 里不存在。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 20（2025年3月第11题）</div>
+<p>以下代码实现了二叉树的广度优先搜索(BFS),并查找特定值的节点，则横线上应填写（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">TreeNode* findNode(TreeNode* root, int target) {
+    if (root == nullptr) return nullptr;
+
+    queue&lt;TreeNode*&gt; q;
+    q.push(root);
+    while (!q.empty()) {
+        TreeNode* current = q.front();
+        q.pop();
+
+        if (current-&gt;val == target) {
+            return current; // 找到目标节点
+        }
+
+    ———————————————————————— // 在此处填入代码
+}
+return nullptr; // 未找到目标节点
+}</code></pre></div>
+<p>A. if (current-&gt;left) q.push(current-&gt;left);<br>if (current-&gt;right) q.push(current-&gt;right);</p>
+<p>B. if (current-&gt;left) q.pop(current-&gt;left);<br>if (current-&gt;right) q.pop(current-&gt;right);</p>
+<p>C. if (current-&gt;left) q.front(current-&gt;left);<br>if (current-&gt;right) q.front(current-&gt;right);</p>
+<p>D. if (current-&gt;left) q.push(current-&gt;right);<br>if (current-&gt;right) q.push(current-&gt;left);</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：A</strong><br>解析：判空后把左右孩子依次入队，才能继续向外扩展。B、C 的 <code class="inline-code">pop</code>、<code class="inline-code">front</code> 不接受参数，编译就过不去；D 的 <code class="inline-code">if</code> 与 <code class="inline-code">push</code> 参数对不上，压进去的是另一侧的孩子，会整棵漏掉。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 21（2025年12月第12题）</div>
+<p>给定一棵普通二叉树(节点值没有大小规律),下面代码判断是否存在值为 x 的结点，则横线处应填入（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">struct TreeNode {
+    int val;
+    TreeNode* left;
+    TreeNode* right;
+    TreeNode(int x): val(x), left(nullptr), right(nullptr) {}
+};
+
+TreeNode* bfsFind(TreeNode* root, int x) {
+    if (!root) return nullptr;
+
+    queue&lt;TreeNode*&gt; q;
+    q.push(root);
+
+    while (!q.empty()) {
+        TreeNode* cur = q.front(); q.pop();
+        if (cur-&gt;val == x) return cur;
+        ________________________
+    }
+return nullptr;
+}</code></pre></div>
+<p>A. q.push(cur);</p>
+<p>B. if (cur-&gt;right) q.push(cur-&gt;right);</p>
+<p>C. if (cur-&gt;left)<br>q.push(cur-&gt;left);<br>if (cur-&gt;right)<br>q.push(cur-&gt;right);</p>
+<p>D. q.push(cur-&gt;left);<br>q.push(cur-&gt;right);</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：C</strong><br>解析：普通二叉树没有大小规律，必须左右都入队，否则漏搜；而且只有非空才入队，空指针进队后再取 <code class="inline-code">val</code> 会崩。A 把当前结点重复压入，死循环；B 只压右孩子；D 缺判空。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 22（2025年12月判断第4题）</div>
+<p>广度优先遍历二叉树可用栈来实现。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：错在「栈」。栈后进先出，弹出的是最后压入的深层结点，走成深度优先；广度优先要一层扫完再下一层，只能靠队列的先进先出。改成队列才正确。</div></div>
+</div>
+<div class="card flat" style="border-left:4px solid var(--purple);background:var(--purple-light)">
+<div class="card-title" style="color:var(--purple-dark)">🔹 BFS 的输出序列、层信息与右视图（8 题）</div>
+<p>先分层写出每一行的结点，再决定取整层还是只取首尾。</p>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 23（2024年3月第8题）</div>
+<p>阅读以下广度优先搜索的代码：使用以上算法遍历下面的这棵树(根为 1,左孩子 2、右孩子 3;2 的左孩子 8、右孩子 9;3 的右孩子 6;9 的左孩子 4、右孩子 5;6 的右孩子 7;7 的左孩子 10、右孩子 11),可能的输出是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">void bfs(TreeNode* root) {
+    if (root == NULL) {
+        return;
+    }
+queue&lt;TreeNode*&gt; q;
+q.push(root);
+while (!q.empty()) {
+    TreeNode* current = q.front();
+    q.pop();
+    cout &lt;&lt; current-&gt;val &lt;&lt; " ";
+    if (current-&gt;left) {
+        q.push(current-&gt;left);
+    }
+if (current-&gt;right) {
+    q.push(current-&gt;right);
+}
+}
+}</code></pre></div>
+<p>A. 1 2 8 9 4 5 3 6 7 10 11</p>
+<p>B. 1 2 3 4 5 6 7 8 9 10 11</p>
+<p>C. 1 2 3 8 9 6 4 5 7 10 11</p>
+<p>D. 1 2 3 8 9 4 5 6 7 10 11</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：C</strong><br>解析：按层读出：1｜2 3｜8 9 6｜4 5 7｜10 11。A 是从左往右的 DFS 前序，B 是 1 到 11 按数值大小排的序列，D 把 4、5 插在了 6 前面，同层次序乱了。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 24（2024年6月第13题）</div>
+<p>阅读以下二叉树的广度优先搜索代码：使用以上算法，在下面的这棵树(根为 5,左孩子 2、右孩子 17;2 的左孩子 −4、右孩子 3;17 的左孩子 9)中搜索数值 20 时，可能的输出是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;queue&gt;
+
+using namespace std;
+
+// 二叉树节点的定义
+struct TreeNode {
+    int val;
+    TreeNode* left;
+    TreeNode* right;
+    TreeNode(int x) : val(x), left(nullptr), right(nullptr) {}
+};
+
+// 宽度优先搜索（BFS）迭代实现
+TreeNode* bfs(TreeNode* root, int a) {
+    if (root == nullptr) return nullptr;
+
+    queue&lt;TreeNode*&gt; q;
+    q.push(root);
+
+    while (!q.empty()) {
+        TreeNode* node = q.front();
+        q.pop();
+
+        if (node-&gt;val == a)
+            return node;
+
+        cout &lt;&lt; node-&gt;val &lt;&lt; " "; // 先访问当前节点
+
+        if (node-&gt;left) q.push(node-&gt;left); // 将左子节点入队
+        if (node-&gt;right) q.push(node-&gt;right); // 将右子节点入队
+    }
+return nullptr;
+}</code></pre></div>
+<p>A. 5 2 -4 3 17 9</p>
+<p>B. -4 2 3 5 9 17</p>
+<p>C. 5 2 17 -4 3 9</p>
+<p>D. 以上都不对</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：C</strong><br>解析：树为 5，左支 2（−4、3），右支 17（9），层序即 5｜2 17｜−4 3 9。A 是先序，B 是按数值从小到大排的序列，都不是队列的弹出次序；D 的兜底说法被 C 否定。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 25（2024年9月第11题）</div>
+<p>上一题的二叉树深度计算还可以采用二叉树的广度优先搜索来实现。以下基于二叉树的广度优先搜索实现的深度计算函数中横线上应填写（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">#include &lt;queue&gt;
+
+int max_depth_bfs(tree_node* root) {
+    if (root == nullptr) {
+        return 0; // 如果树为空，深度为 0
+    }
+
+queue &lt;tree_node*&gt; q;
+q.push(root);
+int depth = 0;
+
+// 使用队列进行层序遍历
+while (!q.empty()) {
+    ———————————————————————— // 在此处填入代码
+    for (int i = 0; i &lt; level_size; ++i) {
+        tree_node* node = q.front();
+        q.pop();
+
+        if (node-&gt;left) {
+            q.push(node-&gt;left);
+        }
+    if (node-&gt;right) {
+        q.push(node-&gt;right);
+    }
+}
+}
+
+return depth;
+}</code></pre></div>
+<p>A. int level_size = q.size(); depth++;</p>
+<p>B. int level_size = 2; depth++;</p>
+<p>C. int level_size = q.size(); depth += level_size;</p>
+<p>D. int level_size = 2; depth += level_size;</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：A</strong><br>解析：每层开始时队列里正好是这一层的全部结点，先存 <code class="inline-code">q.size()</code> 作本层个数，再把 depth 加一，for 内逐个出队并压孩子。B 把层大小写死成 2；C、D 把结点数当成了深度增量。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 26（2024年12月第13题）</div>
+<p>使用上题中的宽度优先搜索算法遍历下面的这棵树(根为 1,左孩子 2、右孩子 3;2 的左孩子 8、右孩子 9;3 的右孩子 6;8 的左孩子 4、右孩子 5;6 的右孩子 7),可能的输出是（　　）。</p>
+<p>A. 1 2 8 9 4 5 3 6 7</p>
+<p>B. 1 2 3 4 5 6 6 8 9</p>
+<p>C. 1 2 3 8 9 6 4 5 7</p>
+<p>D. 8 4 5 9 2 1 3 6 7</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：C</strong><br>解析：层序为 1｜2 3｜8 9 6｜4 5 7。A 是前序，B 里 6 出现了两次、7 的位置也不对，D 从叶子 8 起头、把根 1 夹在中间，都不符合队列的先进先出。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 27（2025年6月第12题）</div>
+<p>给定一个二叉树，返回每一层中最大的节点值，结果以数组形式返回，横线处应填入（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">#include &lt;vector&gt;
+#include &lt;queue&gt;
+#include &lt;algorithm&gt;
+
+struct TreeNode {
+    int val;
+    TreeNode* left;
+    TreeNode* right;
+    TreeNode(int x): val(x), left(nullptr), right(nullptr) {}
+};
+
+vector&lt;int&gt; largestValues(TreeNode* root) {
+    vector&lt;int&gt; result;
+    if (!root) return result;
+
+    queue&lt;TreeNode*&gt; q;
+    q.push(root);
+
+    while (!q.empty()) {
+        int sz = q.size();
+        int maxVal = INT_MIN;
+        for (int i = 0; i &lt; sz; ++i) {
+            TreeNode* node;
+            _______________________________
+            maxVal = max(maxVal, node-&gt;val);
+            if (node-&gt;left) q.push(node-&gt;left);
+            if (node-&gt;right) q.push(node-&gt;right);
+        }
+    result.push_back(maxVal);
+}
+
+return result;
+}</code></pre></div>
+<p>A. node = q.end();</p>
+<p>B. node = q.front();</p>
+<p>C. q.pop();<br>node = q.front();</p>
+<p>D. node = q.front();<br>q.pop();</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：D</strong><br>解析：每个结点必须先取队头再出队，两步顺序不能反，反了取到的已是下一个结点、当前结点被丢掉。A 的 <code class="inline-code">end()</code> 不指向元素；B 只取不出队，死循环；C 先 pop 再 front，取到的是下一个。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 28（2026年3月第12题）</div>
+<p>给定一棵二叉树，采用广度优先搜索 (BFS) 算法，返回右视图所有节点的值。其中右视图定义为：二叉树的右视图是从树的右侧看过去时可见的节点集合，即右视图中的每个节点都是某一层中最右侧的节点（　　）</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">struct TreeNode {
+    int val;
+    TreeNode* left;
+    TreeNode* right;
+    TreeNode(int x): val(x), left(nullptr), right(nullptr) {}
+};
+
+vector&lt;int&gt; rightSideView(TreeNode* root) {
+    unordered_map&lt;int, int&gt; rightmostValueAtDepth;
+    int max_depth = -1;
+
+    queue&lt;TreeNode*&gt; nodeQueue;
+    queue&lt;int&gt; depthQueue;
+    nodeQueue.push(root);
+    depthQueue.push(0);
+
+    while (!nodeQueue.empty()) {
+        TreeNode* node = nodeQueue.front(); nodeQueue.pop();
+        int depth = depthQueue.front(); depthQueue.pop();
+
+        if (node != NULL) {
+            max_depth = max(max_depth, depth);
+
+            rightmostValueAtDepth[depth] = node-&gt;val;
+
+            nodeQueue.push(node-&gt;left);
+            nodeQueue.push(node-&gt;right);
+
+            depthQueue.push(________);
+            depthQueue.push(________);
+        }
+}
+
+vector&lt;int&gt; rightView;
+for (int depth = 0; ________; ++depth) {
+    rightView.push_back(rightmostValueAtDepth[depth]);
+}
+return rightView;
+};</code></pre></div>
+<p>A. depth<br>depth<br>depth &lt; max_depth</p>
+<p>B. depth + 1<br>depth + 1<br>depth &lt;= max_depth</p>
+<p>C. depth + 1<br>depth + 1<br>depth &lt; max_depth</p>
+<p>D. depth<br>depth<br>depth &lt;= max_depth</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：孩子比父亲深一层，两处都该是 <code class="inline-code">depth + 1</code>；收集时深度从 0 起，判断要用 <code class="inline-code">depth &lt;= max_depth</code> 才能取到最深的一层。A、D 不加一，全树都落在深度 0 上互相覆盖；C 少了等号，最深一层丢一个。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 29（2026年6月第12题）</div>
+<p>给定一棵二叉树，采用广度优先搜索 BFS 返回其右视图，其中右视图中的每个节点都是该层最右侧的节点。横线处应填写（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">vector&lt;int&gt; rightSideView(TreeNode* root) {
+    vector&lt;int&gt; result;
+    if (!root) return result;
+
+    queue&lt;TreeNode*&gt; q;
+    q.push(root);
+
+    while (!q.empty()) {
+        int sz = q.size();
+
+        for (int i = 0; i &lt; sz; ++i) {
+            TreeNode* node = q.front();
+            q.pop();
+
+            __________________________
+
+            if (node-&gt;left) q.push(node-&gt;left);
+            if (node-&gt;right) q.push(node-&gt;right);
+        }
+}
+
+return result;
+}</code></pre></div>
+<p>A. if (i == 0) result.push_back(node-&gt;val);</p>
+<p>B. if (i == sz - 1) result.push_back(node-&gt;val);</p>
+<p>C. result.push_back(q.front()-&gt;val);</p>
+<p>D. if (node-&gt;right) result.push_back(node-&gt;right-&gt;val);</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：右视图要每层最右的那个结点，层内下标从 0 起，最后一个下标是 <code class="inline-code">sz - 1</code>。A 取到的是最左；C 取的是出队后的新队头，不一定是本层最右；D 取右孩子的值，右孩子可能为空，也不一定是最右侧。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 30（2026年6月判断第8题）</div>
+<p>以下代码可以正确地按层换行输出二叉树的节点值。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">void printByLevel(TreeNode* root) {
+    if (!root) return;
+
+    queue&lt;TreeNode*&gt; q;
+    q.push(root);
+
+    while (!q.empty()) {
+        for (int i = 0; i &lt; q.size(); ++i) {
+            TreeNode* cur = q.front();
+            q.pop();
+            cout &lt;&lt; cur-&gt;val &lt;&lt; " ";
+
+            if (cur-&gt;left) q.push(cur-&gt;left);
+            if (cur-&gt;right) q.push(cur-&gt;right);
+        }
+    cout &lt;&lt; endl;
+}
+}</code></pre></div>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：错在循环条件。<code class="inline-code">i &lt; q.size()</code> 每轮都重新求值，孩子入队后 size 变大，实际处理的结点数超过本层，下一层被提前吃进来，换行位置全错。必须先写 <code class="inline-code">int sz = q.size();</code>，再用 <code class="inline-code">i &lt; sz</code>。</div></div>
+</div>
+<div class="card flat" style="border-left:4px solid var(--purple);background:var(--purple-light)">
+<div class="card-title" style="color:var(--purple-dark)">🔹 BFS 的最短性与复杂度（4 题）</div>
+<p>层号就是边数；时间数每个结点进出容器的次数。</p>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 31（2024年12月判断第8题）</div>
+<p>宽度优先搜索算法(BFS)保证了每个节点在最短路径的情况下被访问。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：BFS 逐层扩展，第 k 层的全部结点都排在第 k+1 层之前出队，第一次到达某点所走的边数就是最少边数。这正是无权图上用 BFS 求最短路的原因，判断正确。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 32（2025年9月第12题）</div>
+<p>令 n 是树的节点数目，下列代码实现了树的广度优先遍历，其时间复杂度是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">void bfs(TreeNode* root) {
+    if (!root) return;
+    queue&lt;TreeNode*&gt; q;
+    q.push(root);
+    while (!q.empty()) {
+        TreeNode* node = q.front();
+        q.pop();
+        cout &lt;&lt; node-&gt;val &lt;&lt; " ";
+        if (node-&gt;left) q.push(node-&gt;left);
+        if (node-&gt;right) q.push(node-&gt;right);
+    }
+}</code></pre></div>
+<p>A. O(n)</p>
+<p>B. O(log n)</p>
+<p>C. O(n2)</p>
+<p>D. O(2n)</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：A</strong><br>解析：每个结点入队一次、出队一次，压孩子是两次常数操作，总操作数与结点数成正比，故为 O(n)。O(log n) 是二分或平衡树高度的量级，O(n²) 与 O(2ⁿ) 都多算了一个量级。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 33（2026年9月判断第6题）</div>
+<p>若使用下列代码从节点 start 开始访问一棵树，则第一次到达某个节点时所经过的边数，一定是从 start 到该节点的最少边数。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">vector&lt;int&gt; tree[100];
+bool visited[100];
+int dist[100];
+
+void search(int start) {
+    queue&lt;int&gt; q;
+    q.push(start);
+    visited[start] = true;
+    dist[start] = 0;
+
+    while (!q.empty()) {
+        int u = q.front();
+        q.pop();
+
+        for (int v : tree[u]) {
+            if (!visited[v]) {
+                visited[v] = true;
+                dist[v] = dist[u] + 1;
+                q.push(v);
+            }
+    }
+}
+}</code></pre></div>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：树是无权图，BFS 按层推进，<code class="inline-code">dist[v]</code> 由 <code class="inline-code">dist[u] + 1</code> 得到；队列保证层数小的先出队，所以第一次给 v 打标记时走的必是最少边数。DFS 没有这个保证，判断正确。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 35（2026年12月第14题）</div>
+<p>给定一棵有 n 个结点的无权无向树，1 ≤ n ≤ 1000 ，结点编号为 1 至 n 。s 和 t 均为有效的结点编号。下面的程序用广度优先搜索（BFS）求从 s 到 t 的最短距离，距离按经过的边数计算，则横线处应填入（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">const int N = 1001;
+vector&lt;int&gt; tree[N];
+int dist[N];
+
+int bfs(int start, int end, int n) {
+    // 初始化，-1 表示尚未访问
+    for (int i = 1; i &lt;= n; i++)
+        dist[i] = -1;
+
+    queue&lt;int&gt; q;
+    q.push(start);
+    dist[start] = 0;
+
+    while (!q.empty()) {
+        int u = q.front();
+        q.pop();
+
+        if (u == end)
+            return dist[u];
+
+        for (int v : tree[u]) {
+            if (dist[v] == -1) {
+                __________________________;
+                q.push(v);
+            }
+        }
+    }
+
+    return -1;
+}
+
+int main() {
+    int n;
+    cin &gt;&gt; n;
+
+    // n 个结点的树有 n-1 条边
+    for (int i = 1; i &lt; n; i++) {
+        int u, v;
+        cin &gt;&gt; u &gt;&gt; v;
+
+        tree[u].push_back(v);
+        tree[v].push_back(u);
+    }
+
+    int s, t;
+    cin &gt;&gt; s &gt;&gt; t;
+
+    cout &lt;&lt; bfs(s, t, n) &lt;&lt; endl;
+
+    return 0;
+}</code></pre></div>
+<p>A. dist[v] = dist[u] + 1</p>
+<p>B. dist[v] = dist[u]</p>
+<p>C. dist[u] = dist[v] + 1</p>
+<p>D. dist[v] = q.size() + 1</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：A</strong><br>解析：v 是从已出队的 u 走一条边到达的邻点，BFS 按层展开，所以 <code class="inline-code">dist[v] = dist[u] + 1</code>；队列保证了 u 是当前最浅的未访问点。B 令距离永不增长，所有点都是 0；C 把赋值方向写反，改的是已出队的 u；D 用队列元素个数冒充层号，同层元素个数与层数并无这种关系。</div></div>
+</div>
+</section>
+<section id="cheatsheet"><hr class="divider">
+<h2 class="section-num"><span class="num-badge">📋</span> 知识速查卡</h2>
+<h3>两种搜索的接口对照</h3>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>环节</th>
+<th>DFS（栈）</th>
+<th>BFS（队列）</th>
+</tr></thead>
+<tbody>
+<tr><td>声明</td><td><code class="inline-code">stack&lt;TreeNode*&gt; s;</code></td><td><code class="inline-code">queue&lt;TreeNode*&gt; q;</code></td></tr>
+<tr><td>初始</td><td><code class="inline-code">s.push(root);</code></td><td><code class="inline-code">q.push(root);</code></td></tr>
+<tr><td>循环</td><td><code class="inline-code">while (!s.empty())</code></td><td><code class="inline-code">while (!q.empty())</code></td></tr>
+<tr><td>取用</td><td><code class="inline-code">s.top()</code> 后 <code class="inline-code">s.pop()</code></td><td><code class="inline-code">q.front()</code> 后 <code class="inline-code">q.pop()</code></td></tr>
+<tr><td>放孩子</td><td>先 <code class="inline-code">push(right)</code>，后 <code class="inline-code">push(left)</code></td><td>先 <code class="inline-code">push(left)</code>，后 <code class="inline-code">push(right)</code></td></tr>
+<tr><td>输出</td><td>前序序列</td><td>层序序列</td></tr>
+</tbody></table></div>
+<h3>分层 BFS 的四个模板</h3>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>需求</th>
+<th>关键句</th>
+<th>备注</th>
+</tr></thead>
+<tbody>
+<tr><td>按层换行</td><td><code class="inline-code">int sz = q.size();</code> + for 后 <code class="inline-code">cout &lt;&lt; endl;</code></td><td>sz 必须用变量存</td></tr>
+<tr><td>右视图</td><td><code class="inline-code">if (i == sz - 1) res.push_back(node-&gt;val);</code></td><td>每层最后一个</td></tr>
+<tr><td>左视图</td><td><code class="inline-code">if (i == 0) res.push_back(node-&gt;val);</code></td><td>每层第一个</td></tr>
+<tr><td>每层最大值</td><td><code class="inline-code">maxVal = max(maxVal, node-&gt;val);</code> 层末 push</td><td>初值 <code class="inline-code">INT_MIN</code></td></tr>
+</tbody></table></div>
+<h3>复杂度和边界</h3>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>项</th>
+<th>DFS</th>
+<th>BFS</th>
+</tr></thead>
+<tbody>
+<tr><td>时间</td><td>O(n)，进出栈各一次</td><td>O(n)，进出队各一次</td></tr>
+<tr><td>空间</td><td>O(h)，链状树 O(n)</td><td>O(n)，最宽一层</td></tr>
+<tr><td>最短边数</td><td>不保证</td><td>第一次到达即最短</td></tr>
+<tr><td>递归风险</td><td>深树可能爆栈</td><td>不涉及递归</td></tr>
+<tr><td>一般图</td><td>必须加 <code class="inline-code">visited</code></td><td>必须加 <code class="inline-code">visited</code></td></tr>
+</tbody></table></div>
+<div class="card danger">
+<div class="card-title">🦸 本章黄金法则</div>
+<ol>
+<li>DFS 靠栈（或递归的调用栈）实现后进先出，BFS 靠队列实现先进先出；容器选错，整个算法就换了身份。</li>
+<li>栈实现前序时必须先压右孩子、再压左孩子——后压的在栈顶，先弹出，弹出的次序才是「根—左—右」。</li>
+<li>DFS 时间 O(n)：每个结点进栈出栈各一次；空间是树高 O(h)，链状树最坏 O(n)。BFS 时间 O(n)，队列里最多压着整整一层，空间 O(n)。</li>
+<li>BFS 按层推进，第一次到达某结点所经过的边数就是最少边数；DFS 没有这个保证，先到不等于最近。</li>
+<li>分层处理必须先把 <code class="inline-code">q.size()</code> 存进变量——写在 for 条件里，孩子入队后它每轮都在变大。</li>
+</ol>
+</div>
+</section>
+</div></main>
+<button class="back-to-top" id="backToTop">↑</button>
+<script>
+const navLinks=document.querySelectorAll('.nav-link');const secs=[];
+navLinks.forEach(l=>{const h=l.getAttribute('href');if(h&&h.startsWith('#')){const e=document.getElementById(h.slice(1));if(e)secs.push({el:e,link:l})}});
+function updateActive(){const sy=window.scrollY+80;let cur=secs[0];for(const s of secs){if(s.el.offsetTop<=sy)cur=s}for(const s of secs)s.link.classList.remove('active');if(cur)cur.link.classList.add('active')}
+window.addEventListener('scroll',updateActive);window.addEventListener('load',updateActive);
+const b=document.getElementById('backToTop');window.addEventListener('scroll',()=>b.classList.toggle('visible',window.scrollY>500));b.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+const mt=document.getElementById('menuToggle'),sb=document.getElementById('sidebar');mt.addEventListener('click',()=>{sb.classList.toggle('open');mt.textContent=sb.classList.contains('open')?'✕':'☰'});navLinks.forEach(l=>{l.addEventListener('click',()=>{if(window.innerWidth<=900){sb.classList.remove('open');mt.textContent='☰'}})});
+function toggleAnswer(b){const c=b.nextElementSibling;const o=c.classList.contains('open');if(o){c.classList.remove('open');b.classList.remove('open');b.innerHTML='<span class=\"arrow\">▶</span> 显示答案'}else{c.classList.add('open');b.classList.add('open');b.innerHTML='<span class=\"arrow\">▶</span> 隐藏答案'}}
+
+// Card Color Cycling
+document.addEventListener('DOMContentLoaded',function(){const colors=['purple','pink','teal','indigo','orange'];const cards=document.querySelectorAll('#step6>.card.success');cards.forEach((card,i)=>{card.classList.remove('success');card.classList.add(colors[i%colors.length])})});
+</script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    document.querySelectorAll('pre code').forEach(function(block) {
+        hljs.highlightElement(block);
+    });
+});
+</script>
+</body></html>

@@ -1,821 +1,968 @@
-<!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-<meta charset="UTF-8">
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>GESP五级培训 · 递归</title>
-<link rel="stylesheet" href="/vendor/highlight/atom-one-dark.min.css">
 <style>
-:root {
-    --bg: #fafbfc;
-    --surface: #ffffff;
-    --surface-alt: #f8f9fb;
-    --text: #1a1d28;
-    --text-secondary: #5a6072;
-    --text-tertiary: #8b8fa3;
-    --border: #e4e7ed;
-    --border-light: #eef0f4;
-    --primary: #4f6ef7;
-    --primary-light: #eef2ff;
-    --primary-dark: #3b54d4;
-    --accent: #f59e0b;
-    --accent-light: #fffbeb;
-    --accent-dark: #d97706;
-    --success: #10b981;
-    --success-light: #ecfdf5;
-    --danger: #ef4444;
-    --danger-light: #fef2f2;
-    --font-mono: 'SF Mono','Cascadia Code','Consolas','Monaco',monospace;
-    --font-sans: -apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;
-    --purple: #8b5cf6;
-    --purple-light: #f5f3ff;
-    --purple-dark: #6d28d9;
-    --pink: #ec4899;
-    --pink-light: #fdf2f8;
-    --pink-dark: #be185d;
-    --teal: #14b8a6;
-    --teal-light: #f0fdfa;
-    --teal-dark: #0d9488;
-    --orange: #f97316;
-    --orange-light: #fff7ed;
-    --orange-dark: #c2410c;
-    --indigo: #6366f1;
-    --indigo-light: #eef2ff;
-    --indigo-dark: #4338ca;
-    --gray-50: #f8fafc;
-    --gray-100: #f1f5f9;
-    --gray-200: #e2e8f0;
-    --gray-700: #334155;
-    --gray-800: #1e293b;
-    --shadow-sm: 0 1px 2px rgba(0,0,0,.05);
-    --shadow-md: 0 4px 12px rgba(0,0,0,.08);
-    --shadow-lg: 0 8px 24px rgba(0,0,0,.12);
-}
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:var(--font-sans);background:var(--bg);color:var(--text);line-height:1.7;display:flex;flex-direction:row;min-height:100vh}
-
+:root{--bg:#fafbfc;--surface:#ffffff;--surface-alt:#f8f9fb;--text:#1a1d28;--text-secondary:#5a6072;--text-tertiary:#8b8fa3;--border:#e4e7ed;--border-light:#eef0f4;--primary:#4f6ef7;--primary-light:#eef2ff;--primary-dark:#3b54d4;--accent:#f59e0b;--accent-light:#fffbeb;--accent-dark:#d97706;--success:#10b981;--success-light:#ecfdf5;--danger:#ef4444;--danger-light:#fef2f2;--font-mono:'SF Mono','Cascadia Code','Consolas','Monaco',monospace;--font-sans:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;--purple:#8b5cf6;--purple-light:#f5f3ff;--purple-dark:#6d28d9;--pink:#ec4899;--pink-light:#fdf2f8;--pink-dark:#be185d;--teal:#14b8a6;--teal-light:#f0fdfa;--teal-dark:#0d9488;--orange:#f97316;--orange-light:#fff7ed;--orange-dark:#c2410c;--indigo:#6366f1;--indigo-light:#eef2ff;--indigo-dark:#4338ca;--gray-50:#f8fafc;--gray-100:#f1f5f9;--gray-800:#1e293b;--shadow-sm:0 1px 2px rgba(0,0,0,.05);--shadow-md:0 4px 12px rgba(0,0,0,.08);--shadow-lg:0 8px 24px rgba(0,0,0,.12)}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}body{font-family:var(--font-sans);background:var(--bg);color:var(--text);line-height:1.7;display:flex;flex-direction:row;min-height:100vh}
 nav.sidebar{position:fixed;top:0;left:0;width:236px;height:100vh;overflow-y:auto;background:var(--surface);border-right:1px solid var(--border);padding:20px 0;z-index:100;flex-shrink:0}
-.sidebar-logo{display:flex;align-items:center;gap:10px;padding:0 20px 16px;border-bottom:1px solid var(--border);margin-bottom:12px;font-weight:700;font-size:15px;color:var(--primary)}
-.sidebar-logo .icon{font-size:22px}
-.nav-section{margin-bottom:8px}
-.nav-section-title{padding:6px 20px;font-size:11px;text-transform:uppercase;letter-spacing:0.5px;color:var(--text-tertiary);font-weight:600}
+.sidebar-logo{display:flex;align-items:center;gap:10px;padding:0 20px 16px;border-bottom:1px solid var(--border);margin-bottom:12px;font-weight:700;font-size:15px;color:var(--primary)}.sidebar-logo .icon{font-size:22px}
+.nav-section{margin-bottom:8px}.nav-section-title{padding:6px 20px;font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--text-tertiary);font-weight:600}
 .nav-link{display:block;padding:7px 20px 7px 24px;font-size:13.5px;color:var(--text-secondary);text-decoration:none;border-left:3px solid transparent;transition:all .15s;cursor:pointer}
-.nav-link:hover{color:var(--primary);background:var(--surface-alt)}
-.nav-link.active{color:var(--primary);border-left-color:var(--primary);background:var(--primary-light);font-weight:600}
-
-main.main-content{margin-left:236px;flex:1;min-width:0}
-.content-wrapper{max-width:880px;margin:0 auto;padding:40px 48px 80px}
-
-h1{font-size:2.2rem;font-weight:800;line-height:1.3;margin-bottom:4px;color:var(--text)}
-h2.section-num{font-size:1.35rem;font-weight:700;margin:44px 0 16px;padding:12px 0 10px 16px;color:var(--text);display:flex;align-items:center;gap:10px;position:relative;background:linear-gradient(to right,var(--primary-light),transparent);border-left:4px solid var(--primary);border-bottom:none;border-radius:0 8px 8px 0}
+.nav-link:hover{color:var(--primary);background:var(--surface-alt)}.nav-link.active{color:var(--primary);border-left-color:var(--primary);background:var(--primary-light);font-weight:600}
+main.main-content{margin-left:236px;flex:1;min-width:0}.content-wrapper{max-width:880px;margin:0 auto;padding:40px 48px 80px}
+h1{font-size:2.2rem;font-weight:800;line-height:1.3;margin-bottom:4px;color:var(--text)}h1 .sub{display:block;font-size:1rem;font-weight:400;color:var(--text-secondary);margin-top:6px}
+.subtitle-main{color:var(--text-tertiary);font-size:15px;margin-bottom:32px;padding-bottom:20px;border-bottom:1px solid var(--border)}
+h2.section-num{font-size:1.35rem;font-weight:700;margin:44px 0 16px;color:var(--text);display:flex;align-items:center;gap:10px;background:linear-gradient(to right,var(--primary-light),transparent);padding-left:16px;border-left:4px solid var(--primary);border-bottom:none;padding-bottom:0}
 h2 .num-badge{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:8px;background:var(--primary);color:#fff;font-size:14px;font-weight:700;flex-shrink:0}
-h3{font-size:1.1rem;font-weight:600;margin:28px 0 10px;color:var(--text)}
-h4{font-size:1rem;font-weight:600;margin:20px 0 8px;color:var(--text-secondary)}
-p{margin-bottom:14px;color:var(--text-secondary)}
-strong{color:var(--text);font-weight:600}
-ul,ol{margin:8px 0 16px;padding-left:24px;color:var(--text-secondary)}
-li{margin-bottom:6px}
-
+h3{font-size:1.1rem;font-weight:600;margin:28px 0 10px;color:var(--text)}h4{font-size:1rem;font-weight:600;margin:20px 0 8px;color:var(--text-secondary)}
+p{margin-bottom:14px;color:var(--text-secondary)}strong{color:var(--text);font-weight:600}
+ul,ol{margin:8px 0 16px;padding-left:24px;color:var(--text-secondary)}li{margin-bottom:6px}
 .card{border-radius:12px;padding:18px 22px;margin:20px 0;border:1.5px solid}
-.card.accent{background:var(--accent-light);border-color:var(--accent)}
-.card.accent .card-title{color:var(--accent-dark)}
-.card.primary{background:var(--primary-light);border-color:var(--primary)}
-.card.primary .card-title{color:var(--primary-dark)}
-.card.success{background:var(--success-light);border-color:var(--success)}
-.card.success .card-title{color:#047857}
-.card.danger{background:var(--danger-light);border-color:var(--danger)}
-.card.danger .card-title{color:#b91c1c}
-.card.purple{background:var(--purple-light);border-color:var(--purple)}
-.card.purple .card-title{color:var(--purple-dark)}
-.card.pink{background:var(--pink-light);border-color:var(--pink)}
-.card.pink .card-title{color:var(--pink-dark)}
-.card.teal{background:var(--teal-light);border-color:var(--teal)}
-.card.teal .card-title{color:var(--teal-dark)}
-.card.indigo{background:var(--indigo-light);border-color:var(--indigo)}
-.card.indigo .card-title{color:var(--indigo-dark)}
-.card.orange{background:var(--orange-light);border-color:var(--orange)}
-.card.orange .card-title{color:var(--orange-dark)}
-.card.flat{background:var(--surface);border-color:var(--border);box-shadow:var(--shadow-sm)}
-.card.flat .card-title{color:var(--text-secondary)}
-.card-title{font-weight:700;font-size:14px;margin-bottom:8px;text-transform:uppercase;letter-spacing:0.3px}
-.card p:last-child{margin-bottom:0}
-
+.card.accent{background:var(--accent-light);border-color:var(--accent)}.card.accent .card-title{color:var(--accent-dark)}
+.card.primary{background:var(--primary-light);border-color:var(--primary)}.card.primary .card-title{color:var(--primary-dark)}
+.card.success{background:var(--success-light);border-color:var(--success)}.card.success .card-title{color:#047857}
+.card.danger{background:var(--danger-light);border-color:var(--danger)}.card.danger .card-title{color:#b91c1c}
+.card.purple{background:var(--purple-light);border-color:var(--purple)}.card.purple .card-title{color:var(--purple-dark)}
+.card.pink{background:var(--pink-light);border-color:var(--pink)}.card.pink .card-title{color:var(--pink-dark)}
+.card.teal{background:var(--teal-light);border-color:var(--teal)}.card.teal .card-title{color:var(--teal-dark)}
+.card.indigo{background:var(--indigo-light);border-color:var(--indigo)}.card.indigo .card-title{color:var(--indigo-dark)}
+.card.orange{background:var(--orange-light);border-color:var(--orange)}.card.orange .card-title{color:var(--orange-dark)}
+.card.flat{background:var(--surface);border-color:var(--border);box-shadow:var(--shadow-sm)}.card.flat .card-title{color:var(--text-secondary)}
+.highlight-box{border-radius:10px;padding:16px 20px;margin:18px 0;border-left:4px solid;background:linear-gradient(135deg,var(--primary-light),#fff);font-size:14.5px}.highlight-box.green{background:linear-gradient(135deg,var(--success-light),#fff);border-color:var(--success)}.highlight-box.yellow{background:linear-gradient(135deg,var(--accent-light),#fff);border-color:var(--accent)}.highlight-box.purple{background:linear-gradient(135deg,var(--purple-light),#fff);border-color:var(--purple)}.highlight-box.red{background:linear-gradient(135deg,var(--danger-light),#fff);border-color:var(--danger)}.highlight-box .hb-title{font-weight:700;font-size:14px;margin-bottom:6px;display:flex;align-items:center;gap:6px}.highlight-box p:last-child{margin-bottom:0}
+.think-box{background:linear-gradient(135deg,#f0f4ff,#fff);border:1.5px dashed var(--indigo);border-radius:12px;padding:16px 20px;margin:18px 0}.think-box .tb-title{font-weight:700;color:var(--indigo-dark);font-size:14px;margin-bottom:6px;display:flex;align-items:center;gap:6px}.think-box p:last-child{margin-bottom:0}
+.warning-box{background:var(--danger-light);border:1.5px solid var(--danger);border-radius:10px;padding:14px 18px;margin:18px 0;font-size:14px;color:#991b1b}.warning-box .wb-title{font-weight:700;font-size:14px;margin-bottom:4px;display:flex;align-items:center;gap:6px;color:#b91c1c}.warning-box p:last-child{margin-bottom:0}.warning-box .code-block{margin:10px 0}
+.tip-box{background:linear-gradient(135deg,var(--accent-light),#fff);border:1.5px solid var(--accent);border-radius:10px;padding:14px 18px;margin:18px 0;font-size:14px}.tip-box .tip-title{font-weight:700;font-size:14px;margin-bottom:4px;display:flex;align-items:center;gap:6px;color:var(--accent-dark)}.tip-box p:last-child{margin-bottom:0}
+.key-point{display:inline-block;background:linear-gradient(135deg,var(--primary-light),#e0e7ff);color:var(--primary-dark);font-weight:600;padding:1px 10px;border-radius:4px;font-size:inherit}.key-point.success{background:linear-gradient(135deg,var(--success-light),#d1fae5);color:#047857}.key-point.warn{background:linear-gradient(135deg,var(--accent-light),#fef3c7);color:var(--accent-dark)}.key-point.danger{background:linear-gradient(135deg,var(--danger-light),#fee2e2);color:#b91c1c}
+.card-title{font-weight:700;font-size:14px;margin-bottom:8px;text-transform:uppercase;letter-spacing:.3px}.card p:last-child{margin-bottom:0}
 .quote-box{background:var(--accent-light);border-left:4px solid var(--accent);padding:14px 18px;margin:18px 0;border-radius:0 8px 8px 0;font-size:14.5px;color:var(--text-secondary)}
-
-.highlight-box{border-radius:10px;padding:16px 20px;margin:18px 0;border-left:4px solid;font-size:14.5px}
-.highlight-box.blue{background:linear-gradient(135deg,var(--primary-light),#fff);border-color:var(--primary)}
-.highlight-box.green{background:linear-gradient(135deg,var(--success-light),#fff);border-color:var(--success)}
-.highlight-box.yellow{background:linear-gradient(135deg,var(--accent-light),#fff);border-color:var(--accent)}
-.highlight-box.purple{background:linear-gradient(135deg,var(--purple-light),#fff);border-color:var(--purple)}
-.highlight-box.red{background:linear-gradient(135deg,var(--danger-light),#fff);border-color:var(--danger)}
-.highlight-box .hb-title{font-weight:700;font-size:14px;margin-bottom:6px;display:flex;align-items:center;gap:6px}
-.highlight-box p:last-child{margin-bottom:0}
-
-.think-box{background:linear-gradient(135deg,#f0f4ff,#fff);border:1.5px dashed var(--indigo);border-radius:12px;padding:16px 20px;margin:18px 0}
-.think-box .tb-title{font-weight:700;color:var(--indigo-dark);font-size:14px;margin-bottom:6px;display:flex;align-items:center;gap:6px}
-
-.warning-box{background:var(--danger-light);border:1.5px solid var(--danger);border-radius:10px;padding:14px 18px;margin:18px 0;font-size:14px;color:#991b1b}
-.warning-box .wb-title{font-weight:700;font-size:14px;margin-bottom:4px;display:flex;align-items:center;gap:6px;color:#b91c1c}
-.warning-box p:last-child{margin-bottom:0}
-
-.tip-box{background:linear-gradient(135deg,var(--accent-light),#fff);border:1.5px solid var(--accent);border-radius:10px;padding:14px 18px;margin:18px 0;font-size:14px}
-.tip-box .tip-title{font-weight:700;font-size:14px;margin-bottom:4px;display:flex;align-items:center;gap:6px;color:var(--accent-dark)}
-
-.key-point{display:inline-block;background:linear-gradient(135deg,var(--primary-light),#e0e7ff);color:var(--primary-dark);font-weight:600;padding:1px 10px;border-radius:4px;font-size:inherit}
-.key-point.success{background:linear-gradient(135deg,var(--success-light),#d1fae5);color:#047857}
-.key-point.warn{background:linear-gradient(135deg,var(--accent-light),#fef3c7);color:var(--accent-dark)}
-.key-point.danger{background:linear-gradient(135deg,var(--danger-light),#fee2e2);color:#b91c1c}
-
-.formula-box{background:var(--gray-800);color:#e2e8f0;border-radius:8px;padding:14px 18px;margin:14px 0;font-family:var(--font-mono);font-size:14px;text-align:center;letter-spacing:0.5px}
-
-.table-wrapper{overflow-x:auto;margin:16px 0}
-table{width:100%;border-collapse:collapse;font-size:14px}
+.table-wrapper{overflow-x:auto;margin:16px 0}table{width:100%;border-collapse:collapse;font-size:14px}
 thead th{background:var(--surface-alt);color:var(--text-secondary);font-weight:600;padding:10px 14px;text-align:left;border-bottom:2px solid var(--border);font-size:13px}
-tbody td{padding:10px 14px;border-bottom:1px solid var(--border-light);color:var(--text-secondary)}
-tbody tr:hover{background:var(--surface-alt)}
+tbody td{padding:10px 14px;border-bottom:1px solid var(--border-light);color:var(--text-secondary)}tbody tr:hover{background:var(--surface-alt)}
 .mono{font-family:var(--font-mono);color:var(--primary);font-size:13px}
-
 .code-block{background:#1e293b;border-radius:10px;margin:16px 0;overflow:hidden;position:relative}
 .code-block .lang-tag{position:absolute;top:8px;right:10px;font-size:11px;color:#94a3b8;background:#334155;padding:2px 8px;border-radius:4px;font-family:var(--font-mono)}
 .code-block pre{padding:18px 20px;overflow-x:auto;font-family:var(--font-mono);font-size:13.5px;line-height:1.6;color:#e2e8f0;margin:0}
 
-.answer-toggle{display:inline-flex;align-items:center;gap:6px;margin-top:12px;padding:7px 16px;border:1.5px solid var(--primary);border-radius:6px;background:var(--primary-light);color:var(--primary);font-size:13px;font-weight:600;cursor:pointer;transition:all .2s;font-family:var(--font-sans)}
-.answer-toggle:hover{background:var(--primary);color:#fff}
-.answer-toggle .arrow{display:inline-block;transition:transform .25s;font-size:12px}
-.answer-toggle.open .arrow{transform:rotate(90deg)}
-.answer-content{max-height:0;overflow:hidden;transition:max-height .35s ease-out,opacity .25s;opacity:0}
-.answer-content.open{max-height:800px;opacity:1}
-.answer-content .quote-box{margin-top:12px;margin-bottom:0}
-
-hr.divider{border:none;border-top:1px solid var(--border);margin:32px 0}
-
+.inline-code{font-family:var(--font-mono);background:var(--surface-alt);padding:2px 6px;border-radius:4px;font-size:13px;color:var(--primary);border:1px solid var(--border-light)}
+hr.divider{border:none;border-top:1px solid var(--border);margin:32px 0}hr.divider.dashed{border-top-style:dashed}
 .back-to-top{position:fixed;bottom:28px;right:28px;width:44px;height:44px;border-radius:50%;background:var(--surface);border:1px solid var(--border);color:var(--text-secondary);font-size:20px;cursor:pointer;display:none;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.08);z-index:200;transition:all .2s}
-.back-to-top:hover{background:var(--primary);color:#fff;border-color:var(--primary)}
-.back-to-top.visible{display:flex}
-
+.back-to-top:hover{background:var(--primary);color:#fff;border-color:var(--primary)}.back-to-top.visible{display:flex}
+.goal-box{background:linear-gradient(135deg,var(--primary-light),#fff);border:1.5px solid var(--primary);border-radius:12px;padding:18px 22px;margin:20px 0}
+.goal-box h3{color:var(--primary-dark);margin-top:0;font-size:15px}.goal-box ul{margin-bottom:0}
+.tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:4px;font-weight:600;margin-right:4px}
+.tag-blue{background:var(--primary-light);color:var(--primary)}.tag-green{background:var(--success-light);color:var(--success)}.tag-red{background:var(--danger-light);color:var(--danger)}.tag-yellow{background:var(--accent-light);color:var(--accent-dark)}
+.answer-toggle{display:inline-flex;align-items:center;gap:6px;margin-top:12px;padding:7px 16px;border:1.5px solid var(--primary);border-radius:6px;background:var(--primary-light);color:var(--primary);font-size:13px;font-weight:600;cursor:pointer;transition:all .2s;font-family:var(--font-sans)}
+.answer-toggle:hover{background:var(--primary);color:#fff}.answer-toggle .arrow{display:inline-block;transition:transform .25s;font-size:12px}
+.answer-toggle.open .arrow{transform:rotate(90deg)}.answer-content{max-height:0;overflow:hidden;transition:max-height .35s ease-out,opacity .25s;opacity:0}
+.answer-content.open{max-height:600px;opacity:1}.answer-content .quote-box{margin-top:12px;margin-bottom:0}
+.vis{background:linear-gradient(135deg,#f0f4ff,#fff);border:1.5px dashed var(--primary);border-radius:12px;padding:16px;margin:16px 0;text-align:center}
+.vis svg{max-width:100%;height:auto}.vis-caption{font-size:13px;color:var(--text-tertiary);margin-top:8px}
 @media(max-width:900px){
-    nav.sidebar{transform:translateX(-100%);transition:transform .3s}
-    nav.sidebar.open{transform:translateX(0)}
-    .menu-toggle{display:flex!important;position:fixed;top:14px;left:14px;z-index:300;width:40px;height:40px;border-radius:8px;background:var(--surface);border:1px solid var(--border);align-items:center;justify-content:center;font-size:20px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.06)}
-    main.main-content{margin-left:0;padding-top:10px}
-    .content-wrapper{padding:24px 20px 60px}
-    h1{font-size:1.7rem}
-}
+nav.sidebar{transform:translateX(-100%);transition:transform .3s}nav.sidebar.open{transform:translateX(0)}
+.menu-toggle{display:flex!important;position:fixed;top:14px;left:14px;z-index:300;width:40px;height:40px;border-radius:8px;background:var(--surface);border:1px solid var(--border);align-items:center;justify-content:center;font-size:20px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+main.main-content{margin-left:0;padding-top:10px}.content-wrapper{padding:24px 20px 60px}h1{font-size:1.7rem}}
 @media(min-width:901px){.menu-toggle{display:none}}
-
-nav.sidebar::-webkit-scrollbar{width:4px}
-nav.sidebar::-webkit-scrollbar-track{background:transparent}
-nav.sidebar::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px}
+nav.sidebar::-webkit-scrollbar{width:4px}nav.sidebar::-webkit-scrollbar-track{background:transparent}nav.sidebar::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}.content-wrapper>*{animation:fadeUp .4s ease-out}
 </style>
-</head>
-<body>
-
-<button class="menu-toggle" onclick="document.querySelector('.sidebar').classList.toggle('open')">☰</button>
-
-<nav class="sidebar">
-    <div class="sidebar-logo"><span class="icon">💎</span> GESP C++ · 五级</div>
-    <div class="nav-section">
-        <div class="nav-section-title">教学步骤</div>
-        <a class="nav-link" href="#hero">🏠 课程概览</a>
-        <a class="nav-link" href="#step1">第一步 生活引入</a>
-        <a class="nav-link" href="#step2">第二步 核心概念</a>
-        <a class="nav-link" href="#step3">第三步 代码详解</a>
-        <a class="nav-link" href="#step4">第四步 手工模拟</a>
-        <a class="nav-link" href="#step5">第五步 常见陷阱</a>
-        <a class="nav-link" href="#step6">第六步 真题实战</a>
-        <a class="nav-link" href="#cheatsheet">📋 知识速查卡</a>
-    </div>
-    <div class="nav-section">
-        <div class="nav-section-title">更多课件</div>
-        <a class="nav-link" href="01-唯一分解定理与辗转相除法.html">唯一分解定理 →</a>
-        <a class="nav-link" href="06-贪心算法.html">贪心算法 →</a>
-        <a class="nav-link" href="07-分治算法与排序.html">分治算法与排序 →</a>
-    </div>
-</nav>
-
-<main class="main-content">
-<div class="content-wrapper">
-
-<div id="hero">
+<link rel="stylesheet" href="/vendor/highlight/atom-one-dark.min.css">
+<script src="/vendor/highlight/highlight.min.js"></script>
+</head><body>
+<button class="menu-toggle" id="menuToggle">☰</button>
+<nav class="sidebar" id="sidebar">
+<div class="sidebar-logo"><span class="icon">🔁</span> GESP 五级 · 递归</div>
+<div class="nav-section"><div class="nav-section-title">教学流程</div>
+<a class="nav-link active" href="#step1">第一步：生活引入</a>
+<a class="nav-link" href="#step2">第二步：核心概念</a>
+<a class="nav-link" href="#step3">第三步：语法详解</a>
+<a class="nav-link" href="#step4">第四步：手工模拟</a>
+<a class="nav-link" href="#step5">第五步：常见陷阱</a>
+<a class="nav-link" href="#step6">第六步：真题实战</a>
+<a class="nav-link" href="#cheatsheet">速查表</a>
+</div>
+<div class="nav-section"><div class="nav-section-title">课程导航</div>
+<a class="nav-link" href="01-初等数论与辗转相除.html">01 · 初等数论与辗转相除法</a>
+<a class="nav-link" href="02-素数筛.html">02 · 素数筛</a>
+<a class="nav-link" href="03-高精度运算.html">03 · 高精度运算</a>
+<a class="nav-link" href="04-链表.html">04 · 链表</a>
+<a class="nav-link" href="05-二分查找与二分答案.html">05 · 二分查找与二分答案</a>
+<a class="nav-link" href="06-贪心算法.html">06 · 贪心算法</a>
+<a class="nav-link" href="07-分治与排序.html">07 · 分治与排序</a>
+<a class="nav-link" href="08-递归.html">08 · 递归</a>
+<a class="nav-link" href="09-复杂度估算.html">09 · 复杂度估算</a>
+</div></nav>
+<main class="main-content"><div class="content-wrapper">
 <div class="hero-section" style="text-align:center;padding:40px 20px 28px;background:linear-gradient(135deg,#1a1d28 0%,#2a2d3a 60%,#1e293b 100%);border-radius:16px;margin-bottom:28px;border:1px solid #334155;position:relative;overflow:hidden">
-<div style="position:absolute;top:-40px;right:-40px;width:200px;height:200px;background:radial-gradient(circle,var(--purple) 0%,transparent 70%);opacity:.15;border-radius:50%"></div>
-<div style="position:absolute;bottom:-60px;left:-30px;width:180px;height:180px;background:radial-gradient(circle,var(--indigo) 0%,transparent 70%);opacity:.1;border-radius:50%"></div>
-<h1 style="font-size:32px;font-weight:800;color:#fff;margin:0 0 6px;letter-spacing:-.5px">🔄 GESP C++ 五级 · 递归</h1>
-<p style="font-size:16px;color:#94a3b8;margin:0 0 20px">Recursion</p>
-<div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center">
-<span style="background:rgba(79,110,247,.2);color:#93a5ff;padding:5px 14px;border-radius:20px;font-size:13px;font-weight:600;border:1px solid rgba(79,110,247,.3)">⚡ 13 道选择题 + 11 道判断题</span>
-<span style="background:rgba(245,158,11,.15);color:#fbbf24;padding:5px 14px;border-radius:20px;font-size:13px;font-weight:600;border:1px solid rgba(245,158,11,.25)">📊 每年 2~3 道</span>
-<span style="background:rgba(16,185,129,.15);color:#34d399;padding:5px 14px;border-radius:20px;font-size:13px;font-weight:600;border:1px solid rgba(16,185,129,.25)">⭐ 占选择判断分 ≈ 12%</span>
-</div></div></div>
-
-<!-- ========== STEP 1 ========== -->
+<div style="position:absolute;top:-40px;right:-40px;width:200px;height:200px;background:radial-gradient(circle,var(--primary) 0%,transparent 70%);opacity:.15;border-radius:50%"></div>
+<div style="position:absolute;bottom:-60px;left:-30px;width:180px;height:180px;background:radial-gradient(circle,var(--accent) 0%,transparent 70%);opacity:.1;border-radius:50%"></div>
+<h1 style="font-size:32px;font-weight:800;color:#fff;margin:0 0 6px;letter-spacing:-.5px;position:relative">🔁 GESP C++ 五级 · 递归</h1>
+<p style="font-size:16px;color:#94a3b8;margin:0 0 20px;position:relative">三要素、调用栈与递归转迭代</p>
+<div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;position:relative">
+<span style="background:rgba(79,110,247,.2);color:#93a5ff;padding:5px 14px;border-radius:20px;font-size:13px;font-weight:600;border:1px solid rgba(79,110,247,.3)">⚡ 选择 21 题 + 判断 11 题</span>
+<span style="background:rgba(245,158,11,.15);color:#fbbf24;padding:5px 14px;border-radius:20px;font-size:13px;font-weight:600;border:1px solid rgba(245,158,11,.25)">📊 14 场考试中 13 场出现</span>
+<span style="background:rgba(16,185,129,.15);color:#34d399;padding:5px 14px;border-radius:20px;font-size:13px;font-weight:600;border:1px solid rgba(16,185,129,.25)">⭐ 本讲占客观题 9.4%</span>
+</div></div>
 <section id="step1">
-<h2 class="section-num"><span class="num-badge">1</span> 生活引入：俄罗斯套娃</h2>
-
+<h2 class="section-num"><span class="num-badge">1</span> 一、生活引入</h2>
 <div class="card accent">
-<div class="card-title">🪆 场景一：俄罗斯套娃</div>
-<p>打开一个俄罗斯套娃，里面还有一个更小的娃娃；再打开，还有一个更小的......一直开到<strong>最小的那个娃娃</strong>（它打不开了——这就是 <span class="key-point">终止条件</span>！）。</p>
-<p>这个"<strong>自己包含自己</strong>"的过程，就是 <strong>递归（Recursion）</strong> 的直觉理解。递归函数就是函数内部调用自己，总有一个 base case 让它可以停下来。</p>
-</div>
-
-<div class="card accent">
-<div class="card-title">🔢 场景二：计算阶乘</div>
-<p>想算 5! = 5 × 4 × 3 × 2 × 1，但计算机不会直接算。我们可以说：</p>
-<p style="text-align:center;font-size:16px;margin:8px 0"><strong>5! = 5 × 4!，而 4! = 4 × 3!，...，直到 1! = 1</strong></p>
-<p>这就是递归定义的阶乘：<span class="mono">factorial(n) = n × factorial(n-1)</span>，终止条件：<span class="mono">n ≤ 1</span> 时返回 1。</p>
-</div>
-
-<div class="goal-box" style="background:linear-gradient(135deg,var(--primary-light),#fff);border:1.5px solid var(--primary);border-radius:12px;padding:18px 22px;margin:20px 0">
-<h3 style="color:var(--primary-dark);margin-top:0;font-size:15px">🎯 本节学习目标</h3>
-<ul style="margin-bottom:0">
-    <li>理解递归三要素：终止条件 + 问题分解 + 子问题合并</li>
-    <li>掌握递归版 Fibonacci 的时间复杂度分析（O(2ⁿ)）</li>
-    <li>能手工追踪 fun(n) 的递归调用输出序列</li>
-    <li>牢记递归必须有终止条件，否则栈溢出</li>
+<div class="card-title">🎯 本节学习目标</div>
+<ul>
+<li>说清递归三要素，判断一段递归会不会停下来、边界有没有写错</li>
+<li>画出调用链与栈帧，标出每层的形参与挂起表达式，推出完整输出</li>
+<li>默写阶乘、斐波那契、汉诺塔、字符串反序、跳台阶的递归模板</li>
+<li>解释递归与迭代的效率差异，说清递归深度过大为何栈溢出</li>
+<li>用记忆化把指数级递归降到线性，会写尾递归形式</li>
 </ul>
 </div>
+<h3>1.1 想知道自己第几排，就问前排</h3>
+<div class="highlight-box">
+<div class="hb-title">🔑 🎯 本节学习目标</div>
+<ul>
+<li>说清递归三要素，判断一段递归会不会停下来、边界有没有写错</li>
+<li>画出调用链与栈帧，标出每层的形参与挂起表达式</li>
+<li>默写阶乘、斐波那契、汉诺塔、字符串反序的递归模板</li>
+<li>解释递归为何更耗栈空间，会用记忆化把指数级降到线性</li>
+</ul>
+</div>
+<p>剧场里灯光很暗，你看不见自己是第几排，于是拍了拍前排的肩膀：「你是第几排？」</p>
+<p>前排也不知道，他再拍他前排。这样一直往前传，直到第一排的人说：「我是第 1 排。」——这就是<strong>终止条件</strong>。</p>
+<p>然后答案一层层往后传：第 1 排报 1，第 2 排报 2，第 3 排报 3……传回你这里，你就知道自己第几排了。这就是<strong>返回值回带</strong>。</p>
+<p>整个过程只有一句话在重复：「我的排号 = 前排的排号 + 1」。这就是<strong>递推关系</strong>，而且每次问的人都往前挪了一排，规模在缩小。</p>
+<p>俄罗斯套娃是同一个道理：想打开最里面的娃娃，得先打开外面一层，一层层剥下去，直到最小的那个打不开为止——那就是出口；再把每一层壳依次合回去，就是返回。</p>
+<p>递归函数的全部结构，就是这三件事：<strong>什么时候停、怎么把问题变小、答案怎么带回来</strong>。看不懂一道递归题，九成是因为没先问：这一层的参数是多少，它在等谁的结果。</p>
+<h3>1.2 为什么不能把它当循环读</h3>
+<p>循环里只有一个 <code class="inline-code">i</code> 在变，改完就覆盖；递归里第 1 层的 <code class="inline-code">n=4</code>、第 2 层的 <code class="inline-code">n=3</code> 是两块不同的内存，同时存在。第 2 层算完，第 1 层的 4 还在原地等着相乘。</p>
+<p>所以读递归的正确姿势不是「顺着往下看」，而是「<strong>摊开成一张表</strong>」：每一层一行，写清形参、挂起的表达式、什么时候打印。表填完，输出和返回值都不会错。</p>
 </section>
-
-<hr class="divider">
-
-<!-- ========== STEP 2 ========== -->
 <section id="step2">
-<h2 class="section-num"><span class="num-badge">2</span> 核心概念</h2>
-
-<h3>📐 递归三要素</h3>
-
-<div class="card primary">
-<div class="card-title">🔵 定义</div>
-<p><strong>递归（Recursion）：一个函数直接或间接调用自身的过程。每一次递归调用都缩小问题的规模，直到达到某个终止条件（base case）后逐层返回。</strong></p>
-</div>
-
-<div class="highlight-box blue">
-<div class="hb-title">📌 递归三要素</div>
-<ol style="margin:8px 0">
-<li><strong>终止条件（Base Case）</strong>：递归必须有一个可停下来的条件，防止无限递归</li>
-<li><strong>问题分解</strong>：将原问题分解为规模更小的同类子问题</li>
-<li><strong>子问题合并</strong>：利用子问题的解构造原问题的解</li>
-</ol>
-</div>
-
-<h3>📊 递归 vs 迭代对比</h3>
-
-<div class="table-wrapper">
-<table>
-<thead><tr><th>对比维度</th><th>递归</th><th>迭代</th></tr></thead>
+<h2 class="section-num"><span class="num-badge">2</span> 二、核心概念</h2>
+<h3>2.1 三要素检查表</h3>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>要素</th>
+<th>具体要求</th>
+<th>自检问句</th>
+</tr></thead>
 <tbody>
-<tr><td><strong>实现方式</strong></td><td>函数调用自身</td><td>循环（for/while）</td></tr>
-<tr><td><strong>代码风格</strong></td><td>简洁直观，接近数学定义</td><td>需要手动管理循环变量</td></tr>
-<tr><td><strong>栈空间</strong></td><td>每次调用分配栈帧，有开销</td><td>通常 O(1)</td></tr>
-<tr><td><strong>风险</strong></td><td>层数过多 → 栈溢出</td><td>无明显风险</td></tr>
-<tr><td><strong>可读性</strong></td><td>对分治问题更直观</td><td>对简单重复问题更直观</td></tr>
-<tr><td><strong>可转换</strong></td><td colspan="2" style="text-align:center">所有递归都可以转换为迭代（反之亦然）</td></tr>
-</tbody>
-</table>
-</div>
+<tr><td>终止条件</td><td>覆盖所有边界，能在有限步内触达</td><td>最小规模时返回什么？</td></tr>
+<tr><td>规模缩小</td><td>每次调用参数必须严格变小</td><td>会不会出现 <code class="inline-code">f(n)</code> 调 <code class="inline-code">f(n)</code>？</td></tr>
+<tr><td>结果回带</td><td><code class="inline-code">return</code> 里带上递归调用的值</td><td>子问题的结果参与本层运算了吗？</td></tr>
+</tbody></table></div>
+<p>三样齐全才叫递归。少终止条件会栈溢出，规模不缩小同样会栈溢出，不回带则结果是垃圾值。</p>
+<h3>2.2 递归与迭代对比</h3>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>对比项</th>
+<th>递归</th>
+<th>迭代</th>
+</tr></thead>
+<tbody>
+<tr><td>代码长度</td><td>短，接近数学定义</td><td>长，要自己维护状态</td></tr>
+<tr><td>时间开销</td><td>每层都有压栈、传参、返回</td><td>只有循环判断与自增</td></tr>
+<tr><td>空间开销</td><td>O(深度) 栈帧</td><td>通常 O(1)</td></tr>
+<tr><td>可读性</td><td>树、分治、汉诺塔更直观</td><td>线性累加更直观</td></tr>
+<tr><td>主要风险</td><td>深度过大栈溢出</td><td>边界写错多算一轮</td></tr>
+<tr><td>能否互换</td><td>都能用循环改写</td><td>都能写成递归</td></tr>
+</tbody></table></div>
+<div class="vis">
+<svg viewBox="0 0 680 380" width="680" height="380" role="img" aria-label="fact(4) 的调用链：向下调用、向上返回">
+<rect x="0" y="0" width="680" height="380" fill="#f8fafc"/>
+<text x="340" y="24" text-anchor="middle" font-size="13" fill="#1e293b">fact(4)：向下逐层调用，命中终止条件后向上逐层返回</text>
 
-<h3>🔤 递归栈空间</h3>
+<rect x="90" y="44" width="210" height="46" rx="8" fill="#eef2ff" stroke="#4f6ef7"/>
+<text x="102" y="63" font-size="12" fill="#3730a3">fact(4)　第 1 层</text>
+<text x="102" y="80" font-size="11" fill="#1e293b">形参 n = 4　挂着 4 × fact(3)</text>
 
-<div class="highlight-box green">
-<div class="hb-title">✨ 栈是递归的底层机制</div>
-<p>每次递归调用，系统都会在新分配的<strong>栈帧</strong>中存储：局部变量、返回地址、参数等。递归层数过深时，栈空间被耗尽 → <strong>栈溢出（Stack Overflow）</strong>。</p>
-<p>C++ 默认栈大小通常约 1-8MB，如果每层递归 100 字节，大约可支持 1 万~ 8 万层（但实际往往更少）。</p>
+<rect x="90" y="122" width="210" height="46" rx="8" fill="#eef2ff" stroke="#4f6ef7"/>
+<text x="102" y="141" font-size="12" fill="#3730a3">fact(3)　第 2 层</text>
+<text x="102" y="158" font-size="11" fill="#1e293b">形参 n = 3　挂着 3 × fact(2)</text>
+
+<rect x="90" y="200" width="210" height="46" rx="8" fill="#eef2ff" stroke="#4f6ef7"/>
+<text x="102" y="219" font-size="12" fill="#3730a3">fact(2)　第 3 层</text>
+<text x="102" y="236" font-size="11" fill="#1e293b">形参 n = 2　挂着 2 × fact(1)</text>
+
+<rect x="90" y="278" width="210" height="46" rx="8" fill="#ecfdf5" stroke="#10b981"/>
+<text x="102" y="297" font-size="12" fill="#047857">fact(1)　第 4 层</text>
+<text x="102" y="314" font-size="11" fill="#1e293b">形参 n = 1　命中出口，返回 1</text>
+
+<line x1="195" y1="90" x2="195" y2="117" stroke="#4f6ef7" stroke-width="1.6"/>
+<polygon points="195,121 190,111 200,111" fill="#4f6ef7"/>
+<text x="204" y="108" font-size="10" fill="#4f6ef7">调用 fact(3)</text>
+
+<line x1="195" y1="168" x2="195" y2="195" stroke="#4f6ef7" stroke-width="1.6"/>
+<polygon points="195,199 190,189 200,189" fill="#4f6ef7"/>
+<text x="204" y="186" font-size="10" fill="#4f6ef7">调用 fact(2)</text>
+
+<line x1="195" y1="246" x2="195" y2="273" stroke="#4f6ef7" stroke-width="1.6"/>
+<polygon points="195,277 190,267 200,267" fill="#4f6ef7"/>
+<text x="204" y="264" font-size="10" fill="#4f6ef7">调用 fact(1)</text>
+
+<path d="M300 301 H344 V223 H308" fill="none" stroke="#b45309" stroke-width="1.4" stroke-dasharray="5 3"/>
+<polygon points="300,223 312,217 312,229" fill="#b45309"/>
+<text x="352" y="266" font-size="11" fill="#b45309">返回 1</text>
+
+<path d="M300 223 H344 V145 H308" fill="none" stroke="#b45309" stroke-width="1.4" stroke-dasharray="5 3"/>
+<polygon points="300,145 312,139 312,151" fill="#b45309"/>
+<text x="352" y="188" font-size="11" fill="#b45309">2 × 1 返回 2</text>
+
+<path d="M300 145 H344 V67 H308" fill="none" stroke="#b45309" stroke-width="1.4" stroke-dasharray="5 3"/>
+<polygon points="300,67 312,61 312,73" fill="#b45309"/>
+<text x="352" y="110" font-size="11" fill="#b45309">3 × 2 返回 6</text>
+
+<text x="352" y="46" font-size="11" fill="#b45309">4 × 6 返回 24</text>
+<text x="352" y="64" font-size="10" fill="#64748b">交给 main</text>
+
+<text x="90" y="348" font-size="11" fill="#b91c1c">实线向下是调用，虚线向上是返回；四层的 n 分别是 4、3、2、1，互不影响</text>
+<text x="90" y="366" font-size="11" fill="#64748b">返回一层，就销毁一帧：2 算完，第 3 层的 n = 2 随之消失</text>
+</svg>
+<div class="vis-caption">同一层的形参互不影响：第 3 层把 n 改成 100，第 2 层的 n 仍是 3</div>
 </div>
 </section>
-
-<hr class="divider">
-
-<!-- ========== STEP 3 ========== -->
 <section id="step3">
-<h2 class="section-num"><span class="num-badge">3</span> 代码详解</h2>
-
-<h3>🔢 阶乘：递归 vs 迭代</h3>
-
-<div class="highlight-box blue">
-<div class="hb-title">🔁 递归版（简洁直观）</div>
-</div>
-<div class="code-block">
-<span class="lang-tag">C++</span>
-<pre><code class="language-cpp">int factorialA(int n) {
-    if (n &lt;= 1) return 1;          // 终止条件
-    return n * factorialA(n - 1);  // 问题分解
+<h2 class="section-num"><span class="num-badge">3</span> 三、语法详解</h2>
+<h3>3.1 三个模板，注释写在关键处</h3>
+<div class="code-block"><span class="lang-tag">CPP</span>
+<pre><code class="language-cpp">int fact(int n) {                 // 阶乘
+    if (n &lt;= 1) return 1;         // 出口：0! 与 1! 都是 1，一起兜住
+    return n * fact(n - 1);       // 规模减一，返回值必须参与乘法
 }
-// 调用：factorialA(5) → 5*f(4) → 4*f(3) → 3*f(2) → 2*f(1) → 返回 120</code></pre>
-</div>
 
-<div class="highlight-box green">
-<div class="hb-title">🔄 迭代版（高效无栈开销）</div>
+int fib(int n) {                  // 斐波那契
+    if (n &lt;= 2) return 1;         // 前两项都是 1
+    return fib(n - 1) + fib(n - 2);   // 分成两支，调用树指数展开
+}
+
+void hanoi(int n, char a, char b, char c) {   // a 借 b 移到 c
+    if (n == 1) {                 // 只剩一个盘子，直接搬
+        cout &lt;&lt; a &lt;&lt; "-&gt;" &lt;&lt; c &lt;&lt; endl;
+        return;                   // void 函数用裸 return 收尾
+    }
+    hanoi(n - 1, a, c, b);        // 上面 n-1 个先挪到 b，辅助柱换成 c
+    cout &lt;&lt; a &lt;&lt; "-&gt;" &lt;&lt; c &lt;&lt; endl;   // 最大的盘子搬到 c
+    hanoi(n - 1, b, a, c);        // 再把这 n-1 个从 b 挪到 c
+}</code></pre></div>
+<h3>3.2 写错一步，现象完全不同</h3>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>写错的写法</th>
+<th>运行时现象</th>
+<th>原因</th>
+</tr></thead>
+<tbody>
+<tr><td>漏写终止条件</td><td>栈溢出，程序崩溃</td><td>每层都继续调用，栈帧只增不减</td></tr>
+<tr><td>终止条件写成 <code class="inline-code">n == 1</code>（阶乘）</td><td>输入 0 时无限递归，栈溢出</td><td>0 碰不到出口，一路算到 -1、-2</td></tr>
+<tr><td><code class="inline-code">return</code> 写在 <code class="inline-code">for</code> 循环里</td><td>循环只跑第一轮</td><td><code class="inline-code">return</code> 立即结束整个函数</td></tr>
+<tr><td>忘记返回值，只写 <code class="inline-code">fact(n-1);</code></td><td>结果是不确定的垃圾值</td><td>子问题的值没有带回本层</td></tr>
+<tr><td>规模没缩小，<code class="inline-code">fact(n)</code> 调 <code class="inline-code">fact(n)</code></td><td>栈溢出</td><td>参数不变，永远到不了出口</td></tr>
+<tr><td>在递归里改全局变量累加</td><td>结果翻倍或错乱</td><td>每层都在改同一格内存</td></tr>
+</tbody></table></div>
+<p>前两条要特别小心：<strong>终止条件少兜一个边界，程序要么多算一层，要么根本停不下来</strong>。阶乘写 <code class="inline-code">n == 1</code> 而不是 <code class="inline-code">n &lt;= 1</code>，输入 0 时会一路算到负数，直到栈被压满。</p>
+</section>
+<section id="step4">
+<h2 class="section-num"><span class="num-badge">4</span> 四、手工模拟</h2>
+<h3>4.1 逐层展开：fact(4) 的调用与回代</h3>
+<div class="code-block"><span class="lang-tag">CPP</span>
+<pre><code class="language-cpp">int fact(int n) {
+    if (n &lt;= 1) return 1;
+    return n * fact(n - 1);
+}</code></pre></div>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>层</th>
+<th>调用</th>
+<th>形参 n</th>
+<th>挂起等待</th>
+<th>本层返回值</th>
+</tr></thead>
+<tbody>
+<tr><td>1</td><td><code class="inline-code">fact(4)</code></td><td>4</td><td><code class="inline-code">4 * fact(3)</code></td><td>24</td></tr>
+<tr><td>2</td><td><code class="inline-code">fact(3)</code></td><td>3</td><td><code class="inline-code">3 * fact(2)</code></td><td>6</td></tr>
+<tr><td>3</td><td><code class="inline-code">fact(2)</code></td><td>2</td><td><code class="inline-code">2 * fact(1)</code></td><td>2</td></tr>
+<tr><td>4</td><td><code class="inline-code">fact(1)</code></td><td>1</td><td>无，命中出口</td><td>1</td></tr>
+</tbody></table></div>
+<p>回代顺序是自下而上：第 4 层交出 1，第 3 层算 <code class="inline-code">2 × 1 = 2</code>，第 2 层算 <code class="inline-code">3 × 2 = 6</code>，第 1 层算 <code class="inline-code">4 × 6 = 24</code>。<strong>栈最深时同时存在 4 帧</strong>，这也是空间复杂度 O(n) 的由来。</p>
+<div class="vis">
+<svg viewBox="0 0 680 250" width="680" height="250" role="img" aria-label="fact(3) 执行时栈上同时存在的三帧">
+<rect x="0" y="0" width="680" height="250" fill="#f8fafc"/>
+<text x="340" y="22" text-anchor="middle" font-size="13" fill="#1e293b">执行到 fact(3) 时，栈上同时叠着三帧，各自的 n 互不覆盖</text>
+
+<line x1="96" y1="196" x2="96" y2="60" stroke="#94a3b8" stroke-width="2"/>
+<polygon points="96,46 90,60 102,60" fill="#94a3b8"/>
+<text x="80" y="130" text-anchor="middle" font-size="11" fill="#64748b" transform="rotate(-90 80 130)">压栈方向</text>
+
+<rect x="140" y="44" width="380" height="44" rx="7" fill="#eef2ff" stroke="#4f6ef7"/>
+<text x="152" y="62" font-size="12" fill="#3730a3">fact(3) 帧　栈顶</text>
+<text x="152" y="79" font-size="11" fill="#1e293b">n = 3　返回地址 = 第 1 层的乘法处</text>
+
+<rect x="140" y="96" width="380" height="44" rx="7" fill="#eef2ff" stroke="#4f6ef7"/>
+<text x="152" y="114" font-size="12" fill="#3730a3">fact(4) 帧</text>
+<text x="152" y="131" font-size="11" fill="#1e293b">n = 4　挂起：4 * (等 fact(3) 的结果)</text>
+
+<rect x="140" y="148" width="380" height="44" rx="7" fill="#ecfdf5" stroke="#10b981"/>
+<text x="152" y="166" font-size="12" fill="#047857">main 帧　栈底</text>
+<text x="152" y="183" font-size="11" fill="#1e293b">ret = fact(4)　无局部变量</text>
+
+<text x="140" y="218" font-size="11" fill="#b91c1c">fact(3) 返回后它那帧销毁，n = 3 消失，栈顶回落到 fact(4)</text>
+<text x="140" y="236" font-size="11" fill="#64748b">深度 = 同时存活的帧数；n 每层各一份，删掉一层不影响其他层</text>
+</svg>
+<div class="vis-caption">递归的「记忆」全在栈帧里：帧一销毁，这层的形参和局部变量就都查不到了</div>
 </div>
-<div class="code-block">
-<span class="lang-tag">C++</span>
-<pre><code class="language-cpp">int factorialB(int n) {
+<h3>4.2 换个角度：跳台阶的输出顺序</h3>
+<div class="code-block"><span class="lang-tag">CPP</span>
+<pre><code class="language-cpp">int jump(int n) {
+    cout &lt;&lt; n &lt;&lt; "#";                  // 先打印，属于先序
+    if (n == 1 || n == 2) return n;
+    return jump(n - 1) + jump(n - 2);
+}</code></pre></div>
+<p><code class="inline-code">jump(4)</code> 展开：打 4 → 打 3 → 打 2 返回 2 → 打 1 返回 1 → 回到 3 得 3 → 再打第二个分支的 2 并返回 2。输出 <code class="inline-code">4#3#2#1#2#</code>，结果是 5。<strong>打印语句在递归调用之前</strong>，所以每进入一层就先出声，回溯时不再打印。</p>
+</section>
+<section id="step5">
+<h2 class="section-num"><span class="num-badge">5</span> 五、常见陷阱</h2>
+<div class="warning-box">
+<div class="wb-title">🚨 没有终止条件，程序直接崩</div>
+<p>只写 <code class="inline-code">return n * fact(n-1);</code> 而不写出口，每层都继续调用，栈帧只增不减，几百层之后就会栈溢出。所有递归的第一行，都该是出口。</p>
+</div>
+<div class="warning-box">
+<div class="wb-title">🚨 终止条件的边界差一个</div>
+<p>阶乘写成 <code class="inline-code">if (n == 1)</code>，看着没问题，输入 0 时却会一路算到 -1、-2，永远碰不到出口，最终栈溢出。写成 <code class="inline-code">n &lt;= 1</code> 才能把 0 一起兜住。斐波那契写成 <code class="inline-code">n == 1</code> 同样会漏掉第 2 项的出口。</p>
+</div>
+<div class="warning-box">
+<div class="wb-title">🚨 递归里改全局变量，结果会翻倍</div>
+<p>用全局变量 <code class="inline-code">sum</code> 累加，每层都写 <code class="inline-code">sum += n</code>，又把这个 <code class="inline-code">sum</code> 当返回值往上传，上层再加一遍，同一份数据就被算了两次。递归的中间结果应当放在形参或返回值里，不要塞进全局变量；计数器这类只增不减的量，回溯时更不能重复加。</p>
+</div>
+<div class="warning-box">
+<div class="wb-title">🚨 深度过大必栈溢出</div>
+<p>每一帧都要存形参、局部变量和返回地址，<code class="inline-code">sumB(100000)</code> 要压十万层，默认栈空间撑不住。递归深度上千就要警惕，能改循环就改循环。</p>
+</div>
+<div class="warning-box">
+<div class="wb-title">🚨 递推写成递归却不记忆化</div>
+<p>朴素 <code class="inline-code">fib</code> 每层分两支，树高 n，结点数约 2ⁿ，<code class="inline-code">fib(40)</code> 就要跑上亿次。加一个 memo 数组记下算过的值，时间立刻从 O(2ⁿ) 降到 O(n)。</p>
+</div>
+</section>
+<section id="step6">
+<h2 class="section-num"><span class="num-badge">6</span> 六、真题实战</h2>
+<div class="card primary">
+<div class="card-title">📊 本讲真题概览</div>
+<p style="margin-bottom:4px">覆盖 2023年9月 ~ 2026年12月 共 <strong>13 场</strong>考试，含 <strong>21 道选择题</strong> + <strong>11 道判断题</strong>，共 32 题。</p>
+<p style="margin:0;font-size:14px;color:var(--text-tertiary)">提示：点击「显示答案」按钮查看答案及解析。建议先自己做一遍再看。</p>
+</div>
+<div class="card flat" style="border-left:4px solid var(--purple);background:var(--purple-light)">
+<div class="card-title" style="color:var(--purple-dark)">🔹 三要素：终止条件与规模缩小（7 题）</div>
+<p>先找出口，再看参数有没有真的变小，最后看返回值有没有被带回来。</p>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 1（2024年3月第14题）</div>
+<p>递归函数在调用自身时，必须满足（　　）,以避免无限递归?</p>
+<p>A. 有终止条件</p>
+<p>B. 函数参数递减(或递增)</p>
+<p>C. 函数返回值固定</p>
+<p>D. 以上都对</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：A</strong><br>解析：递归能停下来，靠的是某条分支不再调用自身，这就是终止条件。参数变小只是常见手段，不是必需——二分查找靠区间收缩，参数也可以先增后减，只要范围不断逼近出口即可；返回值固定与能否终止毫无关系。只有「有终止条件」是硬要求。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 2（2024年9月判断第10题）</div>
+<p>对于已经定义好的标准数学函数 sin(x) ,应用程序中的语句 y=sin(sin(x)); 是一种递归调用。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：错在把「同一个函数被调用两次」当成了递归。递归要求函数在执行中直接或间接调用自身，而这里 sin 内部并没有调用 sin，只是把 sin(x) 的结果再交给 sin 算一次，属于嵌套调用，也叫复合函数。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 3（2024年12月判断第5题）</div>
+<p>递归算法必须有一个明确的结束条件，否则会导致无限递归并可能引发栈溢出。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：两层意思都对：递归必须有明确的结束条件，否则每层都继续调用自身，栈帧只增不减，最终耗尽栈空间而崩溃。这句话把「结束条件」和「栈溢出」的因果关系说准了，判断正确。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 4（2025年3月判断第5题）</div>
+<p>递归函数必须具有一个终止条件，以防止无限递归。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：终止条件是递归的出口，没有它，函数会沿着同一条路一直调用下去，栈帧层层堆积直到溢出。所以「必须具有终止条件」成立，这句话没有可挑的字眼。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 5（2025年6月判断第9题）</div>
+<p>函数 puzzle 定义如下，则调用 puzzle(7) 程序会无限递归。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int puzzle(int n) {
+    if (n == 1) return 1;
+    if (n % 2 == 0) return puzzle(n / 2);
+    return puzzle(3 * n + 1);
+}</code></pre></div>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：puzzle(7) 的实际路径是 7→22→11→34→17→52→26→13→40→20→10→5→16→8→4→2→1：偶数折半、奇数乘 3 加 1，最终落到 1 返回，是有限次调用。说它无限递归，错在没把这条路径走完。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 6（2025年12月判断第9题）</div>
+<p>递归函数一定要有终止条件，否则可能会造成栈溢出。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：递归是自己调用自己，若没有终止条件，调用链永不收敛，栈帧持续压入直到溢出。句中用了「可能」而不是「一定」，更严谨，结论仍然成立。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 31（2026年12月第3题）</div>
+<p>关于递归算法，下列说法错误的是（　　）。</p>
+<p>A. 正确的递归算法通常需要设置递归终止条件，否则会无限递归</p>
+<p>B. 递归函数可以直接调用自身，也可以通过其他函数间接调用自身</p>
+<p>C. 递归算法的时间复杂度一定是指数级的</p>
+<p>D. 递归调用通常需要额外的栈空间，递归层数过多可能导致栈溢出</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：C</strong><br>解析：递归的时间复杂度由子问题的规模和个数决定，并不一定是指数级：阶乘、单路折半递归是 O(n) 或 O(log n)，只有朴素斐波那契这类每次裂成两个子调用的情况才到 O(2ⁿ)，C 的说法过于绝对。A 的终止条件、B 的直接与间接递归、D 的栈空间与栈溢出都是递归的基本性质，均正确。</div></div>
+</div>
+<div class="card flat" style="border-left:4px solid var(--purple);background:var(--purple-light)">
+<div class="card-title" style="color:var(--purple-dark)">🔹 调用过程与输出推演（7 题）</div>
+<p>把每层形参、挂起的表达式、打印时机三样写全，再从最底层往回代。</p>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 7（2023年9月第10题）</div>
+<p>下面代码执行后的输出是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+int jumpFloor(int N) {
+    cout &lt;&lt; N &lt;&lt; "#";
+    if (N == 1 || N == 2) {
+        return N;
+    } else {
+    return jumpFloor(N - 1) + jumpFloor(N - 2);
+}
+}
+int main() {
+    cout &lt;&lt; jumpFloor(4) &lt;&lt; endl;
+    return 0;
+}</code></pre></div>
+<p>A. 4#3#2#2#4</p>
+<p>B. 4#3#2#2#1#5</p>
+<p>C. 4#3#2#1#2#4</p>
+<p>D. 4#3#2#1#2#5</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：D</strong><br>解析：jumpFloor 先打印再递归。4 打 4，转 3 打 3，转 2 打 2 返回 2，转 1 打 1 返回 1，回代得 3；再算 4 的第二个分支，打 2 返回 2。序列是 4#3#2#1#2#，总和 3+2=5。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 8（2023年12月第3题）</div>
+<p>阅读下面的C++代码，执行后其输出是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int stepCount = 0;
+int fracA(int N)
+{
+    stepCount += 1;
+    cout &lt;&lt; stepCount &lt;&lt; "-&gt;";
+    int rtn = 1;
+    for (int i = 1; i &lt;= N; i++)
+        rtn *= i;
+    return rtn;
+}
+int fracB(int N)
+{
+    stepCount += 1;
+    cout &lt;&lt; stepCount &lt;&lt; "-&gt;";
+    if (N == 1)
+        return 1;
+    return N * fracB(N - 1);
+}
+int main()
+{
+    cout &lt;&lt; fracA(5);
+    cout &lt;&lt; "&lt;===&gt;";
+    cout &lt;&lt; fracB(5);
+    return 0;
+}</code></pre></div>
+<p>A. 1-&gt;120&lt;===&gt;2-&gt;120</p>
+<p>B. 1-&gt;120&lt;===&gt;1-&gt;120</p>
+<p>C. 1-&gt;120&lt;===&gt;1-&gt;2-&gt;3-&gt;4-&gt;5-&gt;120</p>
+<p>D. 1-&gt;120&lt;===&gt;2-&gt;3-&gt;4-&gt;5-&gt;6-&gt;120</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：D</strong><br>解析：fracA 只调一次，stepCount 由 0 加 1，打印 1-&gt; 后循环算出 120。fracB(5) 递归五层，每层先把计数器加一再打印，于是接着输出 2-&gt;3-&gt;4-&gt;5-&gt;6-&gt;，最后返回 120。计数器是全局的，跨函数连续累加。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 9（2024年6月第14题）</div>
+<p>给定如下函数：则当n=7时，函数返回值为（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int fun(int n) {
+    if (n == 1) return 1;
+    if (n == 2) return 2;
+    return fun(n - 2) - fun(n - 1);
+}</code></pre></div>
+<p>A. 0</p>
+<p>B. 1</p>
+<p>C. 21</p>
+<p>D. -11</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：D</strong><br>解析：f(1)=1、f(2)=2、f(3)=f(1)-f(2)=-1、f(4)=f(2)-f(3)=3、f(5)=f(3)-f(4)=-4、f(6)=f(4)-f(5)=7、f(7)=f(5)-f(6)=-11。注意是「前一项减后一项」，写成后减前就得 11。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 10（2024年6月第15题）</div>
+<p>给定如下函数(函数功能同上题，增加输出打印):则当n=4时，屏幕上输出序列为（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int fun(int n) {
+    cout &lt;&lt; n &lt;&lt; " ";
+    if (n == 1) return 1;
+    if (n == 2) return 2;
+    return fun(n - 2) - fun(n - 1);
+}</code></pre></div>
+<p>A. 4 3 2 1</p>
+<p>B. 1 2 3 4</p>
+<p>C. 4 2 3 1 2</p>
+<p>D. 4 2 3 2 1</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：C</strong><br>解析：fun 先打印再递归。fun(4) 打 4，先调 fun(2) 打 2 返回 2；再调 fun(3) 打 3，其内部先 fun(1) 打 1，再 fun(2) 又打 2。合起来是 4 2 3 1 2。B 是纯递增，D 漏掉了第二次打印的 2。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 11（2024年9月第15题）</div>
+<p>当n=7时，下面函数的返回值为（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int fun(int n) {
+    if (n == 1) return 1;
+    else if (n &gt;= 5) return n * fun(n - 2);
+    else return n * fun(n - 1);
+}</code></pre></div>
+<p>A. 105</p>
+<p>B. 840</p>
+<p>C. 210</p>
+<p>D. 420</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：C</strong><br>解析：n≥5 走 n-2 分支，n&lt;5 走 n-1 分支：f(7)=7·f(5)=7·5·f(3)=7·5·3·f(2)=7·5·3·2·f(1)=210。两条分支的走向记反，就会算成 105 或 840。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 12（2026年9月第8题）</div>
+<p>函数 f(int n) 定义如下，则 f(4) 的结果是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int f(int n) {
+    if (n == 1)
+        return 1;
+    return n + f(n - 1);
+}</code></pre></div>
+<p>A. 4</p>
+<p>B. 7</p>
+<p>C. 9</p>
+<p>D. 10</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：D</strong><br>解析：f(n)=n+f(n-1) 逐层展开：f(4)=4+f(3)=4+3+f(2)=4+3+2+f(1)=4+3+2+1=10，本质是 1 到 n 的累加。B 只加到 4 之前，C 把项数多算了一项，都不对。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 32（2026年12月第8题）</div>
+<p>下面递归函数执行 f(13) 时，返回值为（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int f(int n) {
+    if (n == 0) return 0;
+    return n % 2 + f(n / 2);
+}</code></pre></div>
+<p>A. 2</p>
+<p>B. 4</p>
+<p>C. 3</p>
+<p>D. 6</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：C</strong><br>解析：f(n) 返回 n 的二进制表示中 1 的个数：每次取 n % 2，再把 n 除以 2 递归下去。13 = 1101₂，含 3 个 1，所以返回 3。展开验证：f(13) = 1 + f(6) = 1 + 0 + f(3) = 1 + 0 + 1 + f(1) = 1 + 0 + 1 + 1 + f(0) = 3。</div></div>
+</div>
+<div class="card flat" style="border-left:4px solid var(--purple);background:var(--purple-light)">
+<div class="card-title" style="color:var(--purple-dark)">🔹 经典模型：阶乘、反序、汉诺塔、斐波那契（6 题）</div>
+<p>填空先定「取哪一头、规模减几、参数怎么换位」，再对递推式和终止条件。</p>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 13（2023年9月第5题）</div>
+<p>下面C++代码以递归方式实现字符串反序，横线处应填上代码是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">//字符串反序
+#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+string sReverse(string sIn) {
+    if (sIn.length() &lt;= 1) {
+        return sIn;
+    } else {
+    return ________ // 此处填写代码
+}
+}
+int main() {
+    string sIn;
+    cin &gt;&gt; sIn;
+    cout &lt;&lt; sReverse(sIn) &lt;&lt; endl;
+    return 0;
+}</code></pre></div>
+<p>A. sIn[sIn.length() - 1] + sReverse(sIn.substr(0, sIn.length() - 1));</p>
+<p>B. sIn[0] + sReverse(sIn.substr(1, sIn.length() - 1));</p>
+<p>C. sReverse(sIn.substr(0, sIn.length() - 1)) + sIn[sIn.length() - 1];</p>
+<p>D. sReverse(sIn.substr(1, sIn.length() - 1)) + sIn[sIn.length() - 1];</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：A</strong><br>解析：反序 = 最后一个字符 + 前面部分的反序。A 先取 sIn[len-1]，再对去掉末字符的前缀递归，规模每次减一，正确。B 取的是首字符，拼出来还是原串；C 把末字符放在最后，等于没反；D 混用了首字符与后缀。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 14（2023年9月第6题）</div>
+<p>印度古老的汉诺塔传说：创世时有三根金刚柱，其中一柱从下往上按照大小顺序摞着64片黄金圆盘，当圆盘逐一从一柱借助另外一柱全部移动到另外一柱时，宇宙毁灭。移动规则：在小圆盘上不能放大圆盘，在三根柱子之间一次只能移动一个圆盘。下面的C++代码以递归方式实现汉诺塔，横线处应填入代码是（　　）</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+// 递归实现汉诺塔，将N个圆盘从A通过B移动C
+// 圆盘从底到顶，半径必须从大到小
+void Hanoi(string A, string B, string C, int N) {
+    if (N == 1) {
+        cout &lt;&lt; A &lt;&lt; " -&gt; " &lt;&lt; C &lt;&lt; endl;
+    } else {
+    Hanoi(A, C, B, N - 1);
+    cout &lt;&lt; A &lt;&lt; " -&gt; " &lt;&lt; C &lt;&lt; endl;
+    ________; // 此处填写代码
+}
+}
+int main() {
+    Hanoi("甲", "乙", "丙", 3);
+    return 0;
+}</code></pre></div>
+<p>A. Hanoi(B, C, A, N - 2)</p>
+<p>B. Hanoi(B, A, C, N - 1)</p>
+<p>C. Hanoi(A, B, C, N - 2)</p>
+<p>D. Hanoi(C, B, A, N - 1)</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：先把上面 n-1 个从 A 借 C 移到 B，再把最大的从 A 移到 C，最后把 B 上的 n-1 个借 A 移到 C，即 Hanoi(B,A,C,N-1)。规模始终减一，写成 N-2 会漏盘子，辅助柱写错则违反大盘在下。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 15（2023年12月判断第3题）</div>
+<p>以下C++代码能以递归方式实现斐波那契数列，该数列第1、2项为1,以后各项均是前两项之和。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int Fibo(int N)
+{
+    if (N == 1 || N == 2)
+        return 1;
+    else
+        {
+        int m = fiboA(N - 1);
+        int n = fiboB(N - 2);
+        return m + n;
+    }
+}</code></pre></div>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：错在函数名。函数定义叫 Fibo，体内却调用 fiboA 与 fiboB，这两个名字从未定义，编译器报未声明标识符，代码根本编译不过，谈不上实现斐波那契。只要把两处改成 Fibo 就成立了。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 16（2023年12月第1题）</div>
+<p>下面C++代码用于求斐波那契数列，该数列第1、2项为1,以后各项均是前两项之和。下面有关说法错误的是（　　）</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int fiboA(int N)
+{
+    if (N == 1 || N == 2)
+        return 1;
+    return fiboA(N - 1) + fiboA(N - 2);
+}
+int fiboB(int N)
+{
+    if (N == 1 || N == 2)
+        return 1;
+    int last2 = 1, last1 = 1;
+    int nowVal = 0;
+    for (int i = 2; i &lt; N; i++)
+        {
+        nowVal = last1 + last2;
+        last2 = last1;
+        last1 = nowVal;
+    }
+return nowVal;
+}</code></pre></div>
+<p>A. fiboA() 用递归方式，fiboB() 循环方式</p>
+<p>B. fiboA() 更加符合斐波那契数列的数学定义，直观易于理解，而 fiboB() 需要将数学定义转换为计算机程序实现</p>
+<p>C. fiboA() 不仅仅更加符合数学定义，直观易于理解，且因代码量较少执行效率更高</p>
+<p>D. fiboB() 虽然代码量有所增加，但其执行效率更高</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：C</strong><br>解析：fiboA 每层分裂成两次调用，n 层形成指数级调用树，大量子问题被重复计算，效率远低于循环版 fiboB。C 说「代码量少所以效率更高」，把可读性与执行效率混为一谈。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 17（2024年3月第3题）</div>
+<p>下面的 C++ 代码片段用于计算阶乘。请在横线处填入（　　）,实现正确的阶乘计算。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int factorial(int n) {
+    if (n == 0 || n == 1) {
+        return 1;
+    } else {
+    _________________________________ // 在此处填入代码
+}
+}</code></pre></div>
+<p>A. return n * factorial(n - 1);</p>
+<p>B. return factorial(n - 1) / n;</p>
+<p>C. return n * factorial(n);</p>
+<p>D. return factorial(n / 2) * factorial(n / 2);</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：A</strong><br>解析：阶乘的递推是 n! = n × (n-1)!，规模由 n 缩到 n-1。B 用除法，方向反了；C 传 n 自己，规模不缩小会无限递归；D 把一项拆成两半相乘，算的是平方关系，不是阶乘。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 18（2025年3月第8题）</div>
+<p>对下面两个函数，说法错误的是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int factorialA(int n) {
+    if (n &lt;= 1) return 1;
+    return n * factorialA(n-1);
+}
+int factorialB(int n) {
     if (n &lt;= 1) return 1;
     int res = 1;
-    for (int i = 2; i &lt;= n; i++) res *= i;
-    return res;
-}</code></pre>
+    for(int i=2; i&lt;=n; i++)
+        res *= i;
+}</code></pre></div>
+<p>A. 两个函数的实现的功能相同。</p>
+<p>B. 两个函数的时间复杂度均为O(n)。</p>
+<p>C. factorialA采用递归方式。</p>
+<p>D. factorialB采用递归方式。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：D</strong><br>解析：factorialB 用 for 循环累乘，是迭代而非递归，D 说反了。两函数都求 n!，都是一趟 O(n)，A、B、C 成立。顺带一提，factorialB 结尾少了 return，实际返回值并不确定。</div></div>
 </div>
-
-<h3>🐰 斐波那契：递归 vs 迭代</h3>
-
-<div class="highlight-box red">
-<div class="hb-title">⚠️ 递归版 — O(2ⁿ)，非常慢！</div>
+<div class="card flat" style="border-left:4px solid var(--purple);background:var(--purple-light)">
+<div class="card-title" style="color:var(--purple-dark)">🔹 递归与迭代：能不能换、谁更快（6 题）</div>
+<p>看函数里有没有调用自己，再看循环跑几趟、递归压几层。</p>
 </div>
-<div class="code-block">
-<span class="lang-tag">C++</span>
-<pre><code class="language-cpp">int fibB(int n) {
-    if (n &lt;= 1) return n;
-    return fibB(n - 1) + fibB(n - 2);  // 大量重复计算！
+<div class="card success">
+<div class="card-title">📝 真题 19（2024年6月第1题）</div>
+<p>下面C++代码用于求斐波那契数列，该数列第1、2项为1,以后各项均是前两项之和。函数fibo()属于（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int fibo(int n) {
+    if (n &lt;= 0)
+        return 0;
+    if (n == 1 || n == 2)
+        return 1;
+
+    int a = 1, b = 1, next;
+    for (int i = 3; i &lt;= n; i++) {
+        next = a + b;
+        a = b;
+        b = next;
+    }
+return next;
+}</code></pre></div>
+<p>A. 枚举算法</p>
+<p>B. 贪心算法</p>
+<p>C. 迭代算法</p>
+<p>D. 递归算法</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：C</strong><br>解析：函数里没有调用自身，而是用 a、b、next 三个变量从第 3 项起逐项往前推，滚动保存前两项，这是典型的迭代。它没有枚举所有可能，也没有每步取局部最优，所以不是枚举或贪心。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 20（2024年9月第3题）</div>
+<p>对下面两个函数，说法错误的是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int sumA(int n) {
+    int res = 0;
+    for (int i = 1; i &lt;= n; i++) {
+        res += i;
+    }
+return res;
 }
-// fibB(5) 会计算 fibB(3) 两次、fibB(2) 三次...</code></pre>
-</div>
 
-<div class="highlight-box green">
-<div class="hb-title">🔄 迭代版 — O(n)</div>
+int sumB(int n) {
+    if (n == 1)
+        return 1;
+    int res = n + sumB(n - 1);
+    return res;
+}</code></pre></div>
+<p>A. sumA体现了迭代的思想。</p>
+<p>B. SumB采用的是递归方式。</p>
+<p>C. SumB函数比SumA的时间效率更高。</p>
+<p>D. 两个函数的实现的功能相同。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：C</strong><br>解析：sumA 用循环累加是迭代，sumB 调用自身是递归，两者都求 1 到 n 之和，功能相同。递归版每层都要压栈、传参、返回，常数开销更大，效率更低，C 说反了。</div></div>
 </div>
-<div class="code-block">
-<span class="lang-tag">C++</span>
+<div class="card success">
+<div class="card-title">📝 真题 21（2024年12月第4题）</div>
+<p>对下面两个函数，说法错误的是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
 <pre><code class="language-cpp">int fibA(int n) {
     if (n &lt;= 1) return n;
+
     int f1 = 0, f2 = 1;
     for (int i = 2; i &lt;= n; ++i) {
         int temp = f2;
         f2 = f1 + f2;
         f1 = temp;
     }
-    return f2;
-}</code></pre>
-</div>
-
-<h3>⚡ 快速幂递归版</h3>
-
-<div class="code-block">
-<span class="lang-tag">C++</span>
-<pre><code class="language-cpp">double quickPow(double x, unsigned n) {
-    if (n == 0) return 1;                    // 终止条件
-    if (n == 1) return x;
-    double half = quickPow(x, n / 2);        // 只算一次！
-    return half * half * ((n &amp; 1) ? x : 1);  // 合并
+return f2;
 }
-// 时间复杂度 O(log n)
-// 注意：如果写成 quickPow(x,n/2)*quickPow(x,n/2) 就退化成 O(n)！</code></pre>
+
+int fibB(int n) {
+    if (n &lt;= 1) return n;
+    return fibB(n - 1) + fibB(n - 2);
+}</code></pre></div>
+<p>A. 两个函数的实现的功能相同。</p>
+<p>B. fibA采用递推方式。</p>
+<p>C. fibB采用的是递归方式。</p>
+<p>D. fibA时间复杂度为O(n),fibB的时间复杂度为O(n2)。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：D</strong><br>解析：fibB 每层分成 fibB(n-1) 与 fibB(n-2) 两支，调用树高 n、结点数指数增长，是 O(2ⁿ) 而不是 O(n²)。fibA 用两个变量滚动递推，一趟循环结束，是 O(n)。两者量级差得很远。</div></div>
 </div>
-
-<h3>🔄 辗转相除法递归版</h3>
-
-<div class="code-block">
-<span class="lang-tag">C++</span>
-<pre><code class="language-cpp">int gcd(int a, int b) {
-    return b == 0 ? a : gcd(b, a % b);
-}</code></pre>
-</div>
-
-<h3>🗼 汉诺塔（经典递归）</h3>
-
-<div class="code-block">
-<span class="lang-tag">C++</span>
-<pre><code class="language-cpp">void hanoi(int n, char from, char to, char aux) {
-    if (n == 1) {
-        cout &lt;&lt; "盘" &lt;&lt; n &lt;&lt; "：" &lt;&lt; from &lt;&lt; "→" &lt;&lt; to &lt;&lt; endl;
-        return;
+<div class="card success">
+<div class="card-title">📝 真题 22（2025年6月第10题）</div>
+<p>下面的C++代码，用于求一系列数据中的最大值。有关其算法说法错误的是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int find_max(const vector&lt;int&gt;&amp; nums) {
+    if (nums.empty()) {
+        throw invalid_argument("输入数组不能为空");
     }
-    hanoi(n - 1, from, aux, to);     // 把 n-1 个从 from 移到 aux
-    cout &lt;&lt; "盘" &lt;&lt; n &lt;&lt; "：" &lt;&lt; from &lt;&lt; "→" &lt;&lt; to &lt;&lt; endl;
-    hanoi(n - 1, aux, to, from);     // 把 n-1 个从 aux 移到 to
-}</code></pre>
+
+int max_value = nums[0];
+for (int num : nums) {
+    if (num &gt; max_value) {
+        max_value = num;
+    }
+}
+return max_value;
+}</code></pre></div>
+<p>A. 本题 find_max() 函数采用的是迭代算法</p>
+<p>B. 本题 find_max() 函数的时间复杂度为O(n)</p>
+<p>C. 和上一题的 find_max() 相比，因为没有递归，所以没有栈的创建和销毁开销</p>
+<p>D. 本题 find_max() 函数和上一题的 find_max() 时间复杂度相同</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：D</strong><br>解析：迭代版扫一遍数组、只用一个 max_value，时间 O(n)、空间 O(1)，A、B、C 三条都是对它的事实陈述，互不冲突。上一题的递归版 T(n)=2T(n/2)+O(1)，严格算也是 O(n)，所以 D 说「两者时间复杂度相同」本身并不算错；但本题只能单选，命题人把「迭代没有递归调用开销」当成唯一区别，用 D 来考递归与迭代的对比，考场遇到这种题就选涉及两者比较的那一条。</div></div>
 </div>
-
-<h3>🔄 递归反序求和</h3>
-
-<div class="code-block">
-<span class="lang-tag">C++</span>
-<pre><code class="language-cpp">// 递归求和：sumB(n) = n + sumB(n-1)
-int sumA(int n) { int res=0; for(int i=1;i&lt;=n;i++) res+=i; return res; }
-int sumB(int n) { if (n==1) return 1; return n + sumB(n-1); }</code></pre>
+<div class="card success">
+<div class="card-title">📝 真题 23（2025年9月判断第9题）</div>
+<p>所有递归算法都可以转换为迭代算法。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：递归与迭代在计算能力上等价：任何递归都能用一个显式栈模拟调用过程，改写成循环，只是代码可能更长。所以「所有递归算法都可以转换为迭代算法」成立。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 24（2026年3月判断第10题）</div>
+<p>任何递归程序都可以改写为等价的非递归程序，但改写后的非递归程序一定需要显式地使用栈来模拟递归调用过程。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：错在「一定需要显式使用栈」。阶乘、斐波那契、尾递归这类递归，改写成循环只要几个变量滚动，根本不建栈；只有需要保留多层中间状态的递归，如汉诺塔、树遍历，才要显式栈模拟。</div></div>
+</div>
+<div class="card flat" style="border-left:4px solid var(--purple);background:var(--purple-light)">
+<div class="card-title" style="color:var(--purple-dark)">🔹 栈溢出、深度与优化（6 题）</div>
+<p>深度等于同时存活的帧数，n 一大就崩；重复子问题则要靠记忆化。</p>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 25（2023年9月第4题）</div>
+<p>有关下面C++代码说法错误的是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">// sumA()和sumB()用于求从1到N之和
+#include &lt;iostream&gt;
+using namespace std;
+int sumA(int n) {
+    int sum = 0;
+    for (int i = 1; i &lt; n + 1; i++)
+        sum += i;
+    return sum;
+}
+int sumB(int n) {
+    if (n == 1)
+        return 1;
+    else
+        return n + sumB(n - 1);
+}
+int main() {
+    int n = 0;
+    cin &gt;&gt; n;
+    cout &lt;&lt; sumA(n) &lt;&lt; " " &lt;&lt; sumB(n) &lt;&lt; endl;
+    return 0;
+}</code></pre></div>
+<p>A. sumA() 用循环方式求从 1 到 N 之和，sumB() 用递归方式求从 1 到 N 之和。</p>
+<p>B. 默认情况下，如果输入正整数 1000 ,能实现求从 1 到 1000 之和。</p>
+<p>C. 默认情况下，如果输入正整数 100000 ,能实现求从 1 到 100000 之和。</p>
+<p>D. 一般说来，sumA() 的效率高于 sumB() 。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：C</strong><br>解析：sumB 的递归深度等于 n，输入 100000 时要压十万层栈帧，默认栈空间撑不住，程序会栈溢出崩溃，所以 C 错。1000 层尚可，A 描述两种实现，D 说循环更快，都成立。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 26（2024年3月判断第10题）</div>
+<p>在C语言中，递归的实现方式通常会占用更多的栈空间，可能导致栈溢出。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：递归每进一层就在栈上开一帧，存放形参、局部变量和返回地址，层数越深占用越多；栈空间有限，深度过大会溢出。这正是递归比迭代更耗内存的原因，判断正确。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 27（2024年9月判断第9题）</div>
+<p>在C++语言中，递归的实现方式通常会占用更多的栈空间，可能导致栈溢出。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：每次递归调用都要保存返回地址与局部变量，这些内容压在同一片栈区，调用层数越多栈帧叠得越高，超过上限就溢出。说法与 C++ 的实际实现一致，判断正确。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 28（2024年12月判断第10题）</div>
+<p>递归函数每次调用自身时，系统都会为新开启的函数分配内存，以存储局部变量、调用地址和其他信息等，导致递归通常比迭代更加耗费内存空间。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：递归的每一层都要独立保存形参、局部变量和返回地址，这些都在栈上，函数返回前不能释放；迭代只用固定几个变量反复改写。所以递归更耗内存，判断正确。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 29（2025年3月第7题）</div>
+<p>在程序运行过程中，如果递归调用的层数过多，会因为（　　）引发错误。</p>
+<p>A. 系统分配的栈空间溢出</p>
+<p>B. 系统分配的堆空间溢出</p>
+<p>C. 系统分配的队列空间溢出</p>
+<p>D. 系统分配的链表空间溢出</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：A</strong><br>解析：递归每层都在栈上压一帧，层数过多时栈帧叠满，超出系统分配给程序的栈空间，触发栈溢出。堆存放 new 出来的对象，队列与链表都不是运行时分配函数帧的结构。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 30（2026年3月第9题）</div>
+<p>关于递归函数调用，下列说法错误的是（　　）。</p>
+<p>A. 递归调用层次过深时，可能会耗尽栈空间导致栈溢出</p>
+<p>B. 尾递归函数可以通过编译器优化来避免栈溢出</p>
+<p>C. 所有递归函数都可以通过循环结构来改写，从而避免栈溢出</p>
+<p>D. 栈溢出发生时，程序会抛出异常并可以继续执行后续代码</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：D</strong><br>解析：栈溢出是栈帧写穿栈区，通常表现为段错误、程序直接终止，不会抛出可捕获的异常再继续执行，D 错。尾递归可被编译器优化成循环，任何递归也都能改用循环，A、B、C 都成立。</div></div>
 </div>
 </section>
-
-<hr class="divider">
-
-<!-- ========== STEP 4 ========== -->
-<section id="step4">
-<h2 class="section-num"><span class="num-badge">4</span> 手工模拟</h2>
-
-<h3>🎬 模拟 fun(4) 递归输出序列</h3>
-
-<div class="code-block">
-<span class="lang-tag">C++</span>
-<pre><code class="language-cpp">void fun(int n) {
-    cout &lt;&lt; n &lt;&lt; " ";
-    if (n &lt;= 2) return;
-    fun(n - 2);
-    cout &lt;&lt; n &lt;&lt; " ";
-    fun(n - 1);
-}</code></pre>
-</div>
-
-<div class="table-wrapper">
-<table>
-<thead><tr><th>步骤</th><th>当前 n</th><th>操作</th><th>输出</th><th>说明</th></tr></thead>
-<tbody>
-<tr><td><strong>1</strong></td><td>4</td><td>输出 4</td><td><span class="mono">4</span></td><td>n=4 &gt; 2，继续</td></tr>
-<tr><td><strong>2</strong></td><td>4</td><td>调用 fun(2)</td><td>—</td><td>递归进入 fun(2)</td></tr>
-<tr><td><strong>3</strong></td><td>2</td><td>输出 2，n≤2 直接返回</td><td><span class="mono">2</span></td><td>返回到 fun(4)</td></tr>
-<tr><td><strong>4</strong></td><td>4</td><td>输出 4</td><td><span class="mono">4</span></td><td>fun(4) 继续执行</td></tr>
-<tr><td><strong>5</strong></td><td>4</td><td>调用 fun(3)</td><td>—</td><td>递归进入 fun(3)</td></tr>
-<tr><td><strong>6</strong></td><td>3</td><td>输出 3</td><td><span class="mono">3</span></td><td>n=3 &gt; 2，继续</td></tr>
-<tr><td><strong>7</strong></td><td>3</td><td>调用 fun(1)</td><td>—</td><td>进入 fun(1)</td></tr>
-<tr><td><strong>8</strong></td><td>1</td><td>输出 1，n≤2 返回</td><td><span class="mono">1</span></td><td>返回到 fun(3)</td></tr>
-<tr><td><strong>9</strong></td><td>3</td><td>输出 3</td><td><span class="mono">3</span></td><td>fun(3) 继续</td></tr>
-<tr><td><strong>10</strong></td><td>3</td><td>调用 fun(2)</td><td>—</td><td>进入 fun(2)</td></tr>
-<tr><td><strong>11</strong></td><td>2</td><td>输出 2，返回</td><td><span class="mono">2</span></td><td>全部结束</td></tr>
-<tr style="background:var(--accent-light)">
-<td colspan="5"><strong>✅ 最终输出序列：4 → 2 → 4 → 3 → 1 → 3 → 2</strong></td>
-</tr>
-</tbody>
-</table>
-</div>
-
-<div class="think-box">
-<div class="tb-title">🤔 想一想：fun(7) 的计算链</div>
-<p><span class="mono">fun(7) = 7 × fun(5) = 7 × 5 × fun(3) = 7 × 5 × 3 × fun(2) = 7 × 5 × 3 × 2 × fun(1) = 210</span></p>
-</div>
-
-<h3>🐰 递归 fib(5) 的计算树</h3>
-
-<div style="background:var(--surface-alt);border-radius:12px;padding:20px;margin:16px 0;font-family:var(--font-mono);font-size:13px;text-align:center;line-height:2;border:1px solid var(--border)">
-<span style="color:var(--primary)">fib(5)</span><br>
-├── <span style="color:var(--accent-dark)">fib(4)</span><br>
-│   ├── <span style="color:#10b981">fib(3)</span><br>
-│   │   ├── fib(2)<br>
-│   │   │   ├── fib(1) = <span style="font-weight:700">1</span><br>
-│   │   │   └── fib(0) = <span style="font-weight:700">0</span><br>
-│   │   └── fib(1) = <span style="font-weight:700">1</span><br>
-│   └── fib(2)<br>
-│       ├── fib(1) = <span style="font-weight:700">1</span><br>
-│       └── fib(0) = <span style="font-weight:700">0</span><br>
-└── <span style="color:#8b5cf6">fib(3)</span><br>
-&nbsp;&nbsp;&nbsp;&nbsp;├── fib(2)<br>
-&nbsp;&nbsp;&nbsp;&nbsp;│   ├── fib(1) = <span style="font-weight:700">1</span><br>
-&nbsp;&nbsp;&nbsp;&nbsp;│   └── fib(0) = <span style="font-weight:700">0</span><br>
-&nbsp;&nbsp;&nbsp;&nbsp;└── fib(1) = <span style="font-weight:700">1</span>
-</div>
-
-<div class="highlight-box yellow">
-<div class="hb-title">⚠️ 注意 fib(3) 被计算了 2 次，fib(2) 被计算了 3 次！</div>
-<p>这就是递归版 Fibonacci 时间复杂度 O(2ⁿ) 的原因——大量重复计算。</p>
-</div>
-</section>
-
-<hr class="divider">
-
-<!-- ========== STEP 5 ========== -->
-<section id="step5">
-<h2 class="section-num"><span class="num-badge">5</span> 常见陷阱</h2>
-
-<div class="warning-box">
-<div class="wb-title">🚨 陷阱 1：递归必须有终止条件</div>
-<p>"递归函数必须具有一个终止条件，以防止无限递归"——这句话是 <strong>✅ 对的</strong>。没有终止条件的递归函数会无限调用自身，最终导致 <strong>栈溢出（Stack Overflow）</strong>。</p>
-<p>GESP 高频判断题第 1 名。</p>
-</div>
-
-<div class="warning-box">
-<div class="wb-title">🚨 陷阱 2：递归版 fib 时间复杂度是 O(2ⁿ)</div>
-<p>"fibB 采用递归方式，时间复杂度为 O(n)"→ <strong>❌ 错</strong>。</p>
-<p>递归版斐波那契 fib(n) = fib(n-1) + fib(n-2)，每一次调用都产生两个子调用，总调用次数 ≈ 2ⁿ，时间复杂度为 <strong>O(2ⁿ)</strong>，不是 O(n)。</p>
-<p>迭代版才是 O(n)。</p>
-</div>
-
-<div class="warning-box">
-<div class="wb-title">🚨 陷阱 3：递归版 GCD 效率不一定更高</div>
-<p>"当 a 较大时，递归版 gcd 的执行效率更高"→ <strong>❌ 错</strong>。递归版有函数调用栈开销，效率通常<strong>不如</strong>循环版。</p>
-</div>
-
-<div class="warning-box">
-<div class="wb-title">🚨 陷阱 4：sin(sin(x)) 不是递归调用</div>
-<p>"语句 y = sin(sin(x)) 是一种递归调用"→ <strong>❌ 错</strong>。sin() 是 C++ 标准库函数，不是自己调用自己，所以不是递归。递归必须是<strong>函数自己调用自己</strong>。</p>
-</div>
-
-<div class="warning-box">
-<div class="wb-title">🚨 陷阱 5：不是所有递归改写都需要显式栈</div>
-<p>"所有递归程序改写为非递归都需要显式栈"→ <strong>❌ 错</strong>。尾递归和简单递归（如阶乘、斐波那契）可以直接用循环改写，无需显式栈。只有需要保存多层调用状态的递归（如 DFS 遍历树）才需要显式栈。</p>
-</div>
-</section>
-
-<hr class="divider">
-
-<!-- ========== STEP 6 ========== -->
-<section id="step6">
-<h2 class="section-num"><span class="num-badge">6</span> 真题实战</h2>
-
-<!-- 递归概念 真题 -->
-<div class="card flat" style="margin:32px 0 12px;border-left:4px solid var(--primary)">
-<div class="card-title" style="color:var(--primary)">📌 考点一：递归概念与终止条件</div>
-</div>
-
-<div class="card success">
-<div class="card-title">📝 真题 1（2026/03 第9题）</div>
-<p>递归调用的层数过多，会因为什么引发错误？</p>
-<p><strong>A.</strong> 系统分配的栈空间溢出<br>
-<strong>B.</strong> 堆空间溢出<br>
-<strong>C.</strong> 队列空间溢出<br>
-<strong>D.</strong> 链表空间溢出</p>
-<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
-<div class="answer-content"><div class="quote-box"><strong>答案：A</strong> · 每次递归调用分配栈帧，层数过多会导致栈空间耗尽（Stack Overflow）。</div></div>
-</div>
-
-<div class="card success">
-<div class="card-title">📝 真题 2（2024/03 第14题）</div>
-<p>递归函数必须满足什么条件以避免无限递归？</p>
-<p><strong>A.</strong> 有终止条件<br>
-<strong>B.</strong> 函数参数递减<br>
-<strong>C.</strong> 函数返回值固定<br>
-<strong>D.</strong> 以上都对</p>
-<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
-<div class="answer-content"><div class="quote-box"><strong>答案：A</strong> · 递归必须有一个 base case（终止条件），参数不一定递减（如辗转相除时参数可能会变化方向）。</div></div>
-</div>
-
-<!-- 阶乘递归 真题 -->
-<div class="card flat" style="margin:32px 0 12px;border-left:4px solid var(--accent)">
-<div class="card-title" style="color:var(--accent-dark)">📌 考点二：阶乘与求和递归</div>
-</div>
-
-<div class="card success">
-<div class="card-title">📝 真题 3（2024/03 第3题）</div>
-<p>计算阶乘的递归代码，横线应填入什么？</p>
-<div class="code-block"><pre><code class="language-cpp">int factorial(int n) {
-    if (n == 0 || n == 1) return 1;
-    else { _________________________________ }
-}</code></pre></div>
-<p><strong>A.</strong> <span class="mono">return n * factorial(n - 1);</span><br>
-<strong>B.</strong> <span class="mono">return factorial(n - 1) / n;</span><br>
-<strong>C.</strong> <span class="mono">return n * factorial(n);</span><br>
-<strong>D.</strong> <span class="mono">return factorial(n / 2) * factorial(n / 2);</span></p>
-<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
-<div class="answer-content"><div class="quote-box"><strong>答案：A</strong> · 阶乘递归定义：n! = n × (n-1)!，终止条件为 n==0 或 n==1 时返回 1。</div></div>
-</div>
-
-<div class="card success">
-<div class="card-title">📝 真题 4（2024/09 第3题）</div>
-<p>求和的两种实现，说法错误的是哪一个？</p>
-<div class="code-block"><pre><code class="language-cpp">int sumA(int n) { int res=0; for(int i=1;i&lt;=n;i++) res+=i; return res; }
-int sumB(int n) { if (n==1) return 1; return n + sumB(n-1); }</code></pre></div>
-<p><strong>A.</strong> sumA 体现了迭代思想<br>
-<strong>B.</strong> sumB 采用递归<br>
-<strong>C.</strong> sumB 比 sumA 时间效率更高<br>
-<strong>D.</strong> 功能相同</p>
-<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
-<div class="answer-content"><div class="quote-box"><strong>答案：C</strong> · sumB 是递归实现，有函数调用栈开销，时间效率通常不如迭代版 sumA。</div></div>
-</div>
-
-<div class="card success">
-<div class="card-title">📝 真题 4a（2025/12 第13题）</div>
-<p>阶乘的两种实现，说法错误的是哪一项？</p>
-<pre style="background:var(--surface-alt);padding:12px;border-radius:6px;font-size:13px">factorialA(n): if (n&lt;=1) return 1; return n * factorialA(n-1);
-factorialB(n): if (n&lt;=1) return 1; int res=1; for(i=2..n) res*=i; return res;</pre>
-<p><strong>A.</strong> 两个函数功能相同<br>
-<strong>B.</strong> 时间复杂度均为 O(n)<br>
-<strong>C.</strong> factorialA 采用递归<br>
-<strong>D.</strong> factorialB 采用递归方式</p>
-<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
-<div class="answer-content"><div class="quote-box"><strong>答案：D</strong> · factorialB 使用 for 循环，是迭代（递推）方式，不是递归方式。factorialA 才是递归方式。</div></div>
-</div>
-
-<!-- 斐波那契递归 真题 -->
-<div class="card flat" style="margin:32px 0 12px;border-left:4px solid var(--teal)">
-<div class="card-title" style="color:var(--teal-dark)">📌 考点三：斐波那契递归</div>
-</div>
-
-<div class="card success">
-<div class="card-title">📝 真题 5（2024/12 第4题）</div>
-<p>斐波那契的两种实现，说法错误的是哪一个？</p>
-<pre style="background:var(--surface-alt);padding:12px;border-radius:6px;font-size:13px">fibA(n) 迭代版: O(n)
-fibB(n) 递归版: fib(n)=fib(n-1)+fib(n-2)</pre>
-<p><strong>A.</strong> 两个函数功能相同<br>
-<strong>B.</strong> fibA 采用递推方式<br>
-<strong>C.</strong> fibB 采用递归方式<br>
-<strong>D.</strong> fibA O(n), fibB O(n²)</p>
-<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
-<div class="answer-content"><div class="quote-box"><strong>答案：D</strong> · fibB 的时间复杂度是 O(2ⁿ)，不是 O(n²)。递归版每个调用都产生两个子调用。</div></div>
-</div>
-
-<div class="card success">
-<div class="card-title">📝 真题 6（2024/03 第6题）</div>
-<p>递归斐波那契的时间复杂度是多少？</p>
-<p><strong>A.</strong> O(1)<br>
-<strong>B.</strong> O(n)<br>
-<strong>C.</strong> O(2ⁿ)<br>
-<strong>D.</strong> O(log n)</p>
-<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
-<div class="answer-content"><div class="quote-box"><strong>答案：C</strong> · 递归版 Fibonacci 的时间复杂度是指数级 O(2ⁿ)，因为大量重复计算。</div></div>
-</div>
-
-<div class="card success">
-<div class="card-title">📝 真题 6a（2024/06 第1题）</div>
-<p>斐波那契迭代版函数 fibo() 属于哪种算法？</p>
-<pre style="background:var(--surface-alt);padding:12px;border-radius:6px;font-size:13px">迭代版 fibo(n): if(n&lt;=1) return n; f1=0,f2=1; for(i=2..n){temp=f2; f2=f1+f2; f1=temp;} return f2;</pre>
-<p><strong>A.</strong> 递归算法<br>
-<strong>B.</strong> 分治算法<br>
-<strong>C.</strong> 迭代算法<br>
-<strong>D.</strong> 贪心算法</p>
-<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
-<div class="answer-content"><div class="quote-box"><strong>答案：C</strong> · fibo() 使用 for 循环从底向上计算，不涉及自身调用，属于迭代算法（递推算法）。</div></div>
-</div>
-
-<!-- fun 函数追踪 真题 -->
-<div class="card flat" style="margin:32px 0 12px;border-left:4px solid var(--purple)">
-<div class="card-title" style="color:var(--purple-dark)">📌 考点四：fun 递归函数追踪</div>
-</div>
-
-<div class="card success">
-<div class="card-title">📝 真题 7（2024/09 第15题）</div>
-<p>fun(7) 的返回值是多少？</p>
-<div class="code-block"><pre><code class="language-cpp">int fun(int n) {
-    if (n == 1) return 1;
-    else if (n &gt;= 5) return n * fun(n - 2);
-    else return n * fun(n - 1);
-}</code></pre></div>
-<p><strong>A.</strong> 105<br>
-<strong>B.</strong> 840<br>
-<strong>C.</strong> 210<br>
-<strong>D.</strong> 420</p>
-<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
-<div class="answer-content"><div class="quote-box"><strong>答案：C</strong> · fun(7)=7×fun(5)=7×5×fun(3)=7×5×3×fun(2)=7×5×3×2×fun(1)=7×5×3×2×1=210。</div></div>
-</div>
-
-<div class="card success">
-<div class="card-title">📝 真题 8（2024/06 第14题）</div>
-<p>fun(7) 的返回值是多少？</p>
-<div class="code-block"><pre><code class="language-cpp">int fun(int n) {
-    if (n == 1) return 1;
-    if (n == 2) return 2;
-    return fun(n - 2) - fun(n - 1);
-}</code></pre></div>
-<p><strong>A.</strong> 0<br>
-<strong>B.</strong> 1<br>
-<strong>C.</strong> 21<br>
-<strong>D.</strong> -11</p>
-<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
-<div class="answer-content"><div class="quote-box"><strong>答案：D</strong> · fun(1)=1, fun(2)=2, fun(3)=1-2=-1, fun(4)=2-(-1)=3, fun(5)=(-1)-3=-4, fun(6)=3-(-4)=7, fun(7)=(-4)-7=-11。</div></div>
-</div>
-
-<div class="card success">
-<div class="card-title">📝 真题 9（2024/06 第15题）</div>
-<p>调用 fun(4) 时，屏幕输出序列是什么？</p>
-<div class="code-block"><pre><code class="language-cpp">void fun(int n) {
-    cout &lt;&lt; n &lt;&lt; " ";
-    if (n &lt;= 2) return;
-    fun(n - 2);
-    cout &lt;&lt; n &lt;&lt; " ";
-    fun(n - 1);
-}</code></pre></div>
-<p><strong>A.</strong> 4 3 2 1<br>
-<strong>B.</strong> 1 2 3 4<br>
-<strong>C.</strong> 4 2 3 1 2<br>
-<strong>D.</strong> 4 2 3 2 1</p>
-<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
-<div class="answer-content"><div class="quote-box"><strong>答案：C</strong> · 详见步骤四的手工模拟表。</div></div>
-</div>
-
-<div class="card success">
-<div class="card-title">📝 真题 9a（2024/09 第4题）</div>
-<p>有如下函数 fun，则 fun(20, 12) 的返回值为多少？</p>
-<div class="code-block"><pre><code class="language-cpp">int fun(int a, int b) {
-    if (a % b == 0) return b;
-    else return fun(b, a % b);
-}</code></pre></div>
-<p><strong>A.</strong> 20 &nbsp;&nbsp; <strong>B.</strong> 12 &nbsp;&nbsp; <strong>C.</strong> 4 &nbsp;&nbsp; <strong>D.</strong> 2</p>
-<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
-<div class="answer-content"><div class="quote-box"><strong>答案：C</strong> · fun(20,12) → fun(12,8) → fun(8,4) → 4%8=0 → 返回 4。这是辗转相除法（欧几里得算法）求最大公约数的递归版本，gcd(20,12)=4。</div></div>
-</div>
-
-<!-- 快速幂和综合 真题 -->
-<div class="card flat" style="margin:32px 0 12px;border-left:4px solid var(--pink)">
-<div class="card-title" style="color:var(--pink-dark)">📌 考点五：综合题型</div>
-</div>
-
-<div class="card success">
-<div class="card-title">📝 真题 10（2025/03 判断第5题）</div>
-<p><strong>判断题：</strong>递归函数必须具有一个终止条件，以防止无限递归。</p>
-<p><strong>A.</strong> 正确<br>
-<strong>B.</strong> 错误</p>
-<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
-<div class="answer-content"><div class="quote-box"><strong>答案：正确 ✅</strong> · 这是递归最基本的要求，没有终止条件会导致无限递归和栈溢出。</div></div>
-</div>
-
-<div class="card success">
-<div class="card-title">📝 真题 11（2024/09 第8题）</div>
-<p>以下快速幂代码的时间复杂度是多少？</p>
-<div class="code-block"><pre><code class="language-cpp">double quick_power(double x, unsigned n) {
-    if (n == 0) return 1; if (n == 1) return x;
-    return quick_power(x, n/2) * quick_power(x, n/2) * ((n & 1) ? x : 1);
-}</code></pre></div>
-<p><strong>A.</strong> O(n)<br>
-<strong>B.</strong> O(n²)<br>
-<strong>C.</strong> O(log n)<br>
-<strong>D.</strong> O(n log n)</p>
-<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
-<div class="answer-content"><div class="quote-box"><strong>答案：A</strong> · 调用了两次 quick_power(x, n/2)，没有缓存子结果，每次递归规模不变，退化为 O(n)。正确写法应该先存 half = quick_power(x, n/2)，再用 half*half。</div></div>
-</div>
-
-<div class="card success">
-<div class="card-title">📝 真题 12（2024/09 判断第10题）</div>
-<p><strong>判断题：</strong>对于已经定义好的标准数学函数 sin(x)，应用程序中的语句 <span class="mono">y = sin(sin(x))</span> 是一种递归调用。</p>
-<p><strong>A.</strong> 正确<br>
-<strong>B.</strong> 错误</p>
-<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
-<div class="answer-content"><div class="quote-box"><strong>答案：错误 ❌</strong> · sin() 是库函数，不是自己调用自己。递归必须是函数自身调用自身。</div></div>
-</div>
-
-</section>
-
-<hr class="divider">
-
-<!-- ========== CHEATSHEET ========== -->
-<section id="cheatsheet">
+<section id="cheatsheet"><hr class="divider">
 <h2 class="section-num"><span class="num-badge">📋</span> 知识速查卡</h2>
-
-<div class="table-wrapper">
-<table>
-<thead><tr><th>知识模块</th><th>核心内容</th><th>关键点</th></tr></thead>
+<h3>递归三要素</h3>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>要素</th>
+<th>要求</th>
+<th>典型写法</th>
+</tr></thead>
 <tbody>
-<tr><td><strong>递归三要素</strong></td><td>终止条件 + 问题分解 + 子问题合并</td><td>缺终止条件 → 栈溢出</td></tr>
-<tr><td><strong>阶乘递归</strong></td><td class="mono">n*factorial(n-1)</td><td>O(n)，终止 n≤1</td></tr>
-<tr><td><strong>斐波那契递归</strong></td><td class="mono">fib(n-1)+fib(n-2)</td><td><strong>O(2ⁿ) 不是 O(n)</strong></td></tr>
-<tr><td><strong>递归 GCD</strong></td><td class="mono">b==0?a:gcd(b,a%b)</td><td>递归版不一定效率更高！</td></tr>
-<tr><td><strong>快速幂（正确）</strong></td><td class="mono">half=quickPow(x,n/2);half*half</td><td>O(log n)—只算一次 half</td></tr>
-<tr><td><strong>快速幂（错误）</strong></td><td class="mono">quickPow(x,n/2)*quickPow(x,n/2)</td><td>O(n)—调用了两次</td></tr>
-<tr><td><strong>sin(sin(x))</strong></td><td>不是递归调用</td><td>是库函数调用，不是自身调用</td></tr>
-<tr><td><strong>递归 → 迭代</strong></td><td>所有递归都可改写</td><td>不一定需要显式栈（尾递归/简单递归可用循环）</td></tr>
-</tbody>
-</table>
-</div>
-
-<div class="highlight-box yellow" style="margin-top:28px">
-<div class="hb-title">💡 一句话记住</div>
-<p><strong>"递归三要素别忘记，终止条件排第一；fib 递归是 O(2ⁿ)，快速幂只算一半；栈溢出因层数多，所有递归可改写"</strong></p>
+<tr><td>终止条件</td><td>覆盖所有边界，有限步可达</td><td><code class="inline-code">if (n &lt;= 1) return 1;</code></td></tr>
+<tr><td>规模缩小</td><td>参数严格变小</td><td><code class="inline-code">fact(n-1)</code>、区间减半</td></tr>
+<tr><td>结果回带</td><td><code class="inline-code">return</code> 里带递归值</td><td><code class="inline-code">return n * fact(n-1);</code></td></tr>
+</tbody></table></div>
+<h3>常见模型模板</h3>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>模型</th>
+<th>递推式</th>
+<th>终止条件</th>
+</tr></thead>
+<tbody>
+<tr><td>阶乘</td><td><code class="inline-code">n * f(n-1)</code></td><td><code class="inline-code">n &lt;= 1</code> 返回 1</td></tr>
+<tr><td>斐波那契 / 跳台阶</td><td><code class="inline-code">f(n-1) + f(n-2)</code></td><td>斐波那契 <code class="inline-code">n &lt;= 2</code>；跳台阶 <code class="inline-code">n==1</code> 返 1、<code class="inline-code">n==2</code> 返 2</td></tr>
+<tr><td>汉诺塔</td><td>移 n-1 → 搬大盘 → 移 n-1</td><td><code class="inline-code">n == 1</code> 直接搬</td></tr>
+<tr><td>字符串反序</td><td>末字符 + 前缀反序</td><td>长度 ≤ 1 原样返回</td></tr>
+<tr><td>求最大值</td><td><code class="inline-code">max(a[n-1], f(前 n-1 个))</code></td><td>只剩一个元素</td></tr>
+</tbody></table></div>
+<h3>递归还是迭代</h3>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>场景</th>
+<th>选择</th>
+<th>理由</th>
+</tr></thead>
+<tbody>
+<tr><td>线性累加、求和、阶乘</td><td>迭代</td><td>一趟循环，O(1) 空间</td></tr>
+<tr><td>树、图、分治、汉诺塔</td><td>递归</td><td>结构本身就是嵌套的，代码短</td></tr>
+<tr><td>深度可能上千</td><td>迭代</td><td>避免栈溢出</td></tr>
+<tr><td>重复子问题多（斐波那契）</td><td>递归 + 记忆化</td><td>O(2ⁿ) 降到 O(n)</td></tr>
+<tr><td>递归写在 <code class="inline-code">return</code> 末尾</td><td>尾递归</td><td>编译器可优化成循环</td></tr>
+</tbody></table></div>
+<div class="card danger">
+<div class="card-title">🦸 本章黄金法则</div>
+<ol>
+<li>递归 = 终止条件 + 规模严格缩小的递推 + 返回值回带，三者缺一不可。</li>
+<li>每层调用都在栈上新建一帧，形参与局部变量各层独立，返回时整帧销毁。</li>
+<li>递归深度等于同时存活的帧数，层数过大即栈溢出；迭代只占固定几个变量。</li>
+<li>递归贴近数学定义、可读性好，但调用开销大；迭代省空间、跑得快，二者可互换。</li>
+<li>朴素递归重复计算子问题时用记忆化，指数级降为线性；尾递归可被优化成循环。</li>
+</ol>
 </div>
 </section>
-
-</div><!-- .content-wrapper -->
-</main>
-
-<button class="back-to-top" id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
-
-<script src="/vendor/highlight/highlight.min.js"></script>
+</div></main>
+<button class="back-to-top" id="backToTop">↑</button>
 <script>
-// 代码高亮
-hljs.highlightAll();
+const navLinks=document.querySelectorAll('.nav-link');const secs=[];
+navLinks.forEach(l=>{const h=l.getAttribute('href');if(h&&h.startsWith('#')){const e=document.getElementById(h.slice(1));if(e)secs.push({el:e,link:l})}});
+function updateActive(){const sy=window.scrollY+80;let cur=secs[0];for(const s of secs){if(s.el.offsetTop<=sy)cur=s}for(const s of secs)s.link.classList.remove('active');if(cur)cur.link.classList.add('active')}
+window.addEventListener('scroll',updateActive);window.addEventListener('load',updateActive);
+const b=document.getElementById('backToTop');window.addEventListener('scroll',()=>b.classList.toggle('visible',window.scrollY>500));b.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+const mt=document.getElementById('menuToggle'),sb=document.getElementById('sidebar');mt.addEventListener('click',()=>{sb.classList.toggle('open');mt.textContent=sb.classList.contains('open')?'✕':'☰'});navLinks.forEach(l=>{l.addEventListener('click',()=>{if(window.innerWidth<=900){sb.classList.remove('open');mt.textContent='☰'}})});
+function toggleAnswer(b){const c=b.nextElementSibling;const o=c.classList.contains('open');if(o){c.classList.remove('open');b.classList.remove('open');b.innerHTML='<span class=\"arrow\">▶</span> 显示答案'}else{c.classList.add('open');b.classList.add('open');b.innerHTML='<span class=\"arrow\">▶</span> 隐藏答案'}}
 
-// 答案展开/折叠
-function toggleAnswer(b){
-    const c = b.nextElementSibling;
-    const o = c.classList.contains('open');
-    if(o){
-        c.classList.remove('open'); b.classList.remove('open');
-        b.innerHTML='<span class="arrow">▶</span> 显示答案'
-    }else{
-        c.classList.add('open'); b.classList.add('open');
-        b.innerHTML='<span class="arrow">▶</span> 隐藏答案'
-    }
-}
-
-// 真题卡片颜色多样化
+// Card Color Cycling
+document.addEventListener('DOMContentLoaded',function(){const colors=['purple','pink','teal','indigo','orange'];const cards=document.querySelectorAll('#step6>.card.success');cards.forEach((card,i)=>{card.classList.remove('success');card.classList.add(colors[i%colors.length])})});
+</script>
+<script>
 document.addEventListener('DOMContentLoaded', function() {
-    const colors = ['purple', 'pink', 'teal', 'indigo', 'orange'];
-    const cards = document.querySelectorAll('#step6 > .card.success');
-    cards.forEach((card, i) => {
-        card.classList.remove('success');
-        card.classList.add(colors[i % colors.length]);
+    document.querySelectorAll('pre code').forEach(function(block) {
+        hljs.highlightElement(block);
     });
 });
-
-// ScrollSpy：滚动时侧边栏高亮
-(function(){
-    const sections = document.querySelectorAll('section[id], div[id="hero"]');
-    const navLinks = document.querySelectorAll('.nav-link');
-    window.addEventListener('scroll',()=>{
-        let current = '';
-        sections.forEach(s=>{
-            const top = s.offsetTop - 100;
-            if(window.scrollY >= top) current = s.getAttribute('id');
-        });
-        navLinks.forEach(l=>{
-            l.classList.remove('active');
-            if(l.getAttribute('href') === '#'+current) l.classList.add('active');
-        });
-    });
-})();
-
-// 回到顶部按钮
-(function(){
-    const btn = document.getElementById('backTop');
-    window.addEventListener('scroll',()=>{
-        btn.classList.toggle('visible', window.scrollY > 500);
-    });
-})();
 </script>
-
-</body>
-</html>
+</body></html>

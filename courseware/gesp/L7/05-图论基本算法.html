@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>GESP七级培训 · 图论基本算法</title>
+<style>
+:root{--bg:#fafbfc;--surface:#ffffff;--surface-alt:#f8f9fb;--text:#1a1d28;--text-secondary:#5a6072;--text-tertiary:#8b8fa3;--border:#e4e7ed;--border-light:#eef0f4;--primary:#4f6ef7;--primary-light:#eef2ff;--primary-dark:#3b54d4;--accent:#f59e0b;--accent-light:#fffbeb;--accent-dark:#d97706;--success:#10b981;--success-light:#ecfdf5;--danger:#ef4444;--danger-light:#fef2f2;--font-mono:'SF Mono','Cascadia Code','Consolas','Monaco',monospace;--font-sans:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;--purple:#8b5cf6;--purple-light:#f5f3ff;--purple-dark:#6d28d9;--pink:#ec4899;--pink-light:#fdf2f8;--pink-dark:#be185d;--teal:#14b8a6;--teal-light:#f0fdfa;--teal-dark:#0d9488;--orange:#f97316;--orange-light:#fff7ed;--orange-dark:#c2410c;--indigo:#6366f1;--indigo-light:#eef2ff;--indigo-dark:#4338ca;--gray-50:#f8fafc;--gray-100:#f1f5f9;--gray-800:#1e293b;--shadow-sm:0 1px 2px rgba(0,0,0,.05);--shadow-md:0 4px 12px rgba(0,0,0,.08);--shadow-lg:0 8px 24px rgba(0,0,0,.12)}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}body{font-family:var(--font-sans);background:var(--bg);color:var(--text);line-height:1.7;display:flex;flex-direction:row;min-height:100vh}
+nav.sidebar{position:fixed;top:0;left:0;width:236px;height:100vh;overflow-y:auto;background:var(--surface);border-right:1px solid var(--border);padding:20px 0;z-index:100;flex-shrink:0}
+.sidebar-logo{display:flex;align-items:center;gap:10px;padding:0 20px 16px;border-bottom:1px solid var(--border);margin-bottom:12px;font-weight:700;font-size:15px;color:var(--primary)}.sidebar-logo .icon{font-size:22px}
+.nav-section{margin-bottom:8px}.nav-section-title{padding:6px 20px;font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--text-tertiary);font-weight:600}
+.nav-link{display:block;padding:7px 20px 7px 24px;font-size:13.5px;color:var(--text-secondary);text-decoration:none;border-left:3px solid transparent;transition:all .15s;cursor:pointer}
+.nav-link:hover{color:var(--primary);background:var(--surface-alt)}.nav-link.active{color:var(--primary);border-left-color:var(--primary);background:var(--primary-light);font-weight:600}
+main.main-content{margin-left:236px;flex:1;min-width:0}.content-wrapper{max-width:880px;margin:0 auto;padding:40px 48px 80px}
+h1{font-size:2.2rem;font-weight:800;line-height:1.3;margin-bottom:4px;color:var(--text)}h1 .sub{display:block;font-size:1rem;font-weight:400;color:var(--text-secondary);margin-top:6px}
+.subtitle-main{color:var(--text-tertiary);font-size:15px;margin-bottom:32px;padding-bottom:20px;border-bottom:1px solid var(--border)}
+h2.section-num{font-size:1.35rem;font-weight:700;margin:44px 0 16px;color:var(--text);display:flex;align-items:center;gap:10px;background:linear-gradient(to right,var(--primary-light),transparent);padding-left:16px;border-left:4px solid var(--primary);border-bottom:none;padding-bottom:0}
+h2 .num-badge{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:8px;background:var(--primary);color:#fff;font-size:14px;font-weight:700;flex-shrink:0}
+h3{font-size:1.1rem;font-weight:600;margin:28px 0 10px;color:var(--text)}h4{font-size:1rem;font-weight:600;margin:20px 0 8px;color:var(--text-secondary)}
+p{margin-bottom:14px;color:var(--text-secondary)}strong{color:var(--text);font-weight:600}
+ul,ol{margin:8px 0 16px;padding-left:24px;color:var(--text-secondary)}li{margin-bottom:6px}
+.card{border-radius:12px;padding:18px 22px;margin:20px 0;border:1.5px solid}
+.card.accent{background:var(--accent-light);border-color:var(--accent)}.card.accent .card-title{color:var(--accent-dark)}
+.card.primary{background:var(--primary-light);border-color:var(--primary)}.card.primary .card-title{color:var(--primary-dark)}
+.card.success{background:var(--success-light);border-color:var(--success)}.card.success .card-title{color:#047857}
+.card.danger{background:var(--danger-light);border-color:var(--danger)}.card.danger .card-title{color:#b91c1c}
+.card.purple{background:var(--purple-light);border-color:var(--purple)}.card.purple .card-title{color:var(--purple-dark)}
+.card.pink{background:var(--pink-light);border-color:var(--pink)}.card.pink .card-title{color:var(--pink-dark)}
+.card.teal{background:var(--teal-light);border-color:var(--teal)}.card.teal .card-title{color:var(--teal-dark)}
+.card.indigo{background:var(--indigo-light);border-color:var(--indigo)}.card.indigo .card-title{color:var(--indigo-dark)}
+.card.orange{background:var(--orange-light);border-color:var(--orange)}.card.orange .card-title{color:var(--orange-dark)}
+.card.flat{background:var(--surface);border-color:var(--border);box-shadow:var(--shadow-sm)}.card.flat .card-title{color:var(--text-secondary)}
+.highlight-box{border-radius:10px;padding:16px 20px;margin:18px 0;border-left:4px solid;background:linear-gradient(135deg,var(--primary-light),#fff);font-size:14.5px}.highlight-box.green{background:linear-gradient(135deg,var(--success-light),#fff);border-color:var(--success)}.highlight-box.yellow{background:linear-gradient(135deg,var(--accent-light),#fff);border-color:var(--accent)}.highlight-box.purple{background:linear-gradient(135deg,var(--purple-light),#fff);border-color:var(--purple)}.highlight-box.red{background:linear-gradient(135deg,var(--danger-light),#fff);border-color:var(--danger)}.highlight-box .hb-title{font-weight:700;font-size:14px;margin-bottom:6px;display:flex;align-items:center;gap:6px}.highlight-box p:last-child{margin-bottom:0}
+.think-box{background:linear-gradient(135deg,#f0f4ff,#fff);border:1.5px dashed var(--indigo);border-radius:12px;padding:16px 20px;margin:18px 0}.think-box .tb-title{font-weight:700;color:var(--indigo-dark);font-size:14px;margin-bottom:6px;display:flex;align-items:center;gap:6px}.think-box p:last-child{margin-bottom:0}
+.warning-box{background:var(--danger-light);border:1.5px solid var(--danger);border-radius:10px;padding:14px 18px;margin:18px 0;font-size:14px;color:#991b1b}.warning-box .wb-title{font-weight:700;font-size:14px;margin-bottom:4px;display:flex;align-items:center;gap:6px;color:#b91c1c}.warning-box p:last-child{margin-bottom:0}.warning-box .code-block{margin:10px 0}
+.tip-box{background:linear-gradient(135deg,var(--accent-light),#fff);border:1.5px solid var(--accent);border-radius:10px;padding:14px 18px;margin:18px 0;font-size:14px}.tip-box .tip-title{font-weight:700;font-size:14px;margin-bottom:4px;display:flex;align-items:center;gap:6px;color:var(--accent-dark)}.tip-box p:last-child{margin-bottom:0}
+.key-point{display:inline-block;background:linear-gradient(135deg,var(--primary-light),#e0e7ff);color:var(--primary-dark);font-weight:600;padding:1px 10px;border-radius:4px;font-size:inherit}.key-point.success{background:linear-gradient(135deg,var(--success-light),#d1fae5);color:#047857}.key-point.warn{background:linear-gradient(135deg,var(--accent-light),#fef3c7);color:var(--accent-dark)}.key-point.danger{background:linear-gradient(135deg,var(--danger-light),#fee2e2);color:#b91c1c}
+.card-title{font-weight:700;font-size:14px;margin-bottom:8px;text-transform:uppercase;letter-spacing:.3px}.card p:last-child{margin-bottom:0}
+.quote-box{background:var(--accent-light);border-left:4px solid var(--accent);padding:14px 18px;margin:18px 0;border-radius:0 8px 8px 0;font-size:14.5px;color:var(--text-secondary)}
+.table-wrapper{overflow-x:auto;margin:16px 0}table{width:100%;border-collapse:collapse;font-size:14px}
+thead th{background:var(--surface-alt);color:var(--text-secondary);font-weight:600;padding:10px 14px;text-align:left;border-bottom:2px solid var(--border);font-size:13px}
+tbody td{padding:10px 14px;border-bottom:1px solid var(--border-light);color:var(--text-secondary)}tbody tr:hover{background:var(--surface-alt)}
+.mono{font-family:var(--font-mono);color:var(--primary);font-size:13px}
+.code-block{background:#1e293b;border-radius:10px;margin:16px 0;overflow:hidden;position:relative}
+.code-block .lang-tag{position:absolute;top:8px;right:10px;font-size:11px;color:#94a3b8;background:#334155;padding:2px 8px;border-radius:4px;font-family:var(--font-mono)}
+.code-block pre{padding:18px 20px;overflow-x:auto;font-family:var(--font-mono);font-size:13.5px;line-height:1.6;color:#e2e8f0;margin:0}
+
+.inline-code{font-family:var(--font-mono);background:var(--surface-alt);padding:2px 6px;border-radius:4px;font-size:13px;color:var(--primary);border:1px solid var(--border-light)}
+hr.divider{border:none;border-top:1px solid var(--border);margin:32px 0}hr.divider.dashed{border-top-style:dashed}
+.back-to-top{position:fixed;bottom:28px;right:28px;width:44px;height:44px;border-radius:50%;background:var(--surface);border:1px solid var(--border);color:var(--text-secondary);font-size:20px;cursor:pointer;display:none;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.08);z-index:200;transition:all .2s}
+.back-to-top:hover{background:var(--primary);color:#fff;border-color:var(--primary)}.back-to-top.visible{display:flex}
+.goal-box{background:linear-gradient(135deg,var(--primary-light),#fff);border:1.5px solid var(--primary);border-radius:12px;padding:18px 22px;margin:20px 0}
+.goal-box h3{color:var(--primary-dark);margin-top:0;font-size:15px}.goal-box ul{margin-bottom:0}
+.tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:4px;font-weight:600;margin-right:4px}
+.tag-blue{background:var(--primary-light);color:var(--primary)}.tag-green{background:var(--success-light);color:var(--success)}.tag-red{background:var(--danger-light);color:var(--danger)}.tag-yellow{background:var(--accent-light);color:var(--accent-dark)}
+.answer-toggle{display:inline-flex;align-items:center;gap:6px;margin-top:12px;padding:7px 16px;border:1.5px solid var(--primary);border-radius:6px;background:var(--primary-light);color:var(--primary);font-size:13px;font-weight:600;cursor:pointer;transition:all .2s;font-family:var(--font-sans)}
+.answer-toggle:hover{background:var(--primary);color:#fff}.answer-toggle .arrow{display:inline-block;transition:transform .25s;font-size:12px}
+.answer-toggle.open .arrow{transform:rotate(90deg)}.answer-content{max-height:0;overflow:hidden;transition:max-height .35s ease-out,opacity .25s;opacity:0}
+.answer-content.open{max-height:600px;opacity:1}.answer-content .quote-box{margin-top:12px;margin-bottom:0}
+.vis{background:linear-gradient(135deg,#f0f4ff,#fff);border:1.5px dashed var(--primary);border-radius:12px;padding:16px;margin:16px 0;text-align:center}
+.vis svg{max-width:100%;height:auto}.vis-caption{font-size:13px;color:var(--text-tertiary);margin-top:8px}
+@media(max-width:900px){
+nav.sidebar{transform:translateX(-100%);transition:transform .3s}nav.sidebar.open{transform:translateX(0)}
+.menu-toggle{display:flex!important;position:fixed;top:14px;left:14px;z-index:300;width:40px;height:40px;border-radius:8px;background:var(--surface);border:1px solid var(--border);align-items:center;justify-content:center;font-size:20px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+main.main-content{margin-left:0;padding-top:10px}.content-wrapper{padding:24px 20px 60px}h1{font-size:1.7rem}}
+@media(min-width:901px){.menu-toggle{display:none}}
+nav.sidebar::-webkit-scrollbar{width:4px}nav.sidebar::-webkit-scrollbar-track{background:transparent}nav.sidebar::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}.content-wrapper>*{animation:fadeUp .4s ease-out}
+</style>
+<link rel="stylesheet" href="/vendor/highlight/atom-one-dark.min.css">
+<script src="/vendor/highlight/highlight.min.js"></script>
+</head><body>
+<button class="menu-toggle" id="menuToggle">☰</button>
+<nav class="sidebar" id="sidebar">
+<div class="sidebar-logo"><span class="icon">🌊</span> GESP 七级 · 图论算法</div>
+<div class="nav-section"><div class="nav-section-title">教学流程</div>
+<a class="nav-link active" href="#step1">第一步：生活引入</a>
+<a class="nav-link" href="#step2">第二步：核心概念</a>
+<a class="nav-link" href="#step3">第三步：算法/代码讲解</a>
+<a class="nav-link" href="#step4">第四步：手工模拟</a>
+<a class="nav-link" href="#step5">第五步：常见陷阱</a>
+<a class="nav-link" href="#step6">第六步：真题实战</a>
+<a class="nav-link" href="#cheatsheet">速查表</a>
+</div>
+<div class="nav-section"><div class="nav-section-title">课程导航</div>
+<a class="nav-link" href="01-数学库函数.html">01 · 数学库常用函数</a>
+<a class="nav-link" href="02-二维动态规划.html">02 · 二维动态规划</a>
+<a class="nav-link" href="03-动态规划最值优化.html">03 · DP 最值优化</a>
+<a class="nav-link" href="04-图的定义与遍历.html">04 · 图的定义与遍历</a>
+<a class="nav-link active" href="05-图论基本算法.html">05 · 图论基本算法</a>
+<a class="nav-link" href="06-哈希表.html">06 · 哈希表</a>
+</div>
+</nav>
+<main class="main-content"><div class="content-wrapper">
+
+<div class="hero-section" style="text-align:center;padding:40px 20px 28px;background:linear-gradient(135deg,#1a1d28 0%,#2a2d3a 60%,#1e293b 100%);border-radius:16px;margin-bottom:28px;border:1px solid #334155;position:relative;overflow:hidden">
+<div style="position:absolute;top:-40px;right:-40px;width:200px;height:200px;background:radial-gradient(circle,var(--primary) 0%,transparent 70%);opacity:.15;border-radius:50%"></div>
+<div style="position:absolute;bottom:-60px;left:-30px;width:180px;height:180px;background:radial-gradient(circle,var(--accent) 0%,transparent 70%);opacity:.1;border-radius:50%"></div>
+<h1 style="font-size:32px;font-weight:800;color:#fff;margin:0 0 6px;letter-spacing:-.5px;position:relative">🌊 GESP C++ 七级 · 图论基本算法</h1>
+<p style="font-size:16px;color:#94a3b8;margin:0 0 20px;position:relative">泛洪算法、连通块计数、二分图染色、拓扑排序</p>
+<div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;position:relative">
+<span style="background:rgba(79,110,247,.2);color:#93a5ff;padding:5px 14px;border-radius:20px;font-size:13px;font-weight:600;border:1px solid rgba(79,110,247,.3)">⚡ 选择 6 题 + 判断 8 题</span>
+<span style="background:rgba(245,158,11,.15);color:#fbbf24;padding:5px 14px;border-radius:20px;font-size:13px;font-weight:600;border:1px solid rgba(245,158,11,.25)">📊 13 套试卷年均 1.1 题</span>
+<span style="background:rgba(16,185,129,.15);color:#34d399;padding:5px 14px;border-radius:20px;font-size:13px;font-weight:600;border:1px solid rgba(16,185,129,.25)">⭐ 分值占比 ≈ 13%</span>
+</div></div>
+
+<section id="step1">
+<h2 class="section-num"><span class="num-badge">1</span> 一、生活引入</h2>
+
+<p>这一讲要学的东西，名字听着吓人——泛洪、连通块、二分图、拓扑排序。其实它们都在描述同一件事：<strong>从一个点出发，顺着"相邻关系"把能走到的地方走一遍</strong>。先看四个你天天在用的场景。</p>
+
+<div class="goal-box">
+<h3>🎯 学完这一讲，你应该能</h3>
+<ul>
+<li>说清泛洪算法"从起点出发、只走同类、标记访问"三要素，并写出 DFS / BFS 两版代码</li>
+<li>用一次主循环统计网格中连通块的个数、面积与周长</li>
+<li>用染色法判定二分图，并知道它等价于"图中没有奇环"</li>
+<li>手写 Kahn 算法求拓扑序，并用出队个数判断有没有环</li>
+</ul>
+</div>
+
+<h3>1.1 画图软件的油漆桶——点一下，整片变色</h3>
+<p><strong>问题</strong>：在画图软件里，用油漆桶点一下一片白色区域的中间，为什么整片白色瞬间都变色了，而不是只有鼠标点中的那一个小方块？</p>
+<p><strong>分析</strong>：软件把画布看成一张巨大的网格。被点中的格子是"起点"，程序从它出发，向上下左右四个方向看：如果邻居格子颜色和起点一样，就把它也染掉，再从新染的格子继续往外看。碰到颜色不同的格子或画布边缘，这条路就停下来。</p>
+<p><strong>类比</strong>：往一张摊平的纸上倒水。水会顺着连通的低处流开，遇到墙就绕不过去。倒一次水，能湿到的正好是"起点所在的那一整片连通区域"。</p>
+<p><strong>结论</strong>：<span class="key-point">从起点出发，只走满足同一条件的邻居，每个格子只访问一次</span>——这就是<strong>泛洪算法（Flood Fill）</strong>。它不是什么新东西，就是第四章学的 DFS / BFS 用在网格图上。</p>
+
+<hr class="divider">
+
+<h3>1.2 扫雷点开一片空白——连锁展开</h3>
+<p><strong>问题</strong>：扫雷里点开一个数字为 0 的格子，为什么会"哗"地一下翻开一大片，有时半个棋盘都开了？</p>
+<p><strong>分析</strong>：数字 0 表示以它为中心的 3×3 范围内一颗雷都没有，所以它的八个邻居都可以安全翻开。每个被翻开的邻居如果也是 0，又继续翻开它的邻居……一层一层往外扩，直到碰到的格子周围有雷（数字不为 0）才停。</p>
+<p><strong>类比</strong>：推倒一排立着的多米诺骨牌，第一张倒下会带倒它旁边的一张，旁边那张再带倒下一张，直到遇到空隙。</p>
+<p><strong>结论</strong>：这种"一层一层向外扩散"的访问顺序，正是 <strong>BFS（广度优先搜索）</strong>。扫雷用的是<strong>八连通</strong>——斜着挨着也算相邻。所以泛洪 = 图搜索 + 一套"哪些邻居算相邻"的规则。</p>
+
+<hr class="divider">
+
+<h3>1.3 围棋提子——被围住的棋块</h3>
+<p><strong>问题</strong>：围棋里落下一子后，程序怎么判断对方哪一块棋被"提掉"了？棋盘上棋子那么多，总不能一块一块数。</p>
+<p><strong>分析</strong>：一块棋的"气"，就是与它紧挨着的空交叉点。程序可以从这块棋的任意一颗子出发做泛洪：只沿"同色棋子"扩散，扩散过程中一旦碰到空点，说明这块棋还有气，不能提；如果整块棋都走完了，一个空点也没碰到，说明气被堵死，整块提掉。</p>
+<p><strong>类比</strong>：一群人手拉手站在房间里，想知道这群人是不是被完全困住——只要其中有一个人能摸到门口，这群人就没被困住。</p>
+<p><strong>结论</strong>：泛洪不只能"涂色"，还能<strong>判断一整块区域的生死</strong>。只要你能把问题描述成"从某点出发、沿相邻关系扩散"，就能套这个框架。</p>
+
+<hr class="divider">
+
+<h3>1.4 大学课程先修关系——谁先谁后</h3>
+<p><strong>问题</strong>：教务系统要给一个专业的所有课程排出一份合法的修课顺序，要求"任何一门课的先修课都排在它前面"。这件事怎么自动算出来？</p>
+<p><strong>分析</strong>：把每门课看成一个点，如果"A 是 B 的先修课"，就从 A 向 B 画一条有向边。于是"没有未修完的先修课"的课，就是那些<strong>入度为 0</strong> 的点。先修这些课，修完就把从它们出发的边删掉（相当于让后续课程的入度减 1），又会出现新的入度为 0 的课，重复下去。</p>
+<p><strong>类比</strong>：早上穿衣服。内衣要在衬衫之前，衬衫要在外套之前；你不可能先穿外套再穿衬衫。每次只穿"所有前置都穿好了"的那一件，最后一定穿得整整齐齐。</p>
+<p><strong>结论</strong>：这个"不断取出入度为 0 的点、删掉它的出边"的过程，叫<strong>拓扑排序</strong>（Kahn 算法）。它只对有向无环图（DAG）成立；如果图里有环（比如 A 先修 B、B 又先修 A），一定会有课始终排不进去。</p>
+
+<div class="think-box">
+<div class="tb-title">🤔 四个场景的共同点</div>
+<p>油漆桶、扫雷、围棋提子，是"在网格上从一个点扩散"；课程表是"在有向图上按依赖关系逐个取出"。前者用<strong>泛洪 / 连通块</strong>解决，后者用<strong>拓扑排序</strong>解决；而"相邻点必须不同色"的染色问题，则通向<strong>二分图判定</strong>。三者共用同一套图的语言。</p>
+</div>
+
+</section>
+
+<section id="step2">
+<h2 class="section-num"><span class="num-badge">2</span> 二、核心概念</h2>
+
+<h3>2.1 泛洪算法的本质</h3>
+<p><strong>泛洪算法</strong>是最常用的图遍历应用：从一个起点出发，把"与起点连通且满足同一条件"的所有格子标记出来。它是 DFS/BFS 在网格图上的直接应用。</p>
+<p>拆开看只有三个要素：</p>
+<ul>
+<li><strong>起点</strong>：第一次点击/第一个被感染的位置，记作 <code class="inline-code">(sx, sy)</code></li>
+<li><strong>扩展规则</strong>：哪些邻居算"连得上"。通常是"在网格内 + 没访问过 + 与起点同色/同状态"</li>
+<li><strong>访问标记</strong>：<code class="inline-code">vis[x][y]</code>，保证每个格子最多进一次，否则会来回打转、死循环</li>
+</ul>
+<div class="highlight-box">
+<div class="hb-title">💡 一句话本质</div>
+<p>泛洪算法 = <strong>对图做一次从起点出发的搜索</strong>。二维网格只是最常见的载体，换成图的邻接表、换成三维数组，框架完全一样。这句话是选择题的高频考点。</p>
+</div>
+
+<h3>2.2 四连通与八连通</h3>
+<p>网格图里"相邻"有两种定义，必须先明确题目要哪一种，否则答案会差一整块：</p>
+<div class="table-wrapper"><table>
+<thead><tr><th>连通方式</th><th>方向数</th><th>方向含义</th><th>典型场景</th></tr></thead>
+<tbody>
+<tr><td><strong>四连通</strong></td><td>4</td><td>上、下、左、右</td><td>油漆桶填色、岛屿数量、迷宫走格子</td></tr>
+<tr><td><strong>八连通</strong></td><td>8</td><td>上下左右 + 四个斜角</td><td>扫雷连锁展开、图像去噪、围棋相邻判定</td></tr>
+</tbody></table></div>
+<p>用两个数组就能把"方向"变成可循环的下标，这是所有网格题的标准写法：</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">// 四连通：上下左右
+int dx4[4] = {-1, 1, 0, 0};
+int dy4[4] = {0, 0, -1, 1};
+
+// 八连通：再加四个斜角
+int dx8[8] = {-1, 1, 0, 0, -1, -1, 1, 1};
+int dy8[8] = {0, 0, -1, 1, -1, 1, -1, 1};</code></pre></div>
+<div class="tip-box">
+<div class="tip-title">📌 理解 dx / dy 的配对</div>
+<p><code class="inline-code">dx[k]</code> 与 <code class="inline-code">dy[k]</code> 是成对的第 k 个方向。四连通里 <code class="inline-code">(-1,0)</code> 是上、<code class="inline-code">(1,0)</code> 是下、<code class="inline-code">(0,-1)</code> 是左、<code class="inline-code">(0,1)</code> 是右。判断"角上相邻"算不算连通，就是选 4 还是选 8 的区别。</p>
+</div>
+
+<h3>2.3 三种实现方式对比</h3>
+<p>同一个泛洪，可以用三种数据结构实现。考试问"为防止递归层数过深，最适合的非递归实现"，考的就是这张表：</p>
+<div class="table-wrapper"><table>
+<thead><tr><th>实现方式</th><th>数据结构</th><th>优点</th><th>缺点</th></tr></thead>
+<tbody>
+<tr><td>递归 DFS</td><td>系统调用栈</td><td>代码短</td><td>网格 1000×1000 时递归深度可达 10⁶，<strong>栈溢出</strong></td></tr>
+<tr><td>显式栈 DFS</td><td><code class="inline-code">stack</code></td><td>无栈溢出</td><td>需手写栈，代码略长</td></tr>
+<tr><td>BFS</td><td><code class="inline-code">queue</code></td><td>无栈溢出、天然求最短步数</td><td>队列内存较大</td></tr>
+</tbody></table></div>
+<div class="highlight-box yellow">
+<div class="hb-title">🎯 答题要点</div>
+<p>题目问"为防止递归层数过深，最适合的非递归实现" → 答案是<strong>"队列实现 BFS 或显式栈模拟 DFS"</strong>。两者都把"系统调用栈"转移到堆上，避免栈溢出。</p>
+</div>
+
+<h3>2.4 连通块计数与面积、周长</h3>
+<p>网格/图中的"块"就是<strong>连通分量</strong>。做法非常固定：扫描每一个格子，只要它属于目标元素（比如是 <code class="inline-code">'1'</code>）且没被访问过，就说明发现了一个新块，计数加一，然后从这个格子泛洪，把整块全部标记掉。这样每个块只会被计数一次。</p>
+<div class="highlight-box green">
+<div class="hb-title">📐 面积与周长怎么算</div>
+<p><strong>面积</strong>：泛洪过程中每标记一个格子就 <code class="inline-code">area++</code>，结束时的值就是格子数。<br>
+<strong>周长</strong>：对块内每个格子检查四个方向，只要邻居"出界"或者"颜色不同"，就贡献一条边界边，<code class="inline-code">peri++</code>。四个方向都算完，累加即得周长。</p>
+</div>
+<p>同类问题还有"岛屿数量""水洼计数""区域面积/周长统计"，全是这一套模板换个判断条件。</p>
+
+<h3>2.5 二分图与奇环</h3>
+<p><strong>二分图</strong>：能把顶点分成两个集合，使每条边的两端分别属于不同集合。直观理解就是"用两种颜色给所有点染色，要求每条边的两个端点颜色不同"。</p>
+<p>它有一个极其好用的等价判定：</p>
+<div class="highlight-box purple">
+<div class="hb-title">🔮 核心等价</div>
+<p>一个图是二分图 <strong>⇔</strong> 图中<strong>不含奇环</strong>（长度为奇数的环）。</p>
+<p>原因：沿着环走一圈，颜色必须一替一换。走偶数步回到起点，颜色刚好换回来；走奇数步回来，就会要求起点和自己颜色不同，矛盾。</p>
+</div>
+<p>实现上用<strong>染色法</strong>：<code class="inline-code">col[u] = 0</code> 表示未染色，<code class="inline-code">1</code> 和 <code class="inline-code">2</code> 是两种颜色。给 <code class="inline-code">u</code> 染 <code class="inline-code">c</code> 后，邻居必须染 <code class="inline-code">3 - c</code>（1 变 2、2 变 1）。若某个邻居已经染过且颜色与 <code class="inline-code">u</code> 相同，立刻判定失败。</p>
+<p>七级编程题常用变体：图由"两校同学"构成、边只跨校 ⇒ 必然二分图；每个连通块染色后统计两色数量 <code class="inline-code">(x, y)</code>，再按题目要求每块取 min 或 max 累加。</p>
+
+<h3>2.6 拓扑排序与 DAG</h3>
+<p><strong>有向无环图（DAG）</strong>：没有有向环的有向图。对有向无环图，把顶点排成"所有边都从前指向后"的顺序，叫<strong>拓扑排序</strong>。同一个 DAG 的拓扑序可能不唯一。</p>
+<p>BFS 版（Kahn 算法）用<strong>入度</strong>推进，四步走：</p>
+<ol>
+<li><strong>统计入度</strong>：读每条边 <code class="inline-code">u → v</code> 时执行 <code class="inline-code">indeg[v]++</code></li>
+<li><strong>初始入队</strong>：把所有入度为 0 的点推进队列</li>
+<li><strong>反复出队</strong>：取出队头 u 并输出，把 u 的每条出边"删掉"（<code class="inline-code">--indeg[v]</code>），减到 0 就把 v 入队</li>
+<li><strong>统计个数</strong>：记下出队总数 <code class="inline-code">tot</code>，若 <code class="inline-code">tot &lt; n</code> 说明图中有环</li>
+</ol>
+<div class="highlight-box red">
+<div class="hb-title">⚠️ 为什么 tot &lt; n 就说明有环</div>
+<p>环上的每个点都被环内的边"卡住"，入度永远减不到 0，永远进不了队。所以只要有环，就必然有点排不进拓扑序，出队总数一定小于 n。</p>
+</div>
+<p><strong>典型应用</strong>：课程先修关系、任务调度、依赖编译顺序。"技能树"实际是 DAG（一个技能可能有多个前置）。</p>
+
+<h3>2.7 网格图与一般图：同一套语言的两种写法</h3>
+<p>很多同学把"网格题"和"图论题"当成两门课，其实它们只是同一件事的两种存法。把这张表看懂，真题里"泛洪本质是图搜索"这句话就再也不会选错了。</p>
+<div class="table-wrapper"><table>
+<thead><tr><th>图论概念</th><th>在网格图中是什么</th><th>在一般图中是什么</th></tr></thead>
+<tbody>
+<tr><td>顶点</td><td>一个格子 <code class="inline-code">(x, y)</code></td><td>编号 1..n 的点</td></tr>
+<tr><td>边</td><td>四连通或八连通的相邻关系</td><td>输入的 <code class="inline-code">(u, v)</code> 边</td></tr>
+<tr><td>邻居怎么找</td><td>枚举 <code class="inline-code">dx / dy</code> 数组</td><td>遍历 <code class="inline-code">g[u]</code> 邻接表</td></tr>
+<tr><td>怎么存</td><td>二维数组 <code class="inline-code">a[n][m]</code></td><td>邻接矩阵或 <code class="inline-code">vector&lt;int&gt; g[N]</code></td></tr>
+<tr><td>访问标记</td><td><code class="inline-code">vis[x][y]</code></td><td><code class="inline-code">vis[u]</code></td></tr>
+<tr><td>遍历方式</td><td>DFS / BFS 泛洪</td><td>DFS / BFS 遍历</td></tr>
+</tbody></table></div>
+<div class="highlight-box">
+<div class="hb-title">🔗 一句话打通</div>
+<p>把每个格子看成点、把"能走过去的相邻格"看成边，网格就是一张图。于是泛洪 = 图遍历，连通块 = 连通分量，二者复杂度都是 <code class="inline-code">O(点数 + 边数)</code>，在 n×m 网格上就是 <code class="inline-code">O(nm)</code>。</p>
+</div>
+
+</section>
+
+<section id="step3">
+<h2 class="section-num"><span class="num-badge">3</span> 三、算法/代码详解</h2>
+
+<h3>3.1 方向数组与越界判断</h3>
+<p>所有网格题的第一块积木。注意下标从 1 开始，<code class="inline-code">inside</code> 一定要在取 <code class="inline-code">a[nx][ny]</code> 之前调用，否则负下标会直接越界。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">const int N = 1005;
+int n, m;                        // n 行 m 列
+char a[N][N];                    // 网格地图，'1' 表示可走
+bool vis[N][N];                  // 访问标记，全局默认 false
+
+// 四连通：上、下、左、右
+int dx4[4] = {-1, 1, 0, 0};
+int dy4[4] = {0, 0, -1, 1};
+
+// 越界判断：合法下标是 1..n 和 1..m
+bool inside(int x, int y) {
+    return x >= 1 &amp;&amp; x &lt;= n &amp;&amp; y >= 1 &amp;&amp; y &lt;= m;
+}</code></pre></div>
+
+<h3>3.2 递归 DFS 版泛洪</h3>
+<p>代码最短，思路最直观：标记自己，然后对四个方向递归。注意 <code class="inline-code">a[nx][ny] == a[x][y]</code> 这个条件——只有"同色"才继续扩散，这是泛洪区别于普通遍历的地方。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">void flood(int x, int y) {
+    vis[x][y] = true;                        // 标记：来过了，不再重复走
+    for (int k = 0; k &lt; 4; k++) {            // 枚举四个方向
+        int nx = x + dx4[k], ny = y + dy4[k];
+        if (inside(nx, ny) &amp;&amp; !vis[nx][ny] &amp;&amp; a[nx][ny] == a[x][y])
+            flood(nx, ny);                   // 同色且没走过 → 继续扩散
+    }
+}</code></pre></div>
+<div class="warning-box">
+<div class="wb-title">🚨 递归版的隐患</div>
+<p>递归深度等于连通块的大小。1000×1000 全同色时，最坏递归 10⁶ 层，远超系统栈容量，程序会直接崩溃（Segmentation Fault）。大网格必须改 3.3 的写法。</p>
+</div>
+
+<h3>3.3 BFS 版泛洪（大数据量首选）</h3>
+<p>用 <code class="inline-code">struct Node</code> 把坐标打包进队列。关键细节：<strong>入队时就标记</strong>，不是出队时标记。这样同一个格子最多进队一次，队列规模不会爆炸。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">struct Node { int x, y; };
+
+void flood_bfs(int sx, int sy) {
+    queue&lt;Node&gt; q;
+    q.push({sx, sy});
+    vis[sx][sy] = true;                      // 入队即标记，防止重复入队
+    while (!q.empty()) {
+        Node u = q.front(); q.pop();         // 取出队头
+        for (int k = 0; k &lt; 4; k++) {
+            int nx = u.x + dx4[k], ny = u.y + dy4[k];
+            if (inside(nx, ny) &amp;&amp; !vis[nx][ny] &amp;&amp; a[nx][ny] == a[sx][sy]) {
+                vis[nx][ny] = true;          // 先标记
+                q.push({nx, ny});            // 再入队
+            }
+        }
+    }
+}</code></pre></div>
+<p>对比 3.2：扩散顺序从"一条路走到黑"变成"一圈一圈向外"，但<strong>最终被标记的集合完全相同</strong>。这也解释了判断题里"泛洪既可用 BFS 也可用 DFS 实现"为什么正确。</p>
+
+<h3>3.4 连通块计数主循环</h3>
+<p>外层双循环负责"找新块的入口"，内层泛洪负责"吃掉整块"。每个点最多被访问一次，总复杂度 <code class="inline-code">O(nm)</code>。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int cnt = 0;
+for (int i = 1; i &lt;= n; i++)
+    for (int j = 1; j &lt;= m; j++)
+        if (a[i][j] == '1' &amp;&amp; !vis[i][j]) {
+            cnt++;                  // 发现一个新的连通块
+            flood_bfs(i, j);        // 把整块一次性标记掉
+        }
+cout &lt;&lt; cnt &lt;&lt; endl;</code></pre></div>
+
+<h4>在同一趟泛洪里顺便统计面积与周长</h4>
+<p>把 BFS 的循环体改几行，就能同时得到块的大小和边界长度：</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int area = 0, peri = 0;                  // 面积、周长
+while (!q.empty()) {
+    Node u = q.front(); q.pop();
+    area++;                              // 每出队一个格子，面积 +1
+    for (int k = 0; k &lt; 4; k++) {
+        int nx = u.x + dx4[k], ny = u.y + dy4[k];
+        // 出界或颜色不同 → 这里是一条与外界相邻的边
+        if (!inside(nx, ny) || a[nx][ny] != a[u.x][u.y]) {
+            peri++;
+            continue;                    // 不是同块，不能入队
+        }
+        if (!vis[nx][ny]) {
+            vis[nx][ny] = true;
+            q.push({nx, ny});
+        }
+    }
+}</code></pre></div>
+
+<h3>3.5 染色法判定二分图</h3>
+<p>图用邻接表存。<code class="inline-code">3 - c</code> 是"换一种颜色"的常用技巧：1 变 2、2 变 1。图可能不连通，所以主程序要对每个未染色的点都启动一次 DFS。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">vector&lt;int&gt; g[100005];
+int col[100005];                 // 0 未染色，1 / 2 两种颜色
+
+bool dfs(int u, int c) {
+    col[u] = c;                              // 给 u 染上颜色 c
+    for (int i = 0; i &lt; (int)g[u].size(); i++) {
+        int v = g[u][i];
+        if (col[v] == 0) {                   // 邻居还没染过
+            if (!dfs(v, 3 - c)) return false; // 必须染相反色，失败则整体失败
+        } else if (col[v] == c) {
+            return false;                    // 相邻同色 → 出现奇环，不是二分图
+        }
+    }
+    return true;
+}
+
+// 主程序：每个连通块都要尝试起一次染色
+bool ok = true;
+for (int i = 1; i &lt;= n; i++)
+    if (col[i] == 0 &amp;&amp; !dfs(i, 1)) { ok = false; break; }</code></pre></div>
+<div class="tip-box">
+<div class="tip-title">📌 为什么用 DFS 而不是 BFS</div>
+<p>两者都能判，DFS 写起来更短。如果题目还要求"统计每个连通块两色各有多少个"，只需在染色成功后遍历该块统计 <code class="inline-code">col[i]==1</code> 与 <code class="inline-code">col[i]==2</code> 的数量。</p>
+</div>
+
+<h3>3.6 拓扑排序 Kahn 模板</h3>
+<p><code class="inline-code">indeg</code> 在读入边 <code class="inline-code">u → v</code> 时累加 <code class="inline-code">indeg[v]</code>。核心是出队后把出边一条条"删掉"。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int indeg[100005];
+queue&lt;int&gt; q;
+for (int i = 1; i &lt;= n; i++)
+    if (indeg[i] == 0) q.push(i);    // 所有"没有先修"的点先入队
+
+int tot = 0;                         // 已排好的点数
+while (!q.empty()) {
+    int u = q.front(); q.pop();
+    tot++;
+    cout &lt;&lt; u &lt;&lt; " ";
+    for (int i = 0; i &lt; (int)g[u].size(); i++) {
+        int v = g[u][i];
+        if (--indeg[v] == 0) q.push(v);   // 最后一条入边被删掉 → 可以学了
+    }
+}
+if (tot &lt; n) cout &lt;&lt; "存在环" &lt;&lt; endl;   // 有点始终没出队 → 有环</code></pre></div>
+<div class="highlight-box green">
+<div class="hb-title">✅ 判环的唯一依据</div>
+<p>不要看"队列空没空"就下结论，要看 <code class="inline-code">tot</code>。队列空了但 <code class="inline-code">tot == n</code>，说明排序成功；<code class="inline-code">tot &lt; n</code> 才说明剩下的点被环卡死。</p>
+</div>
+
+<h3>3.7 完整程序：连通块个数 + 最大面积</h3>
+<p>把前面几块拼起来，就是一道能直接提交的完整题解。输入 n、m 和一张由 <code class="inline-code">0</code>、<code class="inline-code">1</code> 组成的地图，输出"连通块个数"和"最大连通块面积"。这类题在七级编程题里出现频率很高，建议背下来。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">#include &lt;bits/stdc++.h&gt;
+using namespace std;
+
+const int N = 1005;
+int n, m;
+char a[N][N];
+bool vis[N][N];
+int dx[4] = {-1, 1, 0, 0};
+int dy[4] = {0, 0, -1, 1};
+
+bool inside(int x, int y) {
+    return x &gt;= 1 &amp;&amp; x &lt;= n &amp;&amp; y &gt;= 1 &amp;&amp; y &lt;= m;
+}
+
+// 从 (sx, sy) 出发泛洪，返回这一块的面积
+int bfs(int sx, int sy) {
+    queue&lt;pair&lt;int, int&gt;&gt; q;
+    q.push({sx, sy});
+    vis[sx][sy] = true;
+    int area = 0;
+    while (!q.empty()) {
+        int x = q.front().first, y = q.front().second;
+        q.pop();
+        area++;                                  // 出队即计数
+        for (int k = 0; k &lt; 4; k++) {
+            int nx = x + dx[k], ny = y + dy[k];
+            if (inside(nx, ny) &amp;&amp; !vis[nx][ny] &amp;&amp; a[nx][ny] == '1') {
+                vis[nx][ny] = true;              // 入队即标记
+                q.push({nx, ny});
+            }
+        }
+    }
+    return area;
+}
+
+int main() {
+    cin &gt;&gt; n &gt;&gt; m;
+    for (int i = 1; i &lt;= n; i++)
+        for (int j = 1; j &lt;= m; j++)
+            cin &gt;&gt; a[i][j];
+
+    int cnt = 0, mx = 0;
+    for (int i = 1; i &lt;= n; i++)
+        for (int j = 1; j &lt;= m; j++)
+            if (a[i][j] == '1' &amp;&amp; !vis[i][j]) {
+                cnt++;                           // 新块 +1
+                mx = max(mx, bfs(i, j));         // 更新最大面积
+            }
+
+    cout &lt;&lt; cnt &lt;&lt; " " &lt;&lt; mx &lt;&lt; endl;
+    return 0;
+}</code></pre></div>
+<p>检查三个地方就能确认这份代码是对的：<code class="inline-code">inside</code> 在取 <code class="inline-code">a[nx][ny]</code> 之前调用；<code class="inline-code">vis</code> 在入队前赋值；外层循环只在"是 1 且未访问"时启动新块。三点全中，计数就不会重复。</p>
+
+</section>
+
+<section id="step4">
+<h2 class="section-num"><span class="num-badge">4</span> 四、手工模拟</h2>
+
+<p>下面用一张 5 行 6 列的地图，从左上角起点做一次四连通泛洪。深色格是墙，浅蓝格是被泛洪覆盖的区域，白色虚线格是被墙隔开、走不到的空地。</p>
+
+<div class="vis">
+<svg viewBox="0 0 680 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="5行6列网格泛洪示意">
+  <defs>
+    <marker id="arrowRed" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 Z" fill="#ef4444"></path>
+    </marker>
+  </defs>
+  <text x="340" y="32" text-anchor="middle" font-size="13" font-family="sans-serif" fill="#334155" font-weight="bold">5 行 × 6 列 · 四连通泛洪（起点左上角）</text>
+
+  <!-- 第 1 行 -->
+  <rect x="110" y="76" width="56" height="56" fill="#c7d2fe" stroke="#4f6ef7" stroke-width="1.5"></rect>
+  <rect x="166" y="76" width="56" height="56" fill="#c7d2fe" stroke="#4f6ef7" stroke-width="1.5"></rect>
+  <rect x="222" y="76" width="56" height="56" fill="#c7d2fe" stroke="#4f6ef7" stroke-width="1.5"></rect>
+  <rect x="278" y="76" width="56" height="56" fill="#334155" stroke="#1e293b" stroke-width="1.5"></rect>
+  <rect x="334" y="76" width="56" height="56" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="4 3"></rect>
+  <rect x="390" y="76" width="56" height="56" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="4 3"></rect>
+
+  <!-- 第 2 行 -->
+  <rect x="110" y="132" width="56" height="56" fill="#c7d2fe" stroke="#4f6ef7" stroke-width="1.5"></rect>
+  <rect x="166" y="132" width="56" height="56" fill="#c7d2fe" stroke="#4f6ef7" stroke-width="1.5"></rect>
+  <rect x="222" y="132" width="56" height="56" fill="#c7d2fe" stroke="#4f6ef7" stroke-width="1.5"></rect>
+  <rect x="278" y="132" width="56" height="56" fill="#334155" stroke="#1e293b" stroke-width="1.5"></rect>
+  <rect x="334" y="132" width="56" height="56" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="4 3"></rect>
+  <rect x="390" y="132" width="56" height="56" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="4 3"></rect>
+
+  <!-- 第 3 行 -->
+  <rect x="110" y="188" width="56" height="56" fill="#c7d2fe" stroke="#4f6ef7" stroke-width="1.5"></rect>
+  <rect x="166" y="188" width="56" height="56" fill="#c7d2fe" stroke="#4f6ef7" stroke-width="1.5"></rect>
+  <rect x="222" y="188" width="56" height="56" fill="#c7d2fe" stroke="#4f6ef7" stroke-width="1.5"></rect>
+  <rect x="278" y="188" width="56" height="56" fill="#334155" stroke="#1e293b" stroke-width="1.5"></rect>
+  <rect x="334" y="188" width="56" height="56" fill="#334155" stroke="#1e293b" stroke-width="1.5"></rect>
+  <rect x="390" y="188" width="56" height="56" fill="#334155" stroke="#1e293b" stroke-width="1.5"></rect>
+
+  <!-- 第 4 行 -->
+  <rect x="110" y="244" width="56" height="56" fill="#c7d2fe" stroke="#4f6ef7" stroke-width="1.5"></rect>
+  <rect x="166" y="244" width="56" height="56" fill="#c7d2fe" stroke="#4f6ef7" stroke-width="1.5"></rect>
+  <rect x="222" y="244" width="56" height="56" fill="#c7d2fe" stroke="#4f6ef7" stroke-width="1.5"></rect>
+  <rect x="278" y="244" width="56" height="56" fill="#c7d2fe" stroke="#4f6ef7" stroke-width="1.5"></rect>
+  <rect x="334" y="244" width="56" height="56" fill="#c7d2fe" stroke="#4f6ef7" stroke-width="1.5"></rect>
+  <rect x="390" y="244" width="56" height="56" fill="#c7d2fe" stroke="#4f6ef7" stroke-width="1.5"></rect>
+
+  <!-- 第 5 行 -->
+  <rect x="110" y="300" width="56" height="56" fill="#334155" stroke="#1e293b" stroke-width="1.5"></rect>
+  <rect x="166" y="300" width="56" height="56" fill="#334155" stroke="#1e293b" stroke-width="1.5"></rect>
+  <rect x="222" y="300" width="56" height="56" fill="#c7d2fe" stroke="#4f6ef7" stroke-width="1.5"></rect>
+  <rect x="278" y="300" width="56" height="56" fill="#c7d2fe" stroke="#4f6ef7" stroke-width="1.5"></rect>
+  <rect x="334" y="300" width="56" height="56" fill="#c7d2fe" stroke="#4f6ef7" stroke-width="1.5"></rect>
+  <rect x="390" y="300" width="56" height="56" fill="#334155" stroke="#1e293b" stroke-width="1.5"></rect>
+
+  <!-- 扩散箭头 -->
+  <path d="M138,112 L138,236" stroke="#ef4444" stroke-width="2" stroke-dasharray="5 4" fill="none" marker-end="url(#arrowRed)"></path>
+  <path d="M152,272 L236,272" stroke="#ef4444" stroke-width="2" stroke-dasharray="5 4" fill="none" marker-end="url(#arrowRed)"></path>
+  <path d="M250,290 L250,314" stroke="#ef4444" stroke-width="2" stroke-dasharray="5 4" fill="none" marker-end="url(#arrowRed)"></path>
+
+  <!-- 起点 -->
+  <circle cx="138" cy="104" r="9" fill="#ef4444"></circle>
+  <text x="138" y="108" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#ffffff" font-weight="bold">S</text>
+  <text x="138" y="62" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#ef4444" font-weight="bold">起点 (1,1)</text>
+
+  <!-- 说明标注 -->
+  <text x="306" y="108" text-anchor="middle" font-size="11" font-family="sans-serif" fill="#f1f5f9">墙</text>
+  <text x="418" y="50" text-anchor="middle" font-size="11" font-family="sans-serif" fill="#64748b">走不到的空地</text>
+  <line x1="418" y1="56" x2="418" y2="96" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 3"></line>
+
+  <!-- 图例 -->
+  <rect x="110" y="372" width="16" height="12" fill="#c7d2fe" stroke="#4f6ef7" stroke-width="1"></rect>
+  <text x="132" y="382" font-size="11" font-family="sans-serif" fill="#475569">泛洪覆盖</text>
+  <rect x="210" y="372" width="16" height="12" fill="#334155" stroke="#1e293b" stroke-width="1"></rect>
+  <text x="232" y="382" font-size="11" font-family="sans-serif" fill="#475569">障碍（墙）</text>
+  <rect x="318" y="372" width="16" height="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="3 2"></rect>
+  <text x="340" y="382" font-size="11" font-family="sans-serif" fill="#475569">未访问空地</text>
+  <text x="470" y="382" font-size="12" font-family="sans-serif" fill="#4f6ef7" font-weight="bold">面积 = 18 格</text>
+</svg>
+<div class="vis-caption">四连通泛洪：起点 (1,1) 只能上下左右走。右上角 4 格空地虽然也是空地，但被第 3 行整排墙隔开，泛洪永远到不了。</div>
+</div>
+
+<p>数一数：第 1~3 行的左三列共 9 格，第 4 行 6 格，第 5 行中间 3 格，合计 <strong>18 格</strong>。这 18 格每格 4 条边、共 72 条，减去 23 条内部公共边（每条被两个格子共用），周长 <code class="inline-code">72 - 2×23 = 26</code>。</p>
+
+<h3>4.1 BFS 逐轮队列推演</h3>
+<p>按"上、下、左、右"的顺序枚举邻居（对应 <code class="inline-code">dx4 = {-1,1,0,0}</code>、<code class="inline-code">dy4 = {0,0,-1,1}</code>），入队即标记。起始队列只有 (1,1)，已标记 1 个。</p>
+<div class="table-wrapper"><table>
+<thead><tr><th>轮次</th><th>出队坐标</th><th>新入队坐标</th><th>已标记数</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>(1,1)</td><td>(2,1)、(1,2)</td><td>3</td></tr>
+<tr><td>2</td><td>(2,1)</td><td>(3,1)、(2,2)</td><td>5</td></tr>
+<tr><td>3</td><td>(1,2)</td><td>(1,3)</td><td>6</td></tr>
+<tr><td>4</td><td>(3,1)</td><td>(4,1)、(3,2)</td><td>8</td></tr>
+<tr><td>5</td><td>(2,2)</td><td>(2,3)</td><td>9</td></tr>
+<tr><td>6</td><td>(1,3)</td><td>无（右方是墙）</td><td>9</td></tr>
+<tr><td>7</td><td>(4,1)</td><td>(4,2)</td><td>10</td></tr>
+<tr><td>8</td><td>(3,2)</td><td>(3,3)</td><td>11</td></tr>
+<tr><td>9</td><td>(2,3)</td><td>无（右方是墙）</td><td>11</td></tr>
+<tr><td>10</td><td>(4,2)</td><td>(4,3)</td><td>12</td></tr>
+<tr><td>11</td><td>(3,3)</td><td>无（右方是墙）</td><td>12</td></tr>
+<tr><td>12</td><td>(4,3)</td><td>(5,3)、(4,4)</td><td>14</td></tr>
+<tr><td>13</td><td>(5,3)</td><td>(5,4)</td><td>15</td></tr>
+<tr><td>14</td><td>(4,4)</td><td>(4,5)</td><td>16</td></tr>
+<tr><td>15</td><td>(5,4)</td><td>(5,5)</td><td>17</td></tr>
+<tr><td>16</td><td>(4,5)</td><td>(4,6)</td><td>18</td></tr>
+<tr><td>17</td><td>(5,5)</td><td>无（右侧是墙）</td><td>18</td></tr>
+<tr><td>18</td><td>(4,6)</td><td>无（上、下都是墙）</td><td>18</td></tr>
+</tbody></table></div>
+<div class="highlight-box">
+<div class="hb-title">📊 读表要点</div>
+<p>已标记数最终停在 18，与 SVG 中高亮格数一致，说明泛洪把这一整块吃干净了。注意第 6、9、11 轮"新入队为空"——这不代表算法结束，只是这个点没有新邻居，队列里还有别的点要处理。</p>
+</div>
+
+<h3>4.2 染色法推演：奇环为什么会失败</h3>
+<p>看下面这张图：左边 1-2-3 构成一个三角形（长度为 3 的奇环），右边 4-5 是一条独立的边。</p>
+
+<div class="vis">
+<svg viewBox="0 0 680 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="三角形奇环染色失败示意">
+  <text x="340" y="30" text-anchor="middle" font-size="13" font-family="sans-serif" fill="#334155" font-weight="bold">三角形 = 奇环 → 无法二染色；一条边 → 可以二染色</text>
+
+  <!-- 三角形边 -->
+  <line x1="170" y1="96" x2="96" y2="196" stroke="#64748b" stroke-width="2.5"></line>
+  <line x1="96" y1="196" x2="244" y2="196" stroke="#64748b" stroke-width="2.5"></line>
+  <line x1="244" y1="196" x2="170" y2="96" stroke="#ef4444" stroke-width="2.5" stroke-dasharray="6 4"></line>
+
+  <!-- 右图边 -->
+  <line x1="452" y1="106" x2="532" y2="186" stroke="#64748b" stroke-width="2.5"></line>
+
+  <!-- 三角形顶点 -->
+  <circle cx="170" cy="80" r="26" fill="#4f6ef7" stroke="#3b54d4" stroke-width="2"></circle>
+  <text x="170" y="87" text-anchor="middle" font-size="16" font-family="sans-serif" fill="#ffffff" font-weight="bold">1</text>
+  <circle cx="90" cy="208" r="26" fill="#f59e0b" stroke="#d97706" stroke-width="2"></circle>
+  <text x="90" y="215" text-anchor="middle" font-size="16" font-family="sans-serif" fill="#ffffff" font-weight="bold">2</text>
+  <circle cx="250" cy="208" r="26" fill="#ef4444" stroke="#b91c1c" stroke-width="2"></circle>
+  <text x="250" y="215" text-anchor="middle" font-size="16" font-family="sans-serif" fill="#ffffff" font-weight="bold">3</text>
+
+  <!-- 右图顶点 -->
+  <circle cx="440" cy="90" r="26" fill="#4f6ef7" stroke="#3b54d4" stroke-width="2"></circle>
+  <text x="440" y="97" text-anchor="middle" font-size="16" font-family="sans-serif" fill="#ffffff" font-weight="bold">4</text>
+  <circle cx="544" cy="202" r="26" fill="#f59e0b" stroke="#d97706" stroke-width="2"></circle>
+  <text x="544" y="209" text-anchor="middle" font-size="16" font-family="sans-serif" fill="#ffffff" font-weight="bold">5</text>
+
+  <!-- 标注 -->
+  <text x="170" y="52" text-anchor="middle" font-size="11" font-family="sans-serif" fill="#4f6ef7">染 1（蓝）</text>
+  <text x="56" y="252" text-anchor="middle" font-size="11" font-family="sans-serif" fill="#d97706">与 1 相邻 → 染 2</text>
+  <text x="320" y="210" font-size="11" font-family="sans-serif" fill="#b91c1c">冲突！</text>
+  <text x="320" y="226" font-size="11" font-family="sans-serif" fill="#b91c1c">既要 ≠ 蓝</text>
+  <text x="320" y="242" font-size="11" font-family="sans-serif" fill="#b91c1c">又要 ≠ 橙</text>
+  <text x="492" y="266" text-anchor="middle" font-size="11" font-family="sans-serif" fill="#0d9488">一条边，两色够用</text>
+  <text x="492" y="46" text-anchor="middle" font-size="11" font-family="sans-serif" fill="#64748b">独立连通块</text>
+</svg>
+<div class="vis-caption">红色虚线是导致冲突的边 3-1：顶点 3 既要与顶点 1 异色，又要与顶点 2 异色，而这两种颜色已被占满。</div>
+</div>
+
+<div class="table-wrapper"><table>
+<thead><tr><th>步骤</th><th>当前顶点</th><th>已染色的邻居</th><th>本步着色</th><th>冲突判定</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>1</td><td>无</td><td>颜色 1（蓝）</td><td>无冲突，作为起点</td></tr>
+<tr><td>2</td><td>2</td><td>1 是蓝色</td><td>颜色 2（橙）</td><td>与邻居异色，通过</td></tr>
+<tr><td>3</td><td>3</td><td>1 蓝、2 橙</td><td>无颜色可染</td><td><strong>相邻同色 → 失败</strong></td></tr>
+<tr><td>4</td><td>4</td><td>无（新连通块）</td><td>颜色 1（蓝）</td><td>无冲突</td></tr>
+<tr><td>5</td><td>5</td><td>4 是蓝色</td><td>颜色 2（橙）</td><td>与邻居异色，通过</td></tr>
+</tbody></table></div>
+<p>第 3 步是整张表的转折点：顶点 3 同时与 1、2 相邻，而 1、2 已经一蓝一橙。想给 3 染蓝色，它与 1 同色；想给 3 染橙色，它与 2 同色。两条路都堵死，于是 <code class="inline-code">dfs</code> 返回 <code class="inline-code">false</code>，判定整张图不是二分图。这就是"奇环 ⇒ 非二分图"的直观过程。</p>
+
+<h3>4.3 换一种遍历顺序，结果会变吗</h3>
+<p>还是同一张 5×6 地图、同一个起点 (1,1)。如果改用递归 DFS（仍按"上、下、左、右"枚举），访问顺序会一路往下扎到底，和 BFS 的"一圈一圈扩散"完全不同：</p>
+<div class="table-wrapper"><table>
+<thead><tr><th>访问步数</th><th>递归 DFS 的顺序</th><th>BFS 的顺序</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>(1,1)</td><td>(1,1)</td></tr>
+<tr><td>2</td><td>(2,1)</td><td>(2,1)</td></tr>
+<tr><td>3</td><td>(3,1)</td><td>(1,2)</td></tr>
+<tr><td>4</td><td>(4,1)</td><td>(3,1)</td></tr>
+<tr><td>5</td><td>(4,2)</td><td>(2,2)</td></tr>
+<tr><td>6</td><td>(3,2)</td><td>(1,3)</td></tr>
+<tr><td>7</td><td>(2,2)</td><td>(4,1)</td></tr>
+<tr><td>8</td><td>(1,2)</td><td>(3,2)</td></tr>
+<tr><td>9</td><td>(1,3)</td><td>(2,3)</td></tr>
+<tr><td>10</td><td>(2,3)</td><td>(4,2)</td></tr>
+</tbody></table></div>
+<p>顺序差得很远，但两种走法最终都会标记 <strong>18 个格子</strong>，一个不多、一个不少。原因很简单：泛洪只关心"哪些格子与起点连通"，不关心"先到哪一个"。这正是真题"泛洪既可用 BFS 也可用 DFS 实现"成立的根本原因。</p>
+<div class="tip-box">
+<div class="tip-title">📌 需要区分时看题目要什么</div>
+<p>题目问"最少步数""第几层到达" → 必须 BFS，因为 BFS 第一次到达某点时步数最短；题目只问"连通块大小""能否到达""涂色结果" → 两者等价，选好写的那个（小数据 DFS、大数据 BFS）。</p>
+</div>
+
+</section>
+
+<section id="step5">
+<h2 class="section-num"><span class="num-badge">5</span> 五、常见陷阱</h2>
+
+<h3>陷阱 1：递归泛洪在大网格上栈溢出</h3>
+<div class="warning-box">
+<div class="wb-title">🚨 1000×1000 全同色，递归必崩</div>
+<p>递归深度等于连通块大小。一张 1000×1000 全是 1 的地图，最深要递归 10⁶ 层，每层都要压栈保存参数和返回地址，系统栈根本放不下，程序直接段错误。这不是"可能"，是"一定"。</p>
+<p><strong>正确做法</strong>：数据规模超过几百乘几百，就换成 BFS 队列或显式栈，把递归深度转移到堆上。这也是判断题反复考"大二维地图一般不用递归"的原因。</p>
+</div>
+
+<h3>陷阱 2：dx/dy 数组写错或漏越界判断</h3>
+<div class="warning-box">
+<div class="wb-title">🚨 方向配错、负数下标</div>
+<p>下面两种错法都会让程序跑出错误答案甚至崩溃：</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">// 错误 1：dy 数组配错，两个方向重复，另外两个方向丢失
+int dx[4] = {-1, 1, 0, 0};
+int dy[4] = {0, 0, 1, 1};        // 应该写成 {0, 0, -1, 1}
+
+// 错误 2：先取 a[nx][ny] 再判断越界 —— 负下标直接越界读取
+if (a[nx][ny] == a[x][y] &amp;&amp; inside(nx, ny) &amp;&amp; !vis[nx][ny])</code></pre></div>
+<p><strong>正确做法</strong>：四个方向必须两两配对，写完后自己念一遍"上下左右"；<code class="inline-code">inside(nx, ny)</code> 必须放在条件最前面，短路求值保证后面的数组访问安全。</p>
+</div>
+
+<h3>陷阱 3：BFS 出队才标记，导致重复入队爆内存</h3>
+<div class="warning-box">
+<div class="wb-title">🚨 一个格子进队几十次</div>
+<p>只在出队时才写 <code class="inline-code">vis = true</code>，入队时不标记，那么同一个格子会被它的多个邻居反复推进队列。队列体积可能膨胀几十倍，直接 MLE（内存超限）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">// 错误：入队不标记
+q.push({nx, ny});
+
+// 正确：入队前立刻标记，出队不再重复判断
+vis[nx][ny] = true;
+q.push({nx, ny});</code></pre></div>
+<p><strong>正确做法</strong>：记住口诀"<strong>入队即标记</strong>"。BFS 里 <code class="inline-code">vis</code> 的语义是"已进入待处理集合"，不是"已处理完"。</p>
+</div>
+
+<h3>陷阱 4：八连通误当四连通</h3>
+<div class="warning-box">
+<div class="wb-title">🚨 角上相邻算不算连通</div>
+<p>扫雷、图像处理的题目默认八连通——斜着挨着也算相邻。如果只写四连通，两块本该连在一起的区域会被判成两个连通块，答案偏大。反过来，题目明说"上下左右"时用了八连通，答案会偏小。</p>
+<p><strong>正确做法</strong>：先读题找关键词。"上下左右移动"→ 四连通；"周围 8 格""九宫格内"→ 八连通。拿不准时用题目的样例手算一遍块数验证。</p>
+</div>
+
+<h3>陷阱 5：染色时忘记判断"相邻同色即失败"</h3>
+<div class="warning-box">
+<div class="wb-title">🚨 少了 else if，永远返回 true</div>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">// 错误：只处理未染色的邻居，已染色且同色也不报错
+if (col[v] == 0) {
+    if (!dfs(v, 3 - c)) return false;
+}
+// 结果：无论什么图都判成二分图
+
+// 正确：补上"已染色且与我同色"的分支
+if (col[v] == 0) {
+    if (!dfs(v, 3 - c)) return false;
+} else if (col[v] == c) {
+    return false;               // 相邻同色 → 奇环 → 不是二分图
+}</code></pre></div>
+<p><strong>正确做法</strong>：染色法的两个分支缺一不可——"没染过就去染相反色"，"染过且同色就失败"。写完用三角形自测，必须判 false。</p>
+</div>
+
+<h3>陷阱 6：拓扑排序忘记统计出队个数</h3>
+<div class="warning-box">
+<div class="wb-title">🚨 有环也照样输出，看不出来</div>
+<p>如果只写 <code class="inline-code">while (!q.empty())</code> 打印顺序，不做任何统计，那么有环的图会安静地输出一个"残缺的序列"，程序不报错、答案却错。题目一旦问"是否存在合法顺序"，就会挂。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int tot = 0;
+while (!q.empty()) {
+    int u = q.front(); q.pop();
+    tot++;                          // 关键：统计出队个数
+    // ... 删出边
+}
+if (tot &lt; n) cout &lt;&lt; "存在环";     // 缺这一行就发现不了环</code></pre></div>
+<p><strong>正确做法</strong>：Kahn 算法固定配上 <code class="inline-code">tot</code>，最后必须写 <code class="inline-code">if (tot &lt; n)</code> 的判环分支。</p>
+</div>
+
+</section>
+
+<section id="step6">
+<h2 class="section-num"><span class="num-badge">6</span> 六、真题实战</h2>
+
+<div class="card primary">
+<div class="card-title">📊 本讲真题概览</div>
+<p style="margin-bottom:4px">覆盖 2023年12月 ~ 2026年12月 共 <strong>9 场考试</strong>，含 <strong>6 道选择题</strong> + <strong>8 道判断题</strong>，共 14 题。</p>
+</div>
+
+
+<div class="card flat" style="border-left:4px solid var(--purple);background:var(--purple-light)">
+<div class="card-title" style="color:var(--purple-dark)">考点一：泛洪算法的本质与实现（真题 1~4、13，共 5 题）</div>
+<p>本组共 5 题，考查泛洪与 DFS/回溯的关系、泛洪的本质、代码识别、大规模网格的非递归实现选择，以及读泛洪代码判断统计量的含义。</p>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 1（2026年3月第6题）</div>
+<p>深度优先搜索（DFS）在遍历图时，每当访问到某个顶点后，选择一个相邻的未访问顶点继续搜索，直到某个顶点的所有相邻顶点均已被访问，则退回到前一顶点继续搜索。该算法主要运用了（　）。</p>
+<p>A. 分治</p><p>B. 贪心</p><p>C. 动态规划</p><p>D. 回溯</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：D</strong><br>解析：走不通就退回上一层尝试其他分支，这正是回溯思想。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 2（2026年3月第12题）</div>
+<p>关于泛洪算法（Flood Fill）的说法，正确的是（　）。</p>
+<p>A. 泛洪算法只适用于二维网格中的四连通或八连通问题</p><p>B. 泛洪算法必须使用递归方式实现</p><p>C. 泛洪算法本质上是对图进行一次从起点出发的搜索</p><p>D. 泛洪算法只能用于统计连通块个数，不能用于计算面积或周长</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：C</strong><br>解析：泛洪是通用的图搜索（DFS/BFS）应用，网格只是常见载体；可用递归、显式栈或队列；也能统计面积、周长、边界等。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 3（2026年6月第8题）</div>
+<p>下面程序片段主要体现的算法思想是（　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">void dfs(int x, int y) {
+    vis[x][y] = true;
+    for (int k = 0; k &lt; 4; k++) {
+        int nx = x + dx[k], ny = y + dy[k];
+        if (inside(nx, ny) &amp;&amp; a[nx][ny] == 1 &amp;&amp; !vis[nx][ny])
+            dfs(nx, ny);
+    }
+}</code></pre></div>
+<p>A. 泛洪算法</p><p>B. 二分查找</p><p>C. 贪心算法</p><p>D. 归并排序</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：A</strong><br>解析：四方向扩散 + 标记访问，标准的 flood fill。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 4（2026年9月第8题）</div>
+<p>在二维网格上实现泛洪填充时，为了防止递归层数过深，最适合的非递归实现方式是（　）。</p>
+<p>A. 使用哈希表记录每个格子被访问的次数</p><p>B. 使用快速排序预处理网格</p><p>C. 使用二分查找定位边界</p><p>D. 使用队列实现 BFS 或使用显式栈模拟 DFS</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：D</strong><br>解析：非递归遍历要么用队列（BFS），要么用显式栈手工模拟递归（DFS），两者都能把"系统调用栈"转移到堆上，避免栈溢出。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 13（2026年12月第14题）</div>
+<p>下面 C++ 程序对由 <code class="inline-code">#</code>（墙）和 <code class="inline-code">.</code>（空地）组成的二维网格执行泛洪搜索，<code class="inline-code">vis</code> 为全局布尔数组且初始全为 <code class="inline-code">false</code>。关于该程序最终输出的 <code class="inline-code">ans</code> 的含义，下列说法正确的是（　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;queue&gt;
+#include &lt;utility&gt;
+using namespace std;
+const int R = 5, C = 6;
+char g[R][C + 1] = {".####.", ".#..#.", ".#.##.", ".#.#..", ".####."};
+bool vis[R][C];
+int dx[4] = {-1, 1, 0, 0}, dy[4] = {0, 0, -1, 1}, ans = 0;
+int main() {
+    queue&lt;pair&lt;int, int&gt;&gt; q;
+    for (int i = 0; i &lt; R; i++)
+        for (int j = 0; j &lt; C; j++)
+            if ((i == 0 || i == R - 1 || j == 0 || j == C - 1) &amp;&amp; g[i][j] == '.') {
+                vis[i][j] = true; q.push(make_pair(i, j));
+            }
+    while (!q.empty()) {
+        int x = q.front().first, y = q.front().second; q.pop();
+        for (int k = 0; k &lt; 4; k++) {
+            int nx = x + dx[k], ny = y + dy[k];
+            if (nx &gt;= 0 &amp;&amp; nx &lt; R &amp;&amp; ny &gt;= 0 &amp;&amp; ny &lt; C &amp;&amp; !vis[nx][ny] &amp;&amp; g[nx][ny] == '.') {
+                vis[nx][ny] = true; q.push(make_pair(nx, ny));
+            }
+        }
+    }
+    for (int i = 0; i &lt; R; i++)
+        for (int j = 0; j &lt; C; j++)
+            if (g[i][j] == '.' &amp;&amp; !vis[i][j]) ans++;
+    cout &lt;&lt; ans &lt;&lt; endl;
+    return 0;
+}</code></pre></div>
+<p>A. 网格中所有与边界四连通的 <code class="inline-code">.</code> 格子总数</p><p>B. 网格中 <code class="inline-code">#</code> 格子构成的连通块个数</p><p>C. 网格中所有不在四条边界上的 <code class="inline-code">.</code> 格子总数</p><p>D. 网格中被 <code class="inline-code">#</code> 完全包围、无法通过四连通到达网格边界的 <code class="inline-code">.</code> 格子总数</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：D</strong><br>解析：程序先把四条边界上的 <code class="inline-code">.</code> 全部入队并标 <code class="inline-code">vis</code>，再从这些边界空地出发做四连通 BFS——也就是「从边界向内倒着泛洪」，凡能经由 <code class="inline-code">.</code> 走到边界的格子都会被标记。最后统计的是 <code class="inline-code">g[i][j] == '.' &amp;&amp; !vis[i][j]</code>，即「是空地、却从边界到不了」，正是被 <code class="inline-code">#</code> 围死、无法四连通到达边界的那部分 <code class="inline-code">.</code>（本题网格算出 4，对应两处各 2 格的封闭区域）。A 说的是被标 <code class="inline-code">vis</code> 的格子数；B 是 <code class="inline-code">#</code> 的连通块个数，与 <code class="inline-code">vis</code> 无关；C 只按位置筛掉边界，没考虑是否连通。</div></div>
+</div>
+
+<div class="card flat" style="border-left:4px solid var(--purple);background:var(--purple-light)">
+<div class="card-title" style="color:var(--purple-dark)">考点二：BFS 的队列状态（真题 5，共 1 题）</div>
+<p>本组共 1 题，考 BFS 进行到某一时刻时队列里究竟有哪些点——必须真的按轮次手推一遍。</p>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 5（2026年6月第10题）</div>
+<p>无向图的边为 (1,2), (1,3), (2,4), (3,4), (4,5)。从顶点 1 开始进行 BFS，每轮根据出队顶点，将与其相邻顶点按编号从小到大入队，则顶点 4 第一次入队时，队列的状态为（　）。</p>
+<p>A. 1,2,3,4</p><p>B. 2,3,4</p><p>C. 3,4</p><p>D. 3,4,5</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：C</strong><br>解析：逐步模拟：队列 [1] → 出队 1，邻居 2、3 依次入队，队列 [2,3] → 出队 2，邻居 1（已访问）、4，只有 4 入队，队列 [3,4]。此刻正是"4 第一次入队"的瞬间，队列里只有 3 和 4。注意 2 已经出队，所以 B 错在把 2 也算进去了。</div></div>
+</div>
+
+<div class="card flat" style="border-left:4px solid var(--purple);background:var(--purple-light)">
+<div class="card-title" style="color:var(--purple-dark)">考点三：判断题通关（真题 6~12、14，共 8 题）</div>
+<p>本组共 8 题：5 题考泛洪的实现方式与栈溢出，1 题考围棋提子，1 题考技能树与 DAG，1 题考四连通下对角相邻格子的连通性。判断题只要能举出一个反例或说清原理，就不会被绕进去。</p>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 6（2023年12月判断第2题）</div>
+<p>小杨在开发画笔刷小程序，操作之一是选中黄颜色，然后在左图的中间区域双击后就变成了右图。这个操作可以用图的泛洪算法来实现。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：这正是油漆桶填色，四连通/八连通的 flood fill。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 7（2024年3月判断第9题）</div>
+<p>围棋游戏中，判断落下一枚棋子后是否会提掉对方的子，可以使用泛洪算法来实现。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：对被围住的棋块做泛洪，若能触及"气"则该块不被提，否则提掉。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 8（2024年6月判断第10题）</div>
+<p>泛洪算法的递归方法容易造成溢出，因此大的二维地图算法中，一般不用递归方法。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：递归深度等于连通块大小，10⁶ 级网格必然栈溢出，应改用队列或显式栈。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 9（2025年9月判断第9题）</div>
+<p>泛洪算法的递归实现容易造成溢出，因此大的二维地图算法中，一般使用广度优先搜索实现。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：同真题 8，BFS 用堆上的队列代替调用栈。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 10（2025年12月判断第8题）</div>
+<p>在图像处理或游戏开发中，泛洪（flood fill）算法既可以用 BFS 实现，也可以用 DFS 实现。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：两者只是遍历顺序不同，标记结果一致。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 11（2026年6月判断第6题）</div>
+<p>泛洪算法可以用递归 DFS 实现，但地图很大时可能由于递归层数过深导致调用栈溢出等运行时错误。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：递归深度随连通块规模增长，地图越大越危险，这正是大数据量要改用 BFS 或显式栈的原因。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 12（2025年9月判断第10题）</div>
+<p>很多游戏中为玩家设置多种可供学习的技能，要学习特定技能又往往需要先学习 1 个或以上的前置技能。尽管这样的技能间依赖关系常被玩家称为"技能树"，但它并不一定是树，更可能是有向无环图。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：一个技能可能有多个前置（多个入边），也可能有多个后继，故是 DAG 而非树。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 14（2026年12月判断第8题）</div>
+<p>在只考虑上、下、左、右四个方向的 4 邻接泛洪中，若陆地格子甲的上、下、左、右四个相邻格全都不是陆地（越界按非陆地处理），而与甲仅对角相邻的格子乙是陆地，则甲、乙一定属于不同的连通块。（　）</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：4 连通下，从甲出发的任何路径第一步都必须走到它的上/下/左/右邻居，而这四格全都不是陆地，所以甲所在的连通块只有它自己；与甲只有对角相邻的乙走不到甲，必在另一个连通块。这也正是四连通与八连通的差别：若改成八连通（含对角），甲、乙就会被并进同一块。</div></div>
+</div>
+
+<hr class="divider">
+</section>
+
+<section id="cheatsheet"><hr class="divider">
+<h2 class="section-num"><span class="num-badge">📋</span> 知识速查卡</h2>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>算法</th>
+<th>适用场景</th>
+<th>核心数据结构</th>
+<th>复杂度</th>
+<th>易错点</th>
+</tr></thead><tbody>
+<tr><td>泛洪 · 递归 DFS</td><td>小网格填色、判连通、围棋提子</td><td>系统调用栈 + <code class="inline-code">vis</code></td><td>O(nm)</td><td>大网格栈溢出</td></tr>
+<tr><td>泛洪 · BFS</td><td>大网格填色、扫雷连锁展开、求最少步数</td><td><code class="inline-code">queue&lt;Node&gt;</code></td><td>O(nm)</td><td>出队才标记导致重复入队</td></tr>
+<tr><td>连通块计数</td><td>岛屿数量、水洼计数、区域统计</td><td><code class="inline-code">vis</code> + 外层双循环</td><td>O(nm)</td><td>漏掉"未访问"判断，重复计数</td></tr>
+<tr><td>二分图染色</td><td>两色分配、冲突检测、两校同学分组</td><td>邻接表 + <code class="inline-code">col[N]</code></td><td>O(n+m)</td><td>忘了判"相邻同色"，或漏跑非连通块</td></tr>
+<tr><td>拓扑排序 Kahn</td><td>课程先修、任务调度、依赖编译</td><td>邻接表 + <code class="inline-code">indeg[N]</code> + <code class="inline-code">queue</code></td><td>O(n+m)</td><td>不统计 <code class="inline-code">tot</code>，发现不了环</td></tr>
+</tbody></table></div>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>一句话结论</th>
+<th>说明</th>
+</tr></thead><tbody>
+<tr><td>泛洪的本质</td><td>从起点出发的一次图搜索，DFS / BFS / 显式栈都能实现</td></tr>
+<tr><td>四连通 vs 八连通</td><td>4 个方向是上下左右；8 个方向再加四个斜角，写错会改连通块个数</td></tr>
+<tr><td>BFS 标记时机</td><td>入队即标记，不是出队才标记</td></tr>
+<tr><td>面积与周长</td><td>面积数被标记格子；周长数"出界或异色"的方向条数</td></tr>
+<tr><td>二分图等价条件</td><td>不含奇环；染色时相邻必须异色，用 <code class="inline-code">3 - c</code> 换色</td></tr>
+<tr><td>拓扑排序判环</td><td>出队个数 <code class="inline-code">tot &lt; n</code> ⇔ 图中存在环</td></tr>
+</tbody></table></div>
+<p>&gt; <strong>🧠 考场三步走</strong></p>
+<p>&gt;</p>
+<p>&gt; ① 先判断题目是"网格扩散"还是"有向依赖"；② 网格题立刻写 <code class="inline-code">dx/dy</code> + <code class="inline-code">inside</code>，依赖题立刻统计入度；③ 收尾检查：标记时机、边界判断、是否判环。</p>
+<p>下一讲预告：哈希表</p>
+<hr class="divider dashed" style="margin-top:40px">
+<p style="text-align:center;color:var(--text-tertiary);font-size:14px">下一讲预告：哈希表</p>
+</section>
+</div></main>
+<button class="back-to-top" id="backToTop">↑</button>
+<script>
+const navLinks=document.querySelectorAll('.nav-link');const secs=[];
+navLinks.forEach(l=>{const h=l.getAttribute('href');if(h&&h.startsWith('#')){const e=document.getElementById(h.slice(1));if(e)secs.push({el:e,link:l})}});
+function updateActive(){const sy=window.scrollY+80;let cur=secs[0];for(const s of secs){if(s.el.offsetTop<=sy)cur=s}for(const s of secs)s.link.classList.remove('active');if(cur)cur.link.classList.add('active')}
+window.addEventListener('scroll',updateActive);window.addEventListener('load',updateActive);
+const b=document.getElementById('backToTop');window.addEventListener('scroll',()=>b.classList.toggle('visible',window.scrollY>500));b.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+const mt=document.getElementById('menuToggle'),sb=document.getElementById('sidebar');mt.addEventListener('click',()=>{sb.classList.toggle('open');mt.textContent=sb.classList.contains('open')?'✕':'☰'});navLinks.forEach(l=>{l.addEventListener('click',()=>{if(window.innerWidth<=900){sb.classList.remove('open');mt.textContent='☰'}})});
+function toggleAnswer(b){const c=b.nextElementSibling;const o=c.classList.contains('open');if(o){c.classList.remove('open');b.classList.remove('open');b.innerHTML='<span class=\"arrow\">▶</span> 显示答案'}else{c.classList.add('open');b.classList.add('open');b.innerHTML='<span class=\"arrow\">▶</span> 隐藏答案'}}
+
+// Card Color Cycling
+document.addEventListener('DOMContentLoaded',function(){const colors=['purple','pink','teal','indigo','orange'];const cards=document.querySelectorAll('#step6>.card.success');cards.forEach((card,i)=>{card.classList.remove('success');card.classList.add(colors[i%colors.length])})});
+</script>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    document.querySelectorAll('pre code').forEach(function(block) {
+        hljs.highlightElement(block);
+    });
+});
+</script>
+
+</body></html>

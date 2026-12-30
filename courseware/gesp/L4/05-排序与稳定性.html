@@ -1,0 +1,1300 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>GESP四级培训 · 排序与稳定性</title>
+<style>
+:root{--bg:#fafbfc;--surface:#ffffff;--surface-alt:#f8f9fb;--text:#1a1d28;--text-secondary:#5a6072;--text-tertiary:#8b8fa3;--border:#e4e7ed;--border-light:#eef0f4;--primary:#4f6ef7;--primary-light:#eef2ff;--primary-dark:#3b54d4;--accent:#f59e0b;--accent-light:#fffbeb;--accent-dark:#d97706;--success:#10b981;--success-light:#ecfdf5;--danger:#ef4444;--danger-light:#fef2f2;--font-mono:'SF Mono','Cascadia Code','Consolas','Monaco',monospace;--font-sans:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;--purple:#8b5cf6;--purple-light:#f5f3ff;--purple-dark:#6d28d9;--pink:#ec4899;--pink-light:#fdf2f8;--pink-dark:#be185d;--teal:#14b8a6;--teal-light:#f0fdfa;--teal-dark:#0d9488;--orange:#f97316;--orange-light:#fff7ed;--orange-dark:#c2410c;--indigo:#6366f1;--indigo-light:#eef2ff;--indigo-dark:#4338ca;--gray-50:#f8fafc;--gray-100:#f1f5f9;--gray-800:#1e293b;--shadow-sm:0 1px 2px rgba(0,0,0,.05);--shadow-md:0 4px 12px rgba(0,0,0,.08);--shadow-lg:0 8px 24px rgba(0,0,0,.12)}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}body{font-family:var(--font-sans);background:var(--bg);color:var(--text);line-height:1.7;display:flex;flex-direction:row;min-height:100vh}
+nav.sidebar{position:fixed;top:0;left:0;width:236px;height:100vh;overflow-y:auto;background:var(--surface);border-right:1px solid var(--border);padding:20px 0;z-index:100;flex-shrink:0}
+.sidebar-logo{display:flex;align-items:center;gap:10px;padding:0 20px 16px;border-bottom:1px solid var(--border);margin-bottom:12px;font-weight:700;font-size:15px;color:var(--primary)}.sidebar-logo .icon{font-size:22px}
+.nav-section{margin-bottom:8px}.nav-section-title{padding:6px 20px;font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--text-tertiary);font-weight:600}
+.nav-link{display:block;padding:7px 20px 7px 24px;font-size:13.5px;color:var(--text-secondary);text-decoration:none;border-left:3px solid transparent;transition:all .15s;cursor:pointer}
+.nav-link:hover{color:var(--primary);background:var(--surface-alt)}.nav-link.active{color:var(--primary);border-left-color:var(--primary);background:var(--primary-light);font-weight:600}
+main.main-content{margin-left:236px;flex:1;min-width:0}.content-wrapper{max-width:880px;margin:0 auto;padding:40px 48px 80px}
+h1{font-size:2.2rem;font-weight:800;line-height:1.3;margin-bottom:4px;color:var(--text)}h1 .sub{display:block;font-size:1rem;font-weight:400;color:var(--text-secondary);margin-top:6px}
+.subtitle-main{color:var(--text-tertiary);font-size:15px;margin-bottom:32px;padding-bottom:20px;border-bottom:1px solid var(--border)}
+h2.section-num{font-size:1.35rem;font-weight:700;margin:44px 0 16px;color:var(--text);display:flex;align-items:center;gap:10px;background:linear-gradient(to right,var(--primary-light),transparent);padding-left:16px;border-left:4px solid var(--primary);border-bottom:none;padding-bottom:0}
+h2 .num-badge{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:8px;background:var(--primary);color:#fff;font-size:14px;font-weight:700;flex-shrink:0}
+h3{font-size:1.1rem;font-weight:600;margin:28px 0 10px;color:var(--text)}h4{font-size:1rem;font-weight:600;margin:20px 0 8px;color:var(--text-secondary)}
+p{margin-bottom:14px;color:var(--text-secondary)}strong{color:var(--text);font-weight:600}
+ul,ol{margin:8px 0 16px;padding-left:24px;color:var(--text-secondary)}li{margin-bottom:6px}
+.card{border-radius:12px;padding:18px 22px;margin:20px 0;border:1.5px solid}
+.card.accent{background:var(--accent-light);border-color:var(--accent)}.card.accent .card-title{color:var(--accent-dark)}
+.card.primary{background:var(--primary-light);border-color:var(--primary)}.card.primary .card-title{color:var(--primary-dark)}
+.card.success{background:var(--success-light);border-color:var(--success)}.card.success .card-title{color:#047857}
+.card.danger{background:var(--danger-light);border-color:var(--danger)}.card.danger .card-title{color:#b91c1c}
+.card.purple{background:var(--purple-light);border-color:var(--purple)}.card.purple .card-title{color:var(--purple-dark)}
+.card.pink{background:var(--pink-light);border-color:var(--pink)}.card.pink .card-title{color:var(--pink-dark)}
+.card.teal{background:var(--teal-light);border-color:var(--teal)}.card.teal .card-title{color:var(--teal-dark)}
+.card.indigo{background:var(--indigo-light);border-color:var(--indigo)}.card.indigo .card-title{color:var(--indigo-dark)}
+.card.orange{background:var(--orange-light);border-color:var(--orange)}.card.orange .card-title{color:var(--orange-dark)}
+.card.flat{background:var(--surface);border-color:var(--border);box-shadow:var(--shadow-sm)}.card.flat .card-title{color:var(--text-secondary)}
+.highlight-box{border-radius:10px;padding:16px 20px;margin:18px 0;border-left:4px solid;background:linear-gradient(135deg,var(--primary-light),#fff);font-size:14.5px}.highlight-box.green{background:linear-gradient(135deg,var(--success-light),#fff);border-color:var(--success)}.highlight-box.yellow{background:linear-gradient(135deg,var(--accent-light),#fff);border-color:var(--accent)}.highlight-box.purple{background:linear-gradient(135deg,var(--purple-light),#fff);border-color:var(--purple)}.highlight-box.red{background:linear-gradient(135deg,var(--danger-light),#fff);border-color:var(--danger)}.highlight-box .hb-title{font-weight:700;font-size:14px;margin-bottom:6px;display:flex;align-items:center;gap:6px}.highlight-box p:last-child{margin-bottom:0}
+.think-box{background:linear-gradient(135deg,#f0f4ff,#fff);border:1.5px dashed var(--indigo);border-radius:12px;padding:16px 20px;margin:18px 0}.think-box .tb-title{font-weight:700;color:var(--indigo-dark);font-size:14px;margin-bottom:6px;display:flex;align-items:center;gap:6px}.think-box p:last-child{margin-bottom:0}
+.warning-box{background:var(--danger-light);border:1.5px solid var(--danger);border-radius:10px;padding:14px 18px;margin:18px 0;font-size:14px;color:#991b1b}.warning-box .wb-title{font-weight:700;font-size:14px;margin-bottom:4px;display:flex;align-items:center;gap:6px;color:#b91c1c}.warning-box p:last-child{margin-bottom:0}.warning-box .code-block{margin:10px 0}
+.tip-box{background:linear-gradient(135deg,var(--accent-light),#fff);border:1.5px solid var(--accent);border-radius:10px;padding:14px 18px;margin:18px 0;font-size:14px}.tip-box .tip-title{font-weight:700;font-size:14px;margin-bottom:4px;display:flex;align-items:center;gap:6px;color:var(--accent-dark)}.tip-box p:last-child{margin-bottom:0}
+.key-point{display:inline-block;background:linear-gradient(135deg,var(--primary-light),#e0e7ff);color:var(--primary-dark);font-weight:600;padding:1px 10px;border-radius:4px;font-size:inherit}.key-point.success{background:linear-gradient(135deg,var(--success-light),#d1fae5);color:#047857}.key-point.warn{background:linear-gradient(135deg,var(--accent-light),#fef3c7);color:var(--accent-dark)}.key-point.danger{background:linear-gradient(135deg,var(--danger-light),#fee2e2);color:#b91c1c}
+.card-title{font-weight:700;font-size:14px;margin-bottom:8px;text-transform:uppercase;letter-spacing:.3px}.card p:last-child{margin-bottom:0}
+.quote-box{background:var(--accent-light);border-left:4px solid var(--accent);padding:14px 18px;margin:18px 0;border-radius:0 8px 8px 0;font-size:14.5px;color:var(--text-secondary)}
+.table-wrapper{overflow-x:auto;margin:16px 0}table{width:100%;border-collapse:collapse;font-size:14px}
+thead th{background:var(--surface-alt);color:var(--text-secondary);font-weight:600;padding:10px 14px;text-align:left;border-bottom:2px solid var(--border);font-size:13px}
+tbody td{padding:10px 14px;border-bottom:1px solid var(--border-light);color:var(--text-secondary)}tbody tr:hover{background:var(--surface-alt)}
+.mono{font-family:var(--font-mono);color:var(--primary);font-size:13px}
+.code-block{background:#1e293b;border-radius:10px;margin:16px 0;overflow:hidden;position:relative}
+.code-block .lang-tag{position:absolute;top:8px;right:10px;font-size:11px;color:#94a3b8;background:#334155;padding:2px 8px;border-radius:4px;font-family:var(--font-mono)}
+.code-block pre{padding:18px 20px;overflow-x:auto;font-family:var(--font-mono);font-size:13.5px;line-height:1.6;color:#e2e8f0;margin:0}
+
+.inline-code{font-family:var(--font-mono);background:var(--surface-alt);padding:2px 6px;border-radius:4px;font-size:13px;color:var(--primary);border:1px solid var(--border-light)}
+hr.divider{border:none;border-top:1px solid var(--border);margin:32px 0}hr.divider.dashed{border-top-style:dashed}
+.back-to-top{position:fixed;bottom:28px;right:28px;width:44px;height:44px;border-radius:50%;background:var(--surface);border:1px solid var(--border);color:var(--text-secondary);font-size:20px;cursor:pointer;display:none;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.08);z-index:200;transition:all .2s}
+.back-to-top:hover{background:var(--primary);color:#fff;border-color:var(--primary)}.back-to-top.visible{display:flex}
+.goal-box{background:linear-gradient(135deg,var(--primary-light),#fff);border:1.5px solid var(--primary);border-radius:12px;padding:18px 22px;margin:20px 0}
+.goal-box h3{color:var(--primary-dark);margin-top:0;font-size:15px}.goal-box ul{margin-bottom:0}
+.tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:4px;font-weight:600;margin-right:4px}
+.tag-blue{background:var(--primary-light);color:var(--primary)}.tag-green{background:var(--success-light);color:var(--success)}.tag-red{background:var(--danger-light);color:var(--danger)}.tag-yellow{background:var(--accent-light);color:var(--accent-dark)}
+.answer-toggle{display:inline-flex;align-items:center;gap:6px;margin-top:12px;padding:7px 16px;border:1.5px solid var(--primary);border-radius:6px;background:var(--primary-light);color:var(--primary);font-size:13px;font-weight:600;cursor:pointer;transition:all .2s;font-family:var(--font-sans)}
+.answer-toggle:hover{background:var(--primary);color:#fff}.answer-toggle .arrow{display:inline-block;transition:transform .25s;font-size:12px}
+.answer-toggle.open .arrow{transform:rotate(90deg)}.answer-content{max-height:0;overflow:hidden;transition:max-height .35s ease-out,opacity .25s;opacity:0}
+.answer-content.open{max-height:600px;opacity:1}.answer-content .quote-box{margin-top:12px;margin-bottom:0}
+.vis{background:linear-gradient(135deg,#f0f4ff,#fff);border:1.5px dashed var(--primary);border-radius:12px;padding:16px;margin:16px 0;text-align:center}
+.vis svg{max-width:100%;height:auto}.vis-caption{font-size:13px;color:var(--text-tertiary);margin-top:8px}
+@media(max-width:900px){
+nav.sidebar{transform:translateX(-100%);transition:transform .3s}nav.sidebar.open{transform:translateX(0)}
+.menu-toggle{display:flex!important;position:fixed;top:14px;left:14px;z-index:300;width:40px;height:40px;border-radius:8px;background:var(--surface);border:1px solid var(--border);align-items:center;justify-content:center;font-size:20px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+main.main-content{margin-left:0;padding-top:10px}.content-wrapper{padding:24px 20px 60px}h1{font-size:1.7rem}}
+@media(min-width:901px){.menu-toggle{display:none}}
+nav.sidebar::-webkit-scrollbar{width:4px}nav.sidebar::-webkit-scrollbar-track{background:transparent}nav.sidebar::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}.content-wrapper>*{animation:fadeUp .4s ease-out}
+</style>
+<link rel="stylesheet" href="/vendor/highlight/atom-one-dark.min.css">
+<script src="/vendor/highlight/highlight.min.js"></script>
+</head><body>
+<button class="menu-toggle" id="menuToggle">☰</button>
+<nav class="sidebar" id="sidebar">
+<div class="sidebar-logo"><span class="icon">🔀</span> GESP 四级 · 排序与稳定性</div>
+<div class="nav-section"><div class="nav-section-title">教学流程</div>
+<a class="nav-link active" href="#step1">第一步：生活引入</a>
+<a class="nav-link" href="#step2">第二步：核心概念</a>
+<a class="nav-link" href="#step3">第三步：语法详解</a>
+<a class="nav-link" href="#step4">第四步：手工模拟</a>
+<a class="nav-link" href="#step5">第五步：常见陷阱</a>
+<a class="nav-link" href="#step6">第六步：真题实战</a>
+<a class="nav-link" href="#cheatsheet">速查表</a>
+</div>
+<div class="nav-section"><div class="nav-section-title">课程导航</div>
+<a class="nav-link" href="01-函数与参数传递.html">01 · 函数与参数传递</a>
+<a class="nav-link" href="02-指针.html">02 · 指针</a>
+<a class="nav-link" href="03-结构体与数组.html">03 · 结构体、一维数组与字符串</a>
+<a class="nav-link" href="04-二维数组.html">04 · 二维数组与多维数组</a>
+<a class="nav-link" href="05-排序与稳定性.html">05 · 排序与稳定性</a>
+<a class="nav-link" href="06-递推与复杂度.html">06 · 递推与复杂度估算</a>
+<a class="nav-link" href="07-文件与异常.html">07 · 文件与异常</a>
+</div></nav>
+<main class="main-content"><div class="content-wrapper">
+<div class="hero-section" style="text-align:center;padding:40px 20px 28px;background:linear-gradient(135deg,#1a1d28 0%,#2a2d3a 60%,#1e293b 100%);border-radius:16px;margin-bottom:28px;border:1px solid #334155;position:relative;overflow:hidden">
+<div style="position:absolute;top:-40px;right:-40px;width:200px;height:200px;background:radial-gradient(circle,var(--primary) 0%,transparent 70%);opacity:.15;border-radius:50%"></div>
+<div style="position:absolute;bottom:-60px;left:-30px;width:180px;height:180px;background:radial-gradient(circle,var(--accent) 0%,transparent 70%);opacity:.1;border-radius:50%"></div>
+<h1 style="font-size:32px;font-weight:800;color:#fff;margin:0 0 6px;letter-spacing:-.5px;position:relative">🔀 GESP C++ 四级 · 排序与稳定性</h1>
+<p style="font-size:16px;color:#94a3b8;margin:0 0 20px;position:relative">冒泡、插入、选择的过程与逐轮结果，稳定性与适用场景</p>
+<div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;position:relative">
+<span style="background:rgba(79,110,247,.2);color:#93a5ff;padding:5px 14px;border-radius:20px;font-size:13px;font-weight:600;border:1px solid rgba(79,110,247,.3)">⚡ 选择 35 题 + 判断 23 题</span>
+<span style="background:rgba(245,158,11,.15);color:#fbbf24;padding:5px 14px;border-radius:20px;font-size:13px;font-weight:600;border:1px solid rgba(245,158,11,.25)">📊 15 场考试中 15 场出现</span>
+<span style="background:rgba(16,185,129,.15);color:#34d399;padding:5px 14px;border-radius:20px;font-size:13px;font-weight:600;border:1px solid rgba(16,185,129,.25)">⭐ 本讲占客观题 16.4%</span>
+</div></div>
+<section id="step1">
+<h2 class="section-num"><span class="num-badge">1</span> 一、生活引入</h2>
+<div class="card accent">
+<div class="card-title">🎯 本节学习目标</div>
+<ul>
+<li>说清比较、交换、赋值三种基本操作的代价差别，以及「稳定」「原地」各自的含义</li>
+<li>手推冒泡、插入、选择的第一轮与每一轮结果，能写出某轮比较过的相邻对</li>
+<li>背下三者的最好、平均、最坏复杂度与稳定性，说清选择排序为什么不稳</li>
+<li>会用 <code class="inline-code">sort()</code> 的区间写法与自定义比较，知道它左闭右开、不保证稳定</li>
+</ul>
+</div>
+<h3>1.1 体育课的排队</h3>
+<p>体育老师让一排身高不一的同学按从矮到高站好。有三种常见做法：让相邻两人比一比、高的往后挪，反复几遍（冒泡）；把队伍分成「已排好」和「没排好」两段，每次从没排好的里挑最矮的拉到前面（选择）；或者一个个往已经排好的队伍里插（插入）。</p>
+<p>三种做法都能排好，但过程和代价不一样。有的交换很多次，有的只挑不换，有的遇到相等的身高会打乱两人原来的先后——最后这一点，就是「稳定性」。</p>
+<div class="highlight-box">
+<div class="hb-title">🔑 🎯 本节学习目标</div>
+<ul>
+<li>说清比较、交换、赋值三种操作的代价，以及「稳定」「原地」各自指什么</li>
+<li>手推冒泡、插入、选择的第一轮结果，能写出某轮比较过的每一对</li>
+<li>背下三者的最好、平均、最坏复杂度与稳定性，说清选择排序为什么不稳</li>
+<li>会用 <code class="inline-code">sort()</code> 的区间写法与自定义比较，知道它左闭右开、不保证稳定</li>
+</ul>
+</div>
+<h3>1.2 三种手法的差别在哪</h3>
+<ul>
+<li><strong>冒泡</strong>每次只跟紧挨着的那一个人比，赢的那个继续往后走，一轮下来最高的一定站到队尾。</li>
+<li><strong>选择</strong>先把全场扫一遍，记住最矮的是谁，再把他和第 1 位对调，一轮只换一次。</li>
+<li><strong>插入</strong>左手始终是一段排好的队伍，右手抓来一个就往里塞，塞的时候把高个儿整体往后挤一格。</li>
+</ul>
+<p>「一轮之后队伍长什么样」，三种手法给出的答案完全不同。这是本章一切过程题的根。</p>
+<h3>1.3 为什么这章必须动手推</h3>
+<p>因为选择题问的就是「第一轮之后数组是什么」。背结论没用，必须能在草稿纸上把每一对比较写出来。而且三种手法的代码只差几个字符：<code class="inline-code">&gt;</code> 还是 <code class="inline-code">&gt;=</code>、<code class="inline-code">j &lt; i</code> 还是 <code class="inline-code">j &lt; n</code>、<code class="inline-code">min = j</code> 还是 <code class="inline-code">swap</code>，差一个就换了算法。</p>
+<p>对策只有一个：<strong>每道题先抄下初始数组，再一轮一轮写下去</strong>。58 道题里，一半以上都能这样算完，剩下的才是稳定性、复杂度这类记忆题。</p>
+</section>
+<section id="step2">
+<h2 class="section-num"><span class="num-badge">2</span> 二、核心概念</h2>
+<div class="vis">
+<svg viewBox="0 0 680 300" width="680" height="300" role="img" aria-label="同一初始序列分别执行冒泡、选择、插入第一轮后的数组状态对比">
+<text x="340" y="22" text-anchor="middle" font-size="14" fill="#1e293b">同一序列 4 1 3 1 5 2，三种排序各走完第一轮</text>
+<text x="340" y="42" text-anchor="middle" font-size="11" fill="#64748b">绿色是本轮被「定下来」的部分，蓝色是只保证内部有序的前缀</text>
+<text x="16" y="80" font-size="12" fill="#1e293b">冒泡 第 1 轮</text>
+<rect x="112" y="58" width="52" height="36" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+<rect x="168" y="58" width="52" height="36" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+<rect x="224" y="58" width="52" height="36" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+<rect x="280" y="58" width="52" height="36" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+<rect x="336" y="58" width="52" height="36" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+<rect x="392" y="58" width="52" height="36" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/>
+<text x="138" y="81" text-anchor="middle" font-size="14" fill="#1e293b">1</text>
+<text x="194" y="81" text-anchor="middle" font-size="14" fill="#1e293b">3</text>
+<text x="250" y="81" text-anchor="middle" font-size="14" fill="#1e293b">1</text>
+<text x="306" y="81" text-anchor="middle" font-size="14" fill="#1e293b">4</text>
+<text x="362" y="81" text-anchor="middle" font-size="14" fill="#1e293b">2</text>
+<text x="418" y="81" text-anchor="middle" font-size="14" fill="#047857">5</text>
+<text x="456" y="81" font-size="11" fill="#047857">最大值 5 沉到末尾</text>
+<text x="16" y="140" font-size="12" fill="#1e293b">选择 第 1 轮</text>
+<rect x="112" y="118" width="52" height="36" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/>
+<rect x="168" y="118" width="52" height="36" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+<rect x="224" y="118" width="52" height="36" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+<rect x="280" y="118" width="52" height="36" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+<rect x="336" y="118" width="52" height="36" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+<rect x="392" y="118" width="52" height="36" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="138" y="141" text-anchor="middle" font-size="14" fill="#047857">1</text>
+<text x="194" y="141" text-anchor="middle" font-size="14" fill="#1e293b">4</text>
+<text x="250" y="141" text-anchor="middle" font-size="14" fill="#1e293b">3</text>
+<text x="306" y="141" text-anchor="middle" font-size="14" fill="#1e293b">1</text>
+<text x="362" y="141" text-anchor="middle" font-size="14" fill="#1e293b">5</text>
+<text x="418" y="141" text-anchor="middle" font-size="14" fill="#1e293b">2</text>
+<text x="456" y="141" font-size="11" fill="#047857">最小值 1 换到最前</text>
+<text x="16" y="200" font-size="12" fill="#1e293b">插入 第 1 轮</text>
+<rect x="112" y="178" width="52" height="36" rx="6" fill="#e0e7ff" stroke="#4f6ef7" stroke-width="2"/>
+<rect x="168" y="178" width="52" height="36" rx="6" fill="#e0e7ff" stroke="#4f6ef7" stroke-width="2"/>
+<rect x="224" y="178" width="52" height="36" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+<rect x="280" y="178" width="52" height="36" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+<rect x="336" y="178" width="52" height="36" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+<rect x="392" y="178" width="52" height="36" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="138" y="201" text-anchor="middle" font-size="14" fill="#3730a3">1</text>
+<text x="194" y="201" text-anchor="middle" font-size="14" fill="#3730a3">4</text>
+<text x="250" y="201" text-anchor="middle" font-size="14" fill="#1e293b">3</text>
+<text x="306" y="201" text-anchor="middle" font-size="14" fill="#1e293b">1</text>
+<text x="362" y="201" text-anchor="middle" font-size="14" fill="#1e293b">5</text>
+<text x="418" y="201" text-anchor="middle" font-size="14" fill="#1e293b">2</text>
+<text x="456" y="201" font-size="11" fill="#3730a3">只保证前 2 个有序</text>
+<text x="340" y="244" text-anchor="middle" font-size="11" fill="#64748b">冒泡每轮沉一个最大值，已排好的尾巴不再参与比较；选择每轮只交换一次</text>
+<text x="340" y="266" text-anchor="middle" font-size="11" fill="#64748b">选择与插入这一轮数值恰好相同，但一个固定了头部、一个只理顺了前缀，下一步就分道扬镳</text>
+</svg>
+<div class="vis-caption">看清「有序区」长在哪一头：冒泡在尾部，选择在头部，插入只在前缀内部</div>
+</div>
+<h3>2.1 三种基本操作</h3>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>操作</th>
+<th>含义</th>
+<th>一次几条语句</th>
+<th>谁常用</th>
+</tr></thead>
+<tbody>
+<tr><td>比较</td><td>判断两个元素的先后</td><td>1 次</td><td>三者都要</td></tr>
+<tr><td>交换</td><td>借临时变量互换两格</td><td>3 次赋值</td><td>冒泡、选择</td></tr>
+<tr><td>赋值/搬移</td><td>把一格内容复制到另一格</td><td>1 次赋值</td><td>插入</td></tr>
+</tbody></table></div>
+<h3>2.2 稳定性与原地</h3>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>概念</th>
+<th>定义</th>
+<th>谁满足</th>
+</tr></thead>
+<tbody>
+<tr><td>稳定性</td><td>相等元素的相对次序排完后不变</td><td>冒泡、插入</td></tr>
+<tr><td>不稳定</td><td>相等元素的次序可能被颠倒</td><td>选择</td></tr>
+<tr><td>原地排序</td><td>只用常数个额外变量</td><td>三者都满足</td></tr>
+</tbody></table></div>
+<p>反例要背：<code class="inline-code">2 2 1</code> 走选择排序第一轮变成 <code class="inline-code">1 2 2</code>，两个 2 的先后就变了。</p>
+<h3>2.3 三者复杂度总表</h3>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>算法</th>
+<th>最好</th>
+<th>平均</th>
+<th>最坏</th>
+<th>交换/移动</th>
+<th>稳定</th>
+</tr></thead>
+<tbody>
+<tr><td>冒泡</td><td>O(n)</td><td>O(n²)</td><td>O(n²)</td><td>最坏 O(n²) 次</td><td>是</td></tr>
+<tr><td>插入</td><td>O(n)</td><td>O(n²)</td><td>O(n²)</td><td>最坏 O(n²) 次</td><td>是</td></tr>
+<tr><td>选择</td><td>O(n²)</td><td>O(n²)</td><td>O(n²)</td><td>最多 n-1 次</td><td>否</td></tr>
+</tbody></table></div>
+</section>
+<section id="step3">
+<h2 class="section-num"><span class="num-badge">3</span> 三、语法详解</h2>
+<h3>3.1 三段代码并排看</h3>
+<div class="code-block"><span class="lang-tag">CPP</span>
+<pre><code class="language-cpp">// 冒泡：相邻比较，大的往后顶
+for (int i = n - 1; i &gt; 0; i--) {
+    bool flag = false;
+    for (int j = 0; j &lt; i; j++)
+        if (a[j] &gt; a[j + 1]) {          // 严格大于，相等不换 → 稳定
+            int t = a[j]; a[j] = a[j + 1]; a[j + 1] = t;
+            flag = true;
+        }
+    if (!flag) break;                   // 一轮没换就收工
+}
+
+// 插入：取出 key，比它大的整体后移
+for (int i = 1; i &lt; n; i++) {
+    int key = a[i], j = i - 1;
+    while (j &gt;= 0 &amp;&amp; a[j] &gt; key) {       // j&gt;=0 不能写成 j&gt;0
+        a[j + 1] = a[j];
+        j--;
+    }
+    a[j + 1] = key;                     // 空位就是 j+1
+}
+
+// 选择：找最小下标，一轮换一次
+for (int i = 0; i &lt; n - 1; i++) {
+    int minIdx = i;
+    for (int j = i + 1; j &lt; n; j++)
+        if (a[j] &lt; a[minIdx]) minIdx = j;
+    if (minIdx != i) { int t = a[i]; a[i] = a[minIdx]; a[minIdx] = t; }
+}</code></pre></div>
+<h3>3.2 常见错误对照表</h3>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>错误写法</th>
+<th>后果</th>
+<th>原因</th>
+<th>改法</th>
+</tr></thead>
+<tbody>
+<tr><td>冒泡内层 <code class="inline-code">j &lt; n</code></td><td>越界或重复比较</td><td>已归位的尾部不该再比</td><td><code class="inline-code">j &lt; i</code></td></tr>
+<tr><td>冒泡判 <code class="inline-code">a[j] &gt;= a[j+1]</code></td><td>相等也交换，失去稳定</td><td>相等时元素被互换</td><td>用 <code class="inline-code">&gt;</code></td></tr>
+<tr><td>插入 <code class="inline-code">while (j &gt; 0 &amp;&amp; ...)</code></td><td>下标 0 漏比</td><td>边界写错</td><td><code class="inline-code">j &gt;= 0</code></td></tr>
+<tr><td>插入 <code class="inline-code">a[j] &gt;= key</code></td><td>相等也后移，不稳定</td><td>key 插到相等元素左边</td><td><code class="inline-code">a[j] &gt; key</code></td></tr>
+<tr><td>插入写 <code class="inline-code">a[j] = key</code></td><td>覆盖未搬走的元素</td><td>空位应是 <code class="inline-code">j+1</code></td><td><code class="inline-code">a[j+1] = key</code></td></tr>
+<tr><td>选择内层从 <code class="inline-code">j = i</code> 起</td><td>自己与自己比，效率略降</td><td>起点写错</td><td><code class="inline-code">j = i + 1</code></td></tr>
+<tr><td>选择比 <code class="inline-code">array[min] &gt; array[i]</code></td><td>永远找不到最小值</td><td>比较对象错</td><td>与 <code class="inline-code">array[j]</code> 比</td></tr>
+<tr><td><code class="inline-code">sort(a, a+n)</code> 想排 <code class="inline-code">[a+1, a+n]</code></td><td>多排了 <code class="inline-code">a[0]</code></td><td>区间左闭右开</td><td><code class="inline-code">sort(a+1, a+n)</code></td></tr>
+</tbody></table></div>
+<h3>3.3 <code class="inline-code">sort()</code> 的四种用法</h3>
+<div class="code-block"><span class="lang-tag">CPP</span>
+<pre><code class="language-cpp">sort(a, a + 5);                  // 只排前 5 个，后面的不动
+sort(a, a + n);                  // 全部升序
+sort(a, a + n, greater&lt;int&gt;());  // 全部降序
+sort(v.begin(), v.end(), [](int x, int y){ return x &gt; y; }); // 自定义
+stable_sort(v.begin(), v.end()); // 需要稳定时用它</code></pre></div>
+</section>
+<section id="step4">
+<h2 class="section-num"><span class="num-badge">4</span> 四、手工模拟</h2>
+<h3>4.1 冒泡排序逐轮推演：<code class="inline-code">4 1 3 1 5 2</code></h3>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>轮次</th>
+<th>比较过的相邻对</th>
+<th>本轮结束后的数组</th>
+</tr></thead>
+<tbody>
+<tr><td>初始</td><td>—</td><td>4 1 3 1 5 2</td></tr>
+<tr><td>第 1 轮</td><td>(4,1) (4,3) (4,1) (4,5) (5,2)</td><td>1 3 1 4 2 5</td></tr>
+<tr><td>第 2 轮</td><td>(1,3) (3,1) (3,4) (4,2)</td><td>1 1 3 2 4 5</td></tr>
+<tr><td>第 3 轮</td><td>(1,1) (1,3) (3,2)</td><td>1 1 2 3 4 5</td></tr>
+<tr><td>第 4 轮</td><td>(1,1) (1,2)</td><td>1 1 2 3 4 5</td></tr>
+</tbody></table></div>
+<p>第 1 轮里 4 一路被换到第 4 位，5 接过接力棒越过 2 沉到末尾；第 2 轮最大值已经是 5，只需管前 5 个；第 3 轮把 2 顶到第 3 位，数组已有序；第 4 轮一次都没交换，<code class="inline-code">flag</code> 为 false，提前结束。总共 5+4+3+2=14 次比较。</p>
+<h3>4.2 选择排序逐轮推演：同一序列</h3>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>轮次</th>
+<th>本轮最小值（下标）</th>
+<th>交换动作</th>
+<th>交换后的数组</th>
+</tr></thead>
+<tbody>
+<tr><td>初始</td><td>—</td><td>—</td><td>4 1 3 1 5 2</td></tr>
+<tr><td>第 1 轮</td><td>1（下标 1）</td><td>换 <code class="inline-code">a[0]</code> 与 <code class="inline-code">a[1]</code></td><td>1 4 3 1 5 2</td></tr>
+<tr><td>第 2 轮</td><td>1（下标 3）</td><td>换 <code class="inline-code">a[1]</code> 与 <code class="inline-code">a[3]</code></td><td>1 1 3 4 5 2</td></tr>
+<tr><td>第 3 轮</td><td>2（下标 5）</td><td>换 <code class="inline-code">a[2]</code> 与 <code class="inline-code">a[5]</code></td><td>1 1 2 4 5 3</td></tr>
+<tr><td>第 4 轮</td><td>3（下标 5）</td><td>换 <code class="inline-code">a[3]</code> 与 <code class="inline-code">a[5]</code></td><td>1 1 2 3 5 4</td></tr>
+<tr><td>第 5 轮</td><td>4（下标 5）</td><td>换 <code class="inline-code">a[4]</code> 与 <code class="inline-code">a[5]</code></td><td>1 1 2 3 4 5</td></tr>
+</tbody></table></div>
+<p>每轮只交换一次，5 轮共 5 次，而冒泡用了 4 次以上。代价是比较次数固定：5+4+3+2+1=15 次，一个都少不了。</p>
+<h3>4.3 插入排序逐轮推演：同一序列</h3>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>轮次</th>
+<th>取出的 key</th>
+<th>搬移过程</th>
+<th>插入后的数组</th>
+</tr></thead>
+<tbody>
+<tr><td>初始</td><td>—</td><td>前 1 个元素视为有序</td><td>4 | 1 3 1 5 2</td></tr>
+<tr><td>第 1 轮</td><td>1</td><td>4 后移一格</td><td>1 4 | 3 1 5 2</td></tr>
+<tr><td>第 2 轮</td><td>3</td><td>4 后移一格</td><td>1 3 4 | 1 5 2</td></tr>
+<tr><td>第 3 轮</td><td>1</td><td>4、3 后移，遇到 1 停下</td><td>1 1 3 4 | 5 2</td></tr>
+<tr><td>第 4 轮</td><td>5</td><td>4 &lt; 5，不动</td><td>1 1 3 4 5 | 2</td></tr>
+<tr><td>第 5 轮</td><td>2</td><td>5、4、3 后移，遇到 1 停下</td><td>1 1 2 3 4 5</td></tr>
+</tbody></table></div>
+<p>竖线左边始终有序，右边是待处理区。第 3 轮遇到相等的 1 就停下，<code class="inline-code">key</code> 被插到它的右边，两个 1 的先后因此保持不变——这就是插入排序稳定的原因。</p>
+</section>
+<section id="step5">
+<h2 class="section-num"><span class="num-badge">5</span> 五、常见陷阱</h2>
+<div class="warning-box">
+<div class="wb-title">🚨 陷阱一：选择排序不是稳定的</div>
+<p>「每次挑最小、遇到相等不换」并不能让它稳定。<code class="inline-code">2 2 1</code> 第一轮把 1 与第一个 2 交换，两个 2 的次序立刻颠倒。判断稳定要看「换走的那个元素有没有跨过相等元素」，不是看「有没有比较相等元素」。</p>
+</div>
+<div class="warning-box">
+<div class="wb-title">🚨 陷阱二：<code class="inline-code">a[j] &gt;= key</code> 会把稳定排序写坏</div>
+<p>插入排序的循环条件必须写 <code class="inline-code">a[j] &gt; key</code>。写成 <code class="inline-code">&gt;=</code> 时，相等元素也会被后移一格，<code class="inline-code">key</code> 被插到相等元素的左边，相对次序颠倒。一个符号之差，稳定性就没了。</p>
+</div>
+<div class="warning-box">
+<div class="wb-title">🚨 陷阱三：第一轮结束不等于整队有序</div>
+<p>冒泡第一轮只把最大值送到末尾，前面仍然乱；选择第一轮只定下最小值，后面仍然乱；插入第一轮只理顺前两个。看到「执行一轮后数组是」的题，必须真的走一遍，不能凭「差不多排好了」去猜。</p>
+</div>
+<div class="warning-box">
+<div class="wb-title">🚨 陷阱四：最好情况 O(n) 是要条件的</div>
+<p>冒泡的 O(n) 依赖 <code class="inline-code">flag</code>：一轮没交换就 <code class="inline-code">break</code>。不带 flag 的冒泡即使数组已有序，也要老老实实跑完 <code class="inline-code">n(n-1)/2</code> 次比较，仍是 O(n²)。选择排序无论有没有优化，比较次数都是 O(n²)。</p>
+</div>
+<div class="warning-box">
+<div class="wb-title">🚨 陷阱五：<code class="inline-code">sort</code> 左闭右开，而且不稳定</div>
+<p><code class="inline-code">sort(a, a+5)</code> 排的是 <code class="inline-code">a[0]</code> 到 <code class="inline-code">a[4]</code>，不含 <code class="inline-code">a[5]</code>。另外 <code class="inline-code">sort</code> 不保证稳定，要保留相等元素的原始次序必须用 <code class="inline-code">stable_sort</code>。题目问「排序后分数相同的同学仍按原顺序」，考的就是这一条。</p>
+</div>
+</section>
+<section id="step6">
+<h2 class="section-num"><span class="num-badge">6</span> 六、真题实战</h2>
+<div class="card primary">
+<div class="card-title">📊 本讲真题概览</div>
+<p style="margin-bottom:4px">覆盖 2023年6月 ~ 2026年12月 共 <strong>15 场</strong>考试，含 <strong>35 道选择题</strong> + <strong>23 道判断题</strong>，共 58 题。</p>
+<p style="margin:0;font-size:14px;color:var(--text-tertiary)">提示：点击「显示答案」按钮查看答案及解析。建议先自己做一遍再看。</p>
+</div>
+<div class="card flat" style="border-left:4px solid var(--purple);background:var(--purple-light)">
+<div class="card-title" style="color:var(--purple-dark)">🔹 稳定性的含义与从结果判断（8 题）</div>
+<p>先找相等的那一对，看它们排完之后谁在前；次序没变就是稳定。</p>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 1（2023年6月第2题）</div>
+<p>排序算法是稳定的(Stable Sorting),就是指排序算法可以保证，在待排序数据中有两个相等记录的关键字 R 和 S(R 出现在 S 之前),在排序后的列表中 R 也一定在 S 前。下面关于排序稳定性的描述，正确的是（　　）。</p>
+<p>A. 冒泡排序是不稳定的。</p>
+<p>B. 插入排序是不稳定的。</p>
+<p>C. 选择排序是不稳定的。</p>
+<p>D. 以上都不正确。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：C</strong><br>解析：冒泡只在左边大于右边时交换，相等不换；插入把新元素放到相等元素的右侧，两者都稳定。选择排序要把最小值与前面位置对调，一次交换可能把相等元素甩到后面，所以不稳定。选 C。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 2（2024年6月第10题）</div>
+<p>关于几种排序算法的说法，下面说法错误的是（　　）。</p>
+<p>A. 选择排序不是一个稳定的排序算法</p>
+<p>B. 冒泡排序算法不是一种稳定的排序算法</p>
+<p>C. `插入排序是一种稳定的排序算法</p>
+<p>D. 如果排序前2个相等的数在序列中的前后位置顺序和排序后它们2个的前后位置顺序相同，则称为一种稳定的排序算法</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：选择排序不稳定（A 对），插入排序稳定（C 对），D 正是稳定性的定义。B 说冒泡不稳定，而冒泡只在左大于右时交换、相等不动，实际是稳定的，所以错误的是 B。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 3（2024年9月第10题）</div>
+<p>在排序算法中，稳定性指的是（　　）。</p>
+<p>A. 排序后数据不会丢失</p>
+<p>B. 排序后相同元素的相对顺序保持不变</p>
+<p>C. 排序后数据不会被修改</p>
+<p>D. 排序后数据的时间复杂度不变</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：稳定性只与相等元素的先后次序有关：排序前后相对位置不变即为稳定。它与数据是否丢失、是否被改动、复杂度是否变化都无关，后三项都是把无关概念拼在一起，只有 B 说对了。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 4（2025年3月第12题）</div>
+<p>下面关于排序稳定性的描述，正确的是（　　）。</p>
+<p>A. 稳定性指算法的时间复杂度恒定</p>
+<p>B. 稳定排序保证相同元素的相对顺序不变</p>
+<p>C. 选择排序是稳定排序</p>
+<p>D. 插入排序不是稳定排序</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：稳定指排序后相等元素的相对次序不变，B 正确。A 把稳定性说成复杂度恒定，C 说选择排序稳定（它其实不稳定），D 说插入排序不稳定（它其实稳定），后三项都与事实相反。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 5（2025年12月第10题）</div>
+<p>对如下4个扑克牌进行排序，使用某排序算法按value排序后，结果为：{3,'D'}, {3,'B'}, {5,'A'}, {5,'C'} ,则这个排序算法是稳定的吗?（　　）</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">struct Card {
+    int value;
+    char suit; // 花色
+};
+
+Card cards[4] = {{5,'A'}, {3,'B'}, {5,'C'}, {3,'D'}};</code></pre></div>
+<p>A. 稳定，因为相同 value 的元素相对顺序保持不变</p>
+<p>B. 不稳定，因为 {3,'D'} 出现在 {3,'B'} 之前</p>
+<p>C. 无法判断</p>
+<p>D. 稳定，因为结果是有序的</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：原序列中 3 的次序是 B 在前、D 在后，排序后变成 D 在前、B 在后，相等元素的相对次序被颠倒，所以不稳定。A、D 只看「结果有序」就下结论，C 则忽略了已经给出的前后对照。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 6（2026年3月第10题）</div>
+<p>某排序算法对如下数据排序(按 score 升序),则下面关于该排序算法稳定性的描述中，说法正确的是（　　）。 初始：(90,'A'), (90,'B'), (80,'C'), (90,'D') 排序后：(80,'C'), (90,'A'), (90,'B'), (90,'D')</p>
+<p>A. 不稳定，因为出现了相同分数</p>
+<p>B. 稳定，因为相同 score 的相对顺序保持为 A 在 B 前、B 在 D 前</p>
+<p>C. 不稳定，因为 C 跑到前面了</p>
+<p>D. 无法判断</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：排序前三个 90 分的顺序是 A、B、D，排完后仍是 A、B、D，相等元素的相对次序没变，所以稳定。A 把「出现了相同分数」当成不稳定的理由，C 把正常的换位当成异常，都读错了。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 7（2026年6月第11题）</div>
+<p>小杨在对“能量晶石”按亮度进行排序。如果两块晶石亮度相同，他希望保持它们在原始序列中的相对顺序。下列关于排序算法稳定性的说法，错误的是（　　）。</p>
+<p>A. 冒泡排序是稳定的，因为只有在左边比右边大时才交换。</p>
+<p>B. 插入排序是稳定的，因为它将元素插入到相等元素的右侧。</p>
+<p>C. 选择排序是稳定的，因为它每次选出最小元素放在前面。</p>
+<p>D. 稳定性是指排序后相等元素的相对位置不发生改变。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：C</strong><br>解析：选择排序每轮把最小值换到前面，交换会让相等元素跨过彼此，<code class="inline-code">2 2 1</code> 就是反例，所以 C 说它稳定是错的。A、B 的描述符合冒泡与插入的实际行为，D 是稳定性的标准定义。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 8（2026年9月第10题）</div>
+<p>对一组 struct student 的学生按成绩( score )升序排序。排序前后的数据如下。关于该排序的稳定性，判断正确的是（　　）。 排序前：1 (90, 'A'), (80, 'B'), (90, 'C'), (80, 'D') 排序后：1 (80, 'B'), (80, 'D'), (90, 'C'), (90, 'A')</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">struct student {
+    int score;
+    char id;
+};</code></pre></div>
+<p>A. 稳定，因为所有成绩已经按升序排列</p>
+<p>B. 稳定，因为分数相同不会影响排序结果</p>
+<p>C. 不稳定，因为相同成绩的 (90, 'A') 和 (90, 'C') 的相对顺序发生了改变</p>
+<p>D. 无法判断，因为没有给出排序算法的代码</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：C</strong><br>解析：排序前两个 90 分是 A 在前、C 在后，排完后变成 C 在前、A 在后，相等元素的相对次序被颠倒，所以不稳定。A、B 只看分数有序，D 说无法判断，而结果本身已经给出了证据。</div></div>
+</div>
+<div class="card flat" style="border-left:4px solid var(--purple);background:var(--purple-light)">
+<div class="card-title" style="color:var(--purple-dark)">🔹 谁稳谁不稳：几条必须背下来的结论（7 题）</div>
+<p>冒泡稳、插入稳、选择不稳；「不交换」救不了选择排序。</p>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 9（2024年9月判断第6题）</div>
+<p>选择排序是稳定的排序算法。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：选择排序每轮把最小值换到前面，被换走的元素可能跨过与它相等的元素，相对次序就变了。例如 <code class="inline-code">2 2 1</code>，第一轮 1 与第一个 2 交换，两个 2 的先后颠倒，所以它不稳定，这句话错误。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 10（2024年12月判断第8题）</div>
+<p>冒泡排序和插入排序都是稳定的排序算法。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：冒泡只在左大于右时交换，相等元素不会被越过；插入排序把新元素插到相等元素的右侧，也不改变相对次序。两者都是稳定排序，说法正确。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 11（2024年12月判断第9题）</div>
+<p>选择排序是稳定的排序算法。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：选择排序在交换时可能把后面的相等元素换到前面，跨过了与它相等的元素。典型反例 <code class="inline-code">2 2 1</code>，排完两个 2 就颠倒了，所以它不稳定。这句话把结论说反了。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 12（2025年9月第9题）</div>
+<p>关于排序算法的稳定性，以下说法错误的是（　　）。</p>
+<p>A. 稳定的排序算法不改变相等元素的相对位置</p>
+<p>B. 冒泡排序是稳定的排序算法</p>
+<p>C. 选择排序是稳定的排序算法</p>
+<p>D. 插入排序是稳定的排序算法</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：C</strong><br>解析：A 是稳定性的定义，B 说冒泡稳定、D 说插入稳定，这三项都成立。C 说选择排序稳定，与 <code class="inline-code">2 2 1</code> 这类反例矛盾：第一轮把 1 与第一个 2 交换，两个 2 的次序就颠倒了，所以错误的是 C。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 13（2025年12月判断第7题）</div>
+<p>冒泡排序和插入排序都是稳定排序算法。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：冒泡遇到相等不交换，插入把相等元素放在其右侧，两者都不会改变相等元素的相对次序。这是由两种算法的比较与插入方式决定的，说法正确。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 14（2026年6月判断第4题）</div>
+<p>选择排序算法在寻找每一轮最小值时，如果遇到相等的元素不进行交换，则选择排序是一种稳定的排序算法。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：只要发生交换，元素就可能跨过与它相等的伙伴。例如 <code class="inline-code">2 2 1</code>：第一轮把 1 与第一个 2 交换，两个 2 的次序就颠倒了。「遇到相等不交换」只能保证最小值本身不乱插，救不了整体的稳定性。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 15（2026年9月判断第6题）</div>
+<p>对于按升序实现的稳定插入排序，移动元素的条件通常应为 a[j] &gt;= key ,这样能够保证相等元素的相对顺序不变。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">while (j &gt;= 0 &amp;&amp; a[j] &gt;= key) {
+    a[j + 1] = a[j];
+    j--;
+}</code></pre></div>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：写成 <code class="inline-code">a[j] &gt;= key</code> 时，相等的元素也会被后移，<code class="inline-code">key</code> 就插到了相等元素的左边，相对次序颠倒，反而不稳定。稳定的写法是 <code class="inline-code">a[j] &gt; key</code>，遇到相等立即停下，所以这句话错误。</div></div>
+</div>
+<div class="card flat" style="border-left:4px solid var(--purple);background:var(--purple-light)">
+<div class="card-title" style="color:var(--purple-dark)">🔹 冒泡排序：第一轮结果与代码填空（11 题）</div>
+<p>相邻两两比，大的往后顶；一轮下来最大值一定在末尾。</p>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 16（2023年9月第15题）</div>
+<p>在下列代码的横线处填写（　　）,完成对有 n 个 int 类型元素的数组 array 由小到大排序。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">void BubbleSort(int array[], int n) {
+    for (int i = n; i &gt;= 2; i--)
+        for (__________) // 在此处填入代码
+    if (array[j] &gt; array[j + 1]) {
+        int t = array[j];
+        array[j] = array[j + 1];
+        array[j + 1] = t;
+    }
+}</code></pre></div>
+<p>A. int j = 1; j &lt; n; j++</p>
+<p>B. int j = 0; j &lt; n; j++</p>
+<p>C. int j = 0; j &lt; i - 1; j++</p>
+<p>D. int j = 0; j &lt; i; j++</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：C</strong><br>解析：外层 <code class="inline-code">i</code> 是待排区间的右端，内层只比较到 <code class="inline-code">i-1</code> 与 <code class="inline-code">i</code> 这一对，即 <code class="inline-code">j &lt; i-1</code>。A、B 用 <code class="inline-code">n</code> 会重复比较已排好的尾部并越界，D 写到 <code class="inline-code">j &lt; i</code> 会访问 <code class="inline-code">array[i+1]</code>，也越界。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 17（2024年6月第8题）</div>
+<p>下列程序横线处，应该输入的是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">#include&lt;iostream&gt;
+using namespace std;
+int n,a[10001];
+void swap(int &amp;a,int &amp;b)
+{
+    int t=a;
+    a=b;
+    b=t;
+}
+int main()
+{
+    cin&gt;&gt;n;
+    for(int i=1;i&lt;=n;i++)
+        cin&gt;&gt;a[i];
+    for(int i=n;i&gt;1;i--)
+        for(int j=1;j&lt;i;j++)
+        if(a[j]&gt;a[j+1])
+        ____________________;
+    for(int i=1;i&lt;=n;i++)
+        cout&lt;&lt;a[i]&lt;&lt;" ";
+    cout&lt;&lt;endl;
+    return 0;
+}</code></pre></div>
+<p>A. swap(a[j],a[j+1]);</p>
+<p>B. swap(a[j-1],a[j]);</p>
+<p>C. swap(a[j-1],a[j+1]);</p>
+<p>D. swap(&amp;a[j-1],&amp;a[j+1]);</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：A</strong><br>解析：前面已经判断了 <code class="inline-code">a[j] &gt; a[j+1]</code>，就该交换这两个相邻元素，即 <code class="inline-code">swap(a[j], a[j+1])</code>。B 换成 <code class="inline-code">j-1</code> 与 <code class="inline-code">j</code> 会打乱前面的元素，C 跳过了 <code class="inline-code">j+1</code>，D 多写了取地址符，而形参是引用，不需要 <code class="inline-code">&amp;</code>。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 18（2024年6月第11题）</div>
+<p>数组{45,66,23,1,10,97,52,88,5,33}进行从小到大冒泡排序过程中，第一遍冒泡过后的序列是（　　）。</p>
+<p>A. {45,23,1,10,66,52,88,5,33,97}</p>
+<p>B. {45,66,1,23,10,97,52,88,5,33}</p>
+<p>C. {45,66,23,1,10,52,88,5,33,97}</p>
+<p>D. {45,66,23,1,10,97,52,88,33,5}</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：A</strong><br>解析：第一遍从头两两比较，大的往后顶：45 与 66 不动，66 依次越过 23、1、10，遇到 97 停下；97 再越过 52、88、5、33 沉到末尾。结果是 45 23 1 10 66 52 88 5 33 97。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 19（2024年9月第11题）</div>
+<p>下面代码实现了冒泡排序函数，则横线上应填写（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">//交换数组arr的第i个元素和第j个元素
+void swap(vector&lt;int&gt; &amp;arr, int i, int j) {
+    int tmp = arr[i];
+    arr[i] = arr[j];
+    arr[j] = tmp;
+}
+
+int bubble_sort(vector&lt;int&gt; &amp;arr) {
+    for (int i = arr.size() - 1; i &gt; 0; i--) {
+        bool flag = false; // 标志位
+        ________________________________ { // 在此处填入代码
+
+            if (arr[j] &gt; arr[j + 1]) {
+                swap(arr, i, j);
+                flag = true;
+            }
+    }
+if (!flag)
+    break; // 此轮“冒泡”未交换任何元素
+}
+}</code></pre></div>
+<p>A. for (int j = 0; j &lt; arr.size() - 1; j++)</p>
+<p>B. for (int j = arr.size() - 1; j &gt; 0; j--)</p>
+<p>C. for (int j = 0; j &lt; i; j++)</p>
+<p>D. for (int j = i-1; j &lt;=0; j--)</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：C</strong><br>解析：外层 <code class="inline-code">i</code> 是未排区间的右端，内层只需扫到 <code class="inline-code">i-1</code> 与 <code class="inline-code">i</code> 比较，故写 <code class="inline-code">j &lt; i</code>。A 用 <code class="inline-code">size()-1</code> 会重复比较已排好的尾部，B 从右往左与 <code class="inline-code">j+1</code> 配合会越界，D 的循环条件方向写反。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 20（2024年12月第11题）</div>
+<p>冒泡排序的第一轮操作是从左到右遍历数组，通过两两比较相邻元素，将当前最大的元素移动到末尾。给定数组 arr[]={4, 1, 3, 1, 5, 2} ,执行第一轮冒泡排序后数组 arr 中的内容为（　　）。</p>
+<p>A. 1, 4, 3, 1, 5, 2</p>
+<p>B. 1, 3, 1, 4, 2, 5</p>
+<p>C. 1, 4, 3, 1, 2, 5</p>
+<p>D. 4, 1, 3, 1, 5, 2</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：第一轮：4&gt;1 换得 1 4 3 1 5 2；4&gt;3 换得 1 3 4 1 5 2；4&gt;1 换得 1 3 1 4 5 2；4&lt;5 不动；5&gt;2 换得 1 3 1 4 2 5。最大值 5 沉到末尾，答案是 B。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 21（2024年12月判断第7题）</div>
+<p>冒泡排序的平均时间复杂度为 O(n2),但最优情况下为 O(n)。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：平均与最坏都是 O(n²)；但若数组本来有序，带 flag 的冒泡第一轮没有发生交换就直接结束，只做了 <code class="inline-code">n-1</code> 次比较，是 O(n)。说法正确。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 22（2025年3月第13题）</div>
+<p>对数组 arr[]={5, 3, 8, 1} 进行升序排序，执行第一轮冒泡排序后数组 arr 中的内容为（　　）。</p>
+<p>A. 3, 5, 1, 8</p>
+<p>B. 3, 1, 5, 8</p>
+<p>C. 3, 5, 8, 1</p>
+<p>D. 5, 3, 8, 1</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：A</strong><br>解析：第一轮：5&gt;3 交换得 3 5 8 1；5&lt;8 不动；8&gt;1 交换得 3 5 1 8。最大值 8 沉底。选 B 少做了一次交换，C 完全没换，D 等于没有排。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 23（2025年6月第15题）</div>
+<p>为了提高冒泡排序的效率，如果某轮“冒泡”中没有执行任何交换操作，说明数组已经完成排序，可直接返回结果，则两条横线上分别应该填写（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">void bubbleSortWithFlag(vector&lt;int&gt; &amp;nums) {
+    for (int i = nums.size() - 1; i &gt; 0; i--) {
+        bool flag;
+        ________________ // 在此处填入代码
+
+        for (int j = 0; j &lt; i; j++) {
+            if (nums[j] &gt; nums[j + 1]) {
+                swap(nums[j], nums[j + 1]);
+                ___________________________ // 在此处填入代码
+            }
+    }
+if (!flag)
+    break;
+}
+}</code></pre></div>
+<p>A. flag = false;<br>flag = false;</p>
+<p>B. flag = false;<br>flag = true;</p>
+<p>C. flag = true;<br>flag = false;</p>
+<p>D. flag = true;<br>flag = true;</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：每轮开始先把 flag 置 false，表示「本轮还没换过」；一旦发生交换就置 true。轮末 <code class="inline-code">if(!flag) break</code> 才能判断本轮是否动过。反过来赋值，第一轮就会被误判为已有序而提前退出。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 24（2025年9月判断第8题）</div>
+<p>对整数数组 {4, 1, 3, 1, 5, 2} 进行冒泡排序(将最大元素放到最后),执行一轮之后是 {4, 1, 3, 1, 2, 5} 。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：第一轮：4&gt;1 换得 1 4 3 1 5 2；4&gt;3 换得 1 3 4 1 5 2；4&gt;1 换得 1 3 1 4 5 2；4&lt;5 不动；5&gt;2 换得 1 3 1 4 2 5。题目给的结果少做了一次交换，错误。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 25（2026年6月判断第5题）</div>
+<p>如果使用带 flag 的冒泡排序，且待排序数组一开始就是有序的，那么算法只需一轮扫描即可结束，时间复杂度为 O(n)。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：带 flag 的冒泡每轮检查是否发生过交换，第一轮一次都没换就 <code class="inline-code">break</code>，只做了 <code class="inline-code">n-1</code> 次比较，是 O(n)。这正是 flag 存在的意义，说法正确。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 26（2026年9月第15题）</div>
+<p>下面函数使用冒泡排序将数组按升序排列。为了在数组已经有序时提前结束，两处横线应分别填写（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">void bubbleSort(int a[], int n) {
+    for (int i = n - 1; i &gt; 0; i--) {
+        bool changed = __________;
+        for (int j = 0; j &lt; i; j++) {
+            if (a[j] &gt; a[j + 1]) {
+                int t = a[j];
+                a[j] = a[j + 1];
+                a[j + 1] = t;
+                changed = __________;
+            }
+    }
+if (!changed)
+    break;
+}
+}</code></pre></div>
+<p>A. false , true</p>
+<p>B. true , false</p>
+<p>C. false , false</p>
+<p>D. true , true</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：A</strong><br>解析：<code class="inline-code">changed</code> 先置 false 表示「本轮还没换」；发生交换后置 true。轮末 <code class="inline-code">if(!changed) break</code> 才能正确提前结束。反过来第一轮就会被误判为有序而退出，所以选「false，true」。</div></div>
+</div>
+<div class="card flat" style="border-left:4px solid var(--purple);background:var(--purple-light)">
+<div class="card-title" style="color:var(--purple-dark)">🔹 插入排序：后移、填空与适用场景（12 题）</div>
+<p>取出 key，比它大的往后挪一格，再插进空位。</p>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 27（2024年6月第12题）</div>
+<p>下面的排序算法程序中，横线处应该填入的是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int a[8]={ 2,3, 4, 5, 6,2,3,1};
+for (int i=1;i&lt;8;i++)
+    {
+
+    int key = a[i];
+    int j=i-1;
+    while(a[j]&gt;key &amp;&amp; j&gt;=0)
+        {
+        ________;
+        j -= 1;
+
+    }
+a[j + 1]= key;
+}</code></pre></div>
+<p>A. a[j]=a[j-1];</p>
+<p>B. a[j]=a[j+1];</p>
+<p>C. a[j+1]=a[j-1];</p>
+<p>D. a[j+1]=a[j];</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：D</strong><br>解析：<code class="inline-code">while</code> 里要把比 <code class="inline-code">key</code> 大的元素整体后移一格、空出插入位置，所以写 <code class="inline-code">a[j+1] = a[j]</code>。A 方向写反会覆盖 <code class="inline-code">key</code>，B 是自己赋给自己，C 跳过一位会丢元素。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 28（2024年9月第13题）</div>
+<p>下面代码实现了插入排序函数(升序),则横线上应填写（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">void insertion_sort(vector&lt;int&gt; &amp;nums) {
+    for (int i = 1; i &lt; nums.size(); i++) {
+        int base = nums[i], j = i - 1;
+
+        ________________________________ { // 在此处填入代码
+            nums[j + 1] = nums[j];
+            j--;
+        }
+    nums[j + 1] = base;
+}
+}</code></pre></div>
+<p>A. while (j &gt;= 0 &amp;&amp; nums[j] &gt; base)</p>
+<p>B. while (j &gt; 0 &amp;&amp; nums[j] &gt; base)</p>
+<p>C. while (j &gt;= 0 &amp;&amp; nums[j] &lt; base)</p>
+<p>D. while (j &gt; 0 &amp;&amp; nums[j] &lt; base)</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：A</strong><br>解析：要把比 <code class="inline-code">base</code> 大的元素依次后移，条件是 <code class="inline-code">j &gt;= 0</code> 且 <code class="inline-code">nums[j] &gt; base</code>。B 用 <code class="inline-code">j &gt; 0</code> 会漏掉下标 0，C、D 用小于号，会在元素已经比 <code class="inline-code">base</code> 小时继续移动，越移越乱。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 29（2024年12月第13题）</div>
+<p>下面代码实现了插入排序函数，则横线上应填写（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">void insertion_sort(vector&lt;int&gt; &amp;nums) {
+    for (int i = 1; i &lt; nums.size(); i++) {
+
+        ________________________________ { // 在此处填入代码
+
+            while (j &gt;= 0 &amp;&amp; nums[j] &gt; base)
+
+                nums[j + 1] = nums[j];
+            j--;
+        }
+    nums[j + 1] = base;
+}
+}</code></pre></div>
+<p>A. int base = nums[i], j = i - 1;</p>
+<p>B. int base = nums[i], j = i;</p>
+<p>C. int base = nums[0], j = i - 1;</p>
+<p>D. int base = nums[0], j = i;</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：A</strong><br>解析：插入排序每轮取出 <code class="inline-code">nums[i]</code> 存进 <code class="inline-code">base</code>，再从 <code class="inline-code">i-1</code> 往前找位置，所以初始化必须是 <code class="inline-code">base = nums[i], j = i-1</code>。B、D 的 <code class="inline-code">j</code> 从 <code class="inline-code">i</code> 开始会与自己比较，C 取 <code class="inline-code">nums[0]</code> 取错了元素。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 30（2025年6月第8题）</div>
+<p>小杨在整理一副扑克牌的所有红心扑克牌，使其从小到大排列。他的做法是：最开始抓到第1张扑克牌被认为已经排好序；然后抓第2张扑克牌，将其插入至有序部分的正确位置；不断循环步骤，每次将新抓到扑克牌插入至有序部分，直至抓完所有扑克牌，这样抓牌结束时就完成了扑克牌的排序。小杨这种整理扑克牌的方式与（　　）排序的方式最接近。</p>
+<p>A. 冒泡排序</p>
+<p>B. 插入排序</p>
+<p>C. 选择排序</p>
+<p>D. 直接排序</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：抓一张、插到已经排好的牌里，正是插入排序：前面是已排区间，新元素逐个插入。冒泡是相邻两两交换，选择是每轮挑最小，都与「插入到有序部分」的描述不符。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 31（2025年9月第11题）</div>
+<p>下面程序实现插入排序(升序排序),则横线上应分别填写（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">void insertionSort(int arr[], int n) {
+    for (int i = 1; i &lt; n; i++) {
+        int key = arr[i];
+        int j = i - 1;
+        while ( j &gt;= 0 &amp;&amp; ____________________ ) { // 在此处填入代码
+            arr[j + 1] = arr[j];
+            j--;
+        }
+    ____________________; // 在此处填入代码
+}
+}</code></pre></div>
+<p>A. arr[j] &gt; key / arr[j + 1] = key</p>
+<p>B. arr[j] &lt; key / arr[j + 1] = key</p>
+<p>C. arr[j] &gt; key / arr[j] = key</p>
+<p>D. arr[j] &lt; key / arr[j] = key</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：A</strong><br>解析：内层把比 <code class="inline-code">key</code> 大的元素后移，条件是 <code class="inline-code">arr[j] &gt; key</code>；循环结束时 <code class="inline-code">j+1</code> 就是空位，写 <code class="inline-code">arr[j+1] = key</code>。B 的方向反了，C、D 把 <code class="inline-code">key</code> 写到 <code class="inline-code">j</code> 会覆盖还没搬走的元素。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 32（2025年9月判断第7题）</div>
+<p>虽然插入排序的时间复杂度为 O(n2),但由于单元操作相对较少，因此在小数据量的排序任务中非常受欢迎。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：插入排序每次只写一条赋值做搬移，没有三次赋值的交换，常数因子小；数据量小时 O(n²) 的实际耗时反而低于带递归开销的高级排序，所以小规模任务常用，说法正确。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 33（2025年12月第12题）</div>
+<p>某游戏的排行榜系统需要实时更新玩家分数。每次只有一个玩家的分数发生变化，排行榜已经是按分数降序排列的。现在需要将更新后的玩家调整到正确位置。下面的函数 updateRanking() 要实现上述功能，则两处横线上应分别填写（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">struct Player {
+    string name;
+    int score;
+};
+
+// 玩家索引playerIdx的分数刚刚更新，需要调整位置
+void updateRanking(Player players[], int size, int playerIdx) {
+    Player updatedPlayer = players[playerIdx];
+
+    if (playerIdx &gt; 0 &amp;&amp; updatedPlayer.score &gt; players[playerIdx - 1].score) {
+        int i = playerIdx;
+        while (____________________) { // 在此处填入代码
+            players[i] = players[i - 1];
+            i--;
+        }
+    players[i] = updatedPlayer;
+}
+else if (playerIdx &lt; size - 1 &amp;&amp; updatedPlayer.score &lt; players[playerIdx + 1].score) {
+    int i = playerIdx;
+    while (____________________) { // 在此处填入代码
+        players[i] = players[i + 1];
+        i++;
+    }
+players[i] = updatedPlayer;
+}
+}</code></pre></div>
+<p>A. i &gt; 0 &amp;&amp; updatedPlayer.score &gt; players[i - 1].score / i &lt; size - 1 &amp;&amp; updatedPlayer.score &lt; players[i + 1].score</p>
+<p>B. i &lt; size - 1 &amp;&amp; updatedPlayer.score &lt; players[i + 1].score / i &gt; 0 &amp;&amp; updatedPlayer.score &gt; players[i - 1].score</p>
+<p>C. i &gt; 0 &amp;&amp; updatedPlayer.score &lt; players[i - 1].score / i &lt; size - 1 &amp;&amp; updatedPlayer.score &lt; players[i + 1].score</p>
+<p>D. i &gt; 0 &amp;&amp; updatedPlayer.score &lt; players[i - 1].score / i &lt; size - 1 &amp;&amp; updatedPlayer.score &gt; players[i + 1].score</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：A</strong><br>解析：分数变大要往前挪，条件是 <code class="inline-code">i &gt; 0</code> 且当前分数大于前一位；分数变小要往后挪，条件是 <code class="inline-code">i &lt; size-1</code> 且小于后一位。B 把两段条件对调，C、D 的比较方向写反。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 34（2025年12月判断第8题）</div>
+<p>下面这段代码实现了选择排序算法。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">void sort(int a[], int n) {
+    for (int i = 1; i &lt; n; i++) {
+        int x = a[i];
+        int j = i - 1;
+        while (j &gt;= 0 &amp;&amp; a[j] &gt; x) {
+            a[j + 1] = a[j];
+            j--;
+        }
+    a[j + 1] = x;
+}
+}</code></pre></div>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：这段代码取出 <code class="inline-code">a[i]</code> 存进 <code class="inline-code">x</code>，再把比它大的元素逐个后移，最后插回空位，是插入排序。选择排序应当是「找最小下标再交换」，与这段结构完全不同，所以说法错误。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 35（2026年3月第11题）</div>
+<p>下面代码试图把数组按升序进行“插入排序”,横线处应填写（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">void ins(int a[], int n){
+    for(int i = 1; i &lt; n; i++){
+        int key = a[i];
+        int j = i-1;
+        while(j &gt;= 0 &amp;&amp; __________){
+            a[j+1] = a[j];
+            j--;
+        }
+    a[j+1] = key;
+}
+}</code></pre></div>
+<p>A. a[j] &lt; key</p>
+<p>B. a[j] &gt; key</p>
+<p>C. a[j+1] &gt; key</p>
+<p>D. a[j] == key</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：要把比 <code class="inline-code">key</code> 大的元素后移，条件为 <code class="inline-code">a[j] &gt; key</code>，遇到相等立即停下正好保持稳定。A 方向相反，C 比较的是空位而不是待比较元素，D 用等号只能处理相等的情况，都排不完。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 36（2026年3月第15题）</div>
+<p>下列函数实现排行榜中单个元素的位置调整(类似插入排序的相邻搬移)。当某玩家分数增加，需将其向前移动时，while 循环的条件应为（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">struct Player{ int score; };
+void up(Player players[], int n, int idx){
+    Player cur = players[idx];
+    int i = idx;
+    while( ____________________ ){
+        players[i] = players[i-1];
+        i--;
+    }
+players[i] = cur;
+}</code></pre></div>
+<p>A. i &gt; 0 &amp;&amp; cur.score &gt; players[i-1].score</p>
+<p>B. i &gt; 0 &amp;&amp; cur.score &lt; players[i-1].score</p>
+<p>C. i &lt; n-1 &amp;&amp; cur.score &gt; players[i+1].score</p>
+<p>D. i &lt; n-1 &amp;&amp; cur.score &lt; players[i+1].score</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：A</strong><br>解析：分数增加要往前挪，条件是还没到表头且当前分数大于前一位，即 <code class="inline-code">i &gt; 0 &amp;&amp; cur.score &gt; players[i-1].score</code>。B 方向写反，C、D 拿后一位比较，会把元素搬向错误的方向。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 37（2026年9月第11题）</div>
+<p>下面代码使用插入排序将数组按升序排列，横线处应填写（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">void insertionSort(int a[], int n) {
+    for (int i = 1; i &lt; n; i++) {
+        int key = a[i];
+        int j = i - 1;
+        while (j &gt;= 0 &amp;&amp; __________) {
+            a[j + 1] = a[j];
+            j--;
+        }
+    a[j + 1] = key;
+}
+}</code></pre></div>
+<p>A. a[j] &lt; key</p>
+<p>B. a[j] &gt; key</p>
+<p>C. a[j] == key</p>
+<p>D. a[j + 1] &gt; key</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：升序插入要把比 <code class="inline-code">key</code> 大的元素后移，条件写 <code class="inline-code">a[j] &gt; key</code>，遇到相等即停可保持稳定。A 方向相反，C 用等号只处理相等的情况，D 比较的是空位而不是待比较元素。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 55（2026年12月第12题）</div>
+<p>小杨希望使用稳定的插入排序算法，将学生按照成绩从高到低排列。下面代码中横线处应填写（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">struct Student {
+    int id;
+    int score;
+};
+void sortScore(Student a[], int n) {
+    for (int i = 1; i &lt; n; i++) {
+        Student key = a[i];
+        int j = i - 1;
+        while (j &gt;= 0 &amp;&amp; __________) {
+            a[j + 1] = a[j];
+            j--;
+        }
+        a[j + 1] = key;
+    }
+}</code></pre></div>
+<p>A. a[j].score &lt;= key.score</p>
+<p>B. a[j].score &lt; key.score</p>
+<p>C. a[j].score &gt; key.score</p>
+<p>D. a[j].score &gt;= key.score</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：按成绩从高到低且要求稳定，遇到相等成绩不能移动，循环条件应写 <code class="inline-code">a[j].score &lt; key.score</code>，只在前面元素严格小于 key 时后移。A、D 把等于也后移，相等元素相对次序被颠倒；C 方向相反，会把小的搬到前面。</div></div>
+</div>
+<div class="card flat" style="border-left:4px solid var(--purple);background:var(--purple-light)">
+<div class="card-title" style="color:var(--purple-dark)">🔹 选择排序：找最小、换一次（9 题）</div>
+<p>内层只更新最小值的下标，一轮最多交换一次。</p>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 38（2023年6月第15题）</div>
+<p>在下列代码的横线处填写（　　）,完成对有 n 个 int 类型元素的数组 array 由小到大排序。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">void SelectionSort(int array[], int n) {
+    int i, j, min, temp;
+    for (i = 0; i &lt; n - 1; i++) {
+        min = i;
+        for (j = i + 1; j &lt; n; j++)
+            if (__________) // 在此处填入代码
+        min = j;
+        temp = array[min];
+        array[min] = array[i];
+        array[i] = temp;
+    }
+}</code></pre></div>
+<p>A. array[min] &gt; array[j]</p>
+<p>B. array[min] &gt; array[i]</p>
+<p>C. min &gt; array[j]</p>
+<p>D. min &gt; array[i]</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：A</strong><br>解析：内层要在 <code class="inline-code">i</code> 之后找更小的元素，所以拿 <code class="inline-code">array[min]</code> 与 <code class="inline-code">array[j]</code> 比，发现更小就更新 <code class="inline-code">min</code>。B 拿当前最小与自己比，条件恒不成立；C、D 比较的是下标而不是元素值。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 39（2024年3月判断第1题）</div>
+<p>对 int a[]={2,0,2,4,3,1,6} ,执行第一趟选择排序处理后 a 中数据变为 {0,2,2,4,3,1,6} 。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：第一趟从 7 个元素里选出最小值 0，与 <code class="inline-code">a[0]</code> 的 2 交换，得到 0 2 2 4 3 1 6。最小值原本在末尾，交换后其余元素位置不变，与题目给出的结果一致，说法正确。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 40（2025年3月判断第9题）</div>
+<p>对数组 arr[]={4, 3, 1, 5, 2} 进行升序排序，执行第一轮选择排序后数组arr中的内容是 {1, 4, 3, 5, 2} 。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：第一轮从 5 个元素里选出最小值 1，与首元素 4 交换，应得到 1 3 4 5 2。题目给的是 1 4 3 5 2，只把 1 挪到前面却没把 4 换到 1 原来的位置，交换对象写错了。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 41（2025年6月判断第8题）</div>
+<p>以下C++代码，尝试对有 n 个整数的数组 arr 进行排序。这个代码实现了选择排序算法。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">for (int i = 0; i &lt; n - 1; ++i) {
+    int minIndex = i;
+    for (int j = i + 1; j &lt; n; ++j) {
+        if (arr[j] &lt; arr[minIndex])
+            minIndex = j;
+    }
+if (minIndex != i)
+    swap(arr[i], arr[minIndex]);
+}</code></pre></div>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：外层固定 <code class="inline-code">i</code>，内层从 <code class="inline-code">i+1</code> 扫到末尾找最小下标，最后与 <code class="inline-code">a[i]</code> 交换，这正是选择排序的标准结构。它与冒泡的相邻交换、插入的逐个后移都不同，说法正确。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 42（2025年9月第10题）</div>
+<p>下面代码试图实现选择排序，使其能对数组 nums 排序为升序，则横线上应分别填写（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">void selectionSort(vector&lt;int&gt;&amp; nums) {
+    int n = nums.size();
+    for (int i = 0; i &lt; n - 1; ++i) {
+        int minIndex = i;
+        for (int j = i + 1; j &lt; n; ++j) {
+            if ( __________ ) { // 在此处填入代码
+                minIndex = j;
+            }
+    }
+____________________; // 在此处填入代码
+}
+}</code></pre></div>
+<p>A. nums[j] &lt; nums[minIndex] / swap(nums[i], nums[minIndex])</p>
+<p>B. nums[j] &gt; nums[minIndex] / swap(nums[i], nums[minIndex])</p>
+<p>C. nums[j] &lt;= nums[minIndex] / swap(nums[j], nums[minIndex])</p>
+<p>D. nums[j] &lt;= nums[minIndex] / swap(nums[i], nums[j])</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：A</strong><br>解析：升序要找最小，条件写 <code class="inline-code">nums[j] &lt; nums[minIndex]</code>；循环结束再 <code class="inline-code">swap(nums[i], nums[minIndex])</code> 把最小值换到第 <code class="inline-code">i</code> 位。B 找的是最大值，C、D 交换的下标不对，会把已定位的元素换走。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 43（2025年12月第11题）</div>
+<p>下面的函数 selectTopK() 实现从 n 个学生中选出前 k 名成绩最好的学生颁发奖学金(不需要对所有学生完全排序，只需要找出前 k 名),则横线上应填写（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">struct Student {
+    string name;
+    int score;
+};
+
+void selectTopK(Student students[], int n, int k) {
+    for (int i = 0; i &lt; k; i++) {
+        int maxIdx = i;
+        for (____________________) { // 在此处填入代码
+            if (students[j].score &gt; students[maxIdx].score) {
+                maxIdx = j;
+            }
+    }
+
+if (maxIdx != i) {
+    Student temp = students[i];
+    students[i] = students[maxIdx];
+    students[maxIdx] = temp;
+}
+}
+}</code></pre></div>
+<p>A. int j = 0; j &lt; n; j++</p>
+<p>B. int j = i + 1; j &lt; n; j++</p>
+<p>C. int j = i; j &lt; n; j++</p>
+<p>D. int j = 1; j &lt;= n; j++</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：每轮要在 <code class="inline-code">i</code> 之后找最大值，内层应从 <code class="inline-code">i+1</code> 扫到 <code class="inline-code">n-1</code>。A 从 0 开始会把已选出的前 k 名再扫进来，C 从 <code class="inline-code">i</code> 开始是自己与自己比，D 的 <code class="inline-code">j &lt;= n</code> 越界。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 44（2026年6月第14题）</div>
+<p>下面代码使用某种排序算法，将数组中的元素按从小到大排序。这段代码使用的排序算法是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">void mystery_sort(double arr[], int n) {
+    for (int i = 0; i &lt; n - 1; i++) {
+        int minPos = i;
+        for (int j = i + 1; j &lt; n; j++) {
+            if (arr[j] &lt; arr[minPos]) {
+                minPos = j;
+            }
+    }
+double temp = arr[i];
+arr[i] = arr[minPos];
+arr[minPos] = temp;
+}
+}</code></pre></div>
+<p>A. 冒泡排序</p>
+<p>B. 插入排序</p>
+<p>C. 选择排序</p>
+<p>D. 非典型排序</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：C</strong><br>解析：外层固定 <code class="inline-code">i</code>，内层从 <code class="inline-code">i+1</code> 找最小值的下标 <code class="inline-code">minPos</code>，最后与 <code class="inline-code">a[i]</code> 交换，是标准的选择排序。冒泡是相邻比较交换，插入是逐个后移，都与这段代码的结构不符。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 45（2026年9月第8题）</div>
+<p>关于冒泡排序、插入排序和选择排序，下列说法正确的是（　　）。</p>
+<p>A. 三种排序算法的最坏时间复杂度都是 O(n)</p>
+<p>B. 冒泡排序只能从小到大排序，不能从大到小排序</p>
+<p>C. 插入排序每次将一个待排序元素插入前面已经有序的序列中</p>
+<p>D. 选择排序每轮只需要比较一次就能确定最小元素</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：C</strong><br>解析：C 正是插入排序的定义。三种排序最坏都是 O(n²) 而非 O(n)；冒泡改比较符号就能降序；选择排序每轮要比较 <code class="inline-code">n-i-1</code> 次才能定出最小值，A、B、D 都错。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 54（2026年12月第11题）</div>
+<p>对数组 {6, 2, 5, 1, 4} 进行从小到大的选择排序，每轮从未排序区间选出最小元素并与该区间的第一个元素交换。执行完前两轮后，数组内容为（　　）。</p>
+<p>A. {1, 4, 5, 6, 2}</p>
+<p>B. {1, 2, 4, 5, 6}</p>
+<p>C. {2, 1, 5, 6, 4}</p>
+<p>D. {1, 2, 5, 6, 4}</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：D</strong><br>解析：第一轮在 {6,2,5,1,4} 中选最小 1 与首元素 6 交换得 {1,2,5,6,4}；第二轮从未排序区间 {2,5,6,4} 选出 2，它本就在首位，交换后仍是 {1,2,5,6,4}。A、B 把后面几轮也排完了，C 只换走了第一轮的 6。</div></div>
+</div>
+<div class="card flat" style="border-left:4px solid var(--purple);background:var(--purple-light)">
+<div class="card-title" style="color:var(--purple-dark)">🔹 复杂度、适用场景与 sort()（11 题）</div>
+<p>最好情况 O(n) 靠的是「提前发现有序」，<code class="inline-code">sort</code> 则是左闭右开。</p>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 46（2023年12月判断第1题）</div>
+<p>C++的内置函数 sort() 支持数组的局部排序。例如 int a={10,9,8,7,6,5,4,3,2,1} ,可以用 sort(a,a+5) ,排序成 {6,7,8,9,10,5,4,3,2,1} 。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：<code class="inline-code">sort(a, a+5)</code> 只排前 5 个元素，后 5 个原样保留，前 5 个从 10~6 排成 6~10。区间左闭右开，<code class="inline-code">a+5</code> 指向第 6 个元素、不参与排序，说法正确。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 47（2023年12月判断第8题）</div>
+<p>C++内置函数 sort() 可以对整数、浮点数、字符数组进行从大到小，从小到大，局部排序。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：<code class="inline-code">sort</code> 靠迭代器与比较器工作，与元素类型无关，整数、浮点、字符都能排。默认升序，加 <code class="inline-code">greater&lt;T&gt;()</code> 或自定义比较即可降序；给出首尾指针就只排其中一段，说法正确。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 48（2024年3月判断第2题）</div>
+<p>如果待排序数据不能都装进内存，需要使用外排序算法。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：数据量超过内存容量时，无法一次全部读入，只能分批读入、排好写回外存再归并，这类算法统称外排序。定义就是「装不进内存」，说法正确。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 49（2024年12月第10题）</div>
+<p>下面关于排序算法(冒泡排序、插入排序和选择排序)的描述中，不正确的是（　　）。</p>
+<p>A. 冒泡排序基于元素交换实现，需借助临时变量，共涉及 3 个单元操作；而插入排序基于元素赋值实现，仅需 1 个单元操作。因此冒泡排序的计算开销通常比插入排序更高。</p>
+<p>B. 选择排序在任何情况下的时间复杂度都为 O(n2)。</p>
+<p>C. 冒泡排序在任何情况下的时间复杂度都为 O(n2)。</p>
+<p>D. 如果给定数据部分有序，插入排序通常比选择排序效率更高。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：C</strong><br>解析：带 flag 的冒泡在数组已有序时一轮就退出，最好情况是 O(n)，所以 C 的「任何情况都是 O(n²)」错。选择排序比较次数固定，A、B 都对；部分有序时插入排序移动少，D 也对。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 50（2025年3月判断第8题）</div>
+<p>插入排序在最好情况(已有序)下的时间复杂度是 O(n2)。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：已有序时内层 <code class="inline-code">while</code> 一次都不进，每轮只做一次赋值，总共 <code class="inline-code">n-1</code> 次比较，复杂度是 O(n)。O(n²) 是最坏与平均情况，说最好情况也是 O(n²) 错误。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 51（2025年6月判断第7题）</div>
+<p>无论初始数组是否有序，选择排序都执行 O(n2) 次比较。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：选择排序每轮都要把剩余元素全部扫一遍找最小值，比较次数是 <code class="inline-code">(n-1)+(n-2)+…+1</code>，与初始顺序无关，恒为 O(n²)。说法正确。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 52（2025年6月第9题）</div>
+<p>以下哪种情况是使用插入排序的合适场景?（　　）</p>
+<p>A. 数据量非常大，且乱序严重</p>
+<p>B. 希望获得稳定排序，但不要求实时性</p>
+<p>C. 数据几乎有序，只需少量调整</p>
+<p>D. 想在交换次数最少的前提下排好大数组</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：C</strong><br>解析：插入排序在几乎有序时每个元素只移动一两步，接近 O(n)，是最合适的场景。数据量大且乱序应用快排或归并；B 的「不要求实时」不是它的特点；想少交换应选选择排序。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 53（2026年3月判断第9题）</div>
+<p>由于选择排序和插入排序的时间复杂度均为 O(n2),在任何实际场景下两者的性能表现几乎相同，可以互相替代。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：同为 O(n²) 只是数量级相同，常数差别很大：数据几乎有序时插入排序接近 O(n)，选择排序比较次数固定；选择排序还会做长距离交换。说可以互相替代，忽略了这些差异，错误。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 56（2026年12月判断第4题）</div>
+<p>设 n 为 nums 中的元素个数。当 nums 已按非降序排列时，下面排序算法的时间复杂度为 O(n) 。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">void mySort(vector&lt;int&gt; &amp;nums) {
+    for (size_t i = nums.size(); i &gt; 1; i--) {
+        bool flag = false;
+        for (size_t j = 0; j + 1 &lt; i; j++) {
+            if (nums[j] &gt; nums[j + 1]) {
+                swap(nums[j], nums[j + 1]);
+                flag = true;
+            }
+        }
+        if (!flag)
+            break;
+    }
+}</code></pre></div>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：这段是带 flag 的冒泡排序。nums 已按非降序排列时，第一趟内层全程不发生交换，flag 保持 false，循环立刻 break，只做了 n-1 次比较，复杂度为 O(n)，说法正确。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 57（2026年12月判断第7题）</div>
+<p>设数组长度为 n ，标准选择排序每轮寻找未排序区间的最小元素，即使数组已经按升序排列，元素比较次数仍为 n(n-1)/2 。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：标准选择排序每轮都要把未排序区间完整扫一遍找最小值，第 i 轮比较 n-i-1 次，总数恒为 (n-1)+…+1 = n(n-1)/2，与初始是否有序无关，说法正确。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 58（2026年12月判断第10题）</div>
+<p>长度为 n 的数组已按非降序排列，使用直接插入排序进行升序排序的时间复杂度为 O(n) 。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：已按非降序排列时，直接插入排序每轮只把当前元素与前一个比较一次就停下，不发生后移，共 n-1 次比较，时间复杂度为 O(n)，说法正确。</div></div>
+</div>
+</section>
+<section id="cheatsheet"><hr class="divider">
+<h2 class="section-num"><span class="num-badge">📋</span> 知识速查卡</h2>
+<h3>三者对比速查</h3>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>算法</th>
+<th>最好</th>
+<th>平均</th>
+<th>最坏</th>
+<th>交换/移动</th>
+<th>稳定</th>
+</tr></thead>
+<tbody>
+<tr><td>冒泡</td><td>O(n)</td><td>O(n²)</td><td>O(n²)</td><td>最坏 O(n²)</td><td>是</td></tr>
+<tr><td>插入</td><td>O(n)</td><td>O(n²)</td><td>O(n²)</td><td>最坏 O(n²)</td><td>是</td></tr>
+<tr><td>选择</td><td>O(n²)</td><td>O(n²)</td><td>O(n²)</td><td>最多 n-1</td><td>否</td></tr>
+</tbody></table></div>
+<h3>代码填空速查</h3>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>位置</th>
+<th>正确写法</th>
+<th>作用</th>
+</tr></thead>
+<tbody>
+<tr><td>冒泡内层</td><td><code class="inline-code">for (int j = 0; j &lt; i; j++)</code></td><td>只比未排区间</td></tr>
+<tr><td>冒泡交换</td><td><code class="inline-code">swap(a[j], a[j+1])</code></td><td>相邻互换</td></tr>
+<tr><td>冒泡条件</td><td><code class="inline-code">a[j] &gt; a[j+1]</code></td><td>严格大于才换</td></tr>
+<tr><td>插入取出</td><td><code class="inline-code">int key = a[i], j = i - 1;</code></td><td>存值并定起点</td></tr>
+<tr><td>插入循环</td><td><code class="inline-code">while (j &gt;= 0 &amp;&amp; a[j] &gt; key)</code></td><td>大的后移</td></tr>
+<tr><td>插入落位</td><td><code class="inline-code">a[j+1] = key;</code></td><td>放进空位</td></tr>
+<tr><td>选择找最小</td><td><code class="inline-code">if (a[j] &lt; a[minIdx]) minIdx = j;</code></td><td>只更新下标</td></tr>
+<tr><td>选择交换</td><td><code class="inline-code">swap(a[i], a[minIdx]);</code></td><td>一轮一次</td></tr>
+</tbody></table></div>
+<h3>判定与场景速查</h3>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>问题</th>
+<th>答案</th>
+</tr></thead>
+<tbody>
+<tr><td>谁稳定</td><td>冒泡、插入</td></tr>
+<tr><td>谁不稳定</td><td>选择（反例 <code class="inline-code">2 2 1</code>）</td></tr>
+<tr><td>交换次数最少</td><td>选择排序</td></tr>
+<tr><td>数据几乎有序选谁</td><td>插入排序</td></tr>
+<tr><td>比较次数固定 O(n²)</td><td>选择排序</td></tr>
+<tr><td>需要稳定排序函数</td><td><code class="inline-code">stable_sort</code></td></tr>
+<tr><td>只排前 5 个</td><td><code class="inline-code">sort(a, a+5)</code></td></tr>
+</tbody></table></div>
+<div class="card danger">
+<div class="card-title">🦸 本章黄金法则</div>
+<ol>
+<li>稳定性 = 排序前后相等元素的相对次序不变；冒泡稳定、插入稳定、选择不稳定。</li>
+<li>冒泡每轮把当前最大值沉到末尾，已定好的尾部不再参与下一轮比较。</li>
+<li>插入排序维护「前缀有序」，条件写 <code class="inline-code">a[j] &gt; key</code> 才稳定，写成 <code class="inline-code">&gt;=</code> 会把相等元素后移、破坏稳定。</li>
+<li>选择排序每轮找最小值的下标、只交换一次，比较次数恒为 O(n²)，交换次数最多 n-1 次。</li>
+<li>最好情况：带 flag 的冒泡与插入排序都是 O(n)，选择排序恒为 O(n²)；三者最坏都是 O(n²)。</li>
+</ol>
+</div>
+</section>
+</div></main>
+<button class="back-to-top" id="backToTop">↑</button>
+<script>
+const navLinks=document.querySelectorAll('.nav-link');const secs=[];
+navLinks.forEach(l=>{const h=l.getAttribute('href');if(h&&h.startsWith('#')){const e=document.getElementById(h.slice(1));if(e)secs.push({el:e,link:l})}});
+function updateActive(){const sy=window.scrollY+80;let cur=secs[0];for(const s of secs){if(s.el.offsetTop<=sy)cur=s}for(const s of secs)s.link.classList.remove('active');if(cur)cur.link.classList.add('active')}
+window.addEventListener('scroll',updateActive);window.addEventListener('load',updateActive);
+const b=document.getElementById('backToTop');window.addEventListener('scroll',()=>b.classList.toggle('visible',window.scrollY>500));b.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+const mt=document.getElementById('menuToggle'),sb=document.getElementById('sidebar');mt.addEventListener('click',()=>{sb.classList.toggle('open');mt.textContent=sb.classList.contains('open')?'✕':'☰'});navLinks.forEach(l=>{l.addEventListener('click',()=>{if(window.innerWidth<=900){sb.classList.remove('open');mt.textContent='☰'}})});
+function toggleAnswer(b){const c=b.nextElementSibling;const o=c.classList.contains('open');if(o){c.classList.remove('open');b.classList.remove('open');b.innerHTML='<span class=\"arrow\">▶</span> 显示答案'}else{c.classList.add('open');b.classList.add('open');b.innerHTML='<span class=\"arrow\">▶</span> 隐藏答案'}}
+
+// Card Color Cycling
+document.addEventListener('DOMContentLoaded',function(){const colors=['purple','pink','teal','indigo','orange'];const cards=document.querySelectorAll('#step6>.card.success');cards.forEach((card,i)=>{card.classList.remove('success');card.classList.add(colors[i%colors.length])})});
+</script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    document.querySelectorAll('pre code').forEach(function(block) {
+        hljs.highlightElement(block);
+    });
+});
+</script>
+</body></html>

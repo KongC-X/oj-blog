@@ -28,7 +28,7 @@ const ROOT = __dirname;
 const OUT_DIR = path.join(ROOT, 'p');
 const INDEX_FILE = path.join(ROOT, 'data', 'index.json');
 const SITE = 'https://zymojblog.top';
-const ASSET_VER = '20261104e';
+const ASSET_VER = '20261230a';
 const LIMIT_ARG = process.argv.find(a => a.startsWith('--limit='));
 const LIMIT = LIMIT_ARG ? parseInt(LIMIT_ARG.slice(8), 10) : 0;
 

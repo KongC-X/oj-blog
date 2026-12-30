@@ -1,0 +1,1027 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>GESP五级培训 · 复杂度估算</title>
+<style>
+:root{--bg:#fafbfc;--surface:#ffffff;--surface-alt:#f8f9fb;--text:#1a1d28;--text-secondary:#5a6072;--text-tertiary:#8b8fa3;--border:#e4e7ed;--border-light:#eef0f4;--primary:#4f6ef7;--primary-light:#eef2ff;--primary-dark:#3b54d4;--accent:#f59e0b;--accent-light:#fffbeb;--accent-dark:#d97706;--success:#10b981;--success-light:#ecfdf5;--danger:#ef4444;--danger-light:#fef2f2;--font-mono:'SF Mono','Cascadia Code','Consolas','Monaco',monospace;--font-sans:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;--purple:#8b5cf6;--purple-light:#f5f3ff;--purple-dark:#6d28d9;--pink:#ec4899;--pink-light:#fdf2f8;--pink-dark:#be185d;--teal:#14b8a6;--teal-light:#f0fdfa;--teal-dark:#0d9488;--orange:#f97316;--orange-light:#fff7ed;--orange-dark:#c2410c;--indigo:#6366f1;--indigo-light:#eef2ff;--indigo-dark:#4338ca;--gray-50:#f8fafc;--gray-100:#f1f5f9;--gray-800:#1e293b;--shadow-sm:0 1px 2px rgba(0,0,0,.05);--shadow-md:0 4px 12px rgba(0,0,0,.08);--shadow-lg:0 8px 24px rgba(0,0,0,.12)}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}body{font-family:var(--font-sans);background:var(--bg);color:var(--text);line-height:1.7;display:flex;flex-direction:row;min-height:100vh}
+nav.sidebar{position:fixed;top:0;left:0;width:236px;height:100vh;overflow-y:auto;background:var(--surface);border-right:1px solid var(--border);padding:20px 0;z-index:100;flex-shrink:0}
+.sidebar-logo{display:flex;align-items:center;gap:10px;padding:0 20px 16px;border-bottom:1px solid var(--border);margin-bottom:12px;font-weight:700;font-size:15px;color:var(--primary)}.sidebar-logo .icon{font-size:22px}
+.nav-section{margin-bottom:8px}.nav-section-title{padding:6px 20px;font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--text-tertiary);font-weight:600}
+.nav-link{display:block;padding:7px 20px 7px 24px;font-size:13.5px;color:var(--text-secondary);text-decoration:none;border-left:3px solid transparent;transition:all .15s;cursor:pointer}
+.nav-link:hover{color:var(--primary);background:var(--surface-alt)}.nav-link.active{color:var(--primary);border-left-color:var(--primary);background:var(--primary-light);font-weight:600}
+main.main-content{margin-left:236px;flex:1;min-width:0}.content-wrapper{max-width:880px;margin:0 auto;padding:40px 48px 80px}
+h1{font-size:2.2rem;font-weight:800;line-height:1.3;margin-bottom:4px;color:var(--text)}h1 .sub{display:block;font-size:1rem;font-weight:400;color:var(--text-secondary);margin-top:6px}
+.subtitle-main{color:var(--text-tertiary);font-size:15px;margin-bottom:32px;padding-bottom:20px;border-bottom:1px solid var(--border)}
+h2.section-num{font-size:1.35rem;font-weight:700;margin:44px 0 16px;color:var(--text);display:flex;align-items:center;gap:10px;background:linear-gradient(to right,var(--primary-light),transparent);padding-left:16px;border-left:4px solid var(--primary);border-bottom:none;padding-bottom:0}
+h2 .num-badge{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:8px;background:var(--primary);color:#fff;font-size:14px;font-weight:700;flex-shrink:0}
+h3{font-size:1.1rem;font-weight:600;margin:28px 0 10px;color:var(--text)}h4{font-size:1rem;font-weight:600;margin:20px 0 8px;color:var(--text-secondary)}
+p{margin-bottom:14px;color:var(--text-secondary)}strong{color:var(--text);font-weight:600}
+ul,ol{margin:8px 0 16px;padding-left:24px;color:var(--text-secondary)}li{margin-bottom:6px}
+.card{border-radius:12px;padding:18px 22px;margin:20px 0;border:1.5px solid}
+.card.accent{background:var(--accent-light);border-color:var(--accent)}.card.accent .card-title{color:var(--accent-dark)}
+.card.primary{background:var(--primary-light);border-color:var(--primary)}.card.primary .card-title{color:var(--primary-dark)}
+.card.success{background:var(--success-light);border-color:var(--success)}.card.success .card-title{color:#047857}
+.card.danger{background:var(--danger-light);border-color:var(--danger)}.card.danger .card-title{color:#b91c1c}
+.card.purple{background:var(--purple-light);border-color:var(--purple)}.card.purple .card-title{color:var(--purple-dark)}
+.card.pink{background:var(--pink-light);border-color:var(--pink)}.card.pink .card-title{color:var(--pink-dark)}
+.card.teal{background:var(--teal-light);border-color:var(--teal)}.card.teal .card-title{color:var(--teal-dark)}
+.card.indigo{background:var(--indigo-light);border-color:var(--indigo)}.card.indigo .card-title{color:var(--indigo-dark)}
+.card.orange{background:var(--orange-light);border-color:var(--orange)}.card.orange .card-title{color:var(--orange-dark)}
+.card.flat{background:var(--surface);border-color:var(--border);box-shadow:var(--shadow-sm)}.card.flat .card-title{color:var(--text-secondary)}
+.highlight-box{border-radius:10px;padding:16px 20px;margin:18px 0;border-left:4px solid;background:linear-gradient(135deg,var(--primary-light),#fff);font-size:14.5px}.highlight-box.green{background:linear-gradient(135deg,var(--success-light),#fff);border-color:var(--success)}.highlight-box.yellow{background:linear-gradient(135deg,var(--accent-light),#fff);border-color:var(--accent)}.highlight-box.purple{background:linear-gradient(135deg,var(--purple-light),#fff);border-color:var(--purple)}.highlight-box.red{background:linear-gradient(135deg,var(--danger-light),#fff);border-color:var(--danger)}.highlight-box .hb-title{font-weight:700;font-size:14px;margin-bottom:6px;display:flex;align-items:center;gap:6px}.highlight-box p:last-child{margin-bottom:0}
+.think-box{background:linear-gradient(135deg,#f0f4ff,#fff);border:1.5px dashed var(--indigo);border-radius:12px;padding:16px 20px;margin:18px 0}.think-box .tb-title{font-weight:700;color:var(--indigo-dark);font-size:14px;margin-bottom:6px;display:flex;align-items:center;gap:6px}.think-box p:last-child{margin-bottom:0}
+.warning-box{background:var(--danger-light);border:1.5px solid var(--danger);border-radius:10px;padding:14px 18px;margin:18px 0;font-size:14px;color:#991b1b}.warning-box .wb-title{font-weight:700;font-size:14px;margin-bottom:4px;display:flex;align-items:center;gap:6px;color:#b91c1c}.warning-box p:last-child{margin-bottom:0}.warning-box .code-block{margin:10px 0}
+.tip-box{background:linear-gradient(135deg,var(--accent-light),#fff);border:1.5px solid var(--accent);border-radius:10px;padding:14px 18px;margin:18px 0;font-size:14px}.tip-box .tip-title{font-weight:700;font-size:14px;margin-bottom:4px;display:flex;align-items:center;gap:6px;color:var(--accent-dark)}.tip-box p:last-child{margin-bottom:0}
+.key-point{display:inline-block;background:linear-gradient(135deg,var(--primary-light),#e0e7ff);color:var(--primary-dark);font-weight:600;padding:1px 10px;border-radius:4px;font-size:inherit}.key-point.success{background:linear-gradient(135deg,var(--success-light),#d1fae5);color:#047857}.key-point.warn{background:linear-gradient(135deg,var(--accent-light),#fef3c7);color:var(--accent-dark)}.key-point.danger{background:linear-gradient(135deg,var(--danger-light),#fee2e2);color:#b91c1c}
+.card-title{font-weight:700;font-size:14px;margin-bottom:8px;text-transform:uppercase;letter-spacing:.3px}.card p:last-child{margin-bottom:0}
+.quote-box{background:var(--accent-light);border-left:4px solid var(--accent);padding:14px 18px;margin:18px 0;border-radius:0 8px 8px 0;font-size:14.5px;color:var(--text-secondary)}
+.table-wrapper{overflow-x:auto;margin:16px 0}table{width:100%;border-collapse:collapse;font-size:14px}
+thead th{background:var(--surface-alt);color:var(--text-secondary);font-weight:600;padding:10px 14px;text-align:left;border-bottom:2px solid var(--border);font-size:13px}
+tbody td{padding:10px 14px;border-bottom:1px solid var(--border-light);color:var(--text-secondary)}tbody tr:hover{background:var(--surface-alt)}
+.mono{font-family:var(--font-mono);color:var(--primary);font-size:13px}
+.code-block{background:#1e293b;border-radius:10px;margin:16px 0;overflow:hidden;position:relative}
+.code-block .lang-tag{position:absolute;top:8px;right:10px;font-size:11px;color:#94a3b8;background:#334155;padding:2px 8px;border-radius:4px;font-family:var(--font-mono)}
+.code-block pre{padding:18px 20px;overflow-x:auto;font-family:var(--font-mono);font-size:13.5px;line-height:1.6;color:#e2e8f0;margin:0}
+
+.inline-code{font-family:var(--font-mono);background:var(--surface-alt);padding:2px 6px;border-radius:4px;font-size:13px;color:var(--primary);border:1px solid var(--border-light)}
+hr.divider{border:none;border-top:1px solid var(--border);margin:32px 0}hr.divider.dashed{border-top-style:dashed}
+.back-to-top{position:fixed;bottom:28px;right:28px;width:44px;height:44px;border-radius:50%;background:var(--surface);border:1px solid var(--border);color:var(--text-secondary);font-size:20px;cursor:pointer;display:none;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.08);z-index:200;transition:all .2s}
+.back-to-top:hover{background:var(--primary);color:#fff;border-color:var(--primary)}.back-to-top.visible{display:flex}
+.goal-box{background:linear-gradient(135deg,var(--primary-light),#fff);border:1.5px solid var(--primary);border-radius:12px;padding:18px 22px;margin:20px 0}
+.goal-box h3{color:var(--primary-dark);margin-top:0;font-size:15px}.goal-box ul{margin-bottom:0}
+.tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:4px;font-weight:600;margin-right:4px}
+.tag-blue{background:var(--primary-light);color:var(--primary)}.tag-green{background:var(--success-light);color:var(--success)}.tag-red{background:var(--danger-light);color:var(--danger)}.tag-yellow{background:var(--accent-light);color:var(--accent-dark)}
+.answer-toggle{display:inline-flex;align-items:center;gap:6px;margin-top:12px;padding:7px 16px;border:1.5px solid var(--primary);border-radius:6px;background:var(--primary-light);color:var(--primary);font-size:13px;font-weight:600;cursor:pointer;transition:all .2s;font-family:var(--font-sans)}
+.answer-toggle:hover{background:var(--primary);color:#fff}.answer-toggle .arrow{display:inline-block;transition:transform .25s;font-size:12px}
+.answer-toggle.open .arrow{transform:rotate(90deg)}.answer-content{max-height:0;overflow:hidden;transition:max-height .35s ease-out,opacity .25s;opacity:0}
+.answer-content.open{max-height:600px;opacity:1}.answer-content .quote-box{margin-top:12px;margin-bottom:0}
+.vis{background:linear-gradient(135deg,#f0f4ff,#fff);border:1.5px dashed var(--primary);border-radius:12px;padding:16px;margin:16px 0;text-align:center}
+.vis svg{max-width:100%;height:auto}.vis-caption{font-size:13px;color:var(--text-tertiary);margin-top:8px}
+@media(max-width:900px){
+nav.sidebar{transform:translateX(-100%);transition:transform .3s}nav.sidebar.open{transform:translateX(0)}
+.menu-toggle{display:flex!important;position:fixed;top:14px;left:14px;z-index:300;width:40px;height:40px;border-radius:8px;background:var(--surface);border:1px solid var(--border);align-items:center;justify-content:center;font-size:20px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+main.main-content{margin-left:0;padding-top:10px}.content-wrapper{padding:24px 20px 60px}h1{font-size:1.7rem}}
+@media(min-width:901px){.menu-toggle{display:none}}
+nav.sidebar::-webkit-scrollbar{width:4px}nav.sidebar::-webkit-scrollbar-track{background:transparent}nav.sidebar::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}.content-wrapper>*{animation:fadeUp .4s ease-out}
+</style>
+<link rel="stylesheet" href="/vendor/highlight/atom-one-dark.min.css">
+<script src="/vendor/highlight/highlight.min.js"></script>
+</head><body>
+<button class="menu-toggle" id="menuToggle">☰</button>
+<nav class="sidebar" id="sidebar">
+<div class="sidebar-logo"><span class="icon">📈</span> GESP 五级 · 复杂度估算</div>
+<div class="nav-section"><div class="nav-section-title">教学流程</div>
+<a class="nav-link active" href="#step1">第一步：生活引入</a>
+<a class="nav-link" href="#step2">第二步：核心概念</a>
+<a class="nav-link" href="#step3">第三步：语法详解</a>
+<a class="nav-link" href="#step4">第四步：手工模拟</a>
+<a class="nav-link" href="#step5">第五步：常见陷阱</a>
+<a class="nav-link" href="#step6">第六步：真题实战</a>
+<a class="nav-link" href="#cheatsheet">速查表</a>
+</div>
+<div class="nav-section"><div class="nav-section-title">课程导航</div>
+<a class="nav-link" href="01-初等数论与辗转相除.html">01 · 初等数论与辗转相除法</a>
+<a class="nav-link" href="02-素数筛.html">02 · 素数筛</a>
+<a class="nav-link" href="03-高精度运算.html">03 · 高精度运算</a>
+<a class="nav-link" href="04-链表.html">04 · 链表</a>
+<a class="nav-link" href="05-二分查找与二分答案.html">05 · 二分查找与二分答案</a>
+<a class="nav-link" href="06-贪心算法.html">06 · 贪心算法</a>
+<a class="nav-link" href="07-分治与排序.html">07 · 分治与排序</a>
+<a class="nav-link" href="08-递归.html">08 · 递归</a>
+<a class="nav-link" href="09-复杂度估算.html">09 · 复杂度估算</a>
+</div></nav>
+<main class="main-content"><div class="content-wrapper">
+<div class="hero-section" style="text-align:center;padding:40px 20px 28px;background:linear-gradient(135deg,#1a1d28 0%,#2a2d3a 60%,#1e293b 100%);border-radius:16px;margin-bottom:28px;border:1px solid #334155;position:relative;overflow:hidden">
+<div style="position:absolute;top:-40px;right:-40px;width:200px;height:200px;background:radial-gradient(circle,var(--primary) 0%,transparent 70%);opacity:.15;border-radius:50%"></div>
+<div style="position:absolute;bottom:-60px;left:-30px;width:180px;height:180px;background:radial-gradient(circle,var(--accent) 0%,transparent 70%);opacity:.1;border-radius:50%"></div>
+<h1 style="font-size:32px;font-weight:800;color:#fff;margin:0 0 6px;letter-spacing:-.5px;position:relative">📈 GESP C++ 五级 · 复杂度估算</h1>
+<p style="font-size:16px;color:#94a3b8;margin:0 0 20px;position:relative">大 O 记号、常见量级与递推式估算</p>
+<div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;position:relative">
+<span style="background:rgba(79,110,247,.2);color:#93a5ff;padding:5px 14px;border-radius:20px;font-size:13px;font-weight:600;border:1px solid rgba(79,110,247,.3)">⚡ 选择 12 题 + 判断 24 题</span>
+<span style="background:rgba(245,158,11,.15);color:#fbbf24;padding:5px 14px;border-radius:20px;font-size:13px;font-weight:600;border:1px solid rgba(245,158,11,.25)">📊 14 场考试中 14 场出现</span>
+<span style="background:rgba(16,185,129,.15);color:#34d399;padding:5px 14px;border-radius:20px;font-size:13px;font-weight:600;border:1px solid rgba(16,185,129,.25)">⭐ 本讲占客观题 10.6%</span>
+</div></div>
+<section id="step1">
+<h2 class="section-num"><span class="num-badge">1</span> 一、生活引入</h2>
+<div class="card accent">
+<div class="card-title">🎯 本节学习目标</div>
+<ul>
+<li>说清大 O 的含义，把 O(3n²+5n+7) 一步化简成 O(n²)</li>
+<li>背下七种量级的增长速度排序，判断 n=10⁵ 时哪种写法还跑得动</li>
+<li>从循环的层数、边界与步长直接读出复杂度，不再逐个去数</li>
+<li>写出分治算法的递推式，用展开法或主定理得到 O(n log n)</li>
+<li>分清时间复杂度与空间复杂度，会把递归栈深度也算进空间</li>
+</ul>
+</div>
+<h3>1.1 一百万条数据，两种写法差多少</h3>
+<div class="highlight-box">
+<div class="hb-title">🔑 🎯 本节学习目标</div>
+<ul>
+<li>说清大 O 的含义，把带系数与低阶项的式子一步化简</li>
+<li>背下七种量级的增长速度排序，判断 n=10⁵ 时谁还跑得动</li>
+<li>从循环的层数、边界与步长直接读出复杂度</li>
+<li>写出分治的递推式，用展开法得到 O(n log n)</li>
+</ul>
+</div>
+<p>假设你要给 100 万条成绩排序。</p>
+<p>第一种写法是冒泡：两层循环，比较次数约 n²=10¹² 次。按每秒 10⁸ 次估算，需要 10⁴ 秒，差不多<strong>三个小时</strong>。</p>
+<p>第二种写法是归并：每层合并 100 万次，共 log₂10⁶≈20 层，合计 2×10⁷ 次，<strong>零点二秒</strong>。</p>
+<p>同一台机器、同一批数据，差了五万倍。这个差距不是靠换 CPU、开多线程能抹平的，它来自算法本身的<strong>量级</strong>。</p>
+<p>所以复杂度估算不是学术游戏，它决定了一段代码「能不能用」。而竞赛与考试里，你没法真的把程序跑一遍再回答，只能看一眼代码就报出量级——这就是本章要练的手艺。</p>
+<h3>1.2 复杂度到底在描述什么</h3>
+<p>它描述的不是「跑了几毫秒」，而是「n 变大时，时间怎么涨」。n 从 1000 涨到 10000，O(n) 的代码慢 10 倍，O(n²) 的代码慢 100 倍，O(2ⁿ) 的代码直接从毫秒变成几辈子。</p>
+<p>正因为只看增长趋势，系数和低阶项全都可以扔掉。这也是为什么 O(n/2)、O(2n)、O(100n) 是同一档。</p>
+</section>
+<section id="step2">
+<h2 class="section-num"><span class="num-badge">2</span> 二、核心概念</h2>
+<h3>2.1 七种量级，四种规模</h3>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>量级</th>
+<th>n=10</th>
+<th>n=10³</th>
+<th>n=10⁵</th>
+<th>n=10⁶</th>
+<th>10⁵ 时能否跑完</th>
+</tr></thead>
+<tbody>
+<tr><td>O(1)</td><td>1</td><td>1</td><td>1</td><td>1</td><td>瞬间</td></tr>
+<tr><td>O(log n)</td><td>3</td><td>10</td><td>17</td><td>20</td><td>瞬间</td></tr>
+<tr><td>O(n)</td><td>10</td><td>10³</td><td>10⁵</td><td>10⁶</td><td>约 1 毫秒</td></tr>
+<tr><td>O(n log n)</td><td>33</td><td>10⁴</td><td>1.7×10⁶</td><td>2×10⁷</td><td>约 0.2 秒</td></tr>
+<tr><td>O(n²)</td><td>100</td><td>10⁶</td><td>10¹⁰</td><td>10¹²</td><td>几百秒，跑不完</td></tr>
+<tr><td>O(2ⁿ)</td><td>1024</td><td>天文</td><td>天文</td><td>天文</td><td>不可能</td></tr>
+<tr><td>O(n!)</td><td>3.6×10⁶</td><td>天文</td><td>天文</td><td>天文</td><td>不可能</td></tr>
+</tbody></table></div>
+<h3>2.2 常见算法的复杂度总表</h3>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>算法</th>
+<th>最好</th>
+<th>平均</th>
+<th>最坏</th>
+<th>额外空间</th>
+<th>稳定</th>
+</tr></thead>
+<tbody>
+<tr><td>冒泡排序</td><td>O(n)</td><td>O(n²)</td><td>O(n²)</td><td>O(1)</td><td>是</td></tr>
+<tr><td>插入排序</td><td>O(n)</td><td>O(n²)</td><td>O(n²)</td><td>O(1)</td><td>是</td></tr>
+<tr><td>选择排序</td><td>O(n²)</td><td>O(n²)</td><td>O(n²)</td><td>O(1)</td><td>否</td></tr>
+<tr><td>归并排序</td><td>O(n log n)</td><td>O(n log n)</td><td>O(n log n)</td><td>O(n)</td><td>是</td></tr>
+<tr><td>快速排序</td><td>O(n log n)</td><td>O(n log n)</td><td>O(n²)</td><td>O(log n)~O(n)</td><td>否</td></tr>
+<tr><td>顺序查找</td><td>O(1)</td><td>O(n)</td><td>O(n)</td><td>O(1)</td><td>—</td></tr>
+<tr><td>二分查找</td><td>O(1)</td><td>O(log n)</td><td>O(log n)</td><td>O(1)</td><td>—</td></tr>
+<tr><td>埃氏筛</td><td>—</td><td>—</td><td>O(n log log n)</td><td>O(n)</td><td>—</td></tr>
+<tr><td>朴素递归求 fib</td><td>—</td><td>—</td><td>O(2ⁿ)</td><td>O(n) 栈</td><td>—</td></tr>
+<tr><td>记忆化求 fib</td><td>—</td><td>—</td><td>O(n)</td><td>O(n)</td><td>—</td></tr>
+<tr><td>试除法判素数（到 √n）</td><td>—</td><td>—</td><td>O(√n)</td><td>O(1)</td><td>—</td></tr>
+<tr><td>质因数分解（到 √n）</td><td>—</td><td>—</td><td>O(√n log n)</td><td>O(log n)</td><td>—</td></tr>
+<tr><td>汉诺塔</td><td>—</td><td>—</td><td>O(2ⁿ)</td><td>O(n) 栈</td><td>—</td></tr>
+</tbody></table></div>
+<div class="vis">
+<svg viewBox="0 0 680 320" width="680" height="320" role="img" aria-label="六种常见量级随 n 增长的趋势对比曲线">
+<rect x="0" y="0" width="680" height="320" fill="#f8fafc"/>
+<text x="340" y="18" text-anchor="middle" font-size="13" fill="#1e293b">六种量级的增长速度（纵轴为对数刻度，n 只取到 20）</text>
+<line x1="70" y1="250" x2="645" y2="250" stroke="#94a3b8" stroke-width="1.5"/>
+<polygon points="649,250 638,246 638,254" fill="#94a3b8"/>
+<line x1="70" y1="250" x2="70" y2="30" stroke="#94a3b8" stroke-width="1.5"/>
+<polygon points="70,24 66,36 74,36" fill="#94a3b8"/>
+<text x="70" y="266" text-anchor="middle" font-size="10" fill="#64748b">1</text>
+<text x="188" y="266" text-anchor="middle" font-size="10" fill="#64748b">5</text>
+<text x="336" y="266" text-anchor="middle" font-size="10" fill="#64748b">10</text>
+<text x="483" y="266" text-anchor="middle" font-size="10" fill="#64748b">15</text>
+<text x="631" y="266" text-anchor="middle" font-size="10" fill="#64748b">20</text>
+<text x="652" y="244" font-size="12" fill="#64748b">n</text>
+<text x="24" y="140" font-size="11" fill="#64748b" transform="rotate(-90 24 140)">运算次数</text>
+<line x1="336" y1="30" x2="336" y2="250" stroke="#e2e8f0" stroke-dasharray="3 4"/>
+<line x1="483" y1="30" x2="483" y2="250" stroke="#e2e8f0" stroke-dasharray="3 4"/>
+<polyline points="70,233 631,233" fill="none" stroke="#64748b" stroke-width="2"/>
+<polyline points="70,233 100,224 129,220 159,217 188,215 218,214 247,213 277,212 306,211 336,210 365,209 395,209 424,208 454,207 483,207 513,206 542,206 572,206 601,206 631,206" fill="none" stroke="#10b981" stroke-width="2"/>
+<polyline points="70,233 100,224 129,217 159,212 188,207 218,204 247,200 277,198 306,195 336,193 365,191 395,189 424,187 454,185 483,184 513,182 542,181 572,180 601,178 631,177" fill="none" stroke="#4f6ef7" stroke-width="2"/>
+<polyline points="70,250 100,224 129,208 159,200 188,190 218,183 247,178 277,173 306,171 336,166 365,163 395,160 424,157 454,155 483,152 513,150 542,148 572,147 601,146 631,143" fill="none" stroke="#f59e0b" stroke-width="2"/>
+<polyline points="70,233 100,212 129,195 159,182 188,172 218,164 247,157 277,150 306,145 336,140 365,136 395,131 424,127 454,124 483,121 513,118 542,114 572,111 601,109 631,107" fill="none" stroke="#ef4444" stroke-width="2"/>
+<polyline points="70,224 100,212 129,200 159,184 188,167 218,149 247,134 277,117 306,101 336,84 365,68 395,51 424,35 454,18 483,2" fill="none" stroke="#8b5cf6" stroke-width="2.4"/>
+<text x="500" y="42" font-size="10" fill="#8b5cf6">2ⁿ 在 n≈15 时</text>
+<text x="500" y="56" font-size="10" fill="#8b5cf6">已冲出画面上边界</text>
+<line x1="90" y1="286" x2="108" y2="286" stroke="#64748b" stroke-width="2"/>
+<text x="114" y="290" font-size="10" fill="#334155">O(1)</text>
+<line x1="230" y1="286" x2="248" y2="286" stroke="#10b981" stroke-width="2"/>
+<text x="254" y="290" font-size="10" fill="#334155">O(log n)</text>
+<line x1="370" y1="286" x2="388" y2="286" stroke="#4f6ef7" stroke-width="2"/>
+<text x="394" y="290" font-size="10" fill="#334155">O(n)</text>
+<line x1="90" y1="306" x2="108" y2="306" stroke="#f59e0b" stroke-width="2"/>
+<text x="114" y="310" font-size="10" fill="#334155">O(n log n)</text>
+<line x1="230" y1="306" x2="248" y2="306" stroke="#ef4444" stroke-width="2"/>
+<text x="254" y="310" font-size="10" fill="#334155">O(n²)</text>
+<line x1="370" y1="306" x2="388" y2="306" stroke="#8b5cf6" stroke-width="2.4"/>
+<text x="394" y="310" font-size="10" fill="#334155">O(2ⁿ)</text>
+</svg>
+<div class="vis-caption">n 只到 20，指数曲线已经顶出画面；n 再大一点，O(n²) 也会跟着冲出去</div>
+</div>
+</section>
+<section id="step3">
+<h2 class="section-num"><span class="num-badge">3</span> 三、语法详解</h2>
+<h3>3.1 四种循环，四个量级</h3>
+<div class="code-block"><span class="lang-tag">CPP</span>
+<pre><code class="language-cpp">// ① 单层：i 从 0 到 n-1，共 n 轮 → O(n)
+for (int i = 0; i &lt; n; i++) sum += a[i];
+
+// ② 双层：每层 n 轮，共 n×n 轮 → O(n²)
+for (int i = 0; i &lt; n; i++)
+    for (int j = 0; j &lt; n; j++) cnt++;
+
+// ③ 步长倍增：i 取 1,2,4,8…，共 log₂n 轮 → O(log n)
+for (int i = 1; i &lt;= n; i *= 2) cout &lt;&lt; i;
+
+// ④ 双层都折半：外层 log₂n、内层 log₂n → O(log²n)
+for (int i = 1; i &lt;= n; i *= 2)
+    for (int j = 1; j &lt;= n; j *= 2) cnt++;</code></pre></div>
+<h3>3.2 再加一段：外层线性、内层折半</h3>
+<div class="code-block"><span class="lang-tag">CPP</span>
+<pre><code class="language-cpp">for (int i = 0; i &lt; n; i++) {          // 外层 n 轮
+    int l = 0, r = n - 1;
+    while (l &lt; r) {                    // 内层 log₂n 轮
+        int mid = (l + r) / 2;
+        if (a[mid] &lt; x) l = mid + 1; else r = mid;
+    }
+}
+// n × log n → O(n log n)</code></pre></div>
+<h3>3.3 判断错在哪里</h3>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>错误判断</th>
+<th>错因</th>
+<th>正确结论</th>
+</tr></thead>
+<tbody>
+<tr><td><code class="inline-code">for (i=1;i&lt;=n;i*=2)</code> 是 O(n)</td><td>只看了循环变量的起点与终点，没看步长</td><td>每轮翻倍，log₂n 轮，O(log n)</td></tr>
+<tr><td>内层嵌了 sort，整体是 O(n log n)</td><td>只算了 sort 自己的复杂度，漏了外层 n 次</td><td>外层 n 次、每次 O(n log n)，合起来 O(n² log n)</td></tr>
+<tr><td>递归写了两行调用，所以是 O(n)</td><td>把「代码行数」当成「调用次数」</td><td>每层裂成 2 个，结点数指数增长，O(2ⁿ)</td></tr>
+<tr><td>加了记忆化还是 O(2ⁿ)</td><td>没注意 <code class="inline-code">memo[n]</code> 查表那一行直接返回</td><td>每个状态只算一次，共 n 个状态，O(n)</td></tr>
+<tr><td>汉诺塔是分治，所以 O(n log n)</td><td>只看到「分治」二字，没写递推式</td><td>T(n)=2T(n-1)+1，展开 O(2ⁿ)</td></tr>
+<tr><td>快排平均 O(n log n)，最坏也是</td><td>把平均当成最坏</td><td>划分极不均衡时深度 n，O(n²)</td></tr>
+</tbody></table></div>
+</section>
+<section id="step4">
+<h2 class="section-num"><span class="num-badge">4</span> 四、手工模拟</h2>
+<h3>4.1 把 T(n)=2T(n/2)+n 一层层摊开</h3>
+<p>归并排序：一次排序要递归排好左右两半，再把两半合并。</p>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>层</th>
+<th>子问题个数</th>
+<th>每个规模</th>
+<th>每层代价</th>
+<th>累计</th>
+</tr></thead>
+<tbody>
+<tr><td>0</td><td>1</td><td>n</td><td>n</td><td>n</td></tr>
+<tr><td>1</td><td>2</td><td>n/2</td><td>2×(n/2)=n</td><td>2n</td></tr>
+<tr><td>2</td><td>4</td><td>n/4</td><td>4×(n/4)=n</td><td>3n</td></tr>
+<tr><td>3</td><td>8</td><td>n/8</td><td>8×(n/8)=n</td><td>4n</td></tr>
+<tr><td>k</td><td>2^k</td><td>n/2^k</td><td>n</td><td>(k+1)n</td></tr>
+<tr><td>log₂n</td><td>n</td><td>1</td><td>n×(1)=n</td><td>(log₂n+1)n</td></tr>
+</tbody></table></div>
+<p>关键现象：<strong>每层的合并代价都是 n</strong>，因为子问题数量翻倍的同时，单个规模减半，乘积不变。于是总量 = 层数 × 每层代价 = log₂n × n = O(n log n)。</p>
+<h3>4.2 另外三个递推式的展开</h3>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>递推式</th>
+<th>展开过程</th>
+<th>结果</th>
+<th>对应算法</th>
+</tr></thead>
+<tbody>
+<tr><td>T(n)=T(n-1)+1</td><td>一直减到 1，共 n 层，每层 O(1)</td><td>O(n)</td><td>阶乘递归</td></tr>
+<tr><td>T(n)=T(n/2)+1</td><td>规模每次减半，共 log₂n 层</td><td>O(log n)</td><td>二分查找</td></tr>
+<tr><td>T(n)=2T(n-1)+1</td><td>结点数 1+2+4+…+2ⁿ⁻¹</td><td>O(2ⁿ)</td><td>汉诺塔</td></tr>
+<tr><td>T(n)=2T(n/2)+n</td><td>每层 n，共 log₂n 层</td><td>O(n log n)</td><td>归并排序</td></tr>
+</tbody></table></div>
+<p>对比第二行与第四行：规模同样减半，但子问题个数从 1 变成 2，结果就从 O(log n) 跳到 O(n log n)。<strong>子问题个数 a 与规模缩小倍数 b 的对比，决定了最终量级</strong>。</p>
+<h3>4.3 一次真实推演：n=8 的归并</h3>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>层</th>
+<th>参与合并的区间</th>
+<th>本次合并比较次数</th>
+<th>该层合计</th>
+</tr></thead>
+<tbody>
+<tr><td>底层</td><td>8 个长度 1 的段</td><td>0</td><td>0</td></tr>
+<tr><td>第 1 层</td><td>4 组 (1,1) 合并</td><td>各 ≤2</td><td>≤8</td></tr>
+<tr><td>第 2 层</td><td>2 组 (2,2) 合并</td><td>各 ≤4</td><td>≤8</td></tr>
+<tr><td>第 3 层</td><td>1 组 (4,4) 合并</td><td>≤8</td><td>≤8</td></tr>
+</tbody></table></div>
+<p>n=8 时共 3 层、每层最多 8 次比较，总计 24 次，与 8×log₂8=24 完全吻合。</p>
+</section>
+<section id="step5">
+<h2 class="section-num"><span class="num-badge">5</span> 五、常见陷阱</h2>
+<div class="warning-box">
+<div class="wb-title">🚨 只看层数，不看步长</div>
+<p><code class="inline-code">for (int i = 1; i &lt;= n; i *= 2)</code> 只有一层循环，但跑的是 log₂n 轮，不是 n 轮。同理 <code class="inline-code">i /= 2</code>、<code class="inline-code">i = i * 3</code> 也都是对数级。单层循环的复杂度由「步长怎么变」决定，不是由「有几层」决定。</p>
+</div>
+<div class="warning-box">
+<div class="wb-title">🚨 忽略 sort 自带的 O(n log n)</div>
+<p>循环里调用 <code class="inline-code">sort</code> 时，要把 sort 的开销乘上去。外层 n 次、每次排 n 个元素，合起来是 O(n² log n)，不是 O(n log n)。同理，外层 n 次、内层二分（log n）合起来是 O(n log n)。</p>
+</div>
+<div class="warning-box">
+<div class="wb-title">🚨 把 O(2ⁿ) 与 O(n²) 混为一谈</div>
+<p>两者都有个 2，但一个是底数、一个是指数，n=20 时 n²=400、2ⁿ≈10⁶，n=40 时 2ⁿ 已经上万亿。汉诺塔、朴素 fib 都是指数级，凡是递归树呈二叉分叉又没记忆化，就要往 O(2ⁿ) 上想。</p>
+</div>
+<div class="warning-box">
+<div class="wb-title">🚨 加了记忆化还写 O(2ⁿ)</div>
+<p><code class="inline-code">if (memo[n] != -1) return memo[n];</code> 这一行让每个状态只被真正计算一次，状态共 n 个、每个 O(1)，总代价 O(n)。看到 memo 数组、<code class="inline-code">vis</code> 数组，就要意识到复杂度已被压到状态数乘以单状态代价。</p>
+</div>
+<div class="warning-box">
+<div class="wb-title">🚨 空间复杂度漏算递归栈</div>
+<p>递归 n 层就会同时存在 n 个栈帧，即使每帧只有一个 <code class="inline-code">int</code>，空间也是 O(n)。阶乘的递归版时间 O(n)、空间 O(n)，迭代版时间 O(n)、空间 O(1)，这正是「两种写法比较」题的常考点。</p>
+</div>
+</section>
+<section id="step6">
+<h2 class="section-num"><span class="num-badge">6</span> 六、真题实战</h2>
+<div class="card primary">
+<div class="card-title">📊 本讲真题概览</div>
+<p style="margin-bottom:4px">覆盖 2023年9月 ~ 2026年12月 共 <strong>14 场</strong>考试，含 <strong>12 道选择题</strong> + <strong>24 道判断题</strong>，共 36 题。</p>
+<p style="margin:0;font-size:14px;color:var(--text-tertiary)">提示：点击「显示答案」按钮查看答案及解析。建议先自己做一遍再看。</p>
+</div>
+<div class="card flat" style="border-left:4px solid var(--purple);background:var(--purple-light)">
+<div class="card-title" style="color:var(--purple-dark)">🔹 量级大小：谁比谁快（7 题）</div>
+<p>先各自写出量级，再比大小；「有时」成立不等于「总是」成立。</p>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 1（2023年9月判断第7题）</div>
+<p>一般说来，冒泡排序算法优于归并排序。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：错在「优于」这个一般性结论。冒泡平均与最坏都是 O(n²)，归并最好、最坏、平均都是 O(n log n)，n 稍大归并就快得多。冒泡只在 n 极小或数组接近有序时省一点常数，谈不上「一般说来优于」。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 2（2023年12月判断第1题）</div>
+<p>归并排序的时间复杂度是O(N log N)。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：归并每次从中间对半分，递归树共 log₂n 层；每层把 n 个元素合并一遍，代价 O(n)。层数乘每层代价即 O(n log n)，且与输入是否有序无关，这句话完全正确。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 3（2023年12月判断第6题）</div>
+<p>插入排序有时比快速排序时间复杂度更低。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：插入排序在数组已基本有序时每轮只比较一次，退化为 O(n)；快排若取首元素为枢轴，遇到有序数组反而退化成 O(n²)。所以「有时更低」成立，这个判断是对的。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 4（2024年3月判断第2题）</div>
+<p>插入排序的时间复杂度是O(N log N)。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：错在量级。插入排序要为每个元素向前寻找位置并整体后移，最坏与平均都要移动 O(n) 次，n 个元素合计 O(n²)。O(n log n) 属于归并、堆排这一档，插入到不了。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 5（2024年6月判断第8题）</div>
+<p>插入排序有时比快速排序时间复杂度更低。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：基本有序时插入排序几乎不用移动，一轮只比较一次，总计 O(n)；快排取首元素为枢轴遇到有序输入会退化成 O(n²)。正因为存在这种输入，说「有时更低」是成立的。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 6（2024年9月判断第6题）</div>
+<p>插入排序的时间复杂度总是比快速排序低。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：错在「总是」。快排平均 O(n log n)，插入最坏 O(n²)，随机数据下快排明显更快；只有数组接近有序时插入才占优。把上一题成立的「有时」偷换成「总是」，结论就反了。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 7（2024年12月判断第7题）</div>
+<p>快速排序的时间复杂度总比插入排序的时间复杂度低。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：错在「总比」。快排最坏 O(n²)，与插入的最坏同档；数组已升序且取首元素为枢轴时，快排每次只砍掉一个元素，退化成 O(n²)，反而不如插入的 O(n)。只能说平均更快。</div></div>
+</div>
+<div class="card flat" style="border-left:4px solid var(--purple);background:var(--purple-light)">
+<div class="card-title" style="color:var(--purple-dark)">🔹 稳定性与输入相关性（7 题）</div>
+<p>稳定性与复杂度是两件事；凡是「与输入无关」「始终」都要停下来想一想。</p>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 8（2024年9月判断第5题）</div>
+<p>快速排序和归并排序的平均时间复杂度均为O(n log n),且都是稳定排序。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：错在「都是稳定排序」。归并可以做到稳定，快排的 partition 会把元素跨区间交换，相等元素的相对次序无法保持，是典型的不稳定排序。前半句平均 O(n log n) 倒是成立的。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 9（2024年12月判断第6题）</div>
+<p>快速排序和归并排序的平均时间复杂度均为O(n log n),且都是稳定排序。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：错在「且都是」。平均 O(n log n) 对两者都成立，但稳定性只有归并有：快排靠交换移动元素，相同值的先后次序会被打乱。稳定性不要跟着复杂度一起打包。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 10（2025年3月判断第6题）</div>
+<p>快速排序算法的时间复杂度与输入是否有序无关，始终稳定为O(n log n)。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：错在「无关」和「始终」。取首元素为枢轴时，升序或逆序输入会让每次划分一侧为空，递归深度变成 n，每层扫描 O(n)，总计 O(n²)。快排对输入顺序非常敏感。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 11（2025年3月判断第7题）</div>
+<p>归并排序算法的时间复杂度与输入是否有序无关，始终稳定为O(n log n)。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：归并的划分点固定在中点，递归树形状只由 n 决定，与元素取值、初始顺序都无关；每层合并 O(n)，共 log₂n 层，三种情形都是 O(n log n)。这句话正确。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 12（2025年6月判断第5题）</div>
+<p>归并排序的最好、最坏和平均时间复杂度均为O(n log n)。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：归并排序不看数据分布，永远从中间对半分，所以最好、最坏、平均走的是同一棵递归树，都是 O(n log n)。这句话把三种情形说全了，判断正确。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 13（2026年9月判断第7题）</div>
+<p>快速排序中如果选取区间第一个元素作为枢轴。当输入数组已经升序排列时，其最坏时间复杂度仍为 O(n log n)。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：错在「仍为 O(n log n)」。升序数组下取首元素为枢轴，第一次划分后左区间为空、右区间剩 n-1 个，递归深度 n，每层扫描 O(n)，合计 O(n²)。此时最坏情况确实发生了。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 35（2026年12月判断第8题）</div>
+<p>对于 n 个互不相同的元素，如果快速排序的每次划分都恰好将枢轴放到当前区间的最左端，则总时间复杂度为 O(n log n)。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：每次划分后枢轴落在最左端，意味着左区间为空、右区间只少一个元素，问题规模从 n 变成 n - 1，递推式为 T(n) = T(n - 1) + O(n)。展开得 n + (n - 1) + … + 1 = O(n²)，这正是快速排序的最坏情况。只有每次划分把区间均匀分成两半时才达到 O(n log n)，判断错误。</div></div>
+</div>
+<div class="card flat" style="border-left:4px solid var(--purple);background:var(--purple-light)">
+<div class="card-title" style="color:var(--purple-dark)">🔹 从循环数复杂度（8 题）</div>
+<p>先看每层跑几次，再相乘；步长乘 2 或除 2 的循环一律是 log。</p>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 14（2023年9月第11题）</div>
+<p>下面代码中的 isPrimeA() 和 isPrimeB() 都用于判断参数 N 是否素数，有关其时间复杂度的正确说法是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;math.h&gt;
+using namespace std;
+bool isPrimeA(int N) {
+    if (N &lt; 2)
+        return false;
+    for (int i = 2; i &lt; N; i++)
+        if (N % i == 0)
+        return false;
+    return true;
+}
+bool isPrimeB(int N) {
+    if (N &lt; 2)
+        return false;
+    int endNum = int(sqrt(N));
+    for (int i = 2; i &lt;= endNum; i++)
+        if (N % i == 0)
+        return false;
+    return true;
+}
+int main() {
+    cout &lt;&lt; boolalpha;
+    cout &lt;&lt; isPrimeA(13) &lt;&lt; " " &lt;&lt; isPrimeB(13) &lt;&lt; endl;
+    return 0;
+}</code></pre></div>
+<p>A. isPrimeA() 的最坏时间复杂度是 O(N),isPrimeB() 的最坏时间复杂度是 O(log N),isPrimeB() 优于 isPrimeA()。</p>
+<p>B. isPrimeA() 的最坏时间复杂度是 O(N),isPrimeB() 的最坏时间复杂度是 O(N^(1/2)),isPrimeB() 优于 isPrimeA()。</p>
+<p>C. isPrimeA() 的最坏时间复杂度是 O(N^(1/2)),isPrimeB() 的最坏时间复杂度是 O(N),isPrimeA() 优于 isPrimeB()。</p>
+<p>D. isPrimeA() 的最坏时间复杂度是 O(log N),isPrimeB() 的最坏时间复杂度是 O(N),isPrimeA() 优于 isPrimeB()</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：isPrimeA 从 2 试到 N-1，最坏 N-2 次，O(N)；isPrimeB 只试到 √N，约数成对出现，试到平方根就够，最坏 O(√N)。B 两处量级都对，A 把 √N 写成 log N。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 15（2023年12月第8题）</div>
+<p>下面C++代码中的 isPrimeA() 和 isPrimeB() 都用于判断参数N是否素数，有关其时间复杂度的正确说法是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">bool isPrimeA(int N)
+{
+    if (N &lt; 2)
+        return false;
+    for (int i = 2; i &lt;= N / 2 ; i++)
+        if (N % i == 0)
+        return false;
+    return true;
+}
+bool isPrimeB(int N)
+{
+    if (N &lt; 2)
+        return false;
+    for (int i = 2; i &lt;= sqrt(N); i++)
+        if (N % i == 0)
+        return false;
+    return true;
+}</code></pre></div>
+<p>A. isPrimeA() 的最坏时间复杂度是 O(N/2),isPrimeB() 的最坏时间复杂度是 O(log N),isPrimeA() 优于 isPrimeB()</p>
+<p>B. isPrimeA() 的最坏时间复杂度是 O(N/2),isPrimeB() 的最坏时间复杂度是 O(N^(1/2)),isPrimeB() 绝大多数情况下优于 isPrimeA()</p>
+<p>C. isPrimeA() 的最坏时间复杂度是 O(N^(1/2)),isPrimeB() 的最坏时间复杂度是 O(N),isPrimeA() 优于 isPrimeB()</p>
+<p>D. isPrimeA() 的最坏时间复杂度是 O(log N),isPrimeB() 的最坏时间复杂度是 O(N),isPrimeA() 优于 isPrimeB()</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：A 版循环到 N/2，最坏 N/2 次，去掉常数仍是 O(N/2) 这一档；B 版到 √N，O(√N)。B 项两个量级都写对且结论合理，其余选项把 √N 误作 log N，或把优劣方向弄反。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 16（2023年12月第10题）</div>
+<p>在上题的 _binarySearch 算法中，如果 lst 中有 N 个元素，其时间复杂度是（　　）。</p>
+<p>A. O(N)</p>
+<p>B. O(log N)</p>
+<p>C. O(N log N)</p>
+<p>D. O(N2)</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：二分查找每比较一次就把区间对半砍，长度依次为 n、n/2、n/4…，最多 log₂n 次缩到 1，每轮只做常数次比较。规模按除法缩小，所以是 O(log N)，不是 O(N)。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 17（2024年9月第7题）</div>
+<p>下面函数可以将 n 的所有质因数找出来，其时间复杂度是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;vector&gt;
+
+vector&lt;int&gt; get_prime_factors(int n) {
+    vector&lt;int&gt; factors;
+
+    while (n % 2 == 0) {
+        factors.push_back(2);
+        n /= 2;
+    }
+
+for (int i = 3; i * i &lt;= n; i += 2) {
+    while (n % i == 0) {
+        factors.push_back(i);
+        n /= i;
+    }
+}
+
+if (n &gt; 2) {
+    factors.push_back(n);
+}
+
+return factors;
+}</code></pre></div>
+<p>A. O(n2)</p>
+<p>B. O(n log n)</p>
+<p>C. O(√n log n)</p>
+<p>D. O(n)</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：C</strong><br>解析：外层 i 从 3 增到 √n、步长 2，约 √n/2 轮；内层 while 只在整除时执行，而每除一次 n 至少减半，所有内层合计不超过 log₂n 次。两者相乘即 O(√n log n)，选 C。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 18（2026年3月判断第7题）</div>
+<p>假设数组 a 的值域范围是 D,以下程序的时间复杂度是 O(n log n + n log D)。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">bool check(int n, int a[], int k, int dist) {
+    int cnt = 1;
+    int last = a[0];
+
+    for (int i = 1; i &lt; n; i++) {
+        if (a[i] - last &gt;= dist) {
+            cnt++;
+            last = a[i];
+        }
+}
+
+return cnt &gt;= k;
+}
+
+int solve(int n, int a[], int k) {
+    std::sort(a, a + n);
+
+    int l = 0;
+    int r = a[n - 1] - a[0];
+
+    while (l &lt; r) {
+        int mid = (l + r + 1) / 2;
+
+        if (check(n, a, k, mid))
+            l = mid;
+        else
+            r = mid - 1;
+    }
+
+return l;
+}
+
+int main() {
+    int a[] = {1, 2, 8, 4, 9};
+    int n = 5;
+    int k = 3;
+
+    std::cout &lt;&lt; solve(n, a, k) &lt;&lt; std::endl;
+
+    return 0;
+}</code></pre></div>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：sort 一次 O(n log n)；二分答案在 [0, D] 上做 log₂D 轮，每轮 check 扫一遍数组 O(n)，合计 O(n log D)。两段顺序执行相加，正是 O(n log n + n log D)。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 19（2026年6月判断第8题）</div>
+<p>以下函数 f1 的时间复杂度比函数 f2 的更高。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">void f1(int n) {
+    for (int i = 1; i &lt; n; i *= 2);
+}
+
+void f2(int n) {
+    if (n &lt;= 1) return;
+    f2(n - 1);
+    f2(n - 1);
+}</code></pre></div>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：错在比较方向。f1 的 i 每次乘 2，只跑 log₂n 轮，O(log n)；f2 每个结点裂成两个子调用，共 2ⁿ 个结点，O(2ⁿ)。指数远高于对数，f2 才是高的那个。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 20（2026年9月判断第5题）</div>
+<p>下面程序的时间复杂度为 O(n)。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">for (int i = 1; i &lt;= n; i *= 2) {
+    cout &lt;&lt; i &lt;&lt; endl;
+}</code></pre></div>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：错在把倍增当加一。i 依次取 1、2、4、8…，第 k 轮为 2^(k-1)，跑到超过 n 只需 log₂n 轮，所以是 O(log n)。看到 <code class="inline-code">i *= 2</code> 或 <code class="inline-code">i /= 2</code> 就该条件反射写 log。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 36（2026年12月判断第10题）</div>
+<p>在含 n 个元素的有序数组中使用二分查找，最坏时间复杂度为 O(log n)。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：二分查找每比较一次就把待查区间缩小一半，长度依次为 n、n/2、n/4…，最多比较 ⌊log₂n⌋ + 1 次就缩到 1 个元素，每轮只做常数次比较，所以最坏时间复杂度是 O(log n)。它依赖数组随机访问与数据有序，这两个前提题干都已给出，判断正确。</div></div>
+</div>
+<div class="card flat" style="border-left:4px solid var(--purple);background:var(--purple-light)">
+<div class="card-title" style="color:var(--purple-dark)">🔹 递推式与分治（7 题）</div>
+<p>先写出 T(n) 的样子，再看子问题缩小多少、每层合并多贵。</p>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 21（2024年9月第10题）</div>
+<p>考虑以下C++代码实现的归并排序算法：对长度为 n 的数组 arr ,调用函数 merge_sort(a, 0, n-1) ,在排序过程中 merge 函数的递归调用次数大约是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">void merge(int arr[], int left, int mid, int right) {
+    int n1 = mid - left + 1;
+    int n2 = right - mid;
+
+    int L[n1], R[n2];
+
+    for (int i = 0; i &lt; n1; i++)
+        L[i] = arr[left + i];
+    for (int j = 0; j &lt; n2; j++)
+        R[j] = arr[mid + 1 + j];
+
+    int i = 0, j = 0, k = left;
+    while (i &lt; n1 &amp;&amp; j &lt; n2) {
+        if (L[i] &lt;= R[j]) {
+            arr[k] = L[i];
+            i++;
+        }
+    else {
+        arr[k] = R[j];
+        j++;
+    }
+k++;
+}
+
+while (i &lt; n1) {
+    arr[k] = L[i];
+    i++;
+    k++;
+}
+
+while (j &lt; n2) {
+    arr[k] = R[j];
+    j++;
+    k++;
+}
+}
+
+void merge_sort(int arr[], int left, int right) {
+    if (left &lt; right) {
+        int mid = left + (right - left) / 2;
+
+        merge_sort(arr, left, mid);
+        merge_sort(arr, mid + 1, right);
+
+        merge(arr, left, mid, right);
+    }
+}</code></pre></div>
+<p>A. O(1)</p>
+<p>B. O(n)</p>
+<p>C. O(log n)</p>
+<p>D. O(n log n)</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：归并的递归树有 n 个叶子，每次 merge 对应一个内部结点，内部结点共 n-1 个，量级 O(n)。注意问的是调用次数不是总代价，总代价才是 O(n log n)，两者别混。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 22（2025年9月判断第8题）</div>
+<p>下面代码采用分治算法求解标准 3 柱汉诺塔问题，时间复杂度为 O(n log n)。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">void move(vector&lt;int&gt; &amp;src, vector&lt;int&gt; &amp;tar) {
+    int pan = src.back();
+    src.pop_back();
+    tar.push_back(pan);
+}
+
+void dfs(int n, vector&lt;int&gt; &amp;src, vector&lt;int&gt; &amp;buf, vector&lt;int&gt; &amp;tar) {
+    if (n == 1) {
+        move(src, tar);
+        return;
+    }
+
+dfs(n - 1, src, tar, buf);
+move(src, tar);
+dfs(n - 1, buf, src, tar);
+}
+
+void solveHanota(vector&lt;int&gt; &amp;A, vector&lt;int&gt; &amp;B, vector&lt;int&gt; &amp;C) {
+    int n = A.size();
+    dfs(n, A, B, C);
+}</code></pre></div>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：错在量级。汉诺塔递推为 T(n)=2T(n-1)+1：先把 n-1 个搬到缓冲柱，搬最大的，再把 n-1 个搬到目标柱，展开得 2ⁿ-1，是指数量级。O(n log n) 属于对半分治。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 23（2026年3月第11题）</div>
+<p>下面代码用分治求“最大连续子段和”,其时间复杂度为（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int solve(vector&lt;int&gt;&amp; a, int l, int r){
+    if(l == r) return a[l];
+
+    int mid = l + (r - l) / 2;
+
+    int left = solve(a, l, mid);
+    int right = solve(a, mid + 1, r);
+
+    int sum = 0, lmax = INT_MIN;
+    for(int i = mid; i &gt;= l; i--){
+        sum += a[i];
+        lmax = max(lmax, sum);
+    }
+
+sum = 0;
+int rmax = INT_MIN;
+for(int i = mid + 1; i &lt;= r; i++){
+    sum += a[i];
+    rmax = max(rmax, sum);
+}
+
+return max({left, right, lmax + rmax});
+}</code></pre></div>
+<p>A. O(n2)</p>
+<p>B. O(n log n)</p>
+<p>C. O(log n)</p>
+<p>D. O(n)</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：solve 把区间对半分，两次递归各 T(n/2)；合并时从中点向左右各扫一遍求最大后缀和与最大前缀和，代价 O(n)。递推 T(n)=2T(n/2)+O(n)，按主定理即 O(n log n)。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 24（2026年3月第13题）</div>
+<p>有 n 位同学的成绩已经从小到大排好序，现在对它执行下面这段以第一个元素为 pivot 的快速排序，请问此次排序的时间复杂度是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">void quicksort(vector&lt;int&gt;&amp; a, int l, int r) {
+    if (l &gt;= r) return;
+    int pivot = a[l];
+    int i = l, j = r;
+    while (i &lt; j) {
+        while (i &lt; j &amp;&amp; a[j] &gt;= pivot) j--;
+        while (i &lt; j &amp;&amp; a[i] &lt;= pivot) i++;
+        if (i &lt; j) swap(a[i], a[j]);
+    }
+swap(a[l], a[i]);
+quicksort(a, l, i - 1);
+quicksort(a, i + 1, r);
+}</code></pre></div>
+<p>A. O(n)</p>
+<p>B. O(n log n)</p>
+<p>C. O(n2)</p>
+<p>D. O(log n)</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：C</strong><br>解析：数组已升序，取首元素为枢轴时每次划分后右区间只少一个元素，递归深度 n；第 i 层扫描 n-i 个元素，合计 n+(n-1)+…+1=n(n+1)/2，即 O(n²)，这正是快排的最坏情形。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 25（2026年3月判断第4题）</div>
+<p>若某算法满足递推式：T(n) = 2T(n/2) + O(n), 则其时间复杂度为 O(n log n)。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：每层把问题分成两个规模一半的子问题，合并代价 O(n)；递归树共 log₂n 层，每层总代价都是 O(n)，相乘得 O(n log n)。这正是归并排序的递推式，判断正确。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 26（2026年9月判断第8题）</div>
+<p>归并排序的递推式为 T(n) = 2T(n/2) + O(n),对应的时间复杂度为 O(n log n)。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：归并把 n 个元素分成两个 n/2 递归排序，再用 O(n) 合并，递推式正是 T(n)=2T(n/2)+O(n)。展开 log₂n 层、每层 O(n)，得 O(n log n)，这句话完全正确。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 33（2026年12月第14题）</div>
+<p>数组 a 有 n 个元素，其中 n 为正整数且是 2 的幂。下面函数通过分治统计区间内偶数的个数。调用 solve(a, 0, n - 1) 时，则其运行时间复杂度为（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int solve(const vector&lt;int&gt;&amp; a, int l, int r) {
+    if (l == r) return a[l] % 2 == 0;
+    int mid = l + (r - l) / 2;
+    return solve(a, l, mid) + solve(a, mid + 1, r);
+}</code></pre></div>
+<p>A. O(log n)</p>
+<p>B. O(n log n)</p>
+<p>C. O(n^2)</p>
+<p>D. O(n)</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：D</strong><br>解析：solve 把区间对半分后递归两次，合并时只做一次加法，代价 O(1)，递推式为 T(n) = 2T(n/2) + O(1)。递归树每层有 2^k 个规模 n/2^k 的子问题，共 log₂n + 1 层，每层总代价为结点数乘以 O(1)，逐层求和为 1 + 2 + 4 + … + n = O(n)。只有合并代价为 O(n) 时才会得到 O(n log n)，这里不是。</div></div>
+</div>
+<div class="card flat" style="border-left:4px solid var(--purple);background:var(--purple-light)">
+<div class="card-title" style="color:var(--purple-dark)">🔹 递归树：调用次数与栈深度（7 题）</div>
+<p>递归题先画树：结点数决定时间，树高决定栈空间。</p>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 27（2024年3月第6题）</div>
+<p>下面的代码片段用于计算斐波那契数列。该代码的时间复杂度是（　　）?</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int fibonacci(int n) {
+    if (n &lt;= 1) {
+        return n;
+    } else {
+    return fibonacci(n - 1) + fibonacci(n - 2);
+}
+}</code></pre></div>
+<p>A. O(1)</p>
+<p>B. O(n)</p>
+<p>C. O(2n)</p>
+<p>D. O(log n)</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：C</strong><br>解析：fib(n) 每次裂成 fib(n-1) 与 fib(n-2) 两个调用，递归树近似满二叉树，结点数随 n 指数增长，约 2ⁿ 个；每个结点只做一次加法，所以是 O(2ⁿ)，不是 O(n)。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 28（2024年9月第8题）</div>
+<p>现在用如下代码来计算xn(n个x相乘),其时间复杂度为（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">double quick_power(double x, unsigned n) {
+    if (n == 0) return 1;
+    if (n == 1) return x;
+    return quick_power(x, n / 2) * quick_power(x, n / 2) * ((n &amp; 1) ? x : 1);
+}</code></pre></div>
+<p>A. O(n)</p>
+<p>B. O(n2)</p>
+<p>C. O(log n)</p>
+<p>D. O(n log n)</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：A</strong><br>解析：关键在 <code class="inline-code">quick_power(x, n/2)</code> 写了两遍，没有先把结果存下来。递推变成 T(n)=2T(n/2)+O(1)，展开得 O(n)，与朴素循环同阶；先存一半结果再平方才是 O(log n)。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 29（2025年9月判断第3题）</div>
+<p>下面递归实现的斐波那契数列的时间复杂度为 O(2n)。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">long long fib_memo(int n, long long memo[]) {
+    if (n &lt;= 1) return n;
+    if (memo[n] != -1) return memo[n];
+    memo[n] = fib_memo(n - 1, memo) + fib_memo(n - 2, memo);
+    return memo[n];
+}
+
+int main() {
+    int n = 40;
+    long long memo[100];
+    fill_n(memo, 100, -1);
+    long long result2 = fib_memo(n, memo);
+    return 0;
+}</code></pre></div>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：错在忽略了 memo。每个 n 只在第一次进入时递归，之后直接查表返回，状态共 n 个、每个 O(1)，总代价 O(n)。O(2ⁿ) 是不加记忆化的版本，加了 memo 就降下来了。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 30（2025年12月第10题）</div>
+<p>下述C++代码实现了快速排序算法，最坏情况的时间复杂度是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int partition(vector&lt;int&gt;&amp; arr, int low, int high) {
+    int i = low, j = high;
+    int pivot = arr[low]; // 以首元素为基准
+    while (i &lt; j) {
+        while (i &lt; j &amp;&amp; arr[j] &gt;= pivot) j--;
+        while (i &lt; j &amp;&amp; arr[i] &lt;= pivot) i++;
+        if (i &lt; j) swap(arr[i], arr[j]);
+    }
+swap(arr[i], arr[low]);
+return i;
+}
+
+void quickSort(vector&lt;int&gt;&amp; arr, int low, int high) {
+    if (low &gt;= high) return;
+    int p = partition(arr, low, high);
+    quickSort(arr, low, p - 1);
+    quickSort(arr, p + 1, high);
+}</code></pre></div>
+<p>A. O(n)</p>
+<p>B. O(log n)</p>
+<p>C. O(n2)</p>
+<p>D. O(n log n)</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：C</strong><br>解析：最坏发生在每次划分都极不均衡时，例如数组已有序且取首元素为枢轴：递归深度 n，每层 partition 扫描 O(n)，合计 O(n²)。平均是 O(n log n)，但最坏不是。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 31（2025年12月第13题）</div>
+<p>下面给出了阶乘计算的两种方式。以下说法正确的是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int factorial1(int n) {
+    if (n &lt;= 1) return 1;
+    return n * factorial1(n - 1);
+}
+
+int factorial2(int n) {
+    int acc = 1;
+    while (n &gt; 1) {
+        acc = n * acc;
+        n = n - 1;
+    }
+return acc;
+}</code></pre></div>
+<p>A. 上面两种实现方式的时间复杂度相同，都为O(n)</p>
+<p>B. 上面两种实现方式的空间复杂度相同，都为O(n)</p>
+<p>C. 上面两种实现方式的空间复杂度相同，都为O(1)</p>
+<p>D. 函数 factorial1() 的时间复杂度为O(2n),函数 factorial2() 的时间复杂度为O(n)</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：A</strong><br>解析：两者时间同阶：factorial1 递归 n 层、每层一次乘法，factorial2 循环 n-1 轮，都是 O(n)。但递归要压 n 层栈，空间 O(n)，迭代只用一个 acc，空间 O(1)，故 B、C 都错。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 32（2025年12月判断第8题）</div>
+<p>以下 fib 函数计算第 n 项斐波那契数( fib(0)=0 , fib(1)=1 ),其时间复杂度为 O(n)。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int fib(int n) {
+    if (n &lt;= 1) return n;
+    return fib(n-1) + fib(n-2);
+}</code></pre></div>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：错在量级。这是没有记忆化的朴素递归，fib(n) 裂成两个子调用，递归树结点数约 2ⁿ，时间复杂度 O(2ⁿ)。O(n) 是加记忆化或改成递推之后才能达到的结果。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 34（2026年12月判断第5题）</div>
+<p>下面递归函数在 n 为正整数时，递归调用的最大深度为 O(log n)。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">void work(int n) {
+    if (n &lt;= 1) return;
+    work(n / 2);
+    work(n / 2);
+}</code></pre></div>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：每次调用把 n 缩小为 n / 2，再递归两次，单条调用链上的规模依次为 n、n/2、n/4…，到 n &lt;= 1 时停止，层数约为 log₂n，所以最大递归深度为 O(log n)。虽然每个结点会调用两次，但两次是先后执行、共用同一层栈空间，不会把深度翻倍；语句说的是深度而不是调用次数，判断正确。</div></div>
+</div>
+</section>
+<section id="cheatsheet"><hr class="divider">
+<h2 class="section-num"><span class="num-badge">📋</span> 知识速查卡</h2>
+<h3>量级排序与手感</h3>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>量级</th>
+<th>典型来源</th>
+<th>n=10⁵ 时</th>
+<th>一句话</th>
+</tr></thead>
+<tbody>
+<tr><td>O(1)</td><td>加减、取下标、访问数组元素</td><td>瞬间</td><td>与 n 无关</td></tr>
+<tr><td>O(log n)</td><td>折半、倍增步长</td><td>17 次</td><td>规模每次除以 2</td></tr>
+<tr><td>O(n)</td><td>单层循环、一次遍历</td><td>10⁵ 次</td><td>每个元素看一遍</td></tr>
+<tr><td>O(n log n)</td><td>归并、堆排、排序后二分</td><td>1.7×10⁶ 次</td><td>每层 n，共 log 层</td></tr>
+<tr><td>O(n²)</td><td>双层循环、冒泡、快排最坏</td><td>10¹⁰ 次</td><td>两两配对</td></tr>
+<tr><td>O(2ⁿ)</td><td>朴素 fib、汉诺塔</td><td>不可能</td><td>递归树二叉分叉</td></tr>
+<tr><td>O(n!)</td><td>全排列枚举</td><td>不可能</td><td>阶乘级爆炸</td></tr>
+</tbody></table></div>
+<h3>循环到复杂度的对照</h3>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>循环写法</th>
+<th>轮数</th>
+<th>复杂度</th>
+</tr></thead>
+<tbody>
+<tr><td><code class="inline-code">for (i=0;i&lt;n;i++)</code></td><td>n</td><td>O(n)</td></tr>
+<tr><td>两层都跑 n 轮</td><td>n²</td><td>O(n²)</td></tr>
+<tr><td><code class="inline-code">for (i=1;i&lt;=n;i*=2)</code></td><td>log₂n</td><td>O(log n)</td></tr>
+<tr><td>两层都 <code class="inline-code">i*=2</code></td><td>log²n</td><td>O(log²n)</td></tr>
+<tr><td><code class="inline-code">for (i=2;i*i&lt;=n;i++)</code></td><td>√n</td><td>O(√n)</td></tr>
+<tr><td>内层 <code class="inline-code">j&lt;i</code> 递增</td><td>n(n-1)/2</td><td>O(n²)</td></tr>
+<tr><td>外层 n 次、内层折半</td><td>n log n</td><td>O(n log n)</td></tr>
+</tbody></table></div>
+<h3>递推式速查</h3>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>递推式</th>
+<th>结果</th>
+<th>记忆点</th>
+</tr></thead>
+<tbody>
+<tr><td>T(n)=T(n-1)+O(1)</td><td>O(n)</td><td>规模减 1，一层一个</td></tr>
+<tr><td>T(n)=T(n/2)+O(1)</td><td>O(log n)</td><td>规模减半，只走一条路</td></tr>
+<tr><td>T(n)=2T(n/2)+O(n)</td><td>O(n log n)</td><td>每层代价相同，共 log 层</td></tr>
+<tr><td>T(n)=2T(n-1)+O(1)</td><td>O(2ⁿ)</td><td>结点数翻倍，指数爆炸</td></tr>
+<tr><td>T(n)=T(n-1)+O(n)</td><td>O(n²)</td><td>快排最坏，逐层累加</td></tr>
+</tbody></table></div>
+<div class="card danger">
+<div class="card-title">🦸 本章黄金法则</div>
+<ol>
+<li>大 O 只留最高阶、丢掉系数与低阶项，O(3n²+5n+7)=O(n²)，O(n/2) 仍是 O(n)。</li>
+<li>循环层数相乘：单层 O(n)、双层 O(n²)；步长每次乘 2 的循环是 O(log n)，不是 O(n)。</li>
+<li>对半分治的递推 T(n)=2T(n/2)+O(n) 展开后共 log₂n 层、每层 O(n)，得 O(n log n)。</li>
+<li>递归树结点数决定时间：朴素 fib 与汉诺塔都是 O(2ⁿ)，加记忆化后降为 O(n)。</li>
+<li>空间看递归深度与辅助数组：递归 n 层就是 O(n) 栈空间，原地算法只算 O(1) 额外空间。</li>
+</ol>
+</div>
+</section>
+</div></main>
+<button class="back-to-top" id="backToTop">↑</button>
+<script>
+const navLinks=document.querySelectorAll('.nav-link');const secs=[];
+navLinks.forEach(l=>{const h=l.getAttribute('href');if(h&&h.startsWith('#')){const e=document.getElementById(h.slice(1));if(e)secs.push({el:e,link:l})}});
+function updateActive(){const sy=window.scrollY+80;let cur=secs[0];for(const s of secs){if(s.el.offsetTop<=sy)cur=s}for(const s of secs)s.link.classList.remove('active');if(cur)cur.link.classList.add('active')}
+window.addEventListener('scroll',updateActive);window.addEventListener('load',updateActive);
+const b=document.getElementById('backToTop');window.addEventListener('scroll',()=>b.classList.toggle('visible',window.scrollY>500));b.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+const mt=document.getElementById('menuToggle'),sb=document.getElementById('sidebar');mt.addEventListener('click',()=>{sb.classList.toggle('open');mt.textContent=sb.classList.contains('open')?'✕':'☰'});navLinks.forEach(l=>{l.addEventListener('click',()=>{if(window.innerWidth<=900){sb.classList.remove('open');mt.textContent='☰'}})});
+function toggleAnswer(b){const c=b.nextElementSibling;const o=c.classList.contains('open');if(o){c.classList.remove('open');b.classList.remove('open');b.innerHTML='<span class=\"arrow\">▶</span> 显示答案'}else{c.classList.add('open');b.classList.add('open');b.innerHTML='<span class=\"arrow\">▶</span> 隐藏答案'}}
+
+// Card Color Cycling
+document.addEventListener('DOMContentLoaded',function(){const colors=['purple','pink','teal','indigo','orange'];const cards=document.querySelectorAll('#step6>.card.success');cards.forEach((card,i)=>{card.classList.remove('success');card.classList.add(colors[i%colors.length])})});
+</script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    document.querySelectorAll('pre code').forEach(function(block) {
+        hljs.highlightElement(block);
+    });
+});
+</script>
+</body></html>

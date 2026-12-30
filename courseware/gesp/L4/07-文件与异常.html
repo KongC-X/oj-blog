@@ -1,0 +1,1163 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>GESP四级培训 · 文件与异常</title>
+<style>
+:root{--bg:#fafbfc;--surface:#ffffff;--surface-alt:#f8f9fb;--text:#1a1d28;--text-secondary:#5a6072;--text-tertiary:#8b8fa3;--border:#e4e7ed;--border-light:#eef0f4;--primary:#4f6ef7;--primary-light:#eef2ff;--primary-dark:#3b54d4;--accent:#f59e0b;--accent-light:#fffbeb;--accent-dark:#d97706;--success:#10b981;--success-light:#ecfdf5;--danger:#ef4444;--danger-light:#fef2f2;--font-mono:'SF Mono','Cascadia Code','Consolas','Monaco',monospace;--font-sans:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;--purple:#8b5cf6;--purple-light:#f5f3ff;--purple-dark:#6d28d9;--pink:#ec4899;--pink-light:#fdf2f8;--pink-dark:#be185d;--teal:#14b8a6;--teal-light:#f0fdfa;--teal-dark:#0d9488;--orange:#f97316;--orange-light:#fff7ed;--orange-dark:#c2410c;--indigo:#6366f1;--indigo-light:#eef2ff;--indigo-dark:#4338ca;--gray-50:#f8fafc;--gray-100:#f1f5f9;--gray-800:#1e293b;--shadow-sm:0 1px 2px rgba(0,0,0,.05);--shadow-md:0 4px 12px rgba(0,0,0,.08);--shadow-lg:0 8px 24px rgba(0,0,0,.12)}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}body{font-family:var(--font-sans);background:var(--bg);color:var(--text);line-height:1.7;display:flex;flex-direction:row;min-height:100vh}
+nav.sidebar{position:fixed;top:0;left:0;width:236px;height:100vh;overflow-y:auto;background:var(--surface);border-right:1px solid var(--border);padding:20px 0;z-index:100;flex-shrink:0}
+.sidebar-logo{display:flex;align-items:center;gap:10px;padding:0 20px 16px;border-bottom:1px solid var(--border);margin-bottom:12px;font-weight:700;font-size:15px;color:var(--primary)}.sidebar-logo .icon{font-size:22px}
+.nav-section{margin-bottom:8px}.nav-section-title{padding:6px 20px;font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--text-tertiary);font-weight:600}
+.nav-link{display:block;padding:7px 20px 7px 24px;font-size:13.5px;color:var(--text-secondary);text-decoration:none;border-left:3px solid transparent;transition:all .15s;cursor:pointer}
+.nav-link:hover{color:var(--primary);background:var(--surface-alt)}.nav-link.active{color:var(--primary);border-left-color:var(--primary);background:var(--primary-light);font-weight:600}
+main.main-content{margin-left:236px;flex:1;min-width:0}.content-wrapper{max-width:880px;margin:0 auto;padding:40px 48px 80px}
+h1{font-size:2.2rem;font-weight:800;line-height:1.3;margin-bottom:4px;color:var(--text)}h1 .sub{display:block;font-size:1rem;font-weight:400;color:var(--text-secondary);margin-top:6px}
+.subtitle-main{color:var(--text-tertiary);font-size:15px;margin-bottom:32px;padding-bottom:20px;border-bottom:1px solid var(--border)}
+h2.section-num{font-size:1.35rem;font-weight:700;margin:44px 0 16px;color:var(--text);display:flex;align-items:center;gap:10px;background:linear-gradient(to right,var(--primary-light),transparent);padding-left:16px;border-left:4px solid var(--primary);border-bottom:none;padding-bottom:0}
+h2 .num-badge{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:8px;background:var(--primary);color:#fff;font-size:14px;font-weight:700;flex-shrink:0}
+h3{font-size:1.1rem;font-weight:600;margin:28px 0 10px;color:var(--text)}h4{font-size:1rem;font-weight:600;margin:20px 0 8px;color:var(--text-secondary)}
+p{margin-bottom:14px;color:var(--text-secondary)}strong{color:var(--text);font-weight:600}
+ul,ol{margin:8px 0 16px;padding-left:24px;color:var(--text-secondary)}li{margin-bottom:6px}
+.card{border-radius:12px;padding:18px 22px;margin:20px 0;border:1.5px solid}
+.card.accent{background:var(--accent-light);border-color:var(--accent)}.card.accent .card-title{color:var(--accent-dark)}
+.card.primary{background:var(--primary-light);border-color:var(--primary)}.card.primary .card-title{color:var(--primary-dark)}
+.card.success{background:var(--success-light);border-color:var(--success)}.card.success .card-title{color:#047857}
+.card.danger{background:var(--danger-light);border-color:var(--danger)}.card.danger .card-title{color:#b91c1c}
+.card.purple{background:var(--purple-light);border-color:var(--purple)}.card.purple .card-title{color:var(--purple-dark)}
+.card.pink{background:var(--pink-light);border-color:var(--pink)}.card.pink .card-title{color:var(--pink-dark)}
+.card.teal{background:var(--teal-light);border-color:var(--teal)}.card.teal .card-title{color:var(--teal-dark)}
+.card.indigo{background:var(--indigo-light);border-color:var(--indigo)}.card.indigo .card-title{color:var(--indigo-dark)}
+.card.orange{background:var(--orange-light);border-color:var(--orange)}.card.orange .card-title{color:var(--orange-dark)}
+.card.flat{background:var(--surface);border-color:var(--border);box-shadow:var(--shadow-sm)}.card.flat .card-title{color:var(--text-secondary)}
+.highlight-box{border-radius:10px;padding:16px 20px;margin:18px 0;border-left:4px solid;background:linear-gradient(135deg,var(--primary-light),#fff);font-size:14.5px}.highlight-box.green{background:linear-gradient(135deg,var(--success-light),#fff);border-color:var(--success)}.highlight-box.yellow{background:linear-gradient(135deg,var(--accent-light),#fff);border-color:var(--accent)}.highlight-box.purple{background:linear-gradient(135deg,var(--purple-light),#fff);border-color:var(--purple)}.highlight-box.red{background:linear-gradient(135deg,var(--danger-light),#fff);border-color:var(--danger)}.highlight-box .hb-title{font-weight:700;font-size:14px;margin-bottom:6px;display:flex;align-items:center;gap:6px}.highlight-box p:last-child{margin-bottom:0}
+.think-box{background:linear-gradient(135deg,#f0f4ff,#fff);border:1.5px dashed var(--indigo);border-radius:12px;padding:16px 20px;margin:18px 0}.think-box .tb-title{font-weight:700;color:var(--indigo-dark);font-size:14px;margin-bottom:6px;display:flex;align-items:center;gap:6px}.think-box p:last-child{margin-bottom:0}
+.warning-box{background:var(--danger-light);border:1.5px solid var(--danger);border-radius:10px;padding:14px 18px;margin:18px 0;font-size:14px;color:#991b1b}.warning-box .wb-title{font-weight:700;font-size:14px;margin-bottom:4px;display:flex;align-items:center;gap:6px;color:#b91c1c}.warning-box p:last-child{margin-bottom:0}.warning-box .code-block{margin:10px 0}
+.tip-box{background:linear-gradient(135deg,var(--accent-light),#fff);border:1.5px solid var(--accent);border-radius:10px;padding:14px 18px;margin:18px 0;font-size:14px}.tip-box .tip-title{font-weight:700;font-size:14px;margin-bottom:4px;display:flex;align-items:center;gap:6px;color:var(--accent-dark)}.tip-box p:last-child{margin-bottom:0}
+.key-point{display:inline-block;background:linear-gradient(135deg,var(--primary-light),#e0e7ff);color:var(--primary-dark);font-weight:600;padding:1px 10px;border-radius:4px;font-size:inherit}.key-point.success{background:linear-gradient(135deg,var(--success-light),#d1fae5);color:#047857}.key-point.warn{background:linear-gradient(135deg,var(--accent-light),#fef3c7);color:var(--accent-dark)}.key-point.danger{background:linear-gradient(135deg,var(--danger-light),#fee2e2);color:#b91c1c}
+.card-title{font-weight:700;font-size:14px;margin-bottom:8px;text-transform:uppercase;letter-spacing:.3px}.card p:last-child{margin-bottom:0}
+.quote-box{background:var(--accent-light);border-left:4px solid var(--accent);padding:14px 18px;margin:18px 0;border-radius:0 8px 8px 0;font-size:14.5px;color:var(--text-secondary)}
+.table-wrapper{overflow-x:auto;margin:16px 0}table{width:100%;border-collapse:collapse;font-size:14px}
+thead th{background:var(--surface-alt);color:var(--text-secondary);font-weight:600;padding:10px 14px;text-align:left;border-bottom:2px solid var(--border);font-size:13px}
+tbody td{padding:10px 14px;border-bottom:1px solid var(--border-light);color:var(--text-secondary)}tbody tr:hover{background:var(--surface-alt)}
+.mono{font-family:var(--font-mono);color:var(--primary);font-size:13px}
+.code-block{background:#1e293b;border-radius:10px;margin:16px 0;overflow:hidden;position:relative}
+.code-block .lang-tag{position:absolute;top:8px;right:10px;font-size:11px;color:#94a3b8;background:#334155;padding:2px 8px;border-radius:4px;font-family:var(--font-mono)}
+.code-block pre{padding:18px 20px;overflow-x:auto;font-family:var(--font-mono);font-size:13.5px;line-height:1.6;color:#e2e8f0;margin:0}
+
+.inline-code{font-family:var(--font-mono);background:var(--surface-alt);padding:2px 6px;border-radius:4px;font-size:13px;color:var(--primary);border:1px solid var(--border-light)}
+hr.divider{border:none;border-top:1px solid var(--border);margin:32px 0}hr.divider.dashed{border-top-style:dashed}
+.back-to-top{position:fixed;bottom:28px;right:28px;width:44px;height:44px;border-radius:50%;background:var(--surface);border:1px solid var(--border);color:var(--text-secondary);font-size:20px;cursor:pointer;display:none;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.08);z-index:200;transition:all .2s}
+.back-to-top:hover{background:var(--primary);color:#fff;border-color:var(--primary)}.back-to-top.visible{display:flex}
+.goal-box{background:linear-gradient(135deg,var(--primary-light),#fff);border:1.5px solid var(--primary);border-radius:12px;padding:18px 22px;margin:20px 0}
+.goal-box h3{color:var(--primary-dark);margin-top:0;font-size:15px}.goal-box ul{margin-bottom:0}
+.tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:4px;font-weight:600;margin-right:4px}
+.tag-blue{background:var(--primary-light);color:var(--primary)}.tag-green{background:var(--success-light);color:var(--success)}.tag-red{background:var(--danger-light);color:var(--danger)}.tag-yellow{background:var(--accent-light);color:var(--accent-dark)}
+.answer-toggle{display:inline-flex;align-items:center;gap:6px;margin-top:12px;padding:7px 16px;border:1.5px solid var(--primary);border-radius:6px;background:var(--primary-light);color:var(--primary);font-size:13px;font-weight:600;cursor:pointer;transition:all .2s;font-family:var(--font-sans)}
+.answer-toggle:hover{background:var(--primary);color:#fff}.answer-toggle .arrow{display:inline-block;transition:transform .25s;font-size:12px}
+.answer-toggle.open .arrow{transform:rotate(90deg)}.answer-content{max-height:0;overflow:hidden;transition:max-height .35s ease-out,opacity .25s;opacity:0}
+.answer-content.open{max-height:600px;opacity:1}.answer-content .quote-box{margin-top:12px;margin-bottom:0}
+.vis{background:linear-gradient(135deg,#f0f4ff,#fff);border:1.5px dashed var(--primary);border-radius:12px;padding:16px;margin:16px 0;text-align:center}
+.vis svg{max-width:100%;height:auto}.vis-caption{font-size:13px;color:var(--text-tertiary);margin-top:8px}
+@media(max-width:900px){
+nav.sidebar{transform:translateX(-100%);transition:transform .3s}nav.sidebar.open{transform:translateX(0)}
+.menu-toggle{display:flex!important;position:fixed;top:14px;left:14px;z-index:300;width:40px;height:40px;border-radius:8px;background:var(--surface);border:1px solid var(--border);align-items:center;justify-content:center;font-size:20px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+main.main-content{margin-left:0;padding-top:10px}.content-wrapper{padding:24px 20px 60px}h1{font-size:1.7rem}}
+@media(min-width:901px){.menu-toggle{display:none}}
+nav.sidebar::-webkit-scrollbar{width:4px}nav.sidebar::-webkit-scrollbar-track{background:transparent}nav.sidebar::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}.content-wrapper>*{animation:fadeUp .4s ease-out}
+</style>
+<link rel="stylesheet" href="/vendor/highlight/atom-one-dark.min.css">
+<script src="/vendor/highlight/highlight.min.js"></script>
+</head><body>
+<button class="menu-toggle" id="menuToggle">☰</button>
+<nav class="sidebar" id="sidebar">
+<div class="sidebar-logo"><span class="icon">📁</span> GESP 四级 · 文件与异常</div>
+<div class="nav-section"><div class="nav-section-title">教学流程</div>
+<a class="nav-link active" href="#step1">第一步：生活引入</a>
+<a class="nav-link" href="#step2">第二步：核心概念</a>
+<a class="nav-link" href="#step3">第三步：语法详解</a>
+<a class="nav-link" href="#step4">第四步：手工模拟</a>
+<a class="nav-link" href="#step5">第五步：常见陷阱</a>
+<a class="nav-link" href="#step6">第六步：真题实战</a>
+<a class="nav-link" href="#cheatsheet">速查表</a>
+</div>
+<div class="nav-section"><div class="nav-section-title">课程导航</div>
+<a class="nav-link" href="01-函数与参数传递.html">01 · 函数与参数传递</a>
+<a class="nav-link" href="02-指针.html">02 · 指针</a>
+<a class="nav-link" href="03-结构体与数组.html">03 · 结构体、一维数组与字符串</a>
+<a class="nav-link" href="04-二维数组.html">04 · 二维数组与多维数组</a>
+<a class="nav-link" href="05-排序与稳定性.html">05 · 排序与稳定性</a>
+<a class="nav-link" href="06-递推与复杂度.html">06 · 递推与复杂度估算</a>
+<a class="nav-link" href="07-文件与异常.html">07 · 文件与异常</a>
+</div></nav>
+<main class="main-content"><div class="content-wrapper">
+<div class="hero-section" style="text-align:center;padding:40px 20px 28px;background:linear-gradient(135deg,#1a1d28 0%,#2a2d3a 60%,#1e293b 100%);border-radius:16px;margin-bottom:28px;border:1px solid #334155;position:relative;overflow:hidden">
+<div style="position:absolute;top:-40px;right:-40px;width:200px;height:200px;background:radial-gradient(circle,var(--primary) 0%,transparent 70%);opacity:.15;border-radius:50%"></div>
+<div style="position:absolute;bottom:-60px;left:-30px;width:180px;height:180px;background:radial-gradient(circle,var(--accent) 0%,transparent 70%);opacity:.1;border-radius:50%"></div>
+<h1 style="font-size:32px;font-weight:800;color:#fff;margin:0 0 6px;letter-spacing:-.5px;position:relative">📁 GESP C++ 四级 · 文件与异常</h1>
+<p style="font-size:16px;color:#94a3b8;margin:0 0 20px;position:relative">文件流、打开与读写、重定向、try-catch 与异常传播</p>
+<div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;position:relative">
+<span style="background:rgba(79,110,247,.2);color:#93a5ff;padding:5px 14px;border-radius:20px;font-size:13px;font-weight:600;border:1px solid rgba(79,110,247,.3)">⚡ 选择 23 题 + 判断 20 题</span>
+<span style="background:rgba(245,158,11,.15);color:#fbbf24;padding:5px 14px;border-radius:20px;font-size:13px;font-weight:600;border:1px solid rgba(245,158,11,.25)">📊 15 场考试中 15 场出现</span>
+<span style="background:rgba(16,185,129,.15);color:#34d399;padding:5px 14px;border-radius:20px;font-size:13px;font-weight:600;border:1px solid rgba(16,185,129,.25)">⭐ 本讲占客观题 12.2%</span>
+</div></div>
+<section id="step1">
+<h2 class="section-num"><span class="num-badge">1</span> 一、生活引入</h2>
+<div class="card accent">
+<div class="card-title">🎯 本节学习目标</div>
+<ul>
+<li>说清 <code class="inline-code">ifstream</code>、<code class="inline-code">ofstream</code>、<code class="inline-code">fstream</code> 的分工与 <code class="inline-code">ios::in/out/app</code> 的行为差别</li>
+<li>会用 <code class="inline-code">&gt;&gt;</code>、<code class="inline-code">getline</code>、<code class="inline-code">rdbuf</code> 三种方式读写，并预判读到什么</li>
+<li>会用 <code class="inline-code">freopen</code> 与 <code class="inline-code">rdbuf</code> 做输出重定向，也知道什么时候会写出空文件</li>
+<li>按类型匹配规则判断 <code class="inline-code">try-catch</code> 的输出，知道未捕获异常的后果</li>
+</ul>
+</div>
+<div class="highlight-box">
+<div class="hb-title">🔑 🎯 本节学习目标</div>
+<ul>
+<li>认得出：读、写、读写该用哪个流类</li>
+<li>读得准：<code class="inline-code">&gt;&gt;</code> 会截断，<code class="inline-code">getline</code> 读整行</li>
+<li>写得对：<code class="inline-code">cout</code> 与 <code class="inline-code">fout</code> 不通，重定向要用完恢复</li>
+<li>判得准：<code class="inline-code">throw</code> 的类型决定进哪个 <code class="inline-code">catch</code></li>
+</ul>
+</div>
+<h3>1.1 快递柜与取件码</h3>
+<p>小区门口的快递柜，一头是快递员往里放，一头是住户扫码取。柜子本身不生产包裹，只负责「存进去、取出来」，并且记住每个格口对应哪一单。</p>
+<p>文件流就是编程里的快递柜。<code class="inline-code">ofstream</code> 是快递员，只往里放；<code class="inline-code">ifstream</code> 是住户，只往外取；<code class="inline-code">fstream</code> 两头都能用。磁盘上的 <code class="inline-code">data.txt</code> 是真正存放包裹的仓库，而流对象只是你手里那个「通向柜子」的入口。</p>
+<p>入口开错了，包裹就送不到。用读文件的入口去写，等于拿取件码去寄快递——柜子根本不会收。</p>
+<h3>1.2 异常像楼道里的火警</h3>
+<p>某个房间冒烟，房间自己未必处理得了。它拉响火警，警报沿楼层上传：本层没人管，就传到物业；物业也不管，就传到消防控制室；一路没人接手，整栋楼疏散——这就是 <code class="inline-code">std::terminate</code>。</p>
+<p><code class="inline-code">throw</code> 是拉警报，<code class="inline-code">catch</code> 是愿意接手的那一层，类型匹配就是「这是火灾警报，不是水管漏水警报」。接错了类型，等于拿着漏水预案去处理火情，只能继续往上转。</p>
+<h3>1.3 这一章得分靠「较真」</h3>
+<p>文件题的四个选项往往只差一个字母：<code class="inline-code">cout</code> 换成 <code class="inline-code">fout</code>、<code class="inline-code">open</code> 少写一次、<code class="inline-code">&gt;&gt;</code> 换成 <code class="inline-code">getline</code>。异常题只差一个类型：<code class="inline-code">int</code> 换成 <code class="inline-code">const char*</code>。不逐字看，就会觉得「四个都对」。</p>
+</section>
+<section id="step2">
+<h2 class="section-num"><span class="num-badge">2</span> 二、核心概念</h2>
+<h3>2.1 三个流类</h3>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>类</th>
+<th>方向</th>
+<th>默认模式</th>
+<th>典型写法</th>
+</tr></thead>
+<tbody>
+<tr><td><code class="inline-code">ifstream</code></td><td>只读</td><td><code class="inline-code">ios::in</code></td><td><code class="inline-code">ifstream fin("in.txt");</code></td></tr>
+<tr><td><code class="inline-code">ofstream</code></td><td>只写</td><td><code class="inline-code">ios::out | ios::trunc</code></td><td><code class="inline-code">ofstream fout("out.txt");</code></td></tr>
+<tr><td><code class="inline-code">fstream</code></td><td>读写</td><td><code class="inline-code">ios::in | ios::out</code></td><td><code class="inline-code">fstream f("d.txt", ios::in | ios::out);</code></td></tr>
+</tbody></table></div>
+<h3>2.2 打开模式</h3>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>模式</th>
+<th>含义</th>
+<th>注意</th>
+</tr></thead>
+<tbody>
+<tr><td><code class="inline-code">ios::in</code></td><td>读</td><td>文件不存在则失败</td></tr>
+<tr><td><code class="inline-code">ios::out</code></td><td>写</td><td>单独用会清空原文件</td></tr>
+<tr><td><code class="inline-code">ios::app</code></td><td>追加</td><td>旧内容保留</td></tr>
+<tr><td><code class="inline-code">ios::trunc</code></td><td>清空</td><td><code class="inline-code">out</code> 的默认搭档</td></tr>
+<tr><td><code class="inline-code">ios::ate</code></td><td>定位到末尾</td><td>仍可任意位置写</td></tr>
+<tr><td><code class="inline-code">ios::binary</code></td><td>二进制</td><td>不做换行转换</td></tr>
+</tbody></table></div>
+<h3>2.3 三种读写方式</h3>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>方式</th>
+<th>方向</th>
+<th>分隔行为</th>
+<th>适用</th>
+</tr></thead>
+<tbody>
+<tr><td><code class="inline-code">fin &gt;&gt; x</code></td><td>读</td><td>跳过空白，按类型解析</td><td>单词、数字</td></tr>
+<tr><td><code class="inline-code">getline(fin, line)</code></td><td>读</td><td>读整行，丢换行，保留空格</td><td>整行文本</td></tr>
+<tr><td><code class="inline-code">fin.rdbuf()</code></td><td>读</td><td>整块搬运，不解析</td><td>全文拷贝</td></tr>
+<tr><td><code class="inline-code">fout &lt;&lt; x</code></td><td>写</td><td>按类型格式化</td><td>写任意数据</td></tr>
+<tr><td><code class="inline-code">cout.rdbuf(fout.rdbuf())</code></td><td>写</td><td>换掉 <code class="inline-code">cout</code> 的缓冲区</td><td>重定向</td></tr>
+</tbody></table></div>
+<h3>2.4 异常匹配</h3>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th><code class="inline-code">throw</code> 的类型</th>
+<th>匹配的 <code class="inline-code">catch</code></th>
+<th>不匹配的例子</th>
+</tr></thead>
+<tbody>
+<tr><td><code class="inline-code">const char*</code></td><td><code class="inline-code">catch(const char*)</code></td><td><code class="inline-code">catch(int)</code></td></tr>
+<tr><td><code class="inline-code">int</code></td><td><code class="inline-code">catch(int)</code></td><td><code class="inline-code">catch(double)</code></td></tr>
+<tr><td><code class="inline-code">runtime_error</code></td><td><code class="inline-code">catch(const runtime_error&amp;)</code></td><td><code class="inline-code">catch(int)</code></td></tr>
+<tr><td>派生类对象</td><td><code class="inline-code">catch(const 基类&amp;)</code></td><td>无关类型</td></tr>
+<tr><td>任意类型</td><td><code class="inline-code">catch(...)</code></td><td>无（兜底）</td></tr>
+</tbody></table></div>
+</section>
+<section id="step3">
+<h2 class="section-num"><span class="num-badge">3</span> 三、语法详解</h2>
+<h3>3.1 写、读、重定向、异常四段代码</h3>
+<div class="code-block"><span class="lang-tag">CPP</span>
+<pre><code class="language-cpp">#include &lt;fstream&gt;
+#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+int main() {
+    // 1. 写文件：必须用 fout，不能写 cout
+    ofstream fout("data.txt");          // 默认 trunc，先清空
+    fout &lt;&lt; "Happy" &lt;&lt; endl;            // 写字符串并换行
+    fout &lt;&lt; 10 &lt;&lt; " " &lt;&lt; 20 &lt;&lt; endl;    // 写数字，空格分隔
+    fout.close();                       // 关闭才会落盘
+
+    // 2. 按空白读：三个变量一次读完
+    ifstream fin("data.txt");
+    string s;
+    int a, b;
+    fin &gt;&gt; s &gt;&gt; a &gt;&gt; b;                 // s="Happy"，a=10，b=20
+    fin.close();
+
+    // 3. 逐行读：另开一个流，避开上一步残留的换行
+    ifstream fin2("data.txt");
+    string line;
+    while (getline(fin2, line)) {       // 读到文件尾自动结束
+        cout &lt;&lt; line &lt;&lt; endl;
+    }
+    fin2.close();
+
+    // 4. 重定向：换掉 cout 的缓冲区，用完必须恢复
+    ofstream log("log.txt");            // 用新开的流做重定向
+    streambuf* old = cout.rdbuf();      // 1. 存下旧缓冲区
+    cout.rdbuf(log.rdbuf());            // 2. 换成文件缓冲区
+    cout &lt;&lt; "into file" &lt;&lt; endl;        // 3. 写 cout 就是写文件
+    cout.rdbuf(old);                    // 4. 恢复，否则后面全进文件
+
+    // 5. 异常：类型决定去向
+    int divisor = 0;
+    try {
+        if (divisor == 0) throw "Division by zero";   // const char*
+        cout &lt;&lt; 10 / divisor &lt;&lt; endl;
+    } catch (const char* msg) {
+        cout &lt;&lt; msg &lt;&lt; endl;
+    } catch (...) {
+        cout &lt;&lt; "unknown" &lt;&lt; endl;
+    }
+    return 0;
+}</code></pre></div>
+<h3>3.2 报错与异常对照表</h3>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>现象</th>
+<th>原因</th>
+<th>改法</th>
+</tr></thead>
+<tbody>
+<tr><td>文件打开了但内容为空</td><td>用 <code class="inline-code">ofstream</code> 打开却仍写 <code class="inline-code">cout</code></td><td>改成 <code class="inline-code">fout &lt;&lt; ...</code> 或做重定向</td></tr>
+<tr><td>读取全是空值、循环不进入</td><td>路径错或文件不存在，流处于失败状态</td><td>先 <code class="inline-code">if (!fin)</code> 检查，再确认工作目录</td></tr>
+<tr><td>第二次运行后数据重复</td><td>用了 <code class="inline-code">ios::app</code>，每次都追加</td><td>需要覆盖就用 <code class="inline-code">ios::out</code> 或 <code class="inline-code">trunc</code></td></tr>
+<tr><td>读到的数字少了几位</td><td><code class="inline-code">&gt;&gt;</code> 按类型解析，遇小数点或空白就停</td><td>需要原样就读 <code class="inline-code">string</code> 或 <code class="inline-code">getline</code></td></tr>
+<tr><td>异常没被捕获，程序直接退出</td><td><code class="inline-code">catch</code> 类型与 <code class="inline-code">throw</code> 类型不匹配</td><td>对齐类型，末尾加 <code class="inline-code">catch(...)</code></td></tr>
+<tr><td>编译报 catch 没有 try</td><td><code class="inline-code">catch</code> 必须紧跟在一个 <code class="inline-code">try</code> 之后</td><td>把 <code class="inline-code">try</code> 补上或调整括号</td></tr>
+</tbody></table></div>
+</section>
+<section id="step4">
+<h2 class="section-num"><span class="num-badge">4</span> 四、手工模拟</h2>
+<h3>4.1 写进去再读出来，逐行推演</h3>
+<p>文件 test.txt 写入后内容为 <code class="inline-code">Happy</code> 换行 <code class="inline-code">New Year</code>：</p>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>步骤</th>
+<th>语句</th>
+<th>s1</th>
+<th>s2</th>
+<th>文件指针位置</th>
+</tr></thead>
+<tbody>
+<tr><td>写入后</td><td>—</td><td>—</td><td>—</td><td>文件尾</td></tr>
+<tr><td>1</td><td><code class="inline-code">fin &gt;&gt; s1</code></td><td>Happy</td><td>—</td><td>停在第一行换行符前</td></tr>
+<tr><td>2</td><td><code class="inline-code">getline(fin, s2)</code></td><td>Happy</td><td>空串</td><td>越过换行，到第二行首</td></tr>
+<tr><td>输出</td><td><code class="inline-code">cout &lt;&lt; s1 &lt;&lt; "|" &lt;&lt; s2</code></td><td>—</td><td>—</td><td>屏幕显示 <code class="inline-code">Happy|</code></td></tr>
+</tbody></table></div>
+<p><code class="inline-code">&gt;&gt;</code> 不吃掉换行，<code class="inline-code">getline</code> 恰好读到它，于是拿到空串。这是「为什么 s2 不是 New Year」的全部原因。</p>
+<h3>4.2 <code class="inline-code">&gt;&gt;</code> 的解析行为逐次对照</h3>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>文件内容</th>
+<th>语句</th>
+<th>读到的值</th>
+<th>原因</th>
+</tr></thead>
+<tbody>
+<tr><td><code class="inline-code">50 2024 3.16 I</code></td><td><code class="inline-code">fin &gt;&gt; line</code> 两次</td><td>50、2024</td><td>跳过空格，按空白切分</td></tr>
+<tr><td>剩余 <code class="inline-code">3.16 I</code></td><td><code class="inline-code">fin &gt;&gt; x</code>（int）</td><td>3</td><td>遇小数点停止</td></tr>
+<tr><td><code class="inline-code">01234</code></td><td><code class="inline-code">fin &gt;&gt; buff</code>（int）</td><td>1234</td><td>按十进制解析，前导 0 丢弃</td></tr>
+<tr><td><code class="inline-code">Blue Sky</code></td><td><code class="inline-code">fin &gt;&gt; a &gt;&gt; b</code></td><td>Blue、Sky</td><td>空格即分隔符</td></tr>
+</tbody></table></div>
+<h3>4.3 写文件的字节数逐次计数</h3>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>i 的取值</th>
+<th><code class="inline-code">i%5==0</code></th>
+<th>写入内容</th>
+<th>字节数</th>
+</tr></thead>
+<tbody>
+<tr><td>1、2、3、4</td><td>否</td><td>字符 A</td><td>4</td></tr>
+<tr><td>5</td><td>是</td><td>整数 6</td><td>1</td></tr>
+<tr><td>6、7、8、9</td><td>否</td><td>字符 A</td><td>4</td></tr>
+<tr><td>10</td><td>是</td><td>整数 6</td><td>1</td></tr>
+<tr><td>合计</td><td>—</td><td>8 个 A + 2 个 6</td><td>10</td></tr>
+</tbody></table></div>
+<h3>4.4 异常传播逐层推演</h3>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>层次</th>
+<th>发生的事</th>
+<th>结果</th>
+</tr></thead>
+<tbody>
+<tr><td><code class="inline-code">divide(10,0)</code></td><td>b 为 0，<code class="inline-code">throw "Division by zero"</code></td><td>立即返回，栈开始展开</td></tr>
+<tr><td><code class="inline-code">main</code> 的 <code class="inline-code">try</code></td><td><code class="inline-code">result = ...</code> 未完成，<code class="inline-code">cout &lt;&lt; "A"</code> 未执行</td><td>跳到匹配的 <code class="inline-code">catch</code></td></tr>
+<tr><td><code class="inline-code">catch(const char*)</code></td><td>类型匹配成功</td><td>输出 B，<code class="inline-code">result = -1</code></td></tr>
+<tr><td><code class="inline-code">try-catch</code> 之后</td><td>继续往下执行</td><td>输出 -1，屏幕合计 <code class="inline-code">B-1</code></td></tr>
+</tbody></table></div>
+<h3>4.5 程序、流对象与磁盘文件</h3>
+<div class="vis">
+<svg viewBox="0 0 680 240" width="680" height="240" role="img" aria-label="程序通过文件流对象读写磁盘文件的三层关系">
+<text x="340" y="26" text-anchor="middle" font-size="13" fill="#1e293b">程序 → 文件流对象 → 磁盘文件：写入与读取两条通路</text>
+<rect x="36" y="72" width="156" height="96" rx="10" fill="#eef2ff" stroke="#4f6ef7"/>
+<text x="114" y="96" text-anchor="middle" font-size="12" fill="#1e293b">程序（内存）</text>
+<text x="114" y="120" text-anchor="middle" font-size="11" fill="#3730a3">cout &lt;&lt; "..."</text>
+<text x="114" y="142" text-anchor="middle" font-size="11" fill="#3730a3">fin &gt;&gt; x</text>
+<rect x="262" y="72" width="156" height="96" rx="10" fill="#f5f3ff" stroke="#8b5cf6"/>
+<text x="340" y="96" text-anchor="middle" font-size="12" fill="#1e293b">文件流对象</text>
+<text x="340" y="120" text-anchor="middle" font-size="11" fill="#5b21b6">ofstream / ifstream</text>
+<text x="340" y="142" text-anchor="middle" font-size="11" fill="#5b21b6">缓冲区 buffer</text>
+<rect x="488" y="72" width="156" height="96" rx="10" fill="#ecfdf5" stroke="#10b981"/>
+<text x="566" y="96" text-anchor="middle" font-size="12" fill="#1e293b">磁盘文件</text>
+<text x="566" y="120" text-anchor="middle" font-size="11" fill="#047857">log.txt / data.txt</text>
+<text x="566" y="142" text-anchor="middle" font-size="11" fill="#047857">字节序列</text>
+<line x1="196" y1="100" x2="258" y2="100" stroke="#4f6ef7" stroke-width="1.6"/>
+<polygon points="258,100 248,95 248,105" fill="#4f6ef7"/>
+<text x="227" y="92" text-anchor="middle" font-size="10" fill="#4f6ef7">&lt;&lt; 写入</text>
+<line x1="422" y1="100" x2="484" y2="100" stroke="#8b5cf6" stroke-width="1.6"/>
+<polygon points="484,100 474,95 474,105" fill="#8b5cf6"/>
+<text x="453" y="92" text-anchor="middle" font-size="10" fill="#8b5cf6">flush / close</text>
+<line x1="484" y1="146" x2="424" y2="146" stroke="#10b981" stroke-width="1.6"/>
+<polygon points="424,146 434,141 434,151" fill="#10b981"/>
+<text x="453" y="164" text-anchor="middle" font-size="10" fill="#047857">读入缓冲</text>
+<line x1="258" y1="146" x2="198" y2="146" stroke="#10b981" stroke-width="1.6"/>
+<polygon points="198,146 208,141 208,151" fill="#10b981"/>
+<text x="227" y="164" text-anchor="middle" font-size="10" fill="#047857">&gt;&gt; 读取</text>
+<text x="340" y="200" text-anchor="middle" font-size="11" fill="#1e293b">写：程序 → 缓冲区 →（flush / close）→ 文件</text>
+<text x="340" y="220" text-anchor="middle" font-size="11" fill="#64748b">读：文件 → 缓冲区 → 程序；只创建流对象不写它，文件始终为空</text>
+</svg>
+<div class="vis-caption">同一对箭头，方向决定是写还是读；`cout` 只是程序侧的默认出口，不经过 `ofstream` 就到不了文件</div>
+</div>
+</section>
+<section id="step5">
+<h2 class="section-num"><span class="num-badge">5</span> 五、常见陷阱</h2>
+<div class="warning-box">
+<div class="wb-title">🚨 陷阱一：打开了 <code class="inline-code">ofstream</code> 却继续写 <code class="inline-code">cout</code></div>
+<p><code class="inline-code">ofstream fout("data.txt"); cout &lt;&lt; "Hello";</code> 这条组合会创建一个空文件。<code class="inline-code">cout</code> 与 <code class="inline-code">fout</code> 是两个独立的对象，前者永远指向屏幕，除非做过重定向。看到「创建了流对象」就认为「写进去了」，是最常见的失分点。</p>
+</div>
+<div class="warning-box">
+<div class="wb-title">🚨 陷阱二：<code class="inline-code">&gt;&gt;</code> 读数字会截断</div>
+<p><code class="inline-code">fin &gt;&gt; x</code> 遇到小数点、字母或空白就停：<code class="inline-code">3.16</code> 读成 3，<code class="inline-code">01234</code> 读成 1234。想原样保留，就必须用 <code class="inline-code">string</code> 或 <code class="inline-code">getline</code>。判断「读完后还剩几个字符」时，要按解析后的结果算，不是按文件里的字数算。</p>
+</div>
+<div class="warning-box">
+<div class="wb-title">🚨 陷阱三：<code class="inline-code">getline</code> 接在 <code class="inline-code">&gt;&gt;</code> 后面读到空串</div>
+<p><code class="inline-code">&gt;&gt;</code> 读完不会吃掉行尾的换行符，紧跟的 <code class="inline-code">getline</code> 会把它当成一个空行，返回空字符串。要么先 <code class="inline-code">getline</code> 吃掉这行剩余内容，要么整段都改用 <code class="inline-code">getline</code> 加字符串流解析。</p>
+</div>
+<div class="warning-box">
+<div class="wb-title">🚨 陷阱四：<code class="inline-code">catch(...)</code> 写在最前面</div>
+<p><code class="inline-code">catch</code> 自上而下匹配，第一个命中的生效。<code class="inline-code">catch(...)</code> 能接住所有类型，一旦写在前面，后面的分支永远轮不到。兜底分支必须放在最后一行。</p>
+</div>
+<div class="warning-box">
+<div class="wb-title">🚨 陷阱五：把「没捕获」当成编译错误</div>
+<p>类型不匹配不会让编译失败，只会在运行时一路传播到 <code class="inline-code">std::terminate</code>。同理，<code class="inline-code">catch</code> 也能接住结构体、指针等任意类型。凡是出现「编译报错」「无法捕获」的绝对说法，先怀疑。</p>
+</div>
+</section>
+<section id="step6">
+<h2 class="section-num"><span class="num-badge">6</span> 六、真题实战</h2>
+<div class="card primary">
+<div class="card-title">📊 本讲真题概览</div>
+<p style="margin-bottom:4px">覆盖 2023年6月 ~ 2026年12月 共 <strong>15 场</strong>考试，含 <strong>23 道选择题</strong> + <strong>20 道判断题</strong>，共 43 题。</p>
+<p style="margin:0;font-size:14px;color:var(--text-tertiary)">提示：点击「显示答案」按钮查看答案及解析。建议先自己做一遍再看。</p>
+</div>
+<div class="card flat" style="border-left:4px solid var(--purple);background:var(--purple-light)">
+<div class="card-title" style="color:var(--purple-dark)">🔹 文件流的打开、读写与关闭（12 题）</div>
+<p>先看打开的是哪个流、写的是哪个对象，再算读到什么、写了多少字节。</p>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 1（2023年12月判断第4题）</div>
+<p>在下面的C++代码中，将对1.txt文件写入 hello 。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">ifstream filein;
+ofstream fileout;
+filein.open("1.txt");
+fileout&lt;&lt;"hello";</code></pre></div>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：<code class="inline-code">filein</code> 只以读方式打开了 1.txt，真正用于输出的 <code class="inline-code">fileout</code> 从未 <code class="inline-code">open</code>，处于失败状态，<code class="inline-code">fileout &lt;&lt; "hello"</code> 什么也不会写。错在把读流当成了写入口，文件里不会有 hello。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 2（2023年12月判断第5题）</div>
+<p>文本文件 1.txt 第1行由 01234 共5个字符组成其间没有空格，当用C++代码正常打开文件成功并执行如下代码以后，第1行长度为5</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">ifstream filein;
+int buff;
+filein.open("1.txt");
+filein&gt;&gt;buff;
+cout&lt;&lt;buff&lt;&lt;endl;</code></pre></div>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：用 <code class="inline-code">int</code> 变量读 <code class="inline-code">01234</code> 会按十进制整数解析成 1234，前导 0 被丢掉，实际只取到 4 位有效数字。判断说的是「长度为 5」，与读取结果不符，所以错误。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 3（2023年12月第10题）</div>
+<p>下面C++代码执行后生成的文件其字节数为（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">ofstream fout;
+fout.open("1.txt");
+for(int i=1;i&lt;=10;i++)
+    {
+    if(i%5==0)
+        {
+        int x=6;
+        fout&lt;&lt;x;
+    }
+else
+    {
+    char ch='A';
+    fout&lt;&lt;ch;
+}
+}</code></pre></div>
+<p>A. 10</p>
+<p>B. 16</p>
+<p>C. 40</p>
+<p>D. 24</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：A</strong><br>解析：循环 10 次：<code class="inline-code">i%5==0</code> 时写整数 6（1 字节），其余 8 次写字符 A（1 字节），合计 10 字节。整数 6 只占一个字符，不会被当成 6 个字符，所以不是 16、40 或 24。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 4（2024年3月第11题）</div>
+<p>如果文件 1.txt 中的内容为：第 1 行 <code class="inline-code">50 2024 3.16 I</code>,第 2 行 <code class="inline-code">love</code>,第 3 行 <code class="inline-code">GESP!</code>。则执行下面 C++ 代码时，注释了 #### 那行代码所输出的 x 的值为（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int main()
+{
+    ifstream fin;
+    string line;
+    int x;
+    fin.open("1.txt",ios::in);
+
+    for (int i=0; i&lt; 2; i++){
+        fin &gt;&gt; line;
+        cout &lt;&lt; line &lt;&lt; endl;
+    }
+fin&gt;&gt;x;
+cout &lt;&lt; x &lt;&lt; endl; //####
+
+cout &lt;&lt; endl;
+return 0;
+}</code></pre></div>
+<p>A. 5</p>
+<p>B. 2024</p>
+<p>C. 3</p>
+<p>D. 0</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：C</strong><br>解析：前两次 <code class="inline-code">fin &gt;&gt; line</code> 读走 50 和 2024，指针停在 <code class="inline-code">3.16</code> 前；<code class="inline-code">fin &gt;&gt; x</code> 按整数解析，遇到小数点就停，只取到 3。它不会四舍五入成 3.16，也不是 5 或 0。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 5（2024年6月第6题）</div>
+<p>C++中，关于文件路径说法错误的是（　　）</p>
+<p>A. "GESP.txt":指定与当前工作目录中的程序文件相同目录中的 GESP.txt 文件</p>
+<p>B. "../data/GESP.txt":指定与当前工作目录中的程序文件上一级目录下的 data 目录中的 GESP.txt 文件</p>
+<p>C. "./data/GESP.txt":指定与当前工作目录中的程序文件同级目录下的 data 目录中的 GESP.txt 文件</p>
+<p>D. "GESP.txt"是绝对路径</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：D</strong><br>解析：不带盘符与根目录的 <code class="inline-code">GESP.txt</code> 是相对路径，相对当前工作目录；同级目录、上一级目录、子目录三种描述都成立。把它说成绝对路径错误，绝对路径必须从根或盘符写起。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 6（2025年6月第13题）</div>
+<p>关于下面 C++ 程序的描述，( )最准确（　　）</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">ifstream in("data.txt");
+string line;
+while (getline(in, line)) {
+    cout &lt;&lt; line &lt;&lt; endl;
+}</code></pre></div>
+<p>A. 将从标准输入读取每行，并输出到屏幕</p>
+<p>B. 程序无法运行，因为 getline 只能读取 cin</p>
+<p>C. 将 data.txt 中的每一行读取并输出到屏幕</p>
+<p>D. 程序将创建 data.txt 并写入默认文本</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：C</strong><br>解析：<code class="inline-code">ifstream</code> 打开 data.txt，<code class="inline-code">getline</code> 每次读一整行，循环到文件结束，逐行输出到屏幕。<code class="inline-code">getline</code> 的第一个参数可以是任意输入流，不限于 <code class="inline-code">cin</code>；<code class="inline-code">ofstream</code> 才会创建文件，这里只读不写。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 7（2025年12月第14题）</div>
+<p>执行下面 C++ 程序，会输出（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int main() {
+    ofstream fout("test.txt");
+    fout &lt;&lt; "Happy" &lt;&lt; endl;
+    fout &lt;&lt; "New Year";
+    fout.close();
+
+    ifstream fin("test.txt");
+    string s1, s2;
+    fin &gt;&gt; s1;
+    getline(fin, s2);
+    fin.close();
+
+    cout &lt;&lt; s1 &lt;&lt; "|" &lt;&lt; s2;
+    return 0;
+}</code></pre></div>
+<p>A. Happy|New Year</p>
+<p>B. Happy| New Year</p>
+<p>C. HappyNew Year|</p>
+<p>D. Happy|</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：D</strong><br>解析：写入的是 <code class="inline-code">Happy</code> 加换行、再写 <code class="inline-code">New Year</code>；<code class="inline-code">fin &gt;&gt; s1</code> 读走 Happy 后停在换行前，紧接着的 <code class="inline-code">getline</code> 读到的是空行，<code class="inline-code">s2</code> 为空，所以输出 <code class="inline-code">Happy|</code>。它不会自动跳过换行去读 New Year。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 8（2025年12月判断第10题）</div>
+<p>执行下面代码会输出 100 。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int main() {
+    ofstream fout("data.txt");
+    fout &lt;&lt; 10 &lt;&lt; " " &lt;&lt; 20 &lt;&lt; endl;
+    fout &lt;&lt; 30 &lt;&lt; " " &lt;&lt; 40;
+    fout.close();
+
+    ifstream fin("data.txt");
+    int a, b, c, d;
+    fin &gt;&gt; a &gt;&gt; b &gt;&gt; c &gt;&gt; d;
+    fin.close();
+
+    cout &lt;&lt; a + b + c + d;
+    return 0;
+}</code></pre></div>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：文件里是四个整数 10、20、30、40，<code class="inline-code">&gt;&gt;</code> 依次读入 a、b、c、d，求和为 100。换行与空格都只是分隔符，不影响数字读取，说法正确。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 9（2026年9月第13题）</div>
+<p>假设文件 data.txt 的内容只有一行：<code class="inline-code">Blue Sky</code>。执行下面程序后，输出结果是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int main() {
+    ifstream fin("data.txt");
+    string a, b;
+    fin &gt;&gt; a &gt;&gt; b;
+    cout &lt;&lt; b &lt;&lt; "-" &lt;&lt; a;
+    fin.close();
+    return 0;
+}</code></pre></div>
+<p>A. Blue-Sky</p>
+<p>B. Sky-Blue</p>
+<p>C. Blue Sky</p>
+<p>D. Sky Blue</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：<code class="inline-code">fin &gt;&gt; a &gt;&gt; b</code> 按空白切分，a 得 Blue、b 得 Sky，输出 <code class="inline-code">b</code> 加连字符再加 <code class="inline-code">a</code>，即 <code class="inline-code">Sky-Blue</code>。两个单词的顺序被交换，所以不是 Blue-Sky，词间也没有空格。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 10（2026年9月判断第9题）</div>
+<p>假设文件能够正常打开，下面程序会把 Welcome 写入 log.txt 。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int main() {
+    ofstream fout("log.txt");
+    fout &lt;&lt; "Welcome";
+    fout.close();
+    return 0;
+}</code></pre></div>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：<code class="inline-code">ofstream</code> 打开 log.txt，用 <code class="inline-code">&lt;&lt;</code> 写入 Welcome，再 <code class="inline-code">close</code> 落盘，文件内容就是 Welcome。写对象、写入方式、关闭三步齐全，说法正确。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 41（2026年12月第14题）</div>
+<p>文件 data.txt 中依次保存了四个整数 3 8 2 7 。假设文件能够正常打开，执行下面代码后输出为（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">ifstream fin("data.txt");
+int x, sum = 0;
+while (fin &gt;&gt; x) {
+    if (x % 2 == 0) {
+        sum += x;
+    }
+}
+cout &lt;&lt; sum;</code></pre></div>
+<p>A. 10</p>
+<p>B. 20</p>
+<p>C. 8</p>
+<p>D. 2</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：A</strong><br>解析：<code class="inline-code">fin &gt;&gt; x</code> 依次读出 3、8、2、7，只有偶数进入累加：8+2=10，输出 10。B 把奇数也加了，C 只加了 8，D 只加了 2。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 43（2026年12月判断第9题）</div>
+<p>假设文件 log.txt 已存在且能够正常打开，下面代码会清空文件原有内容，再写入 OK 。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">ofstream fout("log.txt", ios::app);
+fout &lt;&lt; "OK";
+fout.close();</code></pre></div>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：<code class="inline-code">ofstream fout("log.txt", ios::app)</code> 以追加模式打开，原有内容保留，<code class="inline-code">"OK"</code> 会写在文件末尾，不会清空原内容。要清空须用默认模式（等价于 <code class="inline-code">ios::out | ios::trunc</code>）。</div></div>
+</div>
+<div class="card flat" style="border-left:4px solid var(--purple);background:var(--purple-light)">
+<div class="card-title" style="color:var(--purple-dark)">🔹 写入与重定向：`cout` 到底去哪儿（10 题）</div>
+<p>只创建 <code class="inline-code">ofstream</code> 不等于重定向；要么写流对象，要么真的换掉 <code class="inline-code">cout</code> 的缓冲区。</p>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 11（2023年6月判断第10题）</div>
+<p>由于文件重定向操作，程序员在使用 C++语言编写程序时无法确定通过 cout 输出的内容是否会被输出到屏幕上。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：重定向可以把标准输出接到文件，此时 <code class="inline-code">cout</code> 写的字符进入文件而不是屏幕，程序员从代码本身看不出最终去向。正是因为这个不确定性，说法成立。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 12（2023年9月判断第10题）</div>
+<p>通过使用文件重定向操作，可以将程序中输出到 cout 的内容输出到文件中，这是常用的记录程序运行日志的方法之一。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：用 <code class="inline-code">freopen</code> 或 <code class="inline-code">rdbuf</code> 把 <code class="inline-code">cout</code> 接到文件后，程序里所有输出都会写进文件，这正是比赛与工程里记录运行日志的常用手法。说法正确。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 13（2024年9月第14题）</div>
+<p>小杨用文件重定向实现在 log.txt 文件中输出日志，则下面横线上应填写（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;fstream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+int main() {
+    ofstream log_file("log.txt");
+
+    streambuf* original_cout = cout.rdbuf();
+    cout.rdbuf(log_file.rdbuf());
+
+    ___________________________________ // 在此处填入代码
+
+    cout.rdbuf(original_cout); // 恢复原始的标准输出缓冲区
+    return 0;
+}</code></pre></div>
+<p>A. cout &lt;&lt; "This output will go to the log file." &lt;&lt; endl;</p>
+<p>B. log_file &lt;&lt; "This output will go to the log file." &lt;&lt; endl;</p>
+<p>C. cout &gt;&gt; "This output will go to the log file." &gt;&gt; endl;</p>
+<p>D. log_file &gt;&gt; "This output will go to the log file." &gt;&gt; endl;</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：A</strong><br>解析：<code class="inline-code">rdbuf</code> 已经把 <code class="inline-code">cout</code> 的缓冲区换成 <code class="inline-code">log_file</code> 的，此时继续用 <code class="inline-code">cout</code> 输出就会写进文件。直接写 <code class="inline-code">log_file</code> 也能落盘，但没有用上这次重定向；另外两项用 <code class="inline-code">&gt;&gt;</code> 是输入方向，语法不成立。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 14（2024年12月第14题）</div>
+<p>下面哪种方式不能实现将字符串"Welcome to GESP!"输出重定向到文件 log.txt ( )（　　）</p>
+<p>A. freopen("log.txt", "w", stdout);<br>cout &lt;&lt; "Welcome to GESP!" &lt;&lt; endl;<br>fclose(stdout);</p>
+<p>B. std::ofstream outFile("log.txt");<br>outFile &lt;&lt; "Welcome to GESP!" &lt;&lt; endl;<br>outFile.close();</p>
+<p>C. std::ofstream outFile("log.txt");<br>cout &lt;&lt; "Welcome to GESP!" &lt;&lt; endl;<br>outFile.close();</p>
+<p>D. ofstream log_file("log.txt");<br>streambuf* org_cout = cout.rdbuf();<br>cout.rdbuf(log_file.rdbuf());<br>cout &lt;&lt; "This output will go to the log file." &lt;&lt; endl;<br>cout.rdbuf(oorg_cout);</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：C</strong><br>解析：只创建了 <code class="inline-code">ofstream</code> 却仍用 <code class="inline-code">cout</code> 输出，<code class="inline-code">cout</code> 还指向屏幕，文件被创建但内容是空的。另外三项分别用 <code class="inline-code">freopen</code>、直接写 <code class="inline-code">outFile</code>、换 <code class="inline-code">rdbuf</code>，都能把字符串送进 log.txt。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 15（2025年3月第15题）</div>
+<p>下面哪种方式不能实现将字符串 "Happy Spring!" 输出重定向到文件 log.txt ( )（　　）</p>
+<p>A. freopen("log.txt", "w", stdout);<br>cout &lt;&lt; "Happy Spring!" &lt;&lt; endl;<br>fclose(stdout);</p>
+<p>B. std::ofstream outFile("log.txt");<br>outFile &lt;&lt; "Happy Spring!" &lt;&lt; endl;<br>outFile.close();</p>
+<p>C. std::ofstream outFile("log.txt");<br>cout &lt;&lt; "Happy Spring!" &lt;&lt; endl;<br>outFile.close();</p>
+<p>D. ofstream log_file("log.txt");<br>streambuf* org_cout = cout.rdbuf();<br>cout.rdbuf(log_file.rdbuf());<br>cout &lt;&lt; "Happy Spring!" &lt;&lt; endl;<br>cout.rdbuf(org_cout);</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：C</strong><br>解析：与上一题同型：<code class="inline-code">cout</code> 没有被重定向，输出去了屏幕，<code class="inline-code">outFile</code> 只是被打开又关闭，log.txt 是空文件。其余三项分别改 stdout、写流对象、换缓冲区，都能写入。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 16（2025年6月判断第10题）</div>
+<p>下面C++代码实现将 Hello 写入 data.txt 。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">ofstream out("data.txt");
+out &lt;&lt; "Hello";
+out.close();</code></pre></div>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：<code class="inline-code">ofstream</code> 打开 data.txt，用 <code class="inline-code">&lt;&lt;</code> 写入 Hello，再 <code class="inline-code">close</code> 落盘，这是最标准的写文件流程，文件内容就是 Hello。三步都对，说法正确。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 17（2025年9月判断第10题）</div>
+<p>以下代码将 Hello 写入文件 data.txt 。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">ofstream file("data.txt");
+cout&lt;&lt;"Hello"&lt;&lt; endl;
+file.close();</code></pre></div>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：代码用 <code class="inline-code">cout</code> 输出，字符流向屏幕；<code class="inline-code">file</code> 这个 <code class="inline-code">ofstream</code> 从头到尾没被写入，data.txt 里没有 Hello。错在把 <code class="inline-code">cout</code> 当成了文件流。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 18（2026年3月第13题）</div>
+<p>下面哪种方式不能实现将字符串 Welcome to 2026! 输出重定向到文件 log.txt ( )（　　）</p>
+<p>A. freopen("log.txt", "w", stdout);<br>cout &lt;&lt; "Welcome to 2026!" &lt;&lt; endl;<br>fclose(stdout);</p>
+<p>B. std::ofstream outFile("log.txt");<br>cout &lt;&lt; "Welcome to 2026!" &lt;&lt; endl;<br>outFile.close();</p>
+<p>C. ofstream log_file("log.txt");<br>streambuf* org_cout = cout.rdbuf();<br>cout.rdbuf(log_file.rdbuf());<br>cout &lt;&lt; "Welcome to 2026!" &lt;&lt; endl;<br>cout.rdbuf(org_cout);</p>
+<p>D. std::ofstream outFile("log.txt");<br>outFile &lt;&lt; "Welcome to 2026!" &lt;&lt; endl;<br>outFile.close();</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：只打开 <code class="inline-code">ofstream</code> 却用 <code class="inline-code">cout</code> 输出，<code class="inline-code">cout</code> 仍在屏幕，文件为空。另外三项分别用 <code class="inline-code">freopen</code>、换 <code class="inline-code">rdbuf</code>、直接写 <code class="inline-code">outFile</code>，都能把字符串写进 log.txt，只有第二项不能。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 19（2026年3月判断第8题）</div>
+<p>下面程序能够把 Hello 写入 data.txt 文件中。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">ofstream fout("data.txt");
+cout &lt;&lt; "Hello";
+fout.close();</code></pre></div>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：<code class="inline-code">cout</code> 输出到屏幕，<code class="inline-code">fout</code> 虽然打开了 data.txt 却没有写入任何内容，文件是空的。错在用 <code class="inline-code">cout</code> 代替 <code class="inline-code">fout</code>，判断为错误。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 20（2026年6月判断第8题）</div>
+<p>假设文件 output.txt 能正常打开，下面代码通过 rdbuf 将 cout 的输出重定向到了文件中。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">ofstream fout("output.txt");
+streambuf* old_buf = cout.rdbuf();
+cout.rdbuf(fout.rdbuf());
+cout &lt;&lt; "GESP Exam";
+cout.rdbuf(old_buf);</code></pre></div>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：先存下 <code class="inline-code">cout</code> 原来的缓冲区，再把 <code class="inline-code">cout</code> 的缓冲区换成 <code class="inline-code">fout</code> 的，此时输出写入 output.txt，最后恢复。这正是 <code class="inline-code">rdbuf</code> 重定向的标准三步，说法正确。</div></div>
+</div>
+<div class="card flat" style="border-left:4px solid var(--purple);background:var(--purple-light)">
+<div class="card-title" style="color:var(--purple-dark)">🔹 异常的抛出与捕获规则（12 题）</div>
+<p>先看 <code class="inline-code">throw</code> 的类型，再逐个 <code class="inline-code">catch</code> 对类型；接不住就继续往外传。</p>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 21（2023年6月判断第6题）</div>
+<p>在 C++语言中，如果一个函数可能抛出异常，那么一定要在 try 子句里调用这个函数。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：异常不要求在 <code class="inline-code">try</code> 中抛出，函数可以照常调用，只是没人接就会沿调用链上传，最终 <code class="inline-code">terminate</code>。只有想就地处理时才需要 <code class="inline-code">try</code>，错在「一定要」。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 22（2023年9月第13题）</div>
+<p>下列关于C++语言中异常处理的叙述，正确的是（　　）。</p>
+<p>A. 一个 try 子句可以有多个 catch 子句与之对应。</p>
+<p>B. 如果 try 子句在执行时发生异常，就一定会进入某一个 catch 子句执行。</p>
+<p>C. 如果 try 子句中没有可能发生异常的语句，会产生编译错误。</p>
+<p>D. catch 子句处理异常后，会重新执行与之对应的 try 子句。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：A</strong><br>解析：一个 <code class="inline-code">try</code> 可以跟多个 <code class="inline-code">catch</code>，按类型逐个匹配，第一项正确。第二项错在「一定」——类型都不匹配时不会进入任何分支；<code class="inline-code">try</code> 里没有危险语句完全合法；<code class="inline-code">catch</code> 执行完不会回头重跑 <code class="inline-code">try</code>。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 23（2023年9月判断第8题）</div>
+<p>一个可能抛出异常的函数，调用它的位置没有在 try 子句中，会引起编译错误。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：在 <code class="inline-code">try</code> 外调用可能抛异常的函数不会编译报错，C++ 不做这种静态检查；只是运行时若真的抛出且无人捕获，程序会 <code class="inline-code">terminate</code>。错在「编译错误」。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 24（2024年3月判断第7题）</div>
+<p>在C++语言中 try 子句里抛出的结构体等类型的异常无法被 catch 捕获。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：<code class="inline-code">catch</code> 可以捕获任意类型，包括结构体、类、指针与引用，只要类型匹配即可，标准异常只是其中一类。说结构体「无法被捕获」与语言规则相反。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 25（2024年9月判断第8题）</div>
+<p>在 C++ 中，如果没有捕获到异常(没有匹配的 catch 块),程序会继续执行而不会终止。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：没有匹配的 <code class="inline-code">catch</code> 时，异常继续向外传播，直到 <code class="inline-code">main</code> 之外由标准库调用 <code class="inline-code">std::terminate</code> 终止程序，绝不会「继续执行」。错在后半句。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 26（2024年12月判断第10题）</div>
+<p>在 C++语言中，如果一个函数可能抛出异常，那么一定要在try 子句里调用这个函数。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：与 2023年6月的同一说法一样：异常可以在任何位置抛出，不强制放在 <code class="inline-code">try</code> 里，只有在需要就地处理时才用 <code class="inline-code">try</code>。错在把「建议」写成了「必须」。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 27（2025年3月判断第10题）</div>
+<p>未捕获异常会调用std::terminate终止程序。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：异常沿调用链上传到最外层仍无人捕获时，标准库调用 <code class="inline-code">std::terminate</code>，默认行为是终止程序。这正是未捕获异常的标准后果，说法正确。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 28（2025年6月第14题）</div>
+<p>在C++中，异常处理机制(try-catch块)的主要目的是（　　）。</p>
+<p>A. 提高程序的运行速度。</p>
+<p>B. 在程序发生运行时错误时，提供一种结构化的错误处理方式。</p>
+<p>C. 确保程序在编译时没有错误。</p>
+<p>D. 减少程序的内存占用。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：异常处理把「发现错误」和「处理错误」分开，让错误沿调用链集中到能处理的地方，属于结构化的错误处理。它不提升运行速度、不减少内存占用，也不负责编译期检查。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 29（2025年6月判断第9题）</div>
+<p>如果一个异常在 try 块中抛出但没有任何 catch 匹配，它将在编译时报错。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：没有 <code class="inline-code">catch</code> 匹配不是编译期错误，编译照样通过；运行时异常继续传播并最终 <code class="inline-code">terminate</code>。错在「编译时报错」，混淆了编译期与运行期。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 30（2025年9月第15题）</div>
+<p>关于异常处理，以下说法错误的是（　　）。</p>
+<p>A. try 块中的代码可能会抛出异常</p>
+<p>B. catch 块可以有多个，处理不同类型的异常</p>
+<p>C. throw 语句用于抛出异常</p>
+<p>D. 所有异常都必须被捕获，否则程序会崩溃</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：D</strong><br>解析：「所有异常都必须被捕获」不成立：未被捕获的异常会让程序终止，但语言并不要求必须捕获，也允许让它继续传播。另外三项对 <code class="inline-code">try</code>、多个 <code class="inline-code">catch</code>、<code class="inline-code">throw</code> 的描述都正确。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 31（2025年9月判断第9题）</div>
+<p>以下代码只能捕获 int 类型异常。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int main() {
+    try {
+        throw 42;
+    } catch (...) {
+    cout &lt;&lt; "Caught" &lt;&lt; endl;
+}
+return 0;
+}</code></pre></div>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：<code class="inline-code">catch(...)</code> 是捕获所有类型的兜底分支，不只 int；正因为它能接住任何异常，通常必须放在最后。错在「只能捕获 int」。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 32（2026年9月判断第10题）</div>
+<p>执行下面程序时，catch (int e) 能够捕获由 throw "Error" 抛出的异常，因此程序输出 Caught 。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int main() {
+    try {
+        throw "Error";
+    } catch (int e) {
+    cout &lt;&lt; "Caught";
+}
+return 0;
+}</code></pre></div>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：<code class="inline-code">throw "Error"</code> 抛出的是 <code class="inline-code">const char*</code>，<code class="inline-code">catch(int e)</code> 类型不匹配，不会接住。异常继续向外传播并调用 <code class="inline-code">terminate</code>，不会输出 Caught，所以判断错误。</div></div>
+</div>
+<div class="card flat" style="border-left:4px solid var(--purple);background:var(--purple-light)">
+<div class="card-title" style="color:var(--purple-dark)">🔹 异常类型匹配后的输出（9 题）</div>
+<p>把 <code class="inline-code">throw</code> 的类型与每个 <code class="inline-code">catch</code> 对一遍，再看 <code class="inline-code">try</code> 里哪句没执行。</p>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 33（2024年6月第13题）</div>
+<p>下面的程序中，如果输入 10 0 ,会输出（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">#include&lt;iostream&gt;
+using namespace std;
+
+double Division(int a, int b)
+{
+    if (b == 0)
+        throw "Division by zero condition!";
+    else
+        return ((double)a / (double)b);
+}
+
+void func()
+{
+    int len, time;
+    cin &gt;&gt; len &gt;&gt; time;
+    cout &lt;&lt; Division(len, time) &lt;&lt; endl;
+}
+
+int main()
+{
+    try {
+        func();
+    }
+catch (const char* errmsg)
+{
+    cout &lt;&lt; errmsg &lt;&lt; endl;
+}
+catch (const int errmsg)
+{
+    cout &lt;&lt; errmsg &lt;&lt; endl;
+}
+return 0;
+}</code></pre></div>
+<p>A. Division by zero condition!</p>
+<p>B. 0</p>
+<p>C. 10</p>
+<p>D. 100</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：A</strong><br>解析：<code class="inline-code">Division</code> 在 b 为 0 时抛出字符串字面量，类型是 <code class="inline-code">const char*</code>，第一个 <code class="inline-code">catch</code> 正好匹配，输出该字符串。<code class="inline-code">catch(const int)</code> 不会命中，也不会返回 0 或 10。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 34（2024年9月第15题）</div>
+<p>运行下面的代码，屏幕上将输出（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+
+int divide(int a, int b) {
+    if (b == 0) {
+        throw runtime_error("division by zero error ");
+    }
+return a / b;
+}
+
+int main() {
+    int x = 10;
+    int y = 0; // 设为 0 会导致除零错误
+
+    try {
+        int result = divide(x, y);
+        cout &lt;&lt; "result: " &lt;&lt; result &lt;&lt; endl;
+    } catch (const runtime_error&amp; e) {
+    cout &lt;&lt; "caught an exception: " &lt;&lt; e.what() &lt;&lt; endl;
+}
+
+return 0;
+}</code></pre></div>
+<p>A. division by zero error result: caught an exception:</p>
+<p>B. result: caught an exception: division by zero error</p>
+<p>C. caught an exception: division by zero error</p>
+<p>D. division by zero error caught an exception: division by zero error</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：C</strong><br>解析：<code class="inline-code">divide</code> 在 b 为 0 时抛 <code class="inline-code">runtime_error</code>，<code class="inline-code">try</code> 里的 <code class="inline-code">cout &lt;&lt; "result"</code> 根本没执行，控制权直接跳到 <code class="inline-code">catch</code>，只输出 caught an exception 加 <code class="inline-code">what()</code> 的文本，不会出现拼接的两句。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 35（2024年12月第15题）</div>
+<p>运行下面的代码，将出现什么情况?( )（　　）</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">double hmean(double a, double b) {
+    if (a == -b )
+        throw runtime_error("Runtime error occurred");
+    return 2.0*a*b/(a + b);
+}
+
+int main() {
+    double x = 10;
+    double y = -10;
+
+    try {
+        int result = hmean(x, y);
+        cout &lt;&lt; "hmean: " &lt;&lt; result &lt;&lt; endl;
+    }
+catch (const runtime_error&amp; e) {
+    cout &lt;&lt; "Caught: " &lt;&lt; e.what() &lt;&lt; endl;
+} catch (...) {
+cout &lt;&lt; "Caught an unknown exception." &lt;&lt; endl;
+}
+return 0;
+}</code></pre></div>
+<p>A. 屏幕上输出 Caught: Runtime error occurred</p>
+<p>B. 屏幕上输出 Caught an unknown exception</p>
+<p>C. 程序调用 std::terminate()</p>
+<p>D. 编译错误</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：A</strong><br>解析：<code class="inline-code">a == -b</code> 成立，<code class="inline-code">hmean</code> 抛 <code class="inline-code">runtime_error</code>，第一个 <code class="inline-code">catch</code> 按 const 引用匹配，输出 <code class="inline-code">Caught:</code> 加 <code class="inline-code">what()</code> 的内容。<code class="inline-code">catch(...)</code> 只是兜底，前面已匹配就不会走到。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 36（2025年3月第14题）</div>
+<p>运行下面的代码，将出现（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">double hmean(double a, double b) {
+    if (a == -b )
+        throw runtime_error("Runtime error occurred.");
+    return 2.0*a*b/(a + b);
+}
+
+int main() {
+    double x = 10;
+    double y = -10;
+
+    try {
+        int result = hmean(x, y);
+        cout &lt;&lt; "hmean: " &lt;&lt; result &lt;&lt; endl;
+    }
+catch (const runtime_error&amp; e) {
+    cout &lt;&lt; "Caught: " &lt;&lt; e.what() &lt;&lt; endl;
+} catch (...) {
+cout &lt;&lt; "Caught an unknown exception." &lt;&lt; endl;
+}
+return 0;
+}</code></pre></div>
+<p>A. 屏幕上输出 Caught: Runtime error occurred.</p>
+<p>B. 屏幕上输出 Caught an unknown exception.</p>
+<p>C. 程序调用 std::terminate()</p>
+<p>D. 编译错误</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：A</strong><br>解析：抛出的 <code class="inline-code">runtime_error</code> 与 <code class="inline-code">catch(const runtime_error&amp;)</code> 精确匹配，<code class="inline-code">catch(...)</code> 只在前面都不匹配时才生效。所以输出 <code class="inline-code">Caught: Runtime error occurred.</code>，不进入兜底分支。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 37（2025年12月第15题）</div>
+<p>执行下面C++代码，会输出（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int divide(int a, int b) {
+    if(b == 0) throw "Division by zero";
+    return a / b;
+}
+
+int main() {
+    int result = 0;
+    try {
+        result = divide(10, 0);
+        cout &lt;&lt; "A";
+    }
+catch(const char* msg) {
+    cout &lt;&lt; "B";
+    result = -1;
+}
+cout &lt;&lt; result;
+return 0;
+}</code></pre></div>
+<p>A. A0</p>
+<p>B. B-1</p>
+<p>C. A10</p>
+<p>D. 程序崩溃</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：<code class="inline-code">divide(10,0)</code> 在 b 为 0 时抛字符串，<code class="inline-code">try</code> 里的 <code class="inline-code">cout &lt;&lt; "A"</code> 未执行，控制跳到 <code class="inline-code">const char*</code> 的 <code class="inline-code">catch</code>，输出 B 并把 result 置 -1，最后输出 -1，合起来是 <code class="inline-code">B-1</code>。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 38（2026年3月第14题）</div>
+<p>执行下面程序，输出结果是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int divi(int a,int b){
+    if(b==0) throw 0;
+    return a/b;
+}
+
+int main(){
+    try{
+        cout &lt;&lt; divi(10,0);
+    }catch(const char* msg){
+    cout &lt;&lt; "A";
+}catch(int){
+cout &lt;&lt; "B";
+}
+}</code></pre></div>
+<p>A. A</p>
+<p>B. B</p>
+<p>C. 程序崩溃</p>
+<p>D. 无输出</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：<code class="inline-code">divi</code> 在 b 为 0 时 <code class="inline-code">throw 0</code>，类型是 int；第一个 <code class="inline-code">catch</code> 是 <code class="inline-code">const char*</code> 不匹配，第二个 <code class="inline-code">catch(int)</code> 命中，输出 B。它不会因为抛出的是 0 就被当成假值而跳过。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 39（2026年6月第13题）</div>
+<p>在“模拟实验室”程序中，为了防止除以 0 导致崩溃，小杨使用了异常处理机制。执行以下代码将输出（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">try {
+    int x = 10, y = 0;
+    if (y == 0) throw "Zero Error";
+    cout &lt;&lt; x / y;
+} catch (int e) {
+cout &lt;&lt; "Error Code: " &lt;&lt; e;
+} catch (const char* msg) {
+cout &lt;&lt; "Caught: " &lt;&lt; msg;
+}</code></pre></div>
+<p>A. 0</p>
+<p>B. Error Code: 0</p>
+<p>C. Caught: Zero Error</p>
+<p>D. 程序直接崩溃</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：C</strong><br>解析：y 为 0 时 <code class="inline-code">throw "Zero Error"</code>，类型是 <code class="inline-code">const char*</code>。第一个 <code class="inline-code">catch(int)</code> 不匹配，第二个 <code class="inline-code">catch(const char*)</code> 命中，输出 <code class="inline-code">Caught: Zero Error</code>，不会输出 0 或 Error Code。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 40（2026年9月第14题）</div>
+<p>执行下面程序后，输出结果是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int main() {
+    try {
+        int age = -1;
+        if (age &lt; 0)
+            throw age;
+        cout &lt;&lt; "A";
+    } catch (const char *msg) {
+    cout &lt;&lt; "B";
+} catch (int value) {
+cout &lt;&lt; "C" &lt;&lt; value;
+}
+return 0;
+}</code></pre></div>
+<p>A. A</p>
+<p>B. B</p>
+<p>C. C-1</p>
+<p>D. 程序崩溃</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：C</strong><br>解析：age 为 -1 小于 0，<code class="inline-code">throw age</code> 抛出 int。第一个 <code class="inline-code">catch</code> 是 <code class="inline-code">const char*</code> 不匹配，第二个 <code class="inline-code">catch(int value)</code> 命中，先输出 C 再输出 -1，合起来是 <code class="inline-code">C-1</code>，<code class="inline-code">try</code> 里的 A 未执行。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 42（2026年12月第15题）</div>
+<p>执行以下代码片段后，屏幕上输出的是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">try {
+    cout &lt;&lt; "A";
+    throw 5;
+    cout &lt;&lt; "B";
+} catch (double e) {
+    cout &lt;&lt; "C";
+} catch (int e) {
+    cout &lt;&lt; e + 1;
+}
+cout &lt;&lt; "D";</code></pre></div>
+<p>A. AB6D</p>
+<p>B. ACD</p>
+<p>C. A5D</p>
+<p>D. A6D</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：D</strong><br>解析：先输出 A，<code class="inline-code">throw 5</code> 抛出 int 并跳过 <code class="inline-code">cout &lt;&lt; "B"</code>；<code class="inline-code">catch(double)</code> 类型不匹配，<code class="inline-code">catch(int e)</code> 命中并输出 5+1 即 6；最后输出 D，合起来是 A6D。B 误以为 double 能接 int，C 漏了等号后的 +1，A 多输出了 B。</div></div>
+</div>
+</section>
+<section id="cheatsheet"><hr class="divider">
+<h2 class="section-num"><span class="num-badge">📋</span> 知识速查卡</h2>
+<h3>流类与模式速查</h3>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>项目</th>
+<th>写法</th>
+<th>要点</th>
+</tr></thead>
+<tbody>
+<tr><td>读文件</td><td><code class="inline-code">ifstream fin("a.txt");</code></td><td>默认 <code class="inline-code">ios::in</code></td></tr>
+<tr><td>写文件</td><td><code class="inline-code">ofstream fout("a.txt");</code></td><td>默认清空</td></tr>
+<tr><td>追加</td><td><code class="inline-code">ofstream fout("a.txt", ios::app);</code></td><td>旧内容保留</td></tr>
+<tr><td>读写</td><td><code class="inline-code">fstream f("a.txt", ios::in | ios::out);</code></td><td>两个模式都要写</td></tr>
+<tr><td>检查</td><td><code class="inline-code">if (!fin) ...</code></td><td>打开失败要及时发现</td></tr>
+</tbody></table></div>
+<h3>读写与重定向速查</h3>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>目的</th>
+<th>写法</th>
+<th>结果</th>
+</tr></thead>
+<tbody>
+<tr><td>按空白读</td><td><code class="inline-code">fin &gt;&gt; s &gt;&gt; x</code></td><td>跳过空格与换行</td></tr>
+<tr><td>读整行</td><td><code class="inline-code">getline(fin, line)</code></td><td>不含换行符</td></tr>
+<tr><td>整块读</td><td><code class="inline-code">fin.rdbuf()</code></td><td>原样字节</td></tr>
+<tr><td>重定向</td><td><code class="inline-code">cout.rdbuf(fout.rdbuf())</code></td><td><code class="inline-code">cout</code> 写入文件</td></tr>
+<tr><td>恢复</td><td><code class="inline-code">cout.rdbuf(old)</code></td><td>回到屏幕</td></tr>
+<tr><td>C 风格重定向</td><td><code class="inline-code">freopen("a.txt","w",stdout)</code></td><td>改 stdout</td></tr>
+</tbody></table></div>
+<h3>异常速查</h3>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th><code class="inline-code">throw</code></th>
+<th>命中的 <code class="inline-code">catch</code></th>
+<th>输出</th>
+</tr></thead>
+<tbody>
+<tr><td><code class="inline-code">throw "msg"</code></td><td><code class="inline-code">catch(const char*)</code></td><td>字符串本身</td></tr>
+<tr><td><code class="inline-code">throw 0</code></td><td><code class="inline-code">catch(int)</code></td><td>走 int 分支</td></tr>
+<tr><td><code class="inline-code">throw runtime_error("x")</code></td><td><code class="inline-code">catch(const runtime_error&amp;)</code></td><td><code class="inline-code">e.what()</code></td></tr>
+<tr><td>任意</td><td><code class="inline-code">catch(...)</code></td><td>兜底，须最后</td></tr>
+<tr><td>无人捕获</td><td>无</td><td><code class="inline-code">std::terminate</code></td></tr>
+</tbody></table></div>
+<div class="card danger">
+<div class="card-title">🦸 本章黄金法则</div>
+<ol>
+<li>读用 <code class="inline-code">ifstream</code>、写用 <code class="inline-code">ofstream</code>、读写用 <code class="inline-code">fstream</code>；<code class="inline-code">ofstream</code> 默认清空，要追加必须显式写 <code class="inline-code">ios::app</code>。</li>
+<li><code class="inline-code">&gt;&gt;</code> 跳过空白并按类型解析，<code class="inline-code">getline</code> 读整行且不含换行，<code class="inline-code">rdbuf</code> 整块搬运缓冲区。</li>
+<li>重定向只改「流对象接到了哪个缓冲区」：<code class="inline-code">freopen</code> 改 <code class="inline-code">stdout</code>，<code class="inline-code">rdbuf</code> 换 <code class="inline-code">cout</code> 的缓冲区，用完要恢复。</li>
+<li><code class="inline-code">throw</code> 什么类型，就只有同类型（或基类、加 const 引用）的 <code class="inline-code">catch</code> 能接住，<code class="inline-code">catch(...)</code> 兜底且必须放最后。</li>
+<li>异常不必在 <code class="inline-code">try</code> 里抛出；没有 <code class="inline-code">catch</code> 匹配不是编译错误，而是运行时一路传播到 <code class="inline-code">std::terminate</code>。</li>
+</ol>
+</div>
+</section>
+</div></main>
+<button class="back-to-top" id="backToTop">↑</button>
+<script>
+const navLinks=document.querySelectorAll('.nav-link');const secs=[];
+navLinks.forEach(l=>{const h=l.getAttribute('href');if(h&&h.startsWith('#')){const e=document.getElementById(h.slice(1));if(e)secs.push({el:e,link:l})}});
+function updateActive(){const sy=window.scrollY+80;let cur=secs[0];for(const s of secs){if(s.el.offsetTop<=sy)cur=s}for(const s of secs)s.link.classList.remove('active');if(cur)cur.link.classList.add('active')}
+window.addEventListener('scroll',updateActive);window.addEventListener('load',updateActive);
+const b=document.getElementById('backToTop');window.addEventListener('scroll',()=>b.classList.toggle('visible',window.scrollY>500));b.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+const mt=document.getElementById('menuToggle'),sb=document.getElementById('sidebar');mt.addEventListener('click',()=>{sb.classList.toggle('open');mt.textContent=sb.classList.contains('open')?'✕':'☰'});navLinks.forEach(l=>{l.addEventListener('click',()=>{if(window.innerWidth<=900){sb.classList.remove('open');mt.textContent='☰'}})});
+function toggleAnswer(b){const c=b.nextElementSibling;const o=c.classList.contains('open');if(o){c.classList.remove('open');b.classList.remove('open');b.innerHTML='<span class=\"arrow\">▶</span> 显示答案'}else{c.classList.add('open');b.classList.add('open');b.innerHTML='<span class=\"arrow\">▶</span> 隐藏答案'}}
+
+// Card Color Cycling
+document.addEventListener('DOMContentLoaded',function(){const colors=['purple','pink','teal','indigo','orange'];const cards=document.querySelectorAll('#step6>.card.success');cards.forEach((card,i)=>{card.classList.remove('success');card.classList.add(colors[i%colors.length])})});
+</script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    document.querySelectorAll('pre code').forEach(function(block) {
+        hljs.highlightElement(block);
+    });
+});
+</script>
+</body></html>

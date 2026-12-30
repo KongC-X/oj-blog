@@ -1,0 +1,905 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>GESP一级培训 · 算术运算与表达式求值</title>
+<style>
+:root{--bg:#fafbfc;--surface:#ffffff;--surface-alt:#f8f9fb;--text:#1a1d28;--text-secondary:#5a6072;--text-tertiary:#8b8fa3;--border:#e4e7ed;--border-light:#eef0f4;--primary:#4f6ef7;--primary-light:#eef2ff;--primary-dark:#3b54d4;--accent:#f59e0b;--accent-light:#fffbeb;--accent-dark:#d97706;--success:#10b981;--success-light:#ecfdf5;--danger:#ef4444;--danger-light:#fef2f2;--font-mono:'SF Mono','Cascadia Code','Consolas','Monaco',monospace;--font-sans:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;--purple:#8b5cf6;--purple-light:#f5f3ff;--purple-dark:#6d28d9;--pink:#ec4899;--pink-light:#fdf2f8;--pink-dark:#be185d;--teal:#14b8a6;--teal-light:#f0fdfa;--teal-dark:#0d9488;--orange:#f97316;--orange-light:#fff7ed;--orange-dark:#c2410c;--indigo:#6366f1;--indigo-light:#eef2ff;--indigo-dark:#4338ca;--gray-50:#f8fafc;--gray-100:#f1f5f9;--gray-800:#1e293b;--shadow-sm:0 1px 2px rgba(0,0,0,.05);--shadow-md:0 4px 12px rgba(0,0,0,.08);--shadow-lg:0 8px 24px rgba(0,0,0,.12)}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}body{font-family:var(--font-sans);background:var(--bg);color:var(--text);line-height:1.7;display:flex;flex-direction:row;min-height:100vh}
+nav.sidebar{position:fixed;top:0;left:0;width:236px;height:100vh;overflow-y:auto;background:var(--surface);border-right:1px solid var(--border);padding:20px 0;z-index:100;flex-shrink:0}
+.sidebar-logo{display:flex;align-items:center;gap:10px;padding:0 20px 16px;border-bottom:1px solid var(--border);margin-bottom:12px;font-weight:700;font-size:15px;color:var(--primary)}.sidebar-logo .icon{font-size:22px}
+.nav-section{margin-bottom:8px}.nav-section-title{padding:6px 20px;font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--text-tertiary);font-weight:600}
+.nav-link{display:block;padding:7px 20px 7px 24px;font-size:13.5px;color:var(--text-secondary);text-decoration:none;border-left:3px solid transparent;transition:all .15s;cursor:pointer}
+.nav-link:hover{color:var(--primary);background:var(--surface-alt)}.nav-link.active{color:var(--primary);border-left-color:var(--primary);background:var(--primary-light);font-weight:600}
+main.main-content{margin-left:236px;flex:1;min-width:0}.content-wrapper{max-width:880px;margin:0 auto;padding:40px 48px 80px}
+h1{font-size:2.2rem;font-weight:800;line-height:1.3;margin-bottom:4px;color:var(--text)}h1 .sub{display:block;font-size:1rem;font-weight:400;color:var(--text-secondary);margin-top:6px}
+.subtitle-main{color:var(--text-tertiary);font-size:15px;margin-bottom:32px;padding-bottom:20px;border-bottom:1px solid var(--border)}
+h2.section-num{font-size:1.35rem;font-weight:700;margin:44px 0 16px;color:var(--text);display:flex;align-items:center;gap:10px;background:linear-gradient(to right,var(--primary-light),transparent);padding-left:16px;border-left:4px solid var(--primary);border-bottom:none;padding-bottom:0}
+h2 .num-badge{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:8px;background:var(--primary);color:#fff;font-size:14px;font-weight:700;flex-shrink:0}
+h3{font-size:1.1rem;font-weight:600;margin:28px 0 10px;color:var(--text)}h4{font-size:1rem;font-weight:600;margin:20px 0 8px;color:var(--text-secondary)}
+p{margin-bottom:14px;color:var(--text-secondary)}strong{color:var(--text);font-weight:600}
+ul,ol{margin:8px 0 16px;padding-left:24px;color:var(--text-secondary)}li{margin-bottom:6px}
+.card{border-radius:12px;padding:18px 22px;margin:20px 0;border:1.5px solid}
+.card.accent{background:var(--accent-light);border-color:var(--accent)}.card.accent .card-title{color:var(--accent-dark)}
+.card.primary{background:var(--primary-light);border-color:var(--primary)}.card.primary .card-title{color:var(--primary-dark)}
+.card.success{background:var(--success-light);border-color:var(--success)}.card.success .card-title{color:#047857}
+.card.danger{background:var(--danger-light);border-color:var(--danger)}.card.danger .card-title{color:#b91c1c}
+.card.purple{background:var(--purple-light);border-color:var(--purple)}.card.purple .card-title{color:var(--purple-dark)}
+.card.pink{background:var(--pink-light);border-color:var(--pink)}.card.pink .card-title{color:var(--pink-dark)}
+.card.teal{background:var(--teal-light);border-color:var(--teal)}.card.teal .card-title{color:var(--teal-dark)}
+.card.indigo{background:var(--indigo-light);border-color:var(--indigo)}.card.indigo .card-title{color:var(--indigo-dark)}
+.card.orange{background:var(--orange-light);border-color:var(--orange)}.card.orange .card-title{color:var(--orange-dark)}
+.card.flat{background:var(--surface);border-color:var(--border);box-shadow:var(--shadow-sm)}.card.flat .card-title{color:var(--text-secondary)}
+.highlight-box{border-radius:10px;padding:16px 20px;margin:18px 0;border-left:4px solid;background:linear-gradient(135deg,var(--primary-light),#fff);font-size:14.5px}.highlight-box.green{background:linear-gradient(135deg,var(--success-light),#fff);border-color:var(--success)}.highlight-box.yellow{background:linear-gradient(135deg,var(--accent-light),#fff);border-color:var(--accent)}.highlight-box.purple{background:linear-gradient(135deg,var(--purple-light),#fff);border-color:var(--purple)}.highlight-box.red{background:linear-gradient(135deg,var(--danger-light),#fff);border-color:var(--danger)}.highlight-box .hb-title{font-weight:700;font-size:14px;margin-bottom:6px;display:flex;align-items:center;gap:6px}.highlight-box p:last-child{margin-bottom:0}
+.think-box{background:linear-gradient(135deg,#f0f4ff,#fff);border:1.5px dashed var(--indigo);border-radius:12px;padding:16px 20px;margin:18px 0}.think-box .tb-title{font-weight:700;color:var(--indigo-dark);font-size:14px;margin-bottom:6px;display:flex;align-items:center;gap:6px}.think-box p:last-child{margin-bottom:0}
+.warning-box{background:var(--danger-light);border:1.5px solid var(--danger);border-radius:10px;padding:14px 18px;margin:18px 0;font-size:14px;color:#991b1b}.warning-box .wb-title{font-weight:700;font-size:14px;margin-bottom:4px;display:flex;align-items:center;gap:6px;color:#b91c1c}.warning-box p:last-child{margin-bottom:0}.warning-box .code-block{margin:10px 0}
+.tip-box{background:linear-gradient(135deg,var(--accent-light),#fff);border:1.5px solid var(--accent);border-radius:10px;padding:14px 18px;margin:18px 0;font-size:14px}.tip-box .tip-title{font-weight:700;font-size:14px;margin-bottom:4px;display:flex;align-items:center;gap:6px;color:var(--accent-dark)}.tip-box p:last-child{margin-bottom:0}
+.key-point{display:inline-block;background:linear-gradient(135deg,var(--primary-light),#e0e7ff);color:var(--primary-dark);font-weight:600;padding:1px 10px;border-radius:4px;font-size:inherit}.key-point.success{background:linear-gradient(135deg,var(--success-light),#d1fae5);color:#047857}.key-point.warn{background:linear-gradient(135deg,var(--accent-light),#fef3c7);color:var(--accent-dark)}.key-point.danger{background:linear-gradient(135deg,var(--danger-light),#fee2e2);color:#b91c1c}
+.card-title{font-weight:700;font-size:14px;margin-bottom:8px;text-transform:uppercase;letter-spacing:.3px}.card p:last-child{margin-bottom:0}
+.quote-box{background:var(--accent-light);border-left:4px solid var(--accent);padding:14px 18px;margin:18px 0;border-radius:0 8px 8px 0;font-size:14.5px;color:var(--text-secondary)}
+.table-wrapper{overflow-x:auto;margin:16px 0}table{width:100%;border-collapse:collapse;font-size:14px}
+thead th{background:var(--surface-alt);color:var(--text-secondary);font-weight:600;padding:10px 14px;text-align:left;border-bottom:2px solid var(--border);font-size:13px}
+tbody td{padding:10px 14px;border-bottom:1px solid var(--border-light);color:var(--text-secondary)}tbody tr:hover{background:var(--surface-alt)}
+.mono{font-family:var(--font-mono);color:var(--primary);font-size:13px}
+.code-block{background:#1e293b;border-radius:10px;margin:16px 0;overflow:hidden;position:relative}
+.code-block .lang-tag{position:absolute;top:8px;right:10px;font-size:11px;color:#94a3b8;background:#334155;padding:2px 8px;border-radius:4px;font-family:var(--font-mono)}
+.code-block pre{padding:18px 20px;overflow-x:auto;font-family:var(--font-mono);font-size:13.5px;line-height:1.6;color:#e2e8f0;margin:0}
+
+.inline-code{font-family:var(--font-mono);background:var(--surface-alt);padding:2px 6px;border-radius:4px;font-size:13px;color:var(--primary);border:1px solid var(--border-light)}
+hr.divider{border:none;border-top:1px solid var(--border);margin:32px 0}hr.divider.dashed{border-top-style:dashed}
+.back-to-top{position:fixed;bottom:28px;right:28px;width:44px;height:44px;border-radius:50%;background:var(--surface);border:1px solid var(--border);color:var(--text-secondary);font-size:20px;cursor:pointer;display:none;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.08);z-index:200;transition:all .2s}
+.back-to-top:hover{background:var(--primary);color:#fff;border-color:var(--primary)}.back-to-top.visible{display:flex}
+.goal-box{background:linear-gradient(135deg,var(--primary-light),#fff);border:1.5px solid var(--primary);border-radius:12px;padding:18px 22px;margin:20px 0}
+.goal-box h3{color:var(--primary-dark);margin-top:0;font-size:15px}.goal-box ul{margin-bottom:0}
+.tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:4px;font-weight:600;margin-right:4px}
+.tag-blue{background:var(--primary-light);color:var(--primary)}.tag-green{background:var(--success-light);color:var(--success)}.tag-red{background:var(--danger-light);color:var(--danger)}.tag-yellow{background:var(--accent-light);color:var(--accent-dark)}
+.answer-toggle{display:inline-flex;align-items:center;gap:6px;margin-top:12px;padding:7px 16px;border:1.5px solid var(--primary);border-radius:6px;background:var(--primary-light);color:var(--primary);font-size:13px;font-weight:600;cursor:pointer;transition:all .2s;font-family:var(--font-sans)}
+.answer-toggle:hover{background:var(--primary);color:#fff}.answer-toggle .arrow{display:inline-block;transition:transform .25s;font-size:12px}
+.answer-toggle.open .arrow{transform:rotate(90deg)}.answer-content{max-height:0;overflow:hidden;transition:max-height .35s ease-out,opacity .25s;opacity:0}
+.answer-content.open{max-height:600px;opacity:1}.answer-content .quote-box{margin-top:12px;margin-bottom:0}
+.vis{background:linear-gradient(135deg,#f0f4ff,#fff);border:1.5px dashed var(--primary);border-radius:12px;padding:16px;margin:16px 0;text-align:center}
+.vis svg{max-width:100%;height:auto}.vis-caption{font-size:13px;color:var(--text-tertiary);margin-top:8px}
+@media(max-width:900px){
+nav.sidebar{transform:translateX(-100%);transition:transform .3s}nav.sidebar.open{transform:translateX(0)}
+.menu-toggle{display:flex!important;position:fixed;top:14px;left:14px;z-index:300;width:40px;height:40px;border-radius:8px;background:var(--surface);border:1px solid var(--border);align-items:center;justify-content:center;font-size:20px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+main.main-content{margin-left:0;padding-top:10px}.content-wrapper{padding:24px 20px 60px}h1{font-size:1.7rem}}
+@media(min-width:901px){.menu-toggle{display:none}}
+nav.sidebar::-webkit-scrollbar{width:4px}nav.sidebar::-webkit-scrollbar-track{background:transparent}nav.sidebar::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}.content-wrapper>*{animation:fadeUp .4s ease-out}
+</style>
+<link rel="stylesheet" href="/vendor/highlight/atom-one-dark.min.css">
+<script src="/vendor/highlight/highlight.min.js"></script>
+</head><body>
+<button class="menu-toggle" id="menuToggle">☰</button>
+<nav class="sidebar" id="sidebar">
+<div class="sidebar-logo"><span class="icon">➗</span> GESP 一级 · 算术运算与表达式求值</div>
+<div class="nav-section"><div class="nav-section-title">教学流程</div>
+<a class="nav-link active" href="#step1">第一步：生活引入</a>
+<a class="nav-link" href="#step2">第二步：核心概念</a>
+<a class="nav-link" href="#step3">第三步：语法详解</a>
+<a class="nav-link" href="#step4">第四步：手工模拟</a>
+<a class="nav-link" href="#step5">第五步：常见陷阱</a>
+<a class="nav-link" href="#step6">第六步：真题实战</a>
+<a class="nav-link" href="#cheatsheet">速查表</a>
+</div>
+<div class="nav-section"><div class="nav-section-title">课程导航</div>
+<a class="nav-link" href="01-计算机基础与编程环境.html">01 · 计算机基础与编程环境</a>
+<a class="nav-link" href="02-变量标识符与常量.html">02 · 变量、标识符与常量</a>
+<a class="nav-link" href="03-数据类型与类型转换.html">03 · 数据类型与类型转换</a>
+<a class="nav-link" href="04-算术运算与表达式求值.html">04 · 算术运算与表达式求值</a>
+<a class="nav-link" href="05-赋值自增与表达式细节.html">05 · 赋值、自增与表达式细节</a>
+<a class="nav-link" href="06-输入输出与格式控制.html">06 · 输入输出与格式控制</a>
+<a class="nav-link" href="07-条件判断与分支.html">07 · 条件判断与分支</a>
+<a class="nav-link" href="08-循环语法与执行次数.html">08 · 循环语法与执行次数</a>
+<a class="nav-link" href="09-循环控制与累加.html">09 · 循环控制与累加</a>
+<a class="nav-link" href="10-循环进阶数位枚举与嵌套.html">10 · 循环进阶：数位、枚举与嵌套</a>
+</div></nav>
+<main class="main-content"><div class="content-wrapper">
+<div class="hero-section" style="text-align:center;padding:40px 20px 28px;background:linear-gradient(135deg,#1a1d28 0%,#2a2d3a 60%,#1e293b 100%);border-radius:16px;margin-bottom:28px;border:1px solid #334155;position:relative;overflow:hidden">
+<div style="position:absolute;top:-40px;right:-40px;width:200px;height:200px;background:radial-gradient(circle,var(--primary) 0%,transparent 70%);opacity:.15;border-radius:50%"></div>
+<div style="position:absolute;bottom:-60px;left:-30px;width:180px;height:180px;background:radial-gradient(circle,var(--accent) 0%,transparent 70%);opacity:.1;border-radius:50%"></div>
+<h1 style="font-size:32px;font-weight:800;color:#fff;margin:0 0 6px;letter-spacing:-.5px;position:relative">➗ GESP C++ 一级 · 算术运算与表达式求值</h1>
+<p style="font-size:16px;color:#94a3b8;margin:0 0 20px;position:relative">四则运算、取模、优先级与结合性</p>
+<div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;position:relative">
+<span style="background:rgba(79,110,247,.2);color:#93a5ff;padding:5px 14px;border-radius:20px;font-size:13px;font-weight:600;border:1px solid rgba(79,110,247,.3)">⚡ 选择 37 题 + 判断 19 题</span>
+<span style="background:rgba(245,158,11,.15);color:#fbbf24;padding:5px 14px;border-radius:20px;font-size:13px;font-weight:600;border:1px solid rgba(245,158,11,.25)">📊 16 场考试中 16 场出现</span>
+<span style="background:rgba(16,185,129,.15);color:#34d399;padding:5px 14px;border-radius:20px;font-size:13px;font-weight:600;border:1px solid rgba(16,185,129,.25)">⭐ 本讲占客观题 14.0%</span>
+</div></div>
+<section id="step1">
+<h2 class="section-num"><span class="num-badge">1</span> 一、生活引入</h2>
+<div class="card accent">
+<div class="card-title">🎯 本节学习目标</div>
+<ul>
+<li>背出五级优先级：括号 &gt; 乘除取模 &gt; 加减 &gt; 关系 &gt; 逻辑 &gt; 赋值</li>
+<li>同级运算从左往右，除法和取模的顺序尤其要看清楚</li>
+<li>熟练使用取位公式：个位 %10、十位 /10%10、百位 /100%10</li>
+<li>识别「整数除法截断」这类选项陷阱</li>
+</ul>
+</div>
+<h3>1.1 先乘除后加减，是从生活里来的</h3>
+<p>买 3 支笔、每支 4 元，再加 2 元橡皮：<code class="inline-code">3 * 4 + 2 = 14</code>。没人会算成 <code class="inline-code">3 * (4+2) = 18</code>——因为「每支 4 元」只作用于笔。</p>
+<p>数学里的运算顺序，在 C++ 里一字不改地保留下来：<strong>括号 → 乘除取模 → 加减</strong>。</p>
+<div class="highlight-box">
+<div class="hb-title">🔑 一句话记住</div>
+<p><strong>有括号先算括号；没有括号，乘除取模先于加减；同一级从左往右。</strong></p>
+</div>
+<h3>1.2 为什么 16/4%2 等于 0</h3>
+<p><code class="inline-code">/</code> 和 <code class="inline-code">%</code> 是同一级，从左往右：先 16÷4 = 4，再 4%2 = 0。</p>
+<p>如果先算 4%2 = 0，再 16÷0，程序直接崩溃——所以「同级从左往右」不是随便定的，它保证除法先落地。</p>
+</section>
+<section id="step2">
+<h2 class="section-num"><span class="num-badge">2</span> 二、核心概念</h2>
+<h3>2.1 优先级表</h3>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>从高到低</th>
+<th>运算符</th>
+<th>例子</th>
+</tr></thead>
+<tbody>
+<tr><td>1</td><td><code class="inline-code">()</code></td><td><code class="inline-code">(3-2)*3</code> 先算 1</td></tr>
+<tr><td>2</td><td><code class="inline-code">!</code> <code class="inline-code">++</code> <code class="inline-code">--</code></td><td><code class="inline-code">!a</code>、<code class="inline-code">++i</code></td></tr>
+<tr><td>3</td><td><code class="inline-code">*</code> <code class="inline-code">/</code> <code class="inline-code">%</code></td><td><code class="inline-code">3*4%5</code> 从左往右</td></tr>
+<tr><td>4</td><td><code class="inline-code">+</code> <code class="inline-code">-</code></td><td><code class="inline-code">10-3*2</code> 先算乘</td></tr>
+<tr><td>5</td><td><code class="inline-code">&lt;</code> <code class="inline-code">&lt;=</code> <code class="inline-code">&gt;</code> <code class="inline-code">&gt;=</code></td><td><code class="inline-code">6&gt;2</code> 得 1</td></tr>
+<tr><td>6</td><td><code class="inline-code">==</code> <code class="inline-code">!=</code></td><td><code class="inline-code">a==b</code> 得 0 或 1</td></tr>
+<tr><td>7</td><td><code class="inline-code">&amp;&amp;</code></td><td>两边都真才真</td></tr>
+<tr><td>8</td><td>`\</td><td>\</td><td>`</td><td>一边真就真</td></tr>
+<tr><td>9</td><td><code class="inline-code">=</code> <code class="inline-code">+=</code> <code class="inline-code">*=</code></td><td>最后算</td></tr>
+</tbody></table></div>
+<h3>2.2 取模的四个模型</h3>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>要什么</th>
+<th>写法</th>
+<th>1234 的结果</th>
+</tr></thead>
+<tbody>
+<tr><td>个位</td><td><code class="inline-code">n % 10</code></td><td>4</td></tr>
+<tr><td>十位</td><td><code class="inline-code">n / 10 % 10</code></td><td>3</td></tr>
+<tr><td>最低两位</td><td><code class="inline-code">n % 100</code></td><td>34</td></tr>
+<tr><td>最高位（四位数）</td><td><code class="inline-code">n / 1000</code></td><td>1</td></tr>
+<tr><td>周期第 k 位</td><td><code class="inline-code">k % 周期</code></td><td>—</td></tr>
+</tbody></table></div>
+</section>
+<section id="step3">
+<h2 class="section-num"><span class="num-badge">3</span> 三、语法详解</h2>
+<h3>3.1 逐步拆解一个复杂式子</h3>
+<p>题目：<code class="inline-code">9 / 4 - 6 % (6 - 2) * 10</code></p>
+<div class="code-block"><span class="lang-tag">TEXT</span>
+<pre><code class="language-cpp">第 1 步：括号            6 - 2 = 4
+第 2 步：乘除取模同级，从左往右
+        9 / 4 = 2
+        6 % 4 = 2
+        2 * 10 = 20
+第 3 步：减法            2 - 20 = -18</code></pre></div>
+<h3>3.2 复合赋值的展开</h3>
+<div class="code-block"><span class="lang-tag">CPP</span>
+<pre><code class="language-cpp">int a = 6;
+a += 3;    // a = 9
+a -= 3;    // a = 6
+a *= 3;    // a = 18
+a /= 3;    // a = 6
+a %= 4;    // a = 2</code></pre></div>
+<p><code class="inline-code">a =+ 1</code> 不是复合赋值：它等价于 <code class="inline-code">a = +1</code>，把 a 赋成 1。这类题常把 <code class="inline-code">+=</code> 和 <code class="inline-code">=+</code> 摆在一起考。</p>
+</section>
+<section id="step4">
+<h2 class="section-num"><span class="num-badge">4</span> 四、手工模拟</h2>
+<h3>4.1 手算一道「周期」题</h3>
+<p>题目：现在是 9 月，过 20 个月是几月？</p>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>步骤</th>
+<th>计算</th>
+</tr></thead>
+<tbody>
+<tr><td>总月份</td><td>9 + 20 = 29</td></tr>
+<tr><td>对 12 取余</td><td>29 % 12 = 5</td></tr>
+<tr><td>结论</td><td>5 月</td></tr>
+</tbody></table></div>
+<p>用公式 <code class="inline-code">(9 + N) % 12</code> 一次算完；余数为 0 时要单独处理成 12 月。</p>
+<h3>4.2 手算一道「取位」题</h3>
+<p>题目：1234 的十位是几？</p>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>步骤</th>
+<th>计算</th>
+<th>结果</th>
+</tr></thead>
+<tbody>
+<tr><td>去掉个位</td><td>1234 / 10</td><td>123</td></tr>
+<tr><td>取最低位</td><td>123 % 10</td><td>3</td></tr>
+<tr><td>合并写法</td><td><code class="inline-code">1234 / 10 % 10</code></td><td>3</td></tr>
+</tbody></table></div>
+</section>
+<section id="step5">
+<h2 class="section-num"><span class="num-badge">5</span> 五、常见陷阱</h2>
+<div class="warning-box">
+<div class="wb-title">🚨 整数除法会吃掉小数</div>
+<p><code class="inline-code">9 / 4</code> 得 2，不是 2.25；<code class="inline-code">2 / 6</code> 得 0，不是 0.33。只要两边都是 int，小数直接砍掉。看到选项里有小数（如 4.3、6.4），先怀疑是不是把整数除法当成了小数除。</p>
+</div>
+<div class="warning-box">
+<div class="wb-title">🚨 <code class="inline-code">%</code> 不能用于小数</div>
+<p><code class="inline-code">7.5 % 2</code> 编译报错。取模的两个操作数都必须是整数。</p>
+</div>
+<div class="warning-box">
+<div class="wb-title">🚨 <code class="inline-code">n % 100</code> 不是最高位</div>
+<p><code class="inline-code">%</code> 是求余，<code class="inline-code">123 % 100 = 23</code> 拿到的是最低两位。最高位要用 <code class="inline-code">/ 1000</code> 这类除法。</p>
+</div>
+<div class="warning-box">
+<div class="wb-title">🚨 <code class="inline-code">=+</code> 不是 <code class="inline-code">+=</code></div>
+<p><code class="inline-code">a =+ 1</code> 等价于 <code class="inline-code">a = +1</code>，把 a 赋成 1；<code class="inline-code">a += 1</code> 才是加 1。两个符号顺序一反，结果差很多。</p>
+</div>
+<div class="warning-box">
+<div class="wb-title">🚨 逗号表达式只取最后一个值</div>
+<p><code class="inline-code">cout &lt;&lt; (3, 2)</code> 输出 2，不是「3 和 2」。<code class="inline-code">(X++, X+1)</code> 也是先自增、再取 X+1。</p>
+</div>
+</section>
+<section id="step6">
+<h2 class="section-num"><span class="num-badge">6</span> 六、真题实战</h2>
+<div class="card primary">
+<div class="card-title">📊 本讲真题概览</div>
+<p style="margin-bottom:4px">覆盖 2023年3月 ~ 2026年12月 共 <strong>16 场</strong>考试，含 <strong>37 道选择题</strong> + <strong>19 道判断题</strong>，共 56 题。</p>
+<p style="margin:0;font-size:14px;color:var(--text-tertiary)">提示：点击「显示答案」按钮查看答案及解析。建议先自己做一遍再看。</p>
+</div>
+<div class="card flat" style="border-left:4px solid var(--purple);background:var(--purple-light)">
+<div class="card-title" style="color:var(--purple-dark)">🔹 优先级与表达式求值（26 题）</div>
+<p>全部是手算题，按优先级一层一层拆，拆完再对选项。</p>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 1（2023年3月第8题）</div>
+<p>如果用两个 int 类型的变量 a 和 b 分别表达长方形的长和宽，则下列哪个表达式不能用来计算长方形的周长?（　　）</p>
+<p>A. a + b * 2</p>
+<p>B. 2 * a + 2 * b</p>
+<p>C. a + b + a + b</p>
+<p>D. b + a * 2 + b</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：A</strong><br>解析：长方形周长是 <code class="inline-code">2 × (a + b)</code>，也就是 <code class="inline-code">2*a + 2*b</code>、<code class="inline-code">a + b + a + b</code>、<code class="inline-code">b + a*2 + b</code> 都能算出周长。A 的 <code class="inline-code">a + b * 2</code> 只把 b 乘了 2，少算了一个 a，算出来是 <code class="inline-code">a + 2b</code>，不是周长。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 2（2023年3月第10题）</div>
+<p>如果 a 为 int 类型的变量，且 a 的值为 6,则执行 a *= 3;之后，a 的值会是（　　）。</p>
+<p>A. 3</p>
+<p>B. 6</p>
+<p>C. 9</p>
+<p>D. 18</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：D</strong><br>解析：<code class="inline-code">a *= 3</code> 等价于 <code class="inline-code">a = a * 3</code>，a 原来是 6，执行后是 18。不是把 a 变成 3，也不是加 3。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 3（2023年3月第12题）</div>
+<p>如果 a 为 int 类型的变量，下列哪个表达式可以正确求出满足“大于等于 a 且是 4 的倍数”的整数中最小的?（　　）</p>
+<p>A. a * 4</p>
+<p>B. a / 4 * 4</p>
+<p>C. (a + 3) / 4 * 4</p>
+<p>D. a - a % 4 + 4</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：C</strong><br>解析：求「大于等于 a 的最小 4 的倍数」，套路是先加 3 再整除再乘回：<code class="inline-code">(a + 3) / 4 * 4</code>。a 本身是 4 的倍数时，加 3 不会进位，结果仍是 a；a 有余数时会补到下一个倍数。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 4（2023年6月第8题）</div>
+<p>如果用一个 int 类型的变量 a 表达正方形的边长，则下列哪个表达式不能用来计算正方形的面积?( )（　　）</p>
+<p>A. a * a</p>
+<p>B. 1 * a * a</p>
+<p>C. a ^ 2</p>
+<p>D. a * 2 * a / 2</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：C</strong><br>解析：正方形面积是 <code class="inline-code">a * a</code>，<code class="inline-code">1 * a * a</code> 和 <code class="inline-code">a * 2 * a / 2</code> 都等价于 <code class="inline-code">a * a</code>。但 <code class="inline-code">a ^ 2</code> 里的 <code class="inline-code">^</code> 是<strong>按位异或</strong>，不是乘方，算不出面积。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 5（2023年6月第9题）</div>
+<p>表达式(4 * (11 + 12) / 4)的计算结果为（　　）。</p>
+<p>A. 47</p>
+<p>B. 20</p>
+<p>C. 23</p>
+<p>D. 56</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：C</strong><br>解析：先算括号 11 + 12 = 23，再从左往右：<code class="inline-code">4 * 23 = 92</code>，<code class="inline-code">92 / 4 = 23</code>。整数除法在这里刚好整除，所以是 23。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 6（2023年6月第10题）</div>
+<p>如果 a 为 int 类型的变量，且 a 的值为 6,则执行 a %= 4;之后，a 的值会是（　　）。</p>
+<p>A. 1</p>
+<p>B. 2</p>
+<p>C. 3</p>
+<p>D. 4</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：<code class="inline-code">a %= 4</code> 等价于 <code class="inline-code">a = a % 4</code>，6 除以 4 余 2，所以 a 变成 2。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 7（2023年12月第2题）</div>
+<p>C++表达式 10 - 3 * (2 + 1) % 10 的值是（　　）。</p>
+<p>A. 0</p>
+<p>B. 1</p>
+<p>C. 2</p>
+<p>D. 3</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：先算括号 2 + 1 = 3，再算 <code class="inline-code">3 * 3 = 9</code>，<code class="inline-code">9 % 10 = 9</code>，最后 <code class="inline-code">10 - 9 = 1</code>。乘除取模同级、从左往右，不能先算 <code class="inline-code">10 - 3</code>。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 8（2024年3月第1题）</div>
+<p>C++表达式 (3 - 2) * 3 + 5 的值是（　　）。</p>
+<p>A. -13</p>
+<p>B. 8</p>
+<p>C. 2</p>
+<p>D. 0</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：先算括号 3 − 2 = 1，再乘 3 得 3，最后加 5 得 8。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 9（2024年6月第2题）</div>
+<p>C++表达式 3 - 3 * 3 / 5 的值是（　　）。</p>
+<p>A. -1.2</p>
+<p>B. 1</p>
+<p>C. 0</p>
+<p>D. 2</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：D</strong><br>解析：先算 <code class="inline-code">3 * 3 = 9</code>，再算 <code class="inline-code">9 / 5</code>：两个整数相除得 1，最后 <code class="inline-code">3 - 1 = 2</code>。注意不是 3 − 1.8。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 10（2024年6月第7题）</div>
+<p>表达式 9/4 - 6 % (6 - 2) * 10 的值是（　　）。</p>
+<p>A. -17.75</p>
+<p>B. -18</p>
+<p>C. -14</p>
+<p>D. -12.75</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：先算括号 6 − 2 = 4；<code class="inline-code">6 % 4 = 2</code>，<code class="inline-code">2 * 10 = 20</code>；<code class="inline-code">9 / 4 = 2</code>；最后 <code class="inline-code">2 - 20 = -18</code>。乘除取模这一级要全部算完，才能做减法。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 11（2024年9月第4题）</div>
+<p>C++表达式 10 - 3 * 2 的值是（　　）。</p>
+<p>A. 14</p>
+<p>B. 4</p>
+<p>C. 1</p>
+<p>D. 0</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：先算 <code class="inline-code">3 * 2 = 6</code>，再算 <code class="inline-code">10 - 6 = 4</code>。乘法优先于减法。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 12（2024年9月第5题）</div>
+<p>在C++中，假设N为正整数10,则 cout &lt;&lt;(N / 3 + N % 3) 将输出（　　）。</p>
+<p>A. 6</p>
+<p>B. 4.3</p>
+<p>C. 4</p>
+<p>D. 2</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：C</strong><br>解析：N = 10：<code class="inline-code">N / 3</code> 两个整数相除得 3，<code class="inline-code">N % 3</code> 得 1，相加为 4。B 的 4.3 是把除法当成小数除算出来的。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 13（2024年12月第5题）</div>
+<p>在 C++ 中，假设 N 为正整数 2,则 cout &lt;&lt; (N / 3 + N % 3) 将输出（　　）。</p>
+<p>A. 0</p>
+<p>B. 2</p>
+<p>C. 3</p>
+<p>D. 4</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：N = 2：<code class="inline-code">N / 3</code> 得 0（2 除以 3 商 0），<code class="inline-code">N % 3</code> 得 2，相加为 2。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 14（2024年12月第13题）</div>
+<p>int类型变量a的值是一个正方形的边长，如下图中的正方形的四条边长都为4 ,则下列哪个语句执行后能够使得正方形的周长(四条边长的和)增加4?( )（　　）</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">+ + + + +
++ +
++ +
++ +
++ + + + +</code></pre></div>
+<p>A. a*4;</p>
+<p>B. a+4;</p>
+<p>C. a+1;</p>
+<p>D. ++a;</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：D</strong><br>解析：周长是 <code class="inline-code">4a</code>，要让周长增加 4，就要让边长 a 增加 1。<code class="inline-code">++a</code> 正是把 a 加 1，周长随之从 16 变成 20。<code class="inline-code">a*4</code> 算出来没人接收，<code class="inline-code">a+4</code> 增加的是 4 倍。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 15（2024年12月第14题）</div>
+<p>C++ 表达式 (6 &gt; 2) * 2 的值是（　　）。</p>
+<p>A. 1</p>
+<p>B. 2</p>
+<p>C. true</p>
+<p>D. truetrue</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：<code class="inline-code">(6 &gt; 2)</code> 是真，值为 1；<code class="inline-code">1 * 2 = 2</code>。关系运算的结果是 bool，参与算术时当成 1 或 0。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 16（2025年3月第8题）</div>
+<p>C++表达式 16 / 4 % 2 的值是（　　）。</p>
+<p>A. 8</p>
+<p>B. 4</p>
+<p>C. 2</p>
+<p>D. 0</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：D</strong><br>解析：从左往右：<code class="inline-code">16 / 4 = 4</code>，<code class="inline-code">4 % 2 = 0</code>。除法和取模同级，不能先算 <code class="inline-code">4 % 2</code>。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 17（2025年3月第9题）</div>
+<p>N是C++的正整数，值为12,则 cout &lt;&lt; (N % 3 + N / 5) 的输出是（　　）。</p>
+<p>A. 6.4</p>
+<p>B. 2.4</p>
+<p>C. 6</p>
+<p>D. 2</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：D</strong><br>解析：N = 12：<code class="inline-code">12 % 3 = 0</code>，<code class="inline-code">12 / 5</code> 得 2，相加为 2。A 的 6.4 是把 <code class="inline-code">12/5</code> 当成 2.4 算的。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 18（2025年6月第5题）</div>
+<p>C++表达式 14-3*3%2 的值是（　　）。</p>
+<p>A. 0</p>
+<p>B. 11</p>
+<p>C. 13</p>
+<p>D. -67</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：C</strong><br>解析：先算 <code class="inline-code">3 * 3 = 9</code>，<code class="inline-code">9 % 2 = 1</code>，最后 <code class="inline-code">14 - 1 = 13</code>。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 19（2025年9月第5题）</div>
+<p>C++表达式 3 * 4 % 5 / 6 的值是（　　）。</p>
+<p>A. 10</p>
+<p>B. 5</p>
+<p>C. 2</p>
+<p>D. 0</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：D</strong><br>解析：从左往右：<code class="inline-code">3 * 4 = 12</code>，<code class="inline-code">12 % 5 = 2</code>，<code class="inline-code">2 / 6</code> 两个整数相除得 0。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 20（2025年12月第5题）</div>
+<p>C++表达式 2 + 3 * 4 % 5 的值为（　　）。</p>
+<p>A. 0</p>
+<p>B. 4</p>
+<p>C. 14</p>
+<p>D. 50</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：先算 <code class="inline-code">3 * 4 = 12</code>，<code class="inline-code">12 % 5 = 2</code>，最后 <code class="inline-code">2 + 2 = 4</code>。取模优先级高于加法。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 21（2026年3月第4题）</div>
+<p>C++表达式 3 * 3 % 2 的值为（　　）。</p>
+<p>A. 81</p>
+<p>B. 27</p>
+<p>C. 4</p>
+<p>D. 1</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：D</strong><br>解析：<code class="inline-code">3 * 3 = 9</code>，<code class="inline-code">9 % 2 = 1</code>。A、B 是把它当成乘方算的（3⁴ = 81、3³ = 27），C 是当成 <code class="inline-code">3*3-2</code> 之类算错的结果。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 22（2026年6月第4题）</div>
+<p>下列 C++ 表达式与 - 2 * 2 % 4 的值不同的是（　　）。</p>
+<p>A. - (2 * 2) % 4</p>
+<p>B. (- 2 * 2) % 4</p>
+<p>C. - 2 * (2 % 4)</p>
+<p>D. (2 * 2) % - 4</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：C</strong><br>解析：<code class="inline-code">-2 * 2 % 4</code> 从左往右：−4 % 4 = 0。A 加括号仍是 0，B <code class="inline-code">(-2*2)%4</code> 也是 0，D <code class="inline-code">-2*(2%4)</code> = −4。C <code class="inline-code">-2*(2%4)</code> 得 −4，与 0 不同，选 C。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 23（2026年9月第3题）</div>
+<p>下列 C++ 代码执行的输出是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int a = 4 + -2 * 3;
+cout &lt;&lt; a;</code></pre></div>
+<p>A. -2</p>
+<p>B. 6</p>
+<p>C. 18</p>
+<p>D. 输出错误提示信息</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：A</strong><br>解析：先算 <code class="inline-code">-2 * 3 = -6</code>，再算 <code class="inline-code">4 + (-6) = -2</code>。负号跟着数字走，不改变优先级。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 24（2026年9月第4题）</div>
+<p>下列 C++ 表达式与 2 * - 2 % 3 的值相同的是（　　）。</p>
+<p>A. (2 * - 2) % 3</p>
+<p>B. 2 * (- 2 % 3)</p>
+<p>C. 2 * - (2 % 3)</p>
+<p>D. 2 % - 2 * 3</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：A</strong><br>解析：<code class="inline-code">2 * -2 % 3</code> 从左往右：<code class="inline-code">2 * (-2) = -4</code>，<code class="inline-code">-4 % 3 = -1</code>（C++ 里余数符号跟着被除数）。A <code class="inline-code">(2*-2)%3</code> 也是 −1，与它相同。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 53（2026年12月第3题）</div>
+<p>下列 C++ 代码执行的输出是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int a = 20 - 2 * 3 % 2;
+cout &lt;&lt; a;</code></pre></div>
+<p>A. 27</p>
+<p>B. 18</p>
+<p>C. 20</p>
+<p>D. -16</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：C</strong><br>解析：先算乘除取模、再算加减，同级从左往右：<code class="inline-code">2 * 3 = 6</code>，<code class="inline-code">6 % 2 = 0</code>，最后 <code class="inline-code">20 - 0 = 20</code>。<code class="inline-code">%</code> 与 <code class="inline-code">*</code> 同级，要先算左边的 <code class="inline-code">2 * 3</code> 而不是 <code class="inline-code">3 % 2</code>。选 C。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 54（2026年12月第4题）</div>
+<p>下列 C++ 表达式与 2 - 2 * 3 / 2 的值相同的是（　　）。</p>
+<p>A. 2 - 2 * (3 / 2)</p>
+<p>B. 2 - (2 * 3) / 2</p>
+<p>C. (2 - 2) * 3 / 2</p>
+<p>D. (2 - 2 * 3) / 2</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：原式先算 <code class="inline-code">2 * 3 = 6</code>、<code class="inline-code">6 / 2 = 3</code>，再算 <code class="inline-code">2 - 3 = -1</code>。B 先算括号里的 <code class="inline-code">2 * 3</code> 再除以 2，结果也是 -1；A 括号里 <code class="inline-code">3 / 2 = 1</code> 得 0，C 括号得 0，D 括号得 -4 再除以 2 得 -2，都不等于 -1。选 B。</div></div>
+</div>
+<div class="card flat" style="border-left:4px solid var(--purple);background:var(--purple-light)">
+<div class="card-title" style="color:var(--purple-dark)">🔹 取模、整除与周期问题（11 题）</div>
+<p>取位、周期、倍数判断都靠 % 和 / 的组合，注意先除后余。</p>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 25（2023年3月第13题）</div>
+<p>在下列代码的横线处填写（　　）,可以使得输出是“20 10”。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+int main() {
+    int a = 10, b = 20;
+    a = ________;          // 在此处填入代码
+    b = a / 100;
+    a = a % 100;
+    cout &lt;&lt; a &lt;&lt; " " &lt;&lt; b &lt;&lt; endl;
+    return 0;
+}</code></pre></div>
+<p>A. a + b</p>
+<p>B. (a + b) * 100</p>
+<p>C. b * 100 + a</p>
+<p>D. a * 100 + b</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：D</strong><br>解析：要输出 <code class="inline-code">20 10</code>：先让 b 拿到 10，再让 a 拿到 20。<code class="inline-code">a = a*100 + b</code> 得 1020；<code class="inline-code">b = a/100</code> 得 10；<code class="inline-code">a = a%100</code> 得 20。所以横线填 <code class="inline-code">a*100 + b</code>。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 26（2023年3月第14题）</div>
+<p>在下列代码的横线处填写（　　）,可以使得输出是“1248”。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+int main() {
+    for (int i = 1; i &lt;= 8; ________)   // 在此处填入代码
+    cout &lt;&lt; i;
+    return 0;
+}</code></pre></div>
+<p>A. i++</p>
+<p>B. i *= 2</p>
+<p>C. i += 2</p>
+<p>D. i * 2</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：要输出 1248，循环变量要按 1、2、4、8 变化，即每次乘 2。<code class="inline-code">i *= 2</code> 正确；<code class="inline-code">i += 2</code> 会得到 1357，<code class="inline-code">i++</code> 得到 12345678。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 27（2023年12月第3题）</div>
+<p>假设现在是上午十点，求出N小时(正整数)后是第几天几时，如输入20小时则为第2天6点，如N输入4则为今天14点。为实现相应功能，应在横线处填写代码是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int N, dayX, hourX;
+cin &gt;&gt; N;
+
+dayX = ________;
+hourX = ________;
+if (dayX == 0)
+    cout &lt;&lt; "今天" &lt;&lt; hourX &lt;&lt; "点";
+else
+    cout &lt;&lt; "第" &lt;&lt; (dayX + 1) &lt;&lt; "天" &lt;&lt; hourX &lt;&lt; "点";</code></pre></div>
+<p>A. (10 + N) % 24 , (10 + N) / 24</p>
+<p>B. (10 + N) / 24 , (10 + N) % 24</p>
+<p>C. N % 24 , N / 24</p>
+<p>D. 10 / 24 , 10 % 24</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：从上午 10 点起过 N 小时：天数是 <code class="inline-code">(10+N) / 24</code>，小时数是 <code class="inline-code">(10+N) % 24</code>。代码里先给 <code class="inline-code">dayX</code> 赋值、再给 <code class="inline-code">hourX</code> 赋值，所以横线顺序是「先除后余」，对应选项 B。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 28（2024年6月第3题）</div>
+<p>在C++中，假设N为正整数，则表达式 cout &lt;&lt; (N % 3 + N % 7) 可能输出的最大值是（　　）。</p>
+<p>A. 6</p>
+<p>B. 8</p>
+<p>C. 9</p>
+<p>D. 10</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：<code class="inline-code">N % 3</code> 最大是 2，<code class="inline-code">N % 7</code> 最大是 6，两者可以同时取到（如 N = 20：20%3 = 2，20%7 = 6），所以最大值是 8。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 29（2025年9月第4题）</div>
+<p>下列C++代码中a和b都是整型变量，执行后，其结果是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">a = 13;
+b = 5;
+cout &lt;&lt; a / b &lt;&lt; a %// b &lt;&lt; a % b;
+a*b;</code></pre></div>
+<p>A. 2 3</p>
+<p>B. 23</p>
+<p>C. 20</p>
+<p>D. 以上都不准确</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：C</strong><br>解析：按官方答案选 C。需要提醒的是：原卷这行代码印作 <code class="inline-code">cout &lt;&lt; a / b &lt;&lt; a %// b &lt;&lt; a % b;</code>，其中 <code class="inline-code">//</code> 会把后面的内容变成注释，严格说这段程序无法编译。考场上遇到此题按答案表记 C 即可，不必纠结原卷的印刷。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 30（2025年9月第7题）</div>
+<p>当前是9月，编写C++代码求N个月后的月份。横线处应填入的代码是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int N, M;
+cin &gt;&gt; N;
+M = _____________;
+if (M == 0)
+    printf("%d个月后12月", N);
+else
+    printf("%d个月后是%d月", N, M);</code></pre></div>
+<p>A. N % 12</p>
+<p>B. 9 + N % 12</p>
+<p>C. (9 + N) / 12</p>
+<p>D. (9 + N) % 12</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：D</strong><br>解析：当前 9 月，过 N 个月后的月份是 <code class="inline-code">(9 + N) % 12</code>；余数为 0 时表示 12 月，代码里正好用 <code class="inline-code">if (M == 0)</code> 单独处理。选 D。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 31（2025年9月第9题）</div>
+<p>下面的C++代码执行后输出是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int N = 0, i;
+for (i = -100; i &lt; 100; i++)
+    N += i % 10;
+cout &lt;&lt; N;</code></pre></div>
+<p>A. 900</p>
+<p>B. 100</p>
+<p>C. 0</p>
+<p>D. -100</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：C</strong><br>解析：<code class="inline-code">i % 10</code> 在 −100 ~ 99 之间对称出现：负数段每个十位区间余数之和是 −45，10 个区间共 −450；0 ~ 99 段是 +450，正负相消，总和为 0。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 32（2025年12月第8题）</div>
+<p>某个整数很长很长，形如：1232123212321......,其规律是从1开始逐一升高到3然后逐一降低到1,然后又逐一升高到3,一直到很长很长。假设最高位编号为1,要求判断从左边最高位开始的第N位数是几?在横线处应该填入的代码是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int N, M;
+cout &lt;&lt; "请输入编号：";
+cin &gt;&gt; N;
+M = ________________;
+
+if (M != 0)
+    cout &lt;&lt; M;
+else
+    cout &lt;&lt; 2;</code></pre></div>
+<p>A. N % 4</p>
+<p>B. N / 4</p>
+<p>C. N % 3</p>
+<p>D. N / 3</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：A</strong><br>解析：序列 1、2、3、2、1、2、3、2…… 每 4 位一循环，第 N 位就是 <code class="inline-code">N % 4</code>：余 1 得 1，余 2 得 2，余 3 得 3，余 0 时（第 4、8 位）是 2，代码里用 <code class="inline-code">else cout &lt;&lt; 2</code> 处理。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 33（2026年3月第14题）</div>
+<p>执行下面C++代码可以判断一个6位正整数 N 的高3位和低3位的差是否是314的倍数。例如 628314 就符合要求。横线处应该填入（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">cin &gt;&gt; N;
+if (___________________________)
+    cout &lt;&lt; N &lt;&lt; "符合条件" &lt;&lt; endl;</code></pre></div>
+<p>A. ((N % 1000) - (N / 1000)) / 314 == 0</p>
+<p>B. ((N / 1000) - (N % 1000)) % 314 == 0</p>
+<p>C. ((N % 1000) - (N / 1000)) / 314</p>
+<p>D. ((N / 1000) - (N % 1000)) % 314</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：高 3 位是 <code class="inline-code">N / 1000</code>，低 3 位是 <code class="inline-code">N % 1000</code>，两者之差能被 314 整除就是倍数关系，判断写法是 <code class="inline-code">% 314 == 0</code>。A 用 <code class="inline-code">/ 314 == 0</code> 只能判断差小于 314 的情况，是错的。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 34（2026年6月第14题）</div>
+<p>下面的 C++ 代码用于计算经过 n 秒后的秒针位置(059),两处横线处分别应填入的代码是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int start, n, pos;
+cout &lt;&lt; "当前秒数（0-59）: ";
+cin &gt;&gt; start;
+cout &lt;&lt; "经过多少秒: ";
+cin &gt;&gt; n;
+
+pos = ____________; // L1
+if (____________) // L2
+cout &lt;&lt; n &lt;&lt; "秒后回到12点方向" &lt;&lt; endl;
+else
+    cout &lt;&lt; n &lt;&lt; "秒后指向" &lt;&lt; pos &lt;&lt; "秒刻度" &lt;&lt; endl;</code></pre></div>
+<p>A. (start + n) / 60 和 pos == 0</p>
+<p>B. (start + n) % 60 和 pos == 0</p>
+<p>C. (start + n) / 60 和 pos &lt;= 0</p>
+<p>D. (start + n) % 60 和 pos = 0</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：秒针位置是 60 一循环，用 <code class="inline-code">(start + n) % 60</code> 取余；位置为 0 表示整分，判断用 <code class="inline-code">==</code>（<code class="inline-code">=</code> 是赋值，会写错）。所以两空分别是 <code class="inline-code">% 60</code> 和 <code class="inline-code">pos == 0</code>。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 55（2026年12月第14题）</div>
+<p>执行下面的 C++ 代码可以判断一个 6 位正整数 N 的高 3 位与低 3 位之和是否是 37 的倍数。横线处应填入（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">cin &gt;&gt; N;
+if (___________________________)
+    cout &lt;&lt; N &lt;&lt; "符合条件" &lt;&lt; endl;</code></pre></div>
+<p>A. ((N / 1000) + (N % 1000)) % 37 == 0</p>
+<p>B. ((N % 1000) - (N / 1000)) / 37 == 0</p>
+<p>C. ((N / 1000) + (N % 1000)) / 37</p>
+<p>D. ((N % 1000) + (N / 1000)) % 37</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：A</strong><br>解析：高 3 位是 <code class="inline-code">N / 1000</code>，低 3 位是 <code class="inline-code">N % 1000</code>，两者之和是 37 的倍数要写成 <code class="inline-code">% 37 == 0</code>。A 正是这个判断；B 用减法且 <code class="inline-code">/ 37 == 0</code> 只能判断差小于 37 的情况；C 没有 <code class="inline-code">== 0</code>，条件变成商；D 没有 <code class="inline-code">== 0</code>，把余数当条件。选 A。</div></div>
+</div>
+<div class="card flat" style="border-left:4px solid var(--purple);background:var(--purple-light)">
+<div class="card-title" style="color:var(--purple-dark)">🔹 判断与表达式陷阱（19 题）</div>
+<p>判断题集中在：= 与 ==、% 的适用对象、逗号表达式取值。</p>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 35（2023年6月判断第8题）</div>
+<p>如果 a 和 b 为 int 类型的变量，则表达式 a = b 可以判断 a 和 b 是否相等。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：<code class="inline-code">a = b</code> 是赋值，把 b 的值放进 a，结果是被赋的值；判断两个数是否相等要用 <code class="inline-code">==</code>。说法错误。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 36（2023年6月判断第9题）</div>
+<p>如果 a 为 int 类型的变量，则表达式(a % 4 == 2)可以判断 a 的值是否为偶数。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：<code class="inline-code">a % 4 == 2</code> 只能挑出「除以 4 余 2」的数（如 2、6、10），既包含偶数也包含 6、10 这类；判断偶数的正确写法是 <code class="inline-code">a % 2 == 0</code>。说法错误。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 37（2023年9月判断第6题）</div>
+<p>C++表达式 ('1' + '1') 的值为 '2' 。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：<code class="inline-code">'1'</code> 是字符，参与加法时按 ASCII 码 49 计算，<code class="inline-code">49 + 49 = 98</code>，结果是 int 的 98，不是字符 <code class="inline-code">'2'</code>（其 ASCII 是 50）。说法错误。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 38（2023年12月判断第2题）</div>
+<p>C++语句 cout &lt;&lt; (2 * 3, 3 % 10, 2+3) 的输出为 6,3,5 。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：<code class="inline-code">cout &lt;&lt; (2*3, 3%10, 2+3)</code> 是逗号表达式，只取最后一个值 5，输出 <code class="inline-code">5</code>，不是 <code class="inline-code">6,3,5</code>。说法错误。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 39（2024年3月判断第1题）</div>
+<p>在C++代码中变量n被赋值为27,则 cout &lt;&lt; n%10 执行后输出的是7。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：n = 27 时 <code class="inline-code">n % 10</code> 取个位，得 7。说法正确。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 40（2024年6月判断第8题）</div>
+<p>在C++中有整型变量N,则表达式 N += 8/4//2 相当于 N += 8/(4/2) 。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：<code class="inline-code">8/4//2</code> 里的 <code class="inline-code">//</code> 是注释符号，编译器看到它就丢掉后面所有内容，语句实际是 <code class="inline-code">N += 8/4</code>，即 N += 2；而 <code class="inline-code">N += 8/(4/2)</code> 是 N += 4。两者不等价，说法错误。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 41（2024年9月判断第2题）</div>
+<p>在C++中，表达式 10/4 和 10%4 的值相同，都是整数2,说明 / 和 % 可以互相替换。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：<code class="inline-code">10 / 4</code> 得 2（商），<code class="inline-code">10 % 4</code> 得 2（余数），这里数值碰巧相同，但含义完全不同：换成 11 就是 2 和 3。说「可以互相替换」错误。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 42（2024年9月判断第5题）</div>
+<p>在C++代码中整型变量X被赋值为20.24,则 cout &lt;&lt; (X++, X+1) / 10 执行后输出的是 2.124 。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：X 是整型，赋 20.24 后 X = 20。逗号表达式 <code class="inline-code">(X++, X+1)</code> 先自增使 X = 21，再算 X+1 = 22，<code class="inline-code">22 / 10</code> 两个整数相除得 2，不是 2.124。说法错误。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 43（2024年12月判断第2题）</div>
+<p>在 C++ 中，表达式 8/3 和 8%3 的值相同。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：<code class="inline-code">8 / 3</code> 得 2，<code class="inline-code">8 % 3</code> 也得 2，数值相同。说法正确（但同样只是巧合，换个数就不同）。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 44（2024年12月判断第7题）</div>
+<p>C++ 语句 cout &lt;&lt; (3, 2) 执行后，将输出 3 和 2,且 3 和 2 之间有逗号间隔。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：<code class="inline-code">cout &lt;&lt; (3, 2)</code> 是逗号表达式，只输出最后一个值 2，不会输出「3 和 2」。说法错误。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 45（2025年3月判断第2题）</div>
+<p>在C++中表达式 N * 2 % N 中如果 N 的值为正整数，则其值为2。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：<code class="inline-code">N * 2 % N</code>：N×2 一定是 N 的倍数，余数恒为 0，不是 2。说法错误。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 46（2025年9月判断第2题）</div>
+<p>执行C++表达式 10 % 0.5 将报错，因为 0.5 所在位置只能是整数。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：<code class="inline-code">%</code> 的两个操作数都必须是整数，浮点数取模要改用 <code class="inline-code">fmod</code>。说法正确。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 47（2025年12月判断第2题）</div>
+<p>C++表达式 10 * 4 % 6 和 10 * 2 % 3 的结果相同。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：<code class="inline-code">10 * 4 % 6</code> = 40 % 6 = 4；<code class="inline-code">10 * 2 % 3</code> = 20 % 3 = 2。两者结果不同，说法错误。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 48（2026年3月判断第2题）</div>
+<p>C++表达式 4 % 2 和 2 * 2 % 2 的结果相同。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：<code class="inline-code">4 % 2</code> = 0；<code class="inline-code">2 * 2 % 2</code> = 4 % 2 = 0。结果相同，说法正确。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 49（2026年6月判断第2题）</div>
+<p>如果 n 为大于 100 的整数，则 C++ 表达式 (n / 10) % 10 与 (n % 100) / 10 的结果相同。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：<code class="inline-code">(n / 10) % 10</code> 先去掉个位再取个位，得到十位；<code class="inline-code">(n % 100) / 10</code> 先取末两位再整除 10，也是十位。n &gt; 100 时两者一致，说法正确。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 50（2026年6月判断第7题）</div>
+<p>C++ 代码 cout &lt;&lt; (2.5 % 2) 能够生成可执行代码，但执行时将报错，因为 % 只能适用于正整数。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：<code class="inline-code">%</code> 只能用于整数，<code class="inline-code">7.5 % 2</code> 这类写法编译报错，不能用来取浮点数的余数。说法错误。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 51（2026年9月判断第2题）</div>
+<p>如果 n 为 3 位数的正整数，则 C++ 表达式 n % 100 将能得到最高位。如 n 为 123 ,则该表达式的值为 1 。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：<code class="inline-code">n % 100</code> 取的是最低两位（如 123 % 100 = 23），最高位要用 <code class="inline-code">n / 100</code> 之类的除法。说它能得到最高位错误。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 52（2026年9月判断第6题）</div>
+<p>在 C++ 中，表达式 2 % 2 与 (-2) % 2 的值相同。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：<code class="inline-code">2 % 2</code> = 0，<code class="inline-code">(-2) % 2</code> = 0，C++ 中负数的余数符号跟着被除数，但整除时余数仍是 0。两者相同，说法正确。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 56（2026年12月判断第2题）</div>
+<p>C++ 表达式 2 + 3 % 5 值为 0 。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：<code class="inline-code">%</code> 的优先级高于 <code class="inline-code">+</code>，先算 <code class="inline-code">3 % 5 = 3</code>（被除数比除数小，余数就是它本身），再算 <code class="inline-code">2 + 3 = 5</code>，不是 0。说法错误。</div></div>
+</div>
+</section>
+<section id="cheatsheet"><hr class="divider">
+<h2 class="section-num"><span class="num-badge">📋</span> 知识速查卡</h2>
+<h3>优先级速查</h3>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>级别</th>
+<th>运算符</th>
+</tr></thead>
+<tbody>
+<tr><td>1</td><td><code class="inline-code">()</code></td></tr>
+<tr><td>2</td><td><code class="inline-code">!</code> <code class="inline-code">++</code> <code class="inline-code">--</code></td></tr>
+<tr><td>3</td><td><code class="inline-code">*</code> <code class="inline-code">/</code> <code class="inline-code">%</code></td></tr>
+<tr><td>4</td><td><code class="inline-code">+</code> <code class="inline-code">-</code></td></tr>
+<tr><td>5</td><td><code class="inline-code">&lt;</code> <code class="inline-code">&lt;=</code> <code class="inline-code">&gt;</code> <code class="inline-code">&gt;=</code></td></tr>
+<tr><td>6</td><td><code class="inline-code">==</code> <code class="inline-code">!=</code></td></tr>
+<tr><td>7</td><td><code class="inline-code">&amp;&amp;</code> `\</td><td>\</td><td>`</td></tr>
+<tr><td>8</td><td><code class="inline-code">=</code> <code class="inline-code">+=</code> <code class="inline-code">-=</code> <code class="inline-code">*=</code> <code class="inline-code">/=</code> <code class="inline-code">%=</code></td></tr>
+</tbody></table></div>
+<h3>常见表达式结果</h3>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>表达式</th>
+<th>结果</th>
+</tr></thead>
+<tbody>
+<tr><td><code class="inline-code">16 / 4 % 2</code></td><td>0</td></tr>
+<tr><td><code class="inline-code">3 * 4 % 5 / 6</code></td><td>0</td></tr>
+<tr><td><code class="inline-code">10 - 3 * (2+1) % 10</code></td><td>1</td></tr>
+<tr><td><code class="inline-code">9 / 4 - 6 % (6-2) * 10</code></td><td>-18</td></tr>
+<tr><td><code class="inline-code">2 + 3 * 4 % 5</code></td><td>4</td></tr>
+<tr><td><code class="inline-code">4 + -2 * 3</code></td><td>-2</td></tr>
+</tbody></table></div>
+<h3>取位公式</h3>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>位数</th>
+<th>写法</th>
+</tr></thead>
+<tbody>
+<tr><td>个位</td><td><code class="inline-code">n % 10</code></td></tr>
+<tr><td>十位</td><td><code class="inline-code">n / 10 % 10</code></td></tr>
+<tr><td>百位</td><td><code class="inline-code">n / 100 % 10</code></td></tr>
+<tr><td>最低两位</td><td><code class="inline-code">n % 100</code></td></tr>
+</tbody></table></div>
+<div class="card danger">
+<div class="card-title">🦸 本章黄金法则</div>
+<ol>
+<li>优先级：括号 &gt; 乘除取模 &gt; 加减 &gt; 关系 &gt; 逻辑与 &gt; 逻辑或 &gt; 赋值。</li>
+<li>同级从左往右：16/4%2 先算 16/4，再算 4%2。</li>
+<li>两个整数相除会截断，选项里出现小数先怀疑是陷阱。</li>
+<li>% 的两个操作数都必须是整数，7.5%2 直接报错。</li>
+<li>a =+ 1 不是 a += 1，前者把 a 赋成 1。</li>
+</ol>
+</div>
+</section>
+</div></main>
+<button class="back-to-top" id="backToTop">↑</button>
+<script>
+const navLinks=document.querySelectorAll('.nav-link');const secs=[];
+navLinks.forEach(l=>{const h=l.getAttribute('href');if(h&&h.startsWith('#')){const e=document.getElementById(h.slice(1));if(e)secs.push({el:e,link:l})}});
+function updateActive(){const sy=window.scrollY+80;let cur=secs[0];for(const s of secs){if(s.el.offsetTop<=sy)cur=s}for(const s of secs)s.link.classList.remove('active');if(cur)cur.link.classList.add('active')}
+window.addEventListener('scroll',updateActive);window.addEventListener('load',updateActive);
+const b=document.getElementById('backToTop');window.addEventListener('scroll',()=>b.classList.toggle('visible',window.scrollY>500));b.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+const mt=document.getElementById('menuToggle'),sb=document.getElementById('sidebar');mt.addEventListener('click',()=>{sb.classList.toggle('open');mt.textContent=sb.classList.contains('open')?'✕':'☰'});navLinks.forEach(l=>{l.addEventListener('click',()=>{if(window.innerWidth<=900){sb.classList.remove('open');mt.textContent='☰'}})});
+function toggleAnswer(b){const c=b.nextElementSibling;const o=c.classList.contains('open');if(o){c.classList.remove('open');b.classList.remove('open');b.innerHTML='<span class=\"arrow\">▶</span> 显示答案'}else{c.classList.add('open');b.classList.add('open');b.innerHTML='<span class=\"arrow\">▶</span> 隐藏答案'}}
+
+// Card Color Cycling
+document.addEventListener('DOMContentLoaded',function(){const colors=['purple','pink','teal','indigo','orange'];const cards=document.querySelectorAll('#step6>.card.success');cards.forEach((card,i)=>{card.classList.remove('success');card.classList.add(colors[i%colors.length])})});
+</script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    document.querySelectorAll('pre code').forEach(function(block) {
+        hljs.highlightElement(block);
+    });
+});
+</script>
+</body></html>

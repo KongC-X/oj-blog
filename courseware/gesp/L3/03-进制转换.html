@@ -1,0 +1,707 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>GESP三级培训 · 进制转换与数制表示</title>
+<style>
+:root{--bg:#fafbfc;--surface:#ffffff;--surface-alt:#f8f9fb;--text:#1a1d28;--text-secondary:#5a6072;--text-tertiary:#8b8fa3;--border:#e4e7ed;--border-light:#eef0f4;--primary:#4f6ef7;--primary-light:#eef2ff;--primary-dark:#3b54d4;--accent:#f59e0b;--accent-light:#fffbeb;--accent-dark:#d97706;--success:#10b981;--success-light:#ecfdf5;--danger:#ef4444;--danger-light:#fef2f2;--font-mono:'SF Mono','Cascadia Code','Consolas','Monaco',monospace;--font-sans:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;--purple:#8b5cf6;--purple-light:#f5f3ff;--purple-dark:#6d28d9;--pink:#ec4899;--pink-light:#fdf2f8;--pink-dark:#be185d;--teal:#14b8a6;--teal-light:#f0fdfa;--teal-dark:#0d9488;--orange:#f97316;--orange-light:#fff7ed;--orange-dark:#c2410c;--indigo:#6366f1;--indigo-light:#eef2ff;--indigo-dark:#4338ca;--gray-50:#f8fafc;--gray-100:#f1f5f9;--gray-800:#1e293b;--shadow-sm:0 1px 2px rgba(0,0,0,.05);--shadow-md:0 4px 12px rgba(0,0,0,.08);--shadow-lg:0 8px 24px rgba(0,0,0,.12)}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}body{font-family:var(--font-sans);background:var(--bg);color:var(--text);line-height:1.7;display:flex;flex-direction:row;min-height:100vh}
+nav.sidebar{position:fixed;top:0;left:0;width:236px;height:100vh;overflow-y:auto;background:var(--surface);border-right:1px solid var(--border);padding:20px 0;z-index:100;flex-shrink:0}
+.sidebar-logo{display:flex;align-items:center;gap:10px;padding:0 20px 16px;border-bottom:1px solid var(--border);margin-bottom:12px;font-weight:700;font-size:15px;color:var(--primary)}.sidebar-logo .icon{font-size:22px}
+.nav-section{margin-bottom:8px}.nav-section-title{padding:6px 20px;font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--text-tertiary);font-weight:600}
+.nav-link{display:block;padding:7px 20px 7px 24px;font-size:13.5px;color:var(--text-secondary);text-decoration:none;border-left:3px solid transparent;transition:all .15s;cursor:pointer}
+.nav-link:hover{color:var(--primary);background:var(--surface-alt)}.nav-link.active{color:var(--primary);border-left-color:var(--primary);background:var(--primary-light);font-weight:600}
+main.main-content{margin-left:236px;flex:1;min-width:0}.content-wrapper{max-width:880px;margin:0 auto;padding:40px 48px 80px}
+h1{font-size:2.2rem;font-weight:800;line-height:1.3;margin-bottom:4px;color:var(--text)}h1 .sub{display:block;font-size:1rem;font-weight:400;color:var(--text-secondary);margin-top:6px}
+.subtitle-main{color:var(--text-tertiary);font-size:15px;margin-bottom:32px;padding-bottom:20px;border-bottom:1px solid var(--border)}
+h2.section-num{font-size:1.35rem;font-weight:700;margin:44px 0 16px;color:var(--text);display:flex;align-items:center;gap:10px;background:linear-gradient(to right,var(--primary-light),transparent);padding-left:16px;border-left:4px solid var(--primary);border-bottom:none;padding-bottom:0}
+h2 .num-badge{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:8px;background:var(--primary);color:#fff;font-size:14px;font-weight:700;flex-shrink:0}
+h3{font-size:1.1rem;font-weight:600;margin:28px 0 10px;color:var(--text)}h4{font-size:1rem;font-weight:600;margin:20px 0 8px;color:var(--text-secondary)}
+p{margin-bottom:14px;color:var(--text-secondary)}strong{color:var(--text);font-weight:600}
+ul,ol{margin:8px 0 16px;padding-left:24px;color:var(--text-secondary)}li{margin-bottom:6px}
+.card{border-radius:12px;padding:18px 22px;margin:20px 0;border:1.5px solid}
+.card.accent{background:var(--accent-light);border-color:var(--accent)}.card.accent .card-title{color:var(--accent-dark)}
+.card.primary{background:var(--primary-light);border-color:var(--primary)}.card.primary .card-title{color:var(--primary-dark)}
+.card.success{background:var(--success-light);border-color:var(--success)}.card.success .card-title{color:#047857}
+.card.danger{background:var(--danger-light);border-color:var(--danger)}.card.danger .card-title{color:#b91c1c}
+.card.purple{background:var(--purple-light);border-color:var(--purple)}.card.purple .card-title{color:var(--purple-dark)}
+.card.pink{background:var(--pink-light);border-color:var(--pink)}.card.pink .card-title{color:var(--pink-dark)}
+.card.teal{background:var(--teal-light);border-color:var(--teal)}.card.teal .card-title{color:var(--teal-dark)}
+.card.indigo{background:var(--indigo-light);border-color:var(--indigo)}.card.indigo .card-title{color:var(--indigo-dark)}
+.card.orange{background:var(--orange-light);border-color:var(--orange)}.card.orange .card-title{color:var(--orange-dark)}
+.card.flat{background:var(--surface);border-color:var(--border);box-shadow:var(--shadow-sm)}.card.flat .card-title{color:var(--text-secondary)}
+.highlight-box{border-radius:10px;padding:16px 20px;margin:18px 0;border-left:4px solid;background:linear-gradient(135deg,var(--primary-light),#fff);font-size:14.5px}.highlight-box.green{background:linear-gradient(135deg,var(--success-light),#fff);border-color:var(--success)}.highlight-box.yellow{background:linear-gradient(135deg,var(--accent-light),#fff);border-color:var(--accent)}.highlight-box.purple{background:linear-gradient(135deg,var(--purple-light),#fff);border-color:var(--purple)}.highlight-box.red{background:linear-gradient(135deg,var(--danger-light),#fff);border-color:var(--danger)}.highlight-box .hb-title{font-weight:700;font-size:14px;margin-bottom:6px;display:flex;align-items:center;gap:6px}.highlight-box p:last-child{margin-bottom:0}
+.think-box{background:linear-gradient(135deg,#f0f4ff,#fff);border:1.5px dashed var(--indigo);border-radius:12px;padding:16px 20px;margin:18px 0}.think-box .tb-title{font-weight:700;color:var(--indigo-dark);font-size:14px;margin-bottom:6px;display:flex;align-items:center;gap:6px}.think-box p:last-child{margin-bottom:0}
+.warning-box{background:var(--danger-light);border:1.5px solid var(--danger);border-radius:10px;padding:14px 18px;margin:18px 0;font-size:14px;color:#991b1b}.warning-box .wb-title{font-weight:700;font-size:14px;margin-bottom:4px;display:flex;align-items:center;gap:6px;color:#b91c1c}.warning-box p:last-child{margin-bottom:0}.warning-box .code-block{margin:10px 0}
+.tip-box{background:linear-gradient(135deg,var(--accent-light),#fff);border:1.5px solid var(--accent);border-radius:10px;padding:14px 18px;margin:18px 0;font-size:14px}.tip-box .tip-title{font-weight:700;font-size:14px;margin-bottom:4px;display:flex;align-items:center;gap:6px;color:var(--accent-dark)}.tip-box p:last-child{margin-bottom:0}
+.key-point{display:inline-block;background:linear-gradient(135deg,var(--primary-light),#e0e7ff);color:var(--primary-dark);font-weight:600;padding:1px 10px;border-radius:4px;font-size:inherit}.key-point.success{background:linear-gradient(135deg,var(--success-light),#d1fae5);color:#047857}.key-point.warn{background:linear-gradient(135deg,var(--accent-light),#fef3c7);color:var(--accent-dark)}.key-point.danger{background:linear-gradient(135deg,var(--danger-light),#fee2e2);color:#b91c1c}
+.card-title{font-weight:700;font-size:14px;margin-bottom:8px;text-transform:uppercase;letter-spacing:.3px}.card p:last-child{margin-bottom:0}
+.quote-box{background:var(--accent-light);border-left:4px solid var(--accent);padding:14px 18px;margin:18px 0;border-radius:0 8px 8px 0;font-size:14.5px;color:var(--text-secondary)}
+.table-wrapper{overflow-x:auto;margin:16px 0}table{width:100%;border-collapse:collapse;font-size:14px}
+thead th{background:var(--surface-alt);color:var(--text-secondary);font-weight:600;padding:10px 14px;text-align:left;border-bottom:2px solid var(--border);font-size:13px}
+tbody td{padding:10px 14px;border-bottom:1px solid var(--border-light);color:var(--text-secondary)}tbody tr:hover{background:var(--surface-alt)}
+.mono{font-family:var(--font-mono);color:var(--primary);font-size:13px}
+.code-block{background:#1e293b;border-radius:10px;margin:16px 0;overflow:hidden;position:relative}
+.code-block .lang-tag{position:absolute;top:8px;right:10px;font-size:11px;color:#94a3b8;background:#334155;padding:2px 8px;border-radius:4px;font-family:var(--font-mono)}
+.code-block pre{padding:18px 20px;overflow-x:auto;font-family:var(--font-mono);font-size:13.5px;line-height:1.6;color:#e2e8f0;margin:0}
+
+.inline-code{font-family:var(--font-mono);background:var(--surface-alt);padding:2px 6px;border-radius:4px;font-size:13px;color:var(--primary);border:1px solid var(--border-light)}
+hr.divider{border:none;border-top:1px solid var(--border);margin:32px 0}hr.divider.dashed{border-top-style:dashed}
+.back-to-top{position:fixed;bottom:28px;right:28px;width:44px;height:44px;border-radius:50%;background:var(--surface);border:1px solid var(--border);color:var(--text-secondary);font-size:20px;cursor:pointer;display:none;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.08);z-index:200;transition:all .2s}
+.back-to-top:hover{background:var(--primary);color:#fff;border-color:var(--primary)}.back-to-top.visible{display:flex}
+.goal-box{background:linear-gradient(135deg,var(--primary-light),#fff);border:1.5px solid var(--primary);border-radius:12px;padding:18px 22px;margin:20px 0}
+.goal-box h3{color:var(--primary-dark);margin-top:0;font-size:15px}.goal-box ul{margin-bottom:0}
+.tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:4px;font-weight:600;margin-right:4px}
+.tag-blue{background:var(--primary-light);color:var(--primary)}.tag-green{background:var(--success-light);color:var(--success)}.tag-red{background:var(--danger-light);color:var(--danger)}.tag-yellow{background:var(--accent-light);color:var(--accent-dark)}
+.answer-toggle{display:inline-flex;align-items:center;gap:6px;margin-top:12px;padding:7px 16px;border:1.5px solid var(--primary);border-radius:6px;background:var(--primary-light);color:var(--primary);font-size:13px;font-weight:600;cursor:pointer;transition:all .2s;font-family:var(--font-sans)}
+.answer-toggle:hover{background:var(--primary);color:#fff}.answer-toggle .arrow{display:inline-block;transition:transform .25s;font-size:12px}
+.answer-toggle.open .arrow{transform:rotate(90deg)}.answer-content{max-height:0;overflow:hidden;transition:max-height .35s ease-out,opacity .25s;opacity:0}
+.answer-content.open{max-height:600px;opacity:1}.answer-content .quote-box{margin-top:12px;margin-bottom:0}
+.vis{background:linear-gradient(135deg,#f0f4ff,#fff);border:1.5px dashed var(--primary);border-radius:12px;padding:16px;margin:16px 0;text-align:center}
+.vis svg{max-width:100%;height:auto}.vis-caption{font-size:13px;color:var(--text-tertiary);margin-top:8px}
+@media(max-width:900px){
+nav.sidebar{transform:translateX(-100%);transition:transform .3s}nav.sidebar.open{transform:translateX(0)}
+.menu-toggle{display:flex!important;position:fixed;top:14px;left:14px;z-index:300;width:40px;height:40px;border-radius:8px;background:var(--surface);border:1px solid var(--border);align-items:center;justify-content:center;font-size:20px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+main.main-content{margin-left:0;padding-top:10px}.content-wrapper{padding:24px 20px 60px}h1{font-size:1.7rem}}
+@media(min-width:901px){.menu-toggle{display:none}}
+nav.sidebar::-webkit-scrollbar{width:4px}nav.sidebar::-webkit-scrollbar-track{background:transparent}nav.sidebar::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}.content-wrapper>*{animation:fadeUp .4s ease-out}
+</style>
+<link rel="stylesheet" href="/vendor/highlight/atom-one-dark.min.css">
+<script src="/vendor/highlight/highlight.min.js"></script>
+</head><body>
+<button class="menu-toggle" id="menuToggle">☰</button>
+<nav class="sidebar" id="sidebar">
+<div class="sidebar-logo"><span class="icon">🔢</span> GESP 三级 · 进制转换</div>
+<div class="nav-section"><div class="nav-section-title">教学流程</div>
+<a class="nav-link active" href="#step1">第一步：生活引入</a>
+<a class="nav-link" href="#step2">第二步：核心概念</a>
+<a class="nav-link" href="#step3">第三步：语法详解</a>
+<a class="nav-link" href="#step4">第四步：手工模拟</a>
+<a class="nav-link" href="#step5">第五步：常见陷阱</a>
+<a class="nav-link" href="#step6">第六步：真题实战</a>
+<a class="nav-link" href="#cheatsheet">速查表</a>
+</div>
+<div class="nav-section"><div class="nav-section-title">课程导航</div>
+<a class="nav-link" href="01-计算机常识与算法.html">01 · 计算机常识、算法描述与模拟</a>
+<a class="nav-link" href="02-原码反码补码.html">02 · 原码、反码与补码</a>
+<a class="nav-link" href="03-进制转换.html">03 · 进制转换与数制表示</a>
+<a class="nav-link" href="04-字符编码与数据类型.html">04 · 字符编码、数据类型与变量作用域</a>
+<a class="nav-link" href="05-位运算.html">05 · 位运算与运算符优先级</a>
+<a class="nav-link" href="06-一维数组.html">06 · 一维数组</a>
+<a class="nav-link" href="07-字符串与字符函数.html">07 · 字符串与字符函数</a>
+<a class="nav-link" href="08-循环与枚举.html">08 · 循环嵌套与枚举法</a>
+</div></nav>
+<main class="main-content"><div class="content-wrapper">
+<div class="hero-section" style="text-align:center;padding:40px 20px 28px;background:linear-gradient(135deg,#1a1d28 0%,#2a2d3a 60%,#1e293b 100%);border-radius:16px;margin-bottom:28px;border:1px solid #334155;position:relative;overflow:hidden">
+<div style="position:absolute;top:-40px;right:-40px;width:200px;height:200px;background:radial-gradient(circle,var(--primary) 0%,transparent 70%);opacity:.15;border-radius:50%"></div>
+<div style="position:absolute;bottom:-60px;left:-30px;width:180px;height:180px;background:radial-gradient(circle,var(--accent) 0%,transparent 70%);opacity:.1;border-radius:50%"></div>
+<h1 style="font-size:32px;font-weight:800;color:#fff;margin:0 0 6px;letter-spacing:-.5px;position:relative">🔢 GESP C++ 三级 · 进制转换与数制表示</h1>
+<p style="font-size:16px;color:#94a3b8;margin:0 0 20px;position:relative">位权展开、除 k 取余、3 位/4 位分组与字面量前缀</p>
+<div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;position:relative">
+<span style="background:rgba(79,110,247,.2);color:#93a5ff;padding:5px 14px;border-radius:20px;font-size:13px;font-weight:600;border:1px solid rgba(79,110,247,.3)">⚡ 选择 19 题 + 判断 16 题</span>
+<span style="background:rgba(245,158,11,.15);color:#fbbf24;padding:5px 14px;border-radius:20px;font-size:13px;font-weight:600;border:1px solid rgba(245,158,11,.25)">📊 15 场考试中 13 场出现</span>
+<span style="background:rgba(16,185,129,.15);color:#34d399;padding:5px 14px;border-radius:20px;font-size:13px;font-weight:600;border:1px solid rgba(16,185,129,.25)">⭐ 本讲占客观题 9.3%</span>
+</div></div>
+<section id="step1">
+<h2 class="section-num"><span class="num-badge">1</span> 一、生活引入</h2>
+<div class="card accent">
+<div class="card-title">🎯 本节学习目标</div>
+<ul>
+<li>用位权展开把任意 k 进制（含小数）化成十进制</li>
+<li>用除 k 取余、乘 k 取整在十进制与二进制之间往返</li>
+<li>借 3 位一组、4 位一组完成八进制与十六进制的互转</li>
+<li>认出 0x / 0 / 0b 前缀，会用 oct、hex 控制输出</li>
+</ul>
+</div>
+<h3>1.1 换零钱：进制就是「面额体系」</h3>
+<p>手里有一堆硬币，面额是 1、2、4、8、16……要把 13 块钱点清楚，最省事的数法是：拿一张 8、一张 4、一张 1，剩下的面额都拿 0 张。写成 0/1 的序列就是 1101。</p>
+<p>二进制数就是这张「拿或不拿」的清单。每一位对应一种面额，<strong>1 表示拿，0 表示不拿</strong>，把所有拿到的面额加起来，就是它在十进制里的价钱。</p>
+<div class="tip-box">
+<div class="tb-title">💡 位权不是编号</div>
+<p>第 0 位（最右边）的面额是 1，第 1 位是 2，第 2 位是 4。位序从 0 起算，面额从 1 起翻倍，这两件事别记串。</p>
+</div>
+<h3>1.2 小数位是「继续对折」</h3>
+<p>小数点右边不是把钱变小，而是把面额继续对折：半块、四分之一块、八分之一块。0.101 就是「半块拿、四分之一块不拿、八分之一块拿」，合起来 0.625。</p>
+</section>
+<section id="step2">
+<h2 class="section-num"><span class="num-badge">2</span> 二、核心概念</h2>
+<h3>2.1 四个进制的身份证</h3>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>进制</th>
+<th>基数</th>
+<th>合法数字</th>
+<th>C++ 前缀</th>
+</tr></thead>
+<tbody>
+<tr><td>二进制</td><td>2</td><td>0、1</td><td><code class="inline-code">0b</code></td></tr>
+<tr><td>八进制</td><td>8</td><td>0 ~ 7</td><td><code class="inline-code">0</code></td></tr>
+<tr><td>十进制</td><td>10</td><td>0 ~ 9</td><td>无</td></tr>
+<tr><td>十六进制</td><td>16</td><td>0 ~ 9、A ~ F</td><td><code class="inline-code">0x</code></td></tr>
+</tbody></table></div>
+<h3>2.2 位权对照表</h3>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>位置</th>
+<th>二进制权</th>
+<th>八进制权</th>
+<th>十六进制权</th>
+</tr></thead>
+<tbody>
+<tr><td>第 0 位</td><td>1</td><td>1</td><td>1</td></tr>
+<tr><td>第 1 位</td><td>2</td><td>8</td><td>16</td></tr>
+<tr><td>第 2 位</td><td>4</td><td>64</td><td>256</td></tr>
+<tr><td>第 3 位</td><td>8</td><td>512</td><td>4096</td></tr>
+<tr><td>第 4 位</td><td>16</td><td>4096</td><td>65536</td></tr>
+</tbody></table></div>
+<h3>2.3 两种算法的分工</h3>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>转换方向</th>
+<th>算法</th>
+<th>读数方向</th>
+</tr></thead>
+<tbody>
+<tr><td>k 进制 → 十进制</td><td>位权展开相加</td><td>直接相加，无方向问题</td></tr>
+<tr><td>十进制整数 → k 进制</td><td>除 k 取余</td><td>余数<strong>逆序</strong>读</td></tr>
+<tr><td>十进制小数 → k 进制</td><td>乘 k 取整</td><td>整数部分<strong>顺序</strong>读</td></tr>
+</tbody></table></div>
+</section>
+<section id="step3">
+<h2 class="section-num"><span class="num-badge">3</span> 三、语法详解</h2>
+<h3>3.1 前缀与输出控制符</h3>
+<div class="code-block"><span class="lang-tag">CPP</span>
+<pre><code class="language-cpp">int a = 0x1F;      // 十六进制：0x 前缀，值 31
+int b = 037;       // 八进制：0 前缀，值 31（不是 37）
+int c = 0b11111;   // 二进制：0b 前缀，值 31
+
+cout &lt;&lt; a &lt;&lt; b &lt;&lt; c &lt;&lt; endl;   // 31 31 31
+cout &lt;&lt; hex &lt;&lt; a &lt;&lt; endl;      // 1f：只改显示方式
+cout &lt;&lt; oct &lt;&lt; a &lt;&lt; endl;      // 37
+cout &lt;&lt; dec &lt;&lt; a &lt;&lt; endl;      // 31：切回十进制</code></pre></div>
+<h3>3.2 常见错误对照</h3>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>现象</th>
+<th>原因</th>
+<th>改法</th>
+</tr></thead>
+<tbody>
+<tr><td>余数照抄顺序全是反的</td><td>除 k 取余应先出的作低位</td><td>写完从下往上重新读</td></tr>
+<tr><td><code class="inline-code">015</code> 当成十五</td><td>0 开头是八进制</td><td>记 015 = 13</td></tr>
+<tr><td>0.1 转二进制写成 0.1</td><td>小数不会恰好归零</td><td>按题目位数截断</td></tr>
+<tr><td>十六进制转八进制先算十进制</td><td>中间白绕一圈易错</td><td>摊成二进制再重新分组</td></tr>
+<tr><td><code class="inline-code">hex</code> 之后忘记切回</td><td>控制符黏住后续输出</td><td>末尾补 <code class="inline-code">dec</code></td></tr>
+</tbody></table></div>
+</section>
+<section id="step4">
+<h2 class="section-num"><span class="num-badge">4</span> 四、手工模拟</h2>
+<h3>4.1 逐位推演：10101101 的值</h3>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>位序</th>
+<th>7</th>
+<th>6</th>
+<th>5</th>
+<th>4</th>
+<th>3</th>
+<th>2</th>
+<th>1</th>
+<th>0</th>
+</tr></thead>
+<tbody>
+<tr><td>权值</td><td>128</td><td>64</td><td>32</td><td>16</td><td>8</td><td>4</td><td>2</td><td>1</td></tr>
+<tr><td>数字</td><td>1</td><td>0</td><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td></tr>
+<tr><td>贡献</td><td>128</td><td>0</td><td>32</td><td>0</td><td>8</td><td>4</td><td>0</td><td>1</td></tr>
+</tbody></table></div>
+<p>逐项相加：128 + 32 + 8 + 4 + 1 = 173。</p>
+<div class="vis">
+<svg viewBox="0 0 680 235" width="680" height="235" role="img" aria-label="8 位二进制的位权与求和">
+<text x="28" y="26" font-size="12" fill="#64748b">位序 7 → 0，权值 128 → 1，只有为 1 的位才把权值计入总和</text>
+<text x="60" y="54" text-anchor="middle" font-size="13" fill="#b45309">128</text>
+<text x="140" y="54" text-anchor="middle" font-size="13" fill="#94a3b8">64</text>
+<text x="220" y="54" text-anchor="middle" font-size="13" fill="#b45309">32</text>
+<text x="300" y="54" text-anchor="middle" font-size="13" fill="#94a3b8">16</text>
+<text x="380" y="54" text-anchor="middle" font-size="13" fill="#b45309">8</text>
+<text x="460" y="54" text-anchor="middle" font-size="13" fill="#b45309">4</text>
+<text x="540" y="54" text-anchor="middle" font-size="13" fill="#94a3b8">2</text>
+<text x="620" y="54" text-anchor="middle" font-size="13" fill="#b45309">1</text>
+<rect x="28" y="66" width="64" height="44" rx="8" fill="#eef2ff" stroke="#6366f1"/><text x="60" y="95" text-anchor="middle" font-size="20" fill="#3730a3">1</text>
+<rect x="108" y="66" width="64" height="44" rx="8" fill="#f8fafc" stroke="#cbd5e1"/><text x="140" y="95" text-anchor="middle" font-size="20" fill="#94a3b8">0</text>
+<rect x="188" y="66" width="64" height="44" rx="8" fill="#eef2ff" stroke="#6366f1"/><text x="220" y="95" text-anchor="middle" font-size="20" fill="#3730a3">1</text>
+<rect x="268" y="66" width="64" height="44" rx="8" fill="#f8fafc" stroke="#cbd5e1"/><text x="300" y="95" text-anchor="middle" font-size="20" fill="#94a3b8">0</text>
+<rect x="348" y="66" width="64" height="44" rx="8" fill="#eef2ff" stroke="#6366f1"/><text x="380" y="95" text-anchor="middle" font-size="20" fill="#3730a3">1</text>
+<rect x="428" y="66" width="64" height="44" rx="8" fill="#eef2ff" stroke="#6366f1"/><text x="460" y="95" text-anchor="middle" font-size="20" fill="#3730a3">1</text>
+<rect x="508" y="66" width="64" height="44" rx="8" fill="#f8fafc" stroke="#cbd5e1"/><text x="540" y="95" text-anchor="middle" font-size="20" fill="#94a3b8">0</text>
+<rect x="588" y="66" width="64" height="44" rx="8" fill="#eef2ff" stroke="#6366f1"/><text x="620" y="95" text-anchor="middle" font-size="20" fill="#3730a3">1</text>
+<text x="60" y="132" text-anchor="middle" font-size="12" fill="#b45309">128</text>
+<text x="140" y="132" text-anchor="middle" font-size="12" fill="#cbd5e1">0</text>
+<text x="220" y="132" text-anchor="middle" font-size="12" fill="#b45309">32</text>
+<text x="300" y="132" text-anchor="middle" font-size="12" fill="#cbd5e1">0</text>
+<text x="380" y="132" text-anchor="middle" font-size="12" fill="#b45309">8</text>
+<text x="460" y="132" text-anchor="middle" font-size="12" fill="#b45309">4</text>
+<text x="540" y="132" text-anchor="middle" font-size="12" fill="#cbd5e1">0</text>
+<text x="620" y="132" text-anchor="middle" font-size="12" fill="#b45309">1</text>
+<text x="28" y="168" font-size="13" fill="#334155">128 + 0 + 32 + 0 + 8 + 4 + 0 + 1 = 173</text>
+<text x="28" y="196" font-size="12" fill="#047857">四位一组：1010 1101 = A D，十六进制写作 AD，可用来互查</text>
+<text x="28" y="220" font-size="12" fill="#64748b">小数位同理：权值改为 0.5、0.25、0.125，从 2⁻¹ 起向右排</text>
+</svg>
+<div class="vis-caption">8 位二进制按位权求和：1 的位相加，0 的位跳过；四位一读即为十六进制</div>
+</div>
+<h3>4.2 逐轮推演：173 → 二进制</h3>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>轮次</th>
+<th>被除数</th>
+<th>商</th>
+<th>余数</th>
+<th>记录</th>
+</tr></thead>
+<tbody>
+<tr><td>1</td><td>173</td><td>86</td><td>1</td><td>最低位</td></tr>
+<tr><td>2</td><td>86</td><td>43</td><td>0</td><td></td></tr>
+<tr><td>3</td><td>43</td><td>21</td><td>1</td><td></td></tr>
+<tr><td>4</td><td>21</td><td>10</td><td>1</td><td></td></tr>
+<tr><td>5</td><td>10</td><td>5</td><td>0</td><td></td></tr>
+<tr><td>6</td><td>5</td><td>2</td><td>1</td><td></td></tr>
+<tr><td>7</td><td>2</td><td>1</td><td>0</td><td></td></tr>
+<tr><td>8</td><td>1</td><td>0</td><td>1</td><td>最高位</td></tr>
+</tbody></table></div>
+<p>余数逆序读：10101101。验算 128+32+8+4+1=173，闭合。</p>
+</section>
+<section id="step5">
+<h2 class="section-num"><span class="num-badge">5</span> 五、常见陷阱</h2>
+<div class="warning-box">
+<div class="wb-title">🚨 余数要从下往上读</div>
+<p>除 2 取余写出的余数序列是「低位在前」，直接照抄会得到倒序的数。做完一定用位权展开回代验算一遍。</p>
+</div>
+<div class="warning-box">
+<div class="wb-title">🚨 0 开头的数是八进制</div>
+<p><code class="inline-code">015</code> 不是十五，而是 13；<code class="inline-code">01100</code> 不是一千一百，而是 576。看到前导 0 先换进制再运算，<code class="inline-code">0b</code>、<code class="inline-code">0x</code> 同理。</p>
+</div>
+<div class="warning-box">
+<div class="wb-title">🚨 小数不一定能转尽</div>
+<p>只有分母是 2 的幂的小数才能恰好转成有限位二进制，0.1、0.2 都会无限循环。题目给了位数就按位数截断，不要硬凑。</p>
+</div>
+<div class="warning-box">
+<div class="wb-title">🚨 八进制与十六进制不要直接算幂</div>
+<p>8 和 16 的幂不同，混着展开必错。正确做法是先摊成二进制，再按 3 位或 4 位重新分组。</p>
+</div>
+<div class="warning-box">
+<div class="wb-title">🚨 控制符会黏住后面的输出</div>
+<p><code class="inline-code">hex</code> 一旦生效，后面所有整数都按十六进制打印，直到写 <code class="inline-code">dec</code> 才恢复。多组输出时容易漏切回来。</p>
+</div>
+</section>
+<section id="step6">
+<h2 class="section-num"><span class="num-badge">6</span> 六、真题实战</h2>
+<div class="card primary">
+<div class="card-title">📊 本讲真题概览</div>
+<p style="margin-bottom:4px">覆盖 2023年6月 ~ 2026年12月 共 <strong>13 场</strong>考试，含 <strong>19 道选择题</strong> + <strong>16 道判断题</strong>，共 35 题。</p>
+<p style="margin:0;font-size:14px;color:var(--text-tertiary)">提示：点击「显示答案」按钮查看答案及解析。建议先自己做一遍再看。</p>
+</div>
+<div class="card flat" style="border-left:4px solid var(--purple);background:var(--purple-light)">
+<div class="card-title" style="color:var(--purple-dark)">🔹 位权展开与小数转换（11 题）</div>
+<p>小数点的右边是负权，2⁻¹ 起头逐位乘下去再相加；整数段照 128 到 1 数。</p>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 1（2023年6月第2题）</div>
+<p>二进制数 11.01 在十进制下是（　　）。</p>
+<p>A. 3.01</p>
+<p>B. 3.05</p>
+<p>C. 3.125</p>
+<p>D. 3.25</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：D</strong><br>解析：整数部分 1×2+1×1=3；小数部分按 2⁻¹、2⁻² 计权，0×0.5+1×0.25=0.25。两段相加得 3.25。选 3.125 的只算了 2⁻³ 这一位，选 3.01 的把小数位照抄成了十进制写法。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 2（2024年6月第5题）</div>
+<p>二进制数101.11对应的十进制数是（　　）。</p>
+<p>A. 6.5</p>
+<p>B. 5.5</p>
+<p>C. 5.75</p>
+<p>D. 5.25</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：C</strong><br>解析：整数部分 4+0+1=5；小数部分 1×0.5+1×0.25=0.75。两段合起来 5.75。6.5 与 5.5 把小数的权当成整数位计入，5.25 只加了 2⁻² 一项，都少算了一位。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 3（2024年9月第4题）</div>
+<p>0.8125变成二进制是（　　）。</p>
+<p>A. 0.1110</p>
+<p>B. 0.1 1111 1011 1101</p>
+<p>C. 0.1 1111 1011 1100</p>
+<p>D. 0.1101</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：D</strong><br>解析：乘 2 取整：0.8125×2=1.625 取 1，0.625×2=1.25 取 1，0.25×2=0.5 取 0，0.5×2=1.0 取 1，小数归零即停，得 0.1101。0.1110 把末两位写反，长尾选项是没在归零时停止。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 4（2025年12月第1题）</div>
+<p>请将二进制数 (1101.101)2 转换为等值的 10 进制数（　　）</p>
+<p>A. 14.25</p>
+<p>B. 13.625</p>
+<p>C. 13.5</p>
+<p>D. 14.5</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：整数 8+4+0+1=13；小数 1×0.5+0×0.25+1×0.125=0.625，合计 13.625。14.25 把整数段误算成 1110，13.5 只加了 2⁻¹ 一位，14.5 则两头都错。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 5（2025年3月第4题）</div>
+<p>十进制数 111.111 的二进制表示可以是下面的（　　）。</p>
+<p>A. 1101111.0001110001</p>
+<p>B. 1101110.1001110001</p>
+<p>C. 1101111.1001110001</p>
+<p>D. 1101111.0011110001</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：A</strong><br>解析：整数 111=64+32+8+4+2+1，写作 1101111；小数 0.111 反复乘 2 取整，得 0001110001。B 的整数段少写 1，C 的小数首位误取 1，D 的第三、四位写乱。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 6（2025年6月第5题）</div>
+<p>二进制数 1101.101 对应的十进制数是（　　）</p>
+<p>A. 13.625</p>
+<p>B. 12.75</p>
+<p>C. 11.875</p>
+<p>D. 14.5</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：A</strong><br>解析：整数 1101 = 8+4+1 = 13；小数 101 的权是 0.5、0.25、0.125，只有首末两位为 1，得 0.625，相加 13.625。12.75 漏掉最高位的 8，11.875 把小数的权降了一档。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 7（2025年6月第7题）</div>
+<p>八进制数 35.6 对应的十进制数是（　　）</p>
+<p>A. 29.75</p>
+<p>B. 28.5</p>
+<p>C. 27.625</p>
+<p>D. 30.25</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：A</strong><br>解析：整数 3×8+5=29；小数位权是 8⁻¹=0.125，6×0.125=0.75，合计 29.75。28.5 把 6 当成十进制的 0.6 加上，27.625 与 30.25 都用错了小数位权。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 8（2026年3月第6题）</div>
+<p>三进制数 2102(3) 转换成十进制是：( )（　　）</p>
+<p>A. 63</p>
+<p>B. 65</p>
+<p>C. 67</p>
+<p>D. 69</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：三进制位权依次是 1、3、9、27、81：2×27+1×9+0×3+2=65。按二进制展开会把 27 当 8 用，63、67、69 都是某一位的权记错一格得出的值。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 9（2023年9月判断第1题）</div>
+<p>二进制数 101.101 在十进制下是 5.005。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：整数 101 是 5；小数 101 的权依次是 0.5、0.25、0.125，取首末两位得 0.625，正确结果是 5.625。题中 5.005 把二进制小数位当十进制数字直接拼在后面，故错误。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 10（2025年3月判断第6题）</div>
+<p>若将一个正整数化为二进制数，在此二进制数中，我们将数字 1 的个数是偶数的这类二进制数称为 A 类数，否则就称其为 B 类数。 例如：(13) 10 =(1101) 2 ,其中 1 的个数为 3则称此数为 B 类数；(10) 10 =(1010) 2 ,其中 1 的个数为 2,称此数为 A 类数；判断(2025)10化为二进制后，1的个数为偶数个，因此2025为A类数。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：2025=1024+512+256+128+64+32+8+1，二进制为 11111101001，其中 1 有 8 个，是偶数，符合 A 类定义。若把位数或 1 的个数数错，就会误判成 B 类，故原说法正确。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 35（2026年12月判断第1题）</div>
+<p>二进制数 1011 转换成十进制是 11。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：按位权展开：从右往左各位的权值是 1、2、4、8，用每一位的数字去乘自己的权值再相加，即 1×8+0×4+1×2+1×1=8+0+2+1=11。把 1011 当成十进制数固然不对，但本题给的是二进制，逐位展开的结果确为 11，故说法正确。</div></div>
+</div>
+<div class="card flat" style="border-left:4px solid var(--purple);background:var(--purple-light)">
+<div class="card-title" style="color:var(--purple-dark)">🔹 整数转换与分组法（8 题）</div>
+<p>除 k 取余逆序读；八进制 3 位一组、十六进制 4 位一组，中间借二进制当桥。</p>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 11（2024年12月第3题）</div>
+<p>16进制数B2025转换成8进制数是（　　）</p>
+<p>A. 2620045</p>
+<p>B. 2004526</p>
+<p>C. 729125</p>
+<p>D. 2420045</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：A</strong><br>解析：每位十六进制摊成 4 位：1011 0010 0000 0010 0101，再从右往左每 3 位并一位，得 010 110 010 000 000 100 101，即 2620045。B 把分组方向弄反，C 给的是十进制值 729125。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 12（2024年12月第4题）</div>
+<p>625.625变成二进制是（　　）。</p>
+<p>A. 1001110001.101</p>
+<p>B. 101.101</p>
+<p>C. 101.1001110001</p>
+<p>D. 1001110001.1101</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：A</strong><br>解析：整数 625=512+64+32+16+1，写作 1001110001；小数 0.625×2 取 1、0.25×2 取 0、0.5×2 取 1，得 0.101。B 只算了小数段，C 把整数与小数两段的位置对调。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 13（2024年12月第15题）</div>
+<p>工人工作一天，会得到一个金环作为工资报酬，某个工作需要15天完成，一条15个环的金环项链，为了严格执行每天工作结束时，完成对工人工资的结算，最少需要将金环项链剪裁成几段，每段几个金环（　　）</p>
+<p>A. 4段，分别是1、2,4,8</p>
+<p>B. 15段，每段1个</p>
+<p>C. 6段，分别是3、3、3、3、2、1</p>
+<p>D. 9段，分别是2、2、2、2、2、2、1、1、1</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：A</strong><br>解析：每天结算要靠「找零」：剪成 1、2、4、8 四段，正好是二进制权值，1 到 15 的任意天数都能用其中几段凑出，逐日换回即可。段数再少就凑不出 15 种状态，切碎成 15 段虽可行但不是最少。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 14（2024年9月第3题）</div>
+<p>8进制数3703转换成16进制数是（　　）</p>
+<p>A. 7C3</p>
+<p>B. 7A3</p>
+<p>C. 7B3</p>
+<p>D. 7D3</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：A</strong><br>解析：八进制每位摊成 3 位：011 111 000 011，再每 4 位并一位得 0111 1100 0011，即 7C3。7A3、7B3、7D3 都是中间那一位记错，八进制的 7 对应 111，不会摊成 101 或 011。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 15（2026年9月第2题）</div>
+<p>关于进制转换，下面说法不正确的是（　　）</p>
+<p>A. 数字 1101B 可以分解为：1×2^3 + 1×2^2 + 0×2^1 + 1×2^0 = 8 + 4 + 0 + 1 = 13(十进制)</p>
+<p>B. 数字 42Q 可以分解为：4×8^1 + 2×8^0 = 32 + 2 = 34(十进制)</p>
+<p>C. 数字 2BEH 可以分解为：2×16^2 + 11(B)×16^1 + 14(E)×16^0 = 512 + 176 + 14 = 702(十进制)</p>
+<p>D. 345Q = 0E3H(通常写作 E3H)</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：D</strong><br>解析：345 按八进制展开是 3×64+4×8+5=229，换成十六进制应为 E5，而 E3 只有 227。前三项拆得都对：1101₂=13、42₈=34、2BE₁₆=702，故第四条不成立。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 16（2024年12月判断第4题）</div>
+<p>10 进制数 63,在转换成二进制的计算过程中，产生了如下的式子：按照从前往后的顺序，获得 63 的二进制值是 111111</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">63/2=31 余 1
+31/2=15 余 1
+15/2=7 余 1
+7/2=3 余 1
+3/2=1 余 1
+1/2=0 余 1</code></pre></div>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：63 的二进制确实是 111111，但除 2 取余必须把余数从下往上逆序读，题中「从前往后」的取法本身错误。此题因各位余数全是 1，正读反读恰好相同，才掩盖了方向错误，故说法错误。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 17（2024年9月判断第9题）</div>
+<p>16进制数 AB ,表示成2进制数是 10101011 。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：十六进制每位对应 4 位二进制：A 是 1010、B 是 1011，拼接得 10101011，正好 8 位，与无符号值 171 一致。字母与数字的对应关系没记错，故说法正确。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 18（2026年6月判断第6题）</div>
+<p>十六进制数 CCF 对应的二进制数、八进制数、十进制数分别是：110011001111 、 6317 、 3269 。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：CCF 摊成二进制是 1100 1100 1111，八进制按 3 位一组为 6317，十进制是 3072+192+15=3279。前两项都对，十进制却写成 3269，少了 10，故整句错误。</div></div>
+</div>
+<div class="card flat" style="border-left:4px solid var(--purple);background:var(--purple-light)">
+<div class="card-title" style="color:var(--purple-dark)">🔹 字面量、进位与权值（8 题）</div>
+<p>0x 十六进制、0 八进制、0b 二进制；oct 与 hex 只改显示，不改数值。</p>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 19（2025年3月第8题）</div>
+<p>下列程序的作用是（　　）</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int main() {
+    int decimal = 25;
+    cout &lt;&lt; oct &lt;&lt; decimal;
+    return 0;
+}</code></pre></div>
+<p>A. 将十进制数转换成八进制数</p>
+<p>B. 将八进制数转换成十进制数</p>
+<p>C. 将二进制数转换成八进制数</p>
+<p>D. 将八进制数转换成16进制数</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：A</strong><br>解析：oct 是输出格式控制符，让后面的整数按八进制打印，25 显示为 31。它只改显示形式，不改变变量的值与类型，程序里也没有二进制或十六进制的参与。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 20（2025年3月第9题）</div>
+<p>下面程序是将十进制转十六进制，横线处应该填入的是（　　）</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int decimal = 255;
+    ——————————————————
+    return 0;
+}</code></pre></div>
+<p>A. cout &lt;&lt; oct &lt;&lt; decimal;</p>
+<p>B. cout &lt;&lt; decimal &lt;&lt; decimal;</p>
+<p>C. cout &lt;&lt; hex &lt;&lt; decimal;</p>
+<p>D. 不能正确执行</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：C</strong><br>解析：要把 255 按十六进制显示，须在输出前插入 hex 控制符。oct 会输出 377，连写两次变量只会打印 255255，不写控制符则默认十进制，都得不到 FF。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 21（2023年6月判断第9题）</div>
+<p>在 C++语言中，表达式(0xf == 015)的值为 true。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：0x 前缀表示十六进制，0xf 等于 15；以 0 开头的 015 是八进制，等于 1×8+5=13。两个数相差 2，比较结果为 false，故原说法错误。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 22（2023年9月判断第9题）</div>
+<p>在C++语言中，表达式 (0xff == 255) 的值为 true 。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：0xff 是十六进制字面量，展开为 15×16+15=255，与十进制 255 完全相等，比较得 true。前缀 0x 只决定写法，不改变数值本身，故说法正确。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 23（2024年6月判断第8题）</div>
+<p>执行下面C++代码后，输出的结果是8。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int a = 0b1010;
+int b = 01100;
+int c = a &amp; b;
+cout &lt;&lt; c &lt;&lt;endl;</code></pre></div>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：0b1010 是二进制 10；01100 以 0 开头属八进制，等于 576。按位与只有同为 1 的位才留 1，两数没有公共的 1 位，结果是 0 而不是 8，故说法错误。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 24（2026年3月判断第9题）</div>
+<p>在C++语言中，表达式 ((0xf0 + 0x15) == 255) 的值为 true 。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：0xf0 是 240，0x15 是 21，相加为 261，并不等于 255。只有把 0x15 误当成十进制 15 才会凑出 255，前缀读错一位结果就变，故原说法错误。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 25（2025年3月判断第8题）</div>
+<p>两个13进制的数A和B,在10进制下分别表示10和11。(A+B)13=(18)13,也就是说13进制数A加上13进制数B,和是13进制数18。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：A、B 在十三进制里分别表示 10 和 11，和为 21；十三进制满 13 进 1，21=1×13+8，写作 18。进上去的那一位是 1，个位留 8，故说法正确。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 26（2025年3月判断第9题）</div>
+<p>k 进制，逢 k 进第二位，k^2 进百位，k^3 进千位；</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：满 k 只向相邻的高一位进 1，不会一步「进百位」「进千位」；k²、k³ 分别是第三位、第四位的权值。题把权值当成了进位跨度，故说法错误。</div></div>
+</div>
+<div class="card flat" style="border-left:4px solid var(--purple);background:var(--purple-light)">
+<div class="card-title" style="color:var(--purple-dark)">🔹 多进制比较与判别（8 题）</div>
+<p>一律化成十进制再比；判别先扫最大字符，与四张上界表对照。</p>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 27（2023年12月第2题）</div>
+<p>在下列编码中，不能够和二进制"1101 1101"相等的是（　　）。</p>
+<p>A. (221)10进制</p>
+<p>B. (335)8进制</p>
+<p>C. (dd)16进制</p>
+<p>D. (5d)16进制</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：D</strong><br>解析：1101 1101 的值是 128+64+16+8+4+1=221；335₈=3×64+3×8+5=221；dd₁₆=13×16+13=221，三者相等。只有 5d₁₆=5×16+13=93，故不等的是它。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 28（2023年6月第8题）</div>
+<p>下列关于进制的叙述，不正确的是（　　）。</p>
+<p>A. 正整数的二进制表示中只会出现 0 和 1。</p>
+<p>B. 10 不是 2 的整数次幂，所以十进制数无法转换为二进制数。</p>
+<p>C. 从二进制转换为 8 进制时，可以很方便地由低到高将每 3 位二进制位转换为对应的一位 8 进制位。</p>
+<p>D. 从二进制转换为 16 进制时，可以很方便地由低到高将每 4 位二进制位转换为对应的一位 16 进制位。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：任何十进制整数都能用除 2 取余转成二进制，与 10 是不是 2 的幂毫无关系。A 说二进制只用 0 和 1，C、D 说 3 位一组、4 位一组，都成立，故错误的是 B 的因果推断。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 29（2023年9月第8题）</div>
+<p>下列关于进制的叙述，正确的是（　　）。</p>
+<p>A. 只有十进制和二进制能够用来表示小数，八进制和十六进制不可以。</p>
+<p>B. 常用的进制包括二进制、八进制、十进制、十六进制，其他进制在日常生活中很少使用。</p>
+<p>C. 对任意正整数，其二进制表示不会比它的十进制表示更短。</p>
+<p>D. 正整数的八进制表示中，每一位可能出现的最大数字是8。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：C</strong><br>解析：同样大小的正整数，二进制位数不少于十进制位数，如 5 写成 101，C 成立。A 忽略了小数在任意进制都能表示，D 把八进制最大数字说成 8（应为 7），B 把常用进制限死为四种也不够严谨。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 30（2026年9月第15题）</div>
+<p>三进制有个奇妙的应用，有 1000 个酒缸，恰好 1 缸有毒。毒酒喝下后 24 小时毒发死亡；无毒酒无影响。 总共有 48 小时，可以做两轮实验，每轮可以重新安排老鼠喝酒。有三种情况，这只老鼠两轮都不喝这缸酒；这只老鼠第一轮喝这缸酒；这只老鼠第二轮喝这缸酒，要保证找出毒酒，最少需要多少只老鼠?( )（　　）</p>
+<p>A. {5}</p>
+<p>B. {7}</p>
+<p>C. {10}</p>
+<p>D. {9}</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：每只老鼠两轮各有「不喝、第一轮喝、第二轮喝」三种状态，n 只可区分 3ⁿ 种情况。3⁶=729 不足 1000，3⁷=2187 够用，故至少 7 只。5 只不够，9 与 10 都不是最小值。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 31（2023年6月判断第8题）</div>
+<p>计算机中存储的数据都是二进制形式。因此，在使用 C++语言编写程序时，将所有十进制数改写为相同数值的二进制数，会使得程序运行效率更高。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：源程序里的十进制常量在编译阶段就转成二进制存入内存，运行时数据本来就是二进制。手工把常量改写成二进制既不减少机器指令，还损害可读性，故说法错误。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 32（2024年12月判断第10题）</div>
+<p>CCF(十六进制) = 12363(七进制)</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：十六进制 CCF 按 16 的幂展开是 12×256+12×16+15=3279；七进制 12363 展开是 1×2401+2×343+3×49+6×7+3=3279，两边相等，故说法正确。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 33（2024年9月判断第10题）</div>
+<p>def (十六进制) = 103231 (五进制)。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：def₁₆=13×256+14×16+15=3567；103231₅=1×625+0+3×25+2×5+1=711，两数相差很远。五进制最大数字只有 4，位数再多也补不上这个差距，故说法错误。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 34（2025年3月判断第10题）</div>
+<p>CCF(十九进制) = 21AC(十三进制)(不区分大小写)</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：CCF₁₉=12×361+12×19+15=4575；21AC₁₃=2×2197+1×169+10×13+12=4705。十九进制与十三进制的位权不同，照着字母顺序比会误判，两数并不相等，故说法错误。</div></div>
+</div>
+</section>
+<section id="cheatsheet"><hr class="divider">
+<h2 class="section-num"><span class="num-badge">📋</span> 知识速查卡</h2>
+<h3>位权速查</h3>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>2 的幂</th>
+<th>值</th>
+<th>2 的幂</th>
+<th>值</th>
+</tr></thead>
+<tbody>
+<tr><td>2⁰</td><td>1</td><td>2⁵</td><td>32</td></tr>
+<tr><td>2¹</td><td>2</td><td>2⁶</td><td>64</td></tr>
+<tr><td>2²</td><td>4</td><td>2⁷</td><td>128</td></tr>
+<tr><td>2³</td><td>8</td><td>2⁸</td><td>256</td></tr>
+<tr><td>2⁴</td><td>16</td><td>2¹⁰</td><td>1024</td></tr>
+</tbody></table></div>
+<h3>分组速查</h3>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>转换</th>
+<th>分组宽度</th>
+<th>例子</th>
+</tr></thead>
+<tbody>
+<tr><td>二进制 → 八进制</td><td>3 位</td><td>011 111 000 011 → 3703</td></tr>
+<tr><td>二进制 → 十六进制</td><td>4 位</td><td>0111 1100 0011 → 7C3</td></tr>
+<tr><td>十六进制 → 二进制</td><td>每位 4 位</td><td>B2 → 1011 0010</td></tr>
+<tr><td>八进制 → 二进制</td><td>每位 3 位</td><td>7 → 111</td></tr>
+</tbody></table></div>
+<h3>前缀速查</h3>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>写法</th>
+<th>进制</th>
+<th>例子</th>
+<th>值</th>
+</tr></thead>
+<tbody>
+<tr><td><code class="inline-code">0x</code></td><td>十六进制</td><td><code class="inline-code">0x2A</code></td><td>42</td></tr>
+<tr><td><code class="inline-code">0</code></td><td>八进制</td><td><code class="inline-code">052</code></td><td>42</td></tr>
+<tr><td><code class="inline-code">0b</code></td><td>二进制</td><td><code class="inline-code">0b101010</code></td><td>42</td></tr>
+<tr><td>无</td><td>十进制</td><td><code class="inline-code">42</code></td><td>42</td></tr>
+</tbody></table></div>
+<div class="card danger">
+<div class="card-title">🦸 本章黄金法则</div>
+<ol>
+<li>位权展开：整数位从 k⁰ 向左递增，小数位从 k⁻¹ 向右递减。</li>
+<li>十进制转 k 进制：整数除 k 取余、余数逆序读；小数乘 k 取整、整数部分顺序读。</li>
+<li>二进制转八进制 3 位一组、转十六进制 4 位一组，都从小数点向两侧分组，不足补 0。</li>
+<li>字面量前缀 0x 是十六进制、0 是八进制、0b 是二进制；oct、hex 只改显示，不改数值。</li>
+<li>k 进制第 n 位的权值是 k 的 n 次幂，满 k 只向相邻的高一位进 1。</li>
+</ol>
+</div>
+</section>
+</div></main>
+<button class="back-to-top" id="backToTop">↑</button>
+<script>
+const navLinks=document.querySelectorAll('.nav-link');const secs=[];
+navLinks.forEach(l=>{const h=l.getAttribute('href');if(h&&h.startsWith('#')){const e=document.getElementById(h.slice(1));if(e)secs.push({el:e,link:l})}});
+function updateActive(){const sy=window.scrollY+80;let cur=secs[0];for(const s of secs){if(s.el.offsetTop<=sy)cur=s}for(const s of secs)s.link.classList.remove('active');if(cur)cur.link.classList.add('active')}
+window.addEventListener('scroll',updateActive);window.addEventListener('load',updateActive);
+const b=document.getElementById('backToTop');window.addEventListener('scroll',()=>b.classList.toggle('visible',window.scrollY>500));b.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+const mt=document.getElementById('menuToggle'),sb=document.getElementById('sidebar');mt.addEventListener('click',()=>{sb.classList.toggle('open');mt.textContent=sb.classList.contains('open')?'✕':'☰'});navLinks.forEach(l=>{l.addEventListener('click',()=>{if(window.innerWidth<=900){sb.classList.remove('open');mt.textContent='☰'}})});
+function toggleAnswer(b){const c=b.nextElementSibling;const o=c.classList.contains('open');if(o){c.classList.remove('open');b.classList.remove('open');b.innerHTML='<span class=\"arrow\">▶</span> 显示答案'}else{c.classList.add('open');b.classList.add('open');b.innerHTML='<span class=\"arrow\">▶</span> 隐藏答案'}}
+
+// Card Color Cycling
+document.addEventListener('DOMContentLoaded',function(){const colors=['purple','pink','teal','indigo','orange'];const cards=document.querySelectorAll('#step6>.card.success');cards.forEach((card,i)=>{card.classList.remove('success');card.classList.add(colors[i%colors.length])})});
+</script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    document.querySelectorAll('pre code').forEach(function(block) {
+        hljs.highlightElement(block);
+    });
+});
+</script>
+</body></html>

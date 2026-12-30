@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>GESP七级培训 · 动态规划最值优化</title>
+<style>
+:root{--bg:#fafbfc;--surface:#ffffff;--surface-alt:#f8f9fb;--text:#1a1d28;--text-secondary:#5a6072;--text-tertiary:#8b8fa3;--border:#e4e7ed;--border-light:#eef0f4;--primary:#4f6ef7;--primary-light:#eef2ff;--primary-dark:#3b54d4;--accent:#f59e0b;--accent-light:#fffbeb;--accent-dark:#d97706;--success:#10b981;--success-light:#ecfdf5;--danger:#ef4444;--danger-light:#fef2f2;--font-mono:'SF Mono','Cascadia Code','Consolas','Monaco',monospace;--font-sans:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;--purple:#8b5cf6;--purple-light:#f5f3ff;--purple-dark:#6d28d9;--pink:#ec4899;--pink-light:#fdf2f8;--pink-dark:#be185d;--teal:#14b8a6;--teal-light:#f0fdfa;--teal-dark:#0d9488;--orange:#f97316;--orange-light:#fff7ed;--orange-dark:#c2410c;--indigo:#6366f1;--indigo-light:#eef2ff;--indigo-dark:#4338ca;--gray-50:#f8fafc;--gray-100:#f1f5f9;--gray-800:#1e293b;--shadow-sm:0 1px 2px rgba(0,0,0,.05);--shadow-md:0 4px 12px rgba(0,0,0,.08);--shadow-lg:0 8px 24px rgba(0,0,0,.12)}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}body{font-family:var(--font-sans);background:var(--bg);color:var(--text);line-height:1.7;display:flex;flex-direction:row;min-height:100vh}
+nav.sidebar{position:fixed;top:0;left:0;width:236px;height:100vh;overflow-y:auto;background:var(--surface);border-right:1px solid var(--border);padding:20px 0;z-index:100;flex-shrink:0}
+.sidebar-logo{display:flex;align-items:center;gap:10px;padding:0 20px 16px;border-bottom:1px solid var(--border);margin-bottom:12px;font-weight:700;font-size:15px;color:var(--primary)}.sidebar-logo .icon{font-size:22px}
+.nav-section{margin-bottom:8px}.nav-section-title{padding:6px 20px;font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--text-tertiary);font-weight:600}
+.nav-link{display:block;padding:7px 20px 7px 24px;font-size:13.5px;color:var(--text-secondary);text-decoration:none;border-left:3px solid transparent;transition:all .15s;cursor:pointer}
+.nav-link:hover{color:var(--primary);background:var(--surface-alt)}.nav-link.active{color:var(--primary);border-left-color:var(--primary);background:var(--primary-light);font-weight:600}
+main.main-content{margin-left:236px;flex:1;min-width:0}.content-wrapper{max-width:880px;margin:0 auto;padding:40px 48px 80px}
+h1{font-size:2.2rem;font-weight:800;line-height:1.3;margin-bottom:4px;color:var(--text)}h1 .sub{display:block;font-size:1rem;font-weight:400;color:var(--text-secondary);margin-top:6px}
+.subtitle-main{color:var(--text-tertiary);font-size:15px;margin-bottom:32px;padding-bottom:20px;border-bottom:1px solid var(--border)}
+h2.section-num{font-size:1.35rem;font-weight:700;margin:44px 0 16px;color:var(--text);display:flex;align-items:center;gap:10px;background:linear-gradient(to right,var(--primary-light),transparent);padding-left:16px;border-left:4px solid var(--primary);border-bottom:none;padding-bottom:0}
+h2 .num-badge{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:8px;background:var(--primary);color:#fff;font-size:14px;font-weight:700;flex-shrink:0}
+h3{font-size:1.1rem;font-weight:600;margin:28px 0 10px;color:var(--text)}h4{font-size:1rem;font-weight:600;margin:20px 0 8px;color:var(--text-secondary)}
+p{margin-bottom:14px;color:var(--text-secondary)}strong{color:var(--text);font-weight:600}
+ul,ol{margin:8px 0 16px;padding-left:24px;color:var(--text-secondary)}li{margin-bottom:6px}
+.card{border-radius:12px;padding:18px 22px;margin:20px 0;border:1.5px solid}
+.card.accent{background:var(--accent-light);border-color:var(--accent)}.card.accent .card-title{color:var(--accent-dark)}
+.card.primary{background:var(--primary-light);border-color:var(--primary)}.card.primary .card-title{color:var(--primary-dark)}
+.card.success{background:var(--success-light);border-color:var(--success)}.card.success .card-title{color:#047857}
+.card.danger{background:var(--danger-light);border-color:var(--danger)}.card.danger .card-title{color:#b91c1c}
+.card.purple{background:var(--purple-light);border-color:var(--purple)}.card.purple .card-title{color:var(--purple-dark)}
+.card.pink{background:var(--pink-light);border-color:var(--pink)}.card.pink .card-title{color:var(--pink-dark)}
+.card.teal{background:var(--teal-light);border-color:var(--teal)}.card.teal .card-title{color:var(--teal-dark)}
+.card.indigo{background:var(--indigo-light);border-color:var(--indigo)}.card.indigo .card-title{color:var(--indigo-dark)}
+.card.orange{background:var(--orange-light);border-color:var(--orange)}.card.orange .card-title{color:var(--orange-dark)}
+.card.flat{background:var(--surface);border-color:var(--border);box-shadow:var(--shadow-sm)}.card.flat .card-title{color:var(--text-secondary)}
+.highlight-box{border-radius:10px;padding:16px 20px;margin:18px 0;border-left:4px solid;background:linear-gradient(135deg,var(--primary-light),#fff);font-size:14.5px}.highlight-box.green{background:linear-gradient(135deg,var(--success-light),#fff);border-color:var(--success)}.highlight-box.yellow{background:linear-gradient(135deg,var(--accent-light),#fff);border-color:var(--accent)}.highlight-box.purple{background:linear-gradient(135deg,var(--purple-light),#fff);border-color:var(--purple)}.highlight-box.red{background:linear-gradient(135deg,var(--danger-light),#fff);border-color:var(--danger)}.highlight-box .hb-title{font-weight:700;font-size:14px;margin-bottom:6px;display:flex;align-items:center;gap:6px}.highlight-box p:last-child{margin-bottom:0}
+.think-box{background:linear-gradient(135deg,#f0f4ff,#fff);border:1.5px dashed var(--indigo);border-radius:12px;padding:16px 20px;margin:18px 0}.think-box .tb-title{font-weight:700;color:var(--indigo-dark);font-size:14px;margin-bottom:6px;display:flex;align-items:center;gap:6px}.think-box p:last-child{margin-bottom:0}
+.warning-box{background:var(--danger-light);border:1.5px solid var(--danger);border-radius:10px;padding:14px 18px;margin:18px 0;font-size:14px;color:#991b1b}.warning-box .wb-title{font-weight:700;font-size:14px;margin-bottom:4px;display:flex;align-items:center;gap:6px;color:#b91c1c}.warning-box p:last-child{margin-bottom:0}.warning-box .code-block{margin:10px 0}
+.tip-box{background:linear-gradient(135deg,var(--accent-light),#fff);border:1.5px solid var(--accent);border-radius:10px;padding:14px 18px;margin:18px 0;font-size:14px}.tip-box .tip-title{font-weight:700;font-size:14px;margin-bottom:4px;display:flex;align-items:center;gap:6px;color:var(--accent-dark)}.tip-box p:last-child{margin-bottom:0}
+.key-point{display:inline-block;background:linear-gradient(135deg,var(--primary-light),#e0e7ff);color:var(--primary-dark);font-weight:600;padding:1px 10px;border-radius:4px;font-size:inherit}.key-point.success{background:linear-gradient(135deg,var(--success-light),#d1fae5);color:#047857}.key-point.warn{background:linear-gradient(135deg,var(--accent-light),#fef3c7);color:var(--accent-dark)}.key-point.danger{background:linear-gradient(135deg,var(--danger-light),#fee2e2);color:#b91c1c}
+.card-title{font-weight:700;font-size:14px;margin-bottom:8px;text-transform:uppercase;letter-spacing:.3px}.card p:last-child{margin-bottom:0}
+.quote-box{background:var(--accent-light);border-left:4px solid var(--accent);padding:14px 18px;margin:18px 0;border-radius:0 8px 8px 0;font-size:14.5px;color:var(--text-secondary)}
+.table-wrapper{overflow-x:auto;margin:16px 0}table{width:100%;border-collapse:collapse;font-size:14px}
+thead th{background:var(--surface-alt);color:var(--text-secondary);font-weight:600;padding:10px 14px;text-align:left;border-bottom:2px solid var(--border);font-size:13px}
+tbody td{padding:10px 14px;border-bottom:1px solid var(--border-light);color:var(--text-secondary)}tbody tr:hover{background:var(--surface-alt)}
+.mono{font-family:var(--font-mono);color:var(--primary);font-size:13px}
+.code-block{background:#1e293b;border-radius:10px;margin:16px 0;overflow:hidden;position:relative}
+.code-block .lang-tag{position:absolute;top:8px;right:10px;font-size:11px;color:#94a3b8;background:#334155;padding:2px 8px;border-radius:4px;font-family:var(--font-mono)}
+.code-block pre{padding:18px 20px;overflow-x:auto;font-family:var(--font-mono);font-size:13.5px;line-height:1.6;color:#e2e8f0;margin:0}
+
+.inline-code{font-family:var(--font-mono);background:var(--surface-alt);padding:2px 6px;border-radius:4px;font-size:13px;color:var(--primary);border:1px solid var(--border-light)}
+hr.divider{border:none;border-top:1px solid var(--border);margin:32px 0}hr.divider.dashed{border-top-style:dashed}
+.back-to-top{position:fixed;bottom:28px;right:28px;width:44px;height:44px;border-radius:50%;background:var(--surface);border:1px solid var(--border);color:var(--text-secondary);font-size:20px;cursor:pointer;display:none;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.08);z-index:200;transition:all .2s}
+.back-to-top:hover{background:var(--primary);color:#fff;border-color:var(--primary)}.back-to-top.visible{display:flex}
+.goal-box{background:linear-gradient(135deg,var(--primary-light),#fff);border:1.5px solid var(--primary);border-radius:12px;padding:18px 22px;margin:20px 0}
+.goal-box h3{color:var(--primary-dark);margin-top:0;font-size:15px}.goal-box ul{margin-bottom:0}
+.tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:4px;font-weight:600;margin-right:4px}
+.tag-blue{background:var(--primary-light);color:var(--primary)}.tag-green{background:var(--success-light);color:var(--success)}.tag-red{background:var(--danger-light);color:var(--danger)}.tag-yellow{background:var(--accent-light);color:var(--accent-dark)}
+.answer-toggle{display:inline-flex;align-items:center;gap:6px;margin-top:12px;padding:7px 16px;border:1.5px solid var(--primary);border-radius:6px;background:var(--primary-light);color:var(--primary);font-size:13px;font-weight:600;cursor:pointer;transition:all .2s;font-family:var(--font-sans)}
+.answer-toggle:hover{background:var(--primary);color:#fff}.answer-toggle .arrow{display:inline-block;transition:transform .25s;font-size:12px}
+.answer-toggle.open .arrow{transform:rotate(90deg)}.answer-content{max-height:0;overflow:hidden;transition:max-height .35s ease-out,opacity .25s;opacity:0}
+.answer-content.open{max-height:600px;opacity:1}.answer-content .quote-box{margin-top:12px;margin-bottom:0}
+.vis{background:linear-gradient(135deg,#f0f4ff,#fff);border:1.5px dashed var(--primary);border-radius:12px;padding:16px;margin:16px 0;text-align:center}
+.vis svg{max-width:100%;height:auto}.vis-caption{font-size:13px;color:var(--text-tertiary);margin-top:8px}
+@media(max-width:900px){
+nav.sidebar{transform:translateX(-100%);transition:transform .3s}nav.sidebar.open{transform:translateX(0)}
+.menu-toggle{display:flex!important;position:fixed;top:14px;left:14px;z-index:300;width:40px;height:40px;border-radius:8px;background:var(--surface);border:1px solid var(--border);align-items:center;justify-content:center;font-size:20px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+main.main-content{margin-left:0;padding-top:10px}.content-wrapper{padding:24px 20px 60px}h1{font-size:1.7rem}}
+@media(min-width:901px){.menu-toggle{display:none}}
+nav.sidebar::-webkit-scrollbar{width:4px}nav.sidebar::-webkit-scrollbar-track{background:transparent}nav.sidebar::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}.content-wrapper>*{animation:fadeUp .4s ease-out}
+</style>
+<link rel="stylesheet" href="/vendor/highlight/atom-one-dark.min.css">
+<script src="/vendor/highlight/highlight.min.js"></script>
+</head><body>
+<button class="menu-toggle" id="menuToggle">☰</button>
+<nav class="sidebar" id="sidebar">
+<div class="sidebar-logo"><span class="icon">⚡</span> GESP 七级 · DP 优化</div>
+<div class="nav-section"><div class="nav-section-title">教学流程</div>
+<a class="nav-link active" href="#step1">第一步：生活引入</a>
+<a class="nav-link" href="#step2">第二步：核心概念</a>
+<a class="nav-link" href="#step3">第三步：算法/代码讲解</a>
+<a class="nav-link" href="#step4">第四步：手工模拟</a>
+<a class="nav-link" href="#step5">第五步：常见陷阱</a>
+<a class="nav-link" href="#step6">第六步：真题实战</a>
+<a class="nav-link" href="#cheatsheet">速查表</a>
+</div>
+<div class="nav-section"><div class="nav-section-title">课程导航</div>
+<a class="nav-link" href="01-数学库函数.html">01 · 数学库常用函数</a>
+<a class="nav-link" href="02-二维动态规划.html">02 · 二维动态规划</a>
+<a class="nav-link active" href="03-动态规划最值优化.html">03 · DP 最值优化</a>
+<a class="nav-link" href="04-图的定义与遍历.html">04 · 图的定义与遍历</a>
+<a class="nav-link" href="05-图论基本算法.html">05 · 图论基本算法</a>
+<a class="nav-link" href="06-哈希表.html">06 · 哈希表</a>
+</div>
+</nav>
+<main class="main-content"><div class="content-wrapper">
+
+<div class="hero-section" style="text-align:center;padding:40px 20px 28px;background:linear-gradient(135deg,#1a1d28 0%,#2a2d3a 60%,#1e293b 100%);border-radius:16px;margin-bottom:28px;border:1px solid #334155;position:relative;overflow:hidden">
+<div style="position:absolute;top:-40px;right:-40px;width:200px;height:200px;background:radial-gradient(circle,var(--primary) 0%,transparent 70%);opacity:.15;border-radius:50%"></div>
+<div style="position:absolute;bottom:-60px;left:-30px;width:180px;height:180px;background:radial-gradient(circle,var(--accent) 0%,transparent 70%);opacity:.1;border-radius:50%"></div>
+<h1 style="font-size:32px;font-weight:800;color:#fff;margin:0 0 6px;letter-spacing:-.5px;position:relative">⚡ GESP C++ 七级 · 动态规划最值优化</h1>
+<p style="font-size:16px;color:#94a3b8;margin:0 0 20px;position:relative">滚动数组、枚举方向、前缀最值、记忆化搜索</p>
+<div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;position:relative">
+<span style="background:rgba(79,110,247,.2);color:#93a5ff;padding:5px 14px;border-radius:20px;font-size:13px;font-weight:600;border:1px solid rgba(79,110,247,.3)">⚡ 选择 16 题 + 判断 7 题</span>
+<span style="background:rgba(245,158,11,.15);color:#fbbf24;padding:5px 14px;border-radius:20px;font-size:13px;font-weight:600;border:1px solid rgba(245,158,11,.25)">📊 13 套试卷年均 1.8 题</span>
+<span style="background:rgba(16,185,129,.15);color:#34d399;padding:5px 14px;border-radius:20px;font-size:13px;font-weight:600;border:1px solid rgba(16,185,129,.25)">⭐ 分值占比 ≈ 12%</span>
+</div></div>
+
+<section id="step1">
+<h2 class="section-num"><span class="num-badge">1</span> 一、生活引入</h2>
+
+<div class="goal-box">
+<h3>🎯 学完这一讲，你应该能</h3>
+<ul>
+<li>把任何一个"只依赖上一行"的二维 DP 改写成正确的一维滚动写法；</li>
+<li>看到一维背包代码，立刻说出它实现的是 0/1 还是完全背包；</li>
+<li>用前缀最值把 O(n²) 的转移压到 O(n)，用二分把 LIS 压到 O(n log n)；</li>
+<li>判断一段递归代码是 O(2ⁿ) 还是 O(n)，并说清楚差在哪一行。</li>
+</ul>
+</div>
+
+<p>上一讲我们把 DP 表画成了二维网格：<code class="inline-code">dp[i][j]</code> 需要 <code class="inline-code">n × m</code> 个格子。可是真正考试时，很多题目的 n、m 能到 10⁵，二维表根本开不下。这一讲只解决一件事：<strong>怎么用更少的格子、更少的枚举，把同样的答案算出来。</strong></p>
+
+<h3>1.1 走路只看前一格</h3>
+<p><strong>问题</strong>：你在一张 n 行 m 列的地图上从上左走到下右，每格有个数字，问经过的格子数字之和最大是多少。你会怎么记录走过的路？</p>
+<p><strong>分析</strong>：直觉上要记住整张地图。但仔细想：站在第 i 行第 j 列时，你只可能从<strong>正上方</strong>（第 i−1 行第 j 列）或<strong>正左方</strong>（第 i 行第 j−1 列）走过来。也就是说，要决定"现在这格的最大和"，你只需要知道"上面那格"和"左边那格"两个数字——第 i−2 行及更早的信息，永远不会再被用到。</p>
+<p><strong>类比</strong>：你在操场上按格子走路，每走一步只需要知道脚下这一格和左边那一格。身后走过的几百格已经和你无关了，你完全不必把整张地图背下来，只留手里"当前这一行"的答卷就够了。</p>
+<p><strong>结论</strong>：如果 <code class="inline-code">dp[i][j]</code> 只依赖 <code class="inline-code">dp[i-1][*]</code> 和 <code class="inline-code">dp[i][j-1]</code>，那么第一维 <code class="inline-code">i</code> 可以<strong>滚掉</strong>——用一个一维数组，算完一行就把旧值覆盖掉。空间从 <code class="inline-code">O(nm)</code> 降到 <code class="inline-code">O(m)</code>。这叫<strong>滚动数组</strong>。</p>
+<hr class="divider">
+
+<h3>1.2 超市理货只能从后往前补货</h3>
+<p><strong>问题</strong>：货架上有 8 个位置（编号 0~8），你手里只有<strong>一件</strong> 3 号商品（占 3 格，价值 5 元）。要求"这件商品最多放一次"，你怎么更新货架的价值表？</p>
+<p><strong>分析</strong>：如果从位置 3 往位置 8 <strong>顺着</strong>补货：位置 3 先放了这件商品，价值变 5；走到位置 6 时，你回头看"位置 3 的剩余空间"，发现那里已经有 5 元了，于是又叠了一次——同一件商品被放了两遍。反过来，如果<strong>从位置 8 往位置 3 倒着</strong>补：每次回头看的位置（c−3）都还没被这轮动过，永远是"这件商品还没放"的旧状态，于是每件只会被放一次。</p>
+<p><strong>类比</strong>：理货员从货架最里端（大编号）往外端（小编号）补货，手里的货只会往前放，绝不会把刚放下的货再拿起来放一次；而顺着编号补货，就会不停地"踩到自己刚踩的脚印"。</p>
+<p><strong>结论</strong>：一维背包 <code class="inline-code">dp[c] = max(dp[c], dp[c-w[i]] + v[i])</code> 中，容量 <code class="inline-code">c</code> <strong>倒序</strong>枚举 = 每件最多一次（0/1 背包）；<strong>正序</strong>枚举 = 每件可以无限次（完全背包）。两者只差一个比较符号，含义天差地别。</p>
+<hr class="divider">
+
+<h3>1.3 查过的题记在错题本上</h3>
+<p><strong>问题</strong>：求斐波那契第 40 项。直接写 <code class="inline-code">fib(n) = fib(n-1) + fib(n-2)</code> 的递归，电脑要算多久？</p>
+<p><strong>分析</strong>：算 <code class="inline-code">fib(40)</code> 会算 <code class="inline-code">fib(38)</code> 和 <code class="inline-code">fib(39)</code>，而算 <code class="inline-code">fib(39)</code> 时又要再算一遍 <code class="inline-code">fib(38)</code>……同一个子问题被反复展开，调用次数呈指数增长，约 <code class="inline-code">2⁴⁰</code> 次，电脑要跑好几秒甚至几十秒。但 <code class="inline-code">fib(40)</code> 其实只有 41 个不同的问题（fib(0)~fib(40)）。</p>
+<p><strong>类比</strong>：错题本。第一次遇到某道题，你完整做一遍，把答案抄到本子上；第二次再遇到同一道题，直接翻本子抄答案，不用重新推。做题总量不变，但重复劳动没了。</p>
+<p><strong>结论</strong>：递归时把算过的结果存进 <code class="inline-code">memo[]</code>，下次先查表——这就是<strong>记忆化搜索</strong>。每个状态只真正计算一次，指数级 <code class="inline-code">O(2ⁿ)</code> 立刻降为 <code class="inline-code">O(n)</code>。它和"自底向上循环填表"的递推是同一个方程的两副面孔。</p>
+
+<div class="highlight-box green">
+<div class="hb-title">🎯 本讲要解决的四个问题</div>
+<p>① <strong>空间太大</strong> → 滚动数组，二维降一维；② <strong>枚举方向反了</strong> → 倒序 / 正序决定物品用一次还是无数次；③ <strong>转移太慢</strong> → 前缀最值、二分查找，把 O(n²) 压到 O(n) 或 O(n log n)；④ <strong>重复计算</strong> → 记忆化，把指数级压成线性。</p>
+</div>
+<hr class="divider">
+
+</section>
+
+<section id="step2">
+<h2 class="section-num"><span class="num-badge">2</span> 二、核心概念</h2>
+
+<h3>2.1 滚动的本质：谁还会被用到</h3>
+<p>能不能滚掉一维，只看一件事——<strong>算 <code class="inline-code">dp[i][j]</code> 时需要哪些旧格子</strong>。</p>
+<ul>
+<li>只用到 <code class="inline-code">dp[i-1][j]</code>、<code class="inline-code">dp[i][j-1]</code>：可以滚，一维数组就够，因为"上一行"的角色由数组里尚未被覆盖的旧值担任，"本行左边"的角色由刚写过的新值担任。</li>
+<li>用到 <code class="inline-code">dp[i-1][j-1]</code>（如 LCS）：也能滚，但 <code class="inline-code">dp[j-1]</code> 已经被本轮覆盖成新值了，左上角的信息会丢，所以要<strong>额外开一个变量</strong>暂存覆盖前的 <code class="inline-code">dp[j-1]</code>。</li>
+<li>用到 <code class="inline-code">dp[i-2][*]</code> 或更早的行：不能简单滚一行，需要滚两行（两个数组轮换）。</li>
+</ul>
+
+<h3>2.2 二维 → 一维的取舍表</h3>
+<div class="table-wrapper"><table>
+<thead><tr><th>问题</th><th>二维空间</th><th>滚动后</th><th>滚动方式</th><th>关键细节</th></tr></thead>
+<tbody>
+<tr><td>网格路径 / 最大和</td><td>O(nm)</td><td>O(m)</td><td>逐行覆盖 <code class="inline-code">dp[j]</code></td><td><code class="inline-code">dp[j]</code> 未更新是"上"，<code class="inline-code">dp[j-1]</code> 已更新是"左"</td></tr>
+<tr><td>0/1 背包</td><td>O(nW)</td><td>O(W)</td><td>容量<strong>倒序</strong>枚举</td><td><code class="inline-code">dp[c-w[i]]</code> 必须还是旧值</td></tr>
+<tr><td>完全背包</td><td>O(nW)</td><td>O(W)</td><td>容量<strong>正序</strong>枚举</td><td>允许本轮新值参与，同一件可反复放</td></tr>
+<tr><td>LCS 最长公共子序列</td><td>O(nm)</td><td>O(m)</td><td>逐行覆盖</td><td>需变量 <code class="inline-code">prev</code> 保存左上角 <code class="inline-code">dp[i-1][j-1]</code></td></tr>
+<tr><td>线性 DP（如最大子段和）</td><td>O(n)</td><td>O(1)</td><td>滚动变量</td><td>只留 <code class="inline-code">cur</code> 与 <code class="inline-code">best</code> 两个变量</td></tr>
+</tbody></table></div>
+<p>注意最后一行：线性 DP 的"滚动"更彻底，连数组都不用，两个变量就够了。这也是七级选择题常问的"空间复杂度还能不能更低"。</p>
+
+<h3>2.3 0/1 倒序 vs 完全正序：逐格对照</h3>
+<p>设只有一件物品 <code class="inline-code">w = 3, v = 5</code>，背包容量 <code class="inline-code">W = 8</code>，<code class="inline-code">dp[0..8]</code> 初值全 0。同一句转移、同一份数组，只改枚举方向，看 <code class="inline-code">dp[c-w]</code>（即 <code class="inline-code">dp[c-3]</code>）到底是"本轮新值"还是"上轮旧值"。</p>
+<div class="table-wrapper"><table>
+<thead><tr><th>c</th><th>倒序：<code class="inline-code">dp[c-3]</code> 的状态</th><th>倒序后 dp[c]</th><th>正序：<code class="inline-code">dp[c-3]</code> 的状态</th><th>正序后 dp[c]</th></tr></thead>
+<tbody>
+<tr><td>8</td><td>旧值 dp[5] = 0（尚未更新）</td><td><strong>5</strong></td><td>新值 dp[5] = 5（本轮已更新）</td><td><strong>10</strong></td></tr>
+<tr><td>7</td><td>旧值 dp[4] = 0</td><td><strong>5</strong></td><td>新值 dp[4] = 5</td><td><strong>10</strong></td></tr>
+<tr><td>6</td><td>旧值 dp[3] = 0</td><td><strong>5</strong></td><td>新值 dp[3] = 5</td><td><strong>10</strong></td></tr>
+<tr><td>5</td><td>旧值 dp[2] = 0</td><td><strong>5</strong></td><td>旧值 dp[2] = 0（还没轮到）</td><td><strong>5</strong></td></tr>
+<tr><td>4</td><td>旧值 dp[1] = 0</td><td><strong>5</strong></td><td>旧值 dp[1] = 0</td><td><strong>5</strong></td></tr>
+<tr><td>3</td><td>旧值 dp[0] = 0</td><td><strong>5</strong></td><td>旧值 dp[0] = 0</td><td><strong>5</strong></td></tr>
+</tbody></table></div>
+
+<div class="highlight-box yellow">
+<div class="hb-title">🔑 一张表看懂方向</div>
+<p>倒序时，每次查的 <code class="inline-code">dp[c-3]</code> 都在"还没来得及改"的位置上，读到的是上一轮的旧值 → 这件物品<strong>只放一次</strong>，<code class="inline-code">dp[8] = 5</code>。<br>正序时，<code class="inline-code">dp[3]</code> 先被写成 5，走到 <code class="inline-code">c=6</code> 就查到 5，再加 5 得 10；走到 <code class="inline-code">c=8</code> 又查到 <code class="inline-code">dp[5]=5</code>，再加 5 得 10 → 这件物品<strong>被放了两次</strong>。<br><span class="key-point danger">正序 = 完全背包</span> <span class="key-point success">倒序 = 0/1 背包</span></p>
+</div>
+
+<h3>2.4 前缀最值：把"看前面所有"变成"记住一个"</h3>
+<p>有些 DP 的转移写成"从前面<strong>所有</strong>状态里挑最好的"，朴素实现就是两层循环，O(n²)：</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">dp[i] = max(dp[j] + 代价(i, j))   for all j &lt; i</code></pre></div>
+<p>但如果"代价"与 j 无关、或者可以拆开，那么 <code class="inline-code">max(dp[j])</code> 这一坨就与 i 无关，可以<strong>一边扫一边维护一个变量</strong>。下次要用，直接拿这个变量，不必再遍历。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int best = -INF;                 // 维护 j &lt; i 范围内的最大值（前缀最值）
+for (int i = 1; i &lt;= n; i++) {
+    dp[i] = best + 代价(i);       // 直接 O(1) 取用
+    best = max(best, dp[i]);      // 把自己并入前缀，供后面用
+}</code></pre></div>
+<p>最大子段和就是这个套路的极简版：<code class="inline-code">cur = max(cur + a[i], a[i])</code> 里的 <code class="inline-code">cur</code> 就是"以 i−1 结尾的最大和"，<code class="inline-code">best</code> 就是前缀最值。循环一遍，O(n) 解决。</p>
+
+<h3>2.5 记忆化搜索 vs 递推</h3>
+<p>同一个状态转移方程，两种写法：<strong>递推</strong>（自底向上，按顺序循环填表）和<strong>递归 + 记忆化</strong>（自顶向下，从大问题往下拆，算过就存）。</p>
+<div class="table-wrapper"><table>
+<thead><tr><th>对比项</th><th>递推</th><th>递归 + 记忆化</th></tr></thead>
+<tbody>
+<tr><td>方向</td><td>自底向上</td><td>自顶向下</td></tr>
+<tr><td>复杂度</td><td>与状态数 × 转移代价有关</td><td>相同（每个状态只算一次）</td></tr>
+<tr><td>优点</td><td>无栈溢出风险，常数小</td><td>只计算"用得到"的状态</td></tr>
+<tr><td>缺点</td><td>可能算无用状态</td><td>递归层数深时可能栈溢出</td></tr>
+<tr><td>典型场景</td><td>转移顺序明确、状态稠密</td><td>状态稀疏、边界复杂、博弈类</td></tr>
+</tbody></table></div>
+
+<div class="tip-box">
+<div class="tip-title">💡 考试口径要记牢</div>
+<p>① 加了记忆化的递归，与递推<strong>复杂度相同</strong>；② 不加记忆化的朴素递归是指数级（如 <code class="inline-code">fib</code> 为 O(2ⁿ)）；③ 因此"递推的时间复杂度<strong>总是</strong>不低于递归"是错的，"递归一定更慢"也是错的——要看有没有记忆化。</p>
+</div>
+
+<h3>2.6 LCS 的滚动为什么非要额外变量</h3>
+<p>最长公共子序列的二维转移是：</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">if (a[i] == b[j]) dp[i][j] = dp[i-1][j-1] + 1;
+else              dp[i][j] = max(dp[i-1][j], dp[i][j-1]);</code></pre></div>
+<p>它同时用到<strong>正上方</strong> <code class="inline-code">dp[i-1][j]</code>、<strong>正左方</strong> <code class="inline-code">dp[i][j-1]</code> 和<strong>左上角</strong> <code class="inline-code">dp[i-1][j-1]</code>。滚成一维后，<code class="inline-code">dp[j-1]</code> 已经被本轮覆盖成"左方"了，左上角的数据就丢了，必须提前用一个变量把它救下来。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int dp[1005];                        // 一维滚动：dp[j] 此刻代表"上一行第 j 列"
+
+for (int i = 1; i &lt;= n; i++) {
+    int prev = 0;                    // 保存被覆盖前的 dp[j-1]，即左上角
+    for (int j = 1; j &lt;= m; j++) {
+        int up = dp[j];              // 先把"正上方"存起来，它马上要被覆盖
+        if (a[i] == b[j]) dp[j] = prev + 1;
+        else              dp[j] = max(up, dp[j - 1]);   // 上 vs 左
+        prev = up;                   // 对下一列来说，左上角就是这次的"上方"
+    }
+}
+cout &lt;&lt; dp[m] &lt;&lt; endl;               // 空间 O(nm) → O(m)</code></pre></div>
+<div class="highlight-box yellow">
+<div class="hb-title">🔑 判断口诀</div>
+<p>滚动时如果转移里出现<strong>左上角</strong>（形如 <code class="inline-code">dp[i-1][j-1]</code>），就一定要额外开一个变量存旧值；只出现"上"和"左"的（如网格路径、0/1 背包），一维数组本身就能胜任。</p>
+</div>
+
+<h3>2.7 三种优化方向的对照</h3>
+<div class="table-wrapper"><table>
+<thead><tr><th>优化方向</th><th>解决什么痛点</th><th>代价 / 风险</th><th>本讲对应小节</th></tr></thead>
+<tbody>
+<tr><td>降空间（滚动数组）</td><td>二维表开不下、内存超限</td><td>旧值被覆盖，容易把"上"和"左"搞反</td><td>2.1 / 2.2 / 2.6</td></tr>
+<tr><td>降时间（前缀最值、二分）</td><td>O(n²) 转移超时</td><td>需要额外的单调性前提，不满足就不能用</td><td>2.4 / 3.3 / 3.4</td></tr>
+<tr><td>去重复（记忆化）</td><td>递归展开爆炸</td><td>多一个备忘录数组，递归深时仍可能爆栈</td><td>2.5 / 3.5</td></tr>
+</tbody></table></div>
+<hr class="divider">
+
+</section>
+
+<section id="step3">
+<h2 class="section-num"><span class="num-badge">3</span> 三、算法/代码详解</h2>
+
+<h3>3.1 网格路径：二维滚动成一维</h3>
+<p>题目：n 行 m 列的数字方格，从左上走到右下，每步只能向右或向下，求路径上数字之和的最大值。二维写法是 <code class="inline-code">dp[i][j] = max(dp[i-1][j], dp[i][j-1]) + a[i][j]</code>，这里把第一维滚掉。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">#include &lt;bits/stdc++.h&gt;
+using namespace std;
+
+int a[105][105];
+int dp[105];                 // dp[j]：到达"当前行第 j 列"的最大路径和
+
+int main() {
+    int n, m;
+    cin &gt;&gt; n &gt;&gt; m;
+    for (int i = 1; i &lt;= n; i++)
+        for (int j = 1; j &lt;= m; j++)
+            cin &gt;&gt; a[i][j];
+
+    // 第一行：只能从左边一格走过来
+    for (int j = 1; j &lt;= m; j++)
+        dp[j] = dp[j - 1] + a[1][j];
+
+    // 第 2 行起：dp[j] 里存的是"上一行"，边算边覆盖
+    for (int i = 2; i &lt;= n; i++) {
+        dp[1] += a[i][1];              // 第一列只能从上方下来
+        for (int j = 2; j &lt;= m; j++)
+            // dp[j] 还没更新 = 上方；dp[j-1] 刚算过 = 左方
+            dp[j] = max(dp[j], dp[j - 1]) + a[i][j];
+    }
+
+    cout &lt;&lt; dp[m] &lt;&lt; endl;             // 答案在右下角
+    return 0;
+}</code></pre></div>
+<div class="highlight-box">
+<div class="hb-title">📌 为什么这里的 dp[j-1] 要"新的"？</div>
+<p>因为 <code class="inline-code">dp[j-1]</code> 代表<strong>同一行左边那格</strong>，本来就该用刚算出来的新值；而 <code class="inline-code">dp[j]</code> 代表<strong>上一行同一列</strong>，必须用还没来得及覆盖的旧值。所以内层 j 必须<strong>从小到大</strong>——方向由"依赖关系"决定，不能死记。</p>
+</div>
+
+<h3>3.2 0/1 背包与完全背包：只差一个符号</h3>
+<p>左右两段代码，只有内层循环的起止与方向不同。<code class="inline-code">&gt;=</code> 表示容量从 W 递减到 w[i]，<code class="inline-code">&lt;=</code> 表示从 w[i] 递增到 W。</p>
+<div class="table-wrapper"><table>
+<thead><tr><th>0/1 背包（每件最多一次）</th><th>完全背包（每件无限次）</th></tr></thead>
+<tbody>
+<tr>
+<td>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">for (int i = 1; i &lt;= n; i++)
+    for (int c = W; c &gt;= w[i]; c--)
+        dp[c] = max(dp[c],
+            dp[c - w[i]] + v[i]);</code></pre></div>
+</td>
+<td>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">for (int i = 1; i &lt;= n; i++)
+    for (int c = w[i]; c &lt;= W; c++)
+        dp[c] = max(dp[c],
+            dp[c - w[i]] + v[i]);</code></pre></div>
+</td>
+</tr>
+</tbody></table></div>
+<p>下面这段完整程序可以直接运行对比：把 <code class="inline-code">knap01</code> 的内层改成 <code class="inline-code">for (int c = w[0]; c &lt;= W; c++)</code>，输出就会从 5 变成 10。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;algorithm&gt;
+using namespace std;
+
+int dp[1005];
+
+int main() {
+    int n = 1, W = 8;
+    int w[2] = {0, 3}, v[2] = {0, 5};
+
+    // 0/1 背包：容量倒序
+    for (int i = 1; i &lt;= n; i++)
+        for (int c = W; c &gt;= w[i]; c--)
+            dp[c] = max(dp[c], dp[c - w[i]] + v[i]);
+    cout &lt;&lt; "0/1 背包 dp[8] = " &lt;&lt; dp[8] &lt;&lt; endl;   // 5
+
+    // 重置后改成完全背包：容量正序
+    for (int c = 0; c &lt;= W; c++) dp[c] = 0;
+    for (int i = 1; i &lt;= n; i++)
+        for (int c = w[i]; c &lt;= W; c++)
+            dp[c] = max(dp[c], dp[c - w[i]] + v[i]);
+    cout &lt;&lt; "完全背包 dp[8] = " &lt;&lt; dp[8] &lt;&lt; endl;    // 10
+    return 0;
+}</code></pre></div>
+
+<h3>3.3 最大子段和：前缀最值的入门样例</h3>
+<p>题目：给一个整数数组（可能有负数），求连续子段的最大和。朴素做法枚举左右端点 O(n²)；用 <code class="inline-code">cur</code> 表示"以 i 结尾的最大和"，一遍扫完 O(n)。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;algorithm&gt;
+using namespace std;
+
+int a[100005];
+
+int main() {
+    int n;
+    cin &gt;&gt; n;
+    for (int i = 1; i &lt;= n; i++) cin &gt;&gt; a[i];
+
+    int cur  = a[1];    // 以 i 结尾的最大子段和
+    int best = a[1];    // 前缀最值：目前为止的全局答案
+
+    for (int i = 2; i &lt;= n; i++) {
+        // 接在前一段后面更划算，还是从 i 重新开一段？
+        cur  = max(cur + a[i], a[i]);
+        // 全局答案随时更新，这就是"边扫边维护前缀最值"
+        best = max(best, cur);
+    }
+
+    cout &lt;&lt; best &lt;&lt; endl;
+    return 0;
+}</code></pre></div>
+<p>如果数组全是负数，<code class="inline-code">cur = max(cur + a[i], a[i])</code> 会自动选择"从当前格重新开始"，所以 <code class="inline-code">best</code> 不会退化成 0——这也提醒我们：<strong>初始化要取 <code class="inline-code">a[1]</code> 而不是 0</strong>，否则全负数会答错。</p>
+
+<h3>3.4 LIS：从 O(n²) 到 O(n log n)</h3>
+<p><strong>朴素做法</strong>：<code class="inline-code">dp[i]</code> 表示"以第 i 个数结尾的最长上升子序列长度"，转移时枚举前面所有比它小的位置。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">// 朴素 LIS：O(n^2)
+int dp[5005], ans = 0;
+for (int i = 1; i &lt;= n; i++) {
+    dp[i] = 1;                            // 至少包含自己
+    for (int j = 1; j &lt; i; j++)
+        if (a[j] &lt; a[i])
+            dp[i] = max(dp[i], dp[j] + 1); // 枚举所有前驱
+    ans = max(ans, dp[i]);
+}
+cout &lt;&lt; ans &lt;&lt; endl;</code></pre></div>
+<p><strong>优化思路</strong>：换一种状态定义——<code class="inline-code">tail[len]</code> 表示"长度为 len 的上升子序列，能取到的<strong>最小结尾值</strong>"。结尾越小，后面越容易接上，所以 <code class="inline-code">tail</code> 一定是<strong>严格递增</strong>的（单调），可以用二分查找。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">// 优化 LIS：O(n log n)
+int tail[5005], len = 0;
+for (int i = 1; i &lt;= n; i++) {
+    // 在 tail[1..len] 中找第一个 &gt;= a[i] 的位置
+    int p = lower_bound(tail + 1, tail + len + 1, a[i]) - tail;
+    tail[p] = a[i];               // 用更小的结尾替换，后面更容易接
+    if (p &gt; len) len = p;         // 开出了新长度
+}
+cout &lt;&lt; len &lt;&lt; endl;              // len 就是 LIS 长度</code></pre></div>
+<div class="warning-box">
+<div class="wb-title">🚨 tail 数组不是 LIS 本身</div>
+<p><code class="inline-code">tail</code> 里存的只是"各长度的最优结尾"，它的<strong>长度</strong>等于答案，但内容并不是某一条真实的上升子序列。要还原具体方案，必须额外记录前驱下标。考试只问长度时，直接输出 <code class="inline-code">len</code> 即可。</p>
+</div>
+
+<h3>3.5 记忆化搜索：把 2ⁿ 压成 n</h3>
+<p>先看不加记忆化的纯递归——同一子问题被反复展开，是标准的指数级。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">// 纯递归：O(2^n)
+int fib(int n) {
+    if (n &lt;= 1) return n;
+    return fib(n - 1) + fib(n - 2);   // 每次都要重新展开两棵子树
+}</code></pre></div>
+<p>再看加了备忘录的版本。注意判断条件 <code class="inline-code">if (memo[n] != 0)</code> 这一行<strong>就是降复杂度的关键</strong>，删掉它立刻退回 O(2ⁿ)。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">// 记忆化搜索：O(n)
+int memo[1005];                       // 全局数组默认 0，表示"还没算过"
+
+int fib(int n) {
+    if (n &lt;= 1) return n;
+    if (memo[n] != 0) return memo[n]; // 算过就直接取，不再展开
+    return memo[n] = fib(n - 1) + fib(n - 2);  // 算完立刻存下来
+}</code></pre></div>
+<p>等价的递推写法，方向相反但没有函数调用开销。两者复杂度同为 O(n)，区别只在"自顶向下"还是"自底向上"。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">// 递推：O(n)，无递归栈
+int f[1005];
+int fib_dp(int n) {
+    f[0] = 0; f[1] = 1;
+    for (int i = 2; i &lt;= n; i++)
+        f[i] = f[i - 1] + f[i - 2];
+    return f[n];
+}</code></pre></div>
+<hr class="divider">
+
+</section>
+
+<section id="step4">
+<h2 class="section-num"><span class="num-badge">4</span> 四、手工模拟</h2>
+
+<h3>4.1 一件物品，两种枚举：dp 数组怎么变</h3>
+<p>数据取 <code class="inline-code">w = 3, v = 5, W = 8</code>，<code class="inline-code">dp[0..8]</code> 初始全 0，只有一件物品。倒序从 c=8 走到 c=3，正序从 c=3 走到 c=8；下表每一步把两边并排摆出来，方便对照"查到的 dp[c−3] 到底是新值还是旧值"。</p>
+<div class="table-wrapper"><table>
+<thead><tr><th>步骤</th><th>c</th><th>倒序后 dp[c]</th><th>正序后 dp[c]</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td>初始</td><td>—</td><td colspan="2">dp = [0, 0, 0, 0, 0, 0, 0, 0, 0]</td><td>什么都没放</td></tr>
+<tr><td>第 1 步</td><td>倒序 8 / 正序 3</td><td>dp[8] = max(0, dp[5]+5) = <strong>5</strong></td><td>dp[3] = max(0, dp[0]+5) = <strong>5</strong></td><td>倒序查到的 dp[5] 还是 0；正序 dp[0] 本来就是 0</td></tr>
+<tr><td>第 2 步</td><td>倒序 7 / 正序 4</td><td>dp[7] = max(0, dp[4]+5) = <strong>5</strong></td><td>dp[4] = max(0, dp[1]+5) = <strong>5</strong></td><td>两边都只放了一次</td></tr>
+<tr><td>第 3 步</td><td>倒序 6 / 正序 5</td><td>dp[6] = max(0, dp[3]+5) = <strong>5</strong></td><td>dp[5] = max(0, dp[2]+5) = <strong>5</strong></td><td>倒序时 dp[3] 仍是 0；正序 dp[2] 还没轮到</td></tr>
+<tr><td>第 4 步</td><td>倒序 5 / 正序 6</td><td>dp[5] = max(0, dp[2]+5) = <strong>5</strong></td><td>dp[6] = max(0, dp[3]+5) = <strong>10</strong></td><td><span class="key-point danger">分水岭</span>正序 dp[3] 已是本轮的 5，再 +5 → 放了两次</td></tr>
+<tr><td>第 5 步</td><td>倒序 4 / 正序 7</td><td>dp[4] = max(0, dp[1]+5) = <strong>5</strong></td><td>dp[7] = max(0, dp[4]+5) = <strong>10</strong></td><td>正序继续复用本轮新值</td></tr>
+<tr><td>第 6 步</td><td>倒序 3 / 正序 8</td><td>dp[3] = max(0, dp[0]+5) = <strong>5</strong></td><td>dp[8] = max(0, dp[5]+5) = <strong>10</strong></td><td>倒序最后一个写入，全程无重复</td></tr>
+<tr><td>结果</td><td>—</td><td>dp[8] = <strong>5</strong>（正确）</td><td>dp[8] = <strong>10</strong>（错误，同一件用了两次）</td><td>只差一个枚举方向</td></tr>
+</tbody></table></div>
+
+<div class="vis">
+<svg viewBox="0 0 680 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="倒序与正序枚举后 dp 数组九个格子的对比">
+<title>倒序与正序枚举后 dp 数组的对比</title>
+<text x="340" y="24" text-anchor="middle" font-size="14" font-weight="700" fill="#1a1d28">w=3, v=5, W=8：同一份数组，两种枚举方向</text>
+
+<text x="74" y="56" font-size="12" font-weight="700" fill="#047857">倒序（0/1 背包）c：8 → 3，每格只被写一次</text>
+
+<rect x="74" y="66" width="52" height="40" rx="6" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5"></rect>
+<text x="100" y="91" text-anchor="middle" font-size="14" font-weight="700" fill="#047857">0</text>
+<rect x="134" y="66" width="52" height="40" rx="6" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5"></rect>
+<text x="160" y="91" text-anchor="middle" font-size="14" font-weight="700" fill="#047857">0</text>
+<rect x="194" y="66" width="52" height="40" rx="6" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5"></rect>
+<text x="220" y="91" text-anchor="middle" font-size="14" font-weight="700" fill="#047857">0</text>
+<rect x="254" y="66" width="52" height="40" rx="6" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5"></rect>
+<text x="280" y="91" text-anchor="middle" font-size="14" font-weight="700" fill="#047857">5</text>
+<rect x="314" y="66" width="52" height="40" rx="6" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5"></rect>
+<text x="340" y="91" text-anchor="middle" font-size="14" font-weight="700" fill="#047857">5</text>
+<rect x="374" y="66" width="52" height="40" rx="6" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5"></rect>
+<text x="400" y="91" text-anchor="middle" font-size="14" font-weight="700" fill="#047857">5</text>
+<rect x="434" y="66" width="52" height="40" rx="6" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5"></rect>
+<text x="460" y="91" text-anchor="middle" font-size="14" font-weight="700" fill="#047857">5</text>
+<rect x="494" y="66" width="52" height="40" rx="6" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5"></rect>
+<text x="520" y="91" text-anchor="middle" font-size="14" font-weight="700" fill="#047857">5</text>
+<rect x="554" y="66" width="52" height="40" rx="6" fill="#d1fae5" stroke="#059669" stroke-width="3"></rect>
+<text x="580" y="91" text-anchor="middle" font-size="15" font-weight="800" fill="#047857">5</text>
+
+<text x="100" y="122" text-anchor="middle" font-size="10" fill="#8b8fa3">0</text>
+<text x="160" y="122" text-anchor="middle" font-size="10" fill="#8b8fa3">1</text>
+<text x="220" y="122" text-anchor="middle" font-size="10" fill="#8b8fa3">2</text>
+<text x="280" y="122" text-anchor="middle" font-size="10" fill="#8b8fa3">3</text>
+<text x="340" y="122" text-anchor="middle" font-size="10" fill="#8b8fa3">4</text>
+<text x="400" y="122" text-anchor="middle" font-size="10" fill="#8b8fa3">5</text>
+<text x="460" y="122" text-anchor="middle" font-size="10" fill="#8b8fa3">6</text>
+<text x="520" y="122" text-anchor="middle" font-size="10" fill="#8b8fa3">7</text>
+<text x="580" y="122" text-anchor="middle" font-size="10" fill="#8b8fa3">8</text>
+
+<text x="74" y="146" font-size="12" fill="#047857">↑ 每一格只写一次，dp[8] = 5：这件物品只被放了一次</text>
+
+<text x="74" y="176" font-size="12" font-weight="700" fill="#c2410c">正序（完全背包）c：3 → 8，dp[3] 先被写，后面反复复用</text>
+
+<rect x="74" y="186" width="52" height="40" rx="6" fill="#fff7ed" stroke="#f97316" stroke-width="1.5"></rect>
+<text x="100" y="211" text-anchor="middle" font-size="14" font-weight="700" fill="#c2410c">0</text>
+<rect x="134" y="186" width="52" height="40" rx="6" fill="#fff7ed" stroke="#f97316" stroke-width="1.5"></rect>
+<text x="160" y="211" text-anchor="middle" font-size="14" font-weight="700" fill="#c2410c">0</text>
+<rect x="194" y="186" width="52" height="40" rx="6" fill="#fff7ed" stroke="#f97316" stroke-width="1.5"></rect>
+<text x="220" y="211" text-anchor="middle" font-size="14" font-weight="700" fill="#c2410c">0</text>
+<rect x="254" y="186" width="52" height="40" rx="6" fill="#fed7aa" stroke="#ea580c" stroke-width="2.5"></rect>
+<text x="280" y="211" text-anchor="middle" font-size="14" font-weight="800" fill="#c2410c">5</text>
+<rect x="314" y="186" width="52" height="40" rx="6" fill="#fff7ed" stroke="#f97316" stroke-width="1.5"></rect>
+<text x="340" y="211" text-anchor="middle" font-size="14" font-weight="700" fill="#c2410c">5</text>
+<rect x="374" y="186" width="52" height="40" rx="6" fill="#fff7ed" stroke="#f97316" stroke-width="1.5"></rect>
+<text x="400" y="211" text-anchor="middle" font-size="14" font-weight="700" fill="#c2410c">5</text>
+<rect x="434" y="186" width="52" height="40" rx="6" fill="#fed7aa" stroke="#ea580c" stroke-width="2.5"></rect>
+<text x="460" y="211" text-anchor="middle" font-size="14" font-weight="800" fill="#c2410c">10</text>
+<rect x="494" y="186" width="52" height="40" rx="6" fill="#fff7ed" stroke="#f97316" stroke-width="1.5"></rect>
+<text x="520" y="211" text-anchor="middle" font-size="14" font-weight="700" fill="#c2410c">10</text>
+<rect x="554" y="186" width="52" height="40" rx="6" fill="#fdba74" stroke="#ea580c" stroke-width="3"></rect>
+<text x="580" y="211" text-anchor="middle" font-size="15" font-weight="800" fill="#7c2d12">10</text>
+
+<text x="100" y="242" text-anchor="middle" font-size="10" fill="#8b8fa3">0</text>
+<text x="160" y="242" text-anchor="middle" font-size="10" fill="#8b8fa3">1</text>
+<text x="220" y="242" text-anchor="middle" font-size="10" fill="#8b8fa3">2</text>
+<text x="280" y="242" text-anchor="middle" font-size="10" fill="#8b8fa3">3</text>
+<text x="340" y="242" text-anchor="middle" font-size="10" fill="#8b8fa3">4</text>
+<text x="400" y="242" text-anchor="middle" font-size="10" fill="#8b8fa3">5</text>
+<text x="460" y="242" text-anchor="middle" font-size="10" fill="#8b8fa3">6</text>
+<text x="520" y="242" text-anchor="middle" font-size="10" fill="#8b8fa3">7</text>
+<text x="580" y="242" text-anchor="middle" font-size="10" fill="#8b8fa3">8</text>
+
+<text x="280" y="262" text-anchor="middle" font-size="10" fill="#c2410c">① 先写 5</text>
+<text x="460" y="262" text-anchor="middle" font-size="10" fill="#c2410c">② 拿 5 再加 5</text>
+<text x="74" y="284" font-size="12" fill="#c2410c">↑ dp[8] = 10 = 5 + 5：同一件物品被放进两次，0/1 背包不成立</text>
+</svg>
+<div class="vis-caption">图 1　九个格子分别是 dp[0]~dp[8]。绿色行每格只被写一次；橙色行的 dp[3] 先变成 5，dp[6]、dp[7]、dp[8] 又拿这个新值各加了一次 5。</div>
+</div>
+
+<h3>4.2 LIS 的 tail 数组推演</h3>
+<p>数组 <code class="inline-code">a = [3, 1, 8, 2, 5, 6, 7, 4]</code>，n = 8。规则：对每个 <code class="inline-code">a[i]</code>，在 <code class="inline-code">tail[1..len]</code> 中找<strong>第一个 ≥ a[i]</strong> 的位置 p，把 <code class="inline-code">tail[p]</code> 换成 <code class="inline-code">a[i]</code>；若 p 超出当前 len，则 len 加一。</p>
+<div class="table-wrapper"><table>
+<thead><tr><th>i</th><th>a[i]</th><th>lower_bound 结果 p</th><th>操作</th><th>tail[1..len]</th><th>len</th></tr></thead>
+<tbody>
+<tr><td>—</td><td>—</td><td>—</td><td>初始为空</td><td>[ ]</td><td>0</td></tr>
+<tr><td>1</td><td>3</td><td>1</td><td>tail[1] = 3，开新长度</td><td>[3]</td><td>1</td></tr>
+<tr><td>2</td><td>1</td><td>1（第一个 ≥1 的是 3）</td><td>tail[1] = 1，替换</td><td>[1]</td><td>1</td></tr>
+<tr><td>3</td><td>8</td><td>2</td><td>tail[2] = 8，开新长度</td><td>[1, 8]</td><td>2</td></tr>
+<tr><td>4</td><td>2</td><td>2（第一个 ≥2 的是 8）</td><td>tail[2] = 2，替换</td><td>[1, 2]</td><td>2</td></tr>
+<tr><td>5</td><td>5</td><td>3</td><td>tail[3] = 5，开新长度</td><td>[1, 2, 5]</td><td>3</td></tr>
+<tr><td>6</td><td>6</td><td>4</td><td>tail[4] = 6，开新长度</td><td>[1, 2, 5, 6]</td><td>4</td></tr>
+<tr><td>7</td><td>7</td><td>5</td><td>tail[5] = 7，开新长度</td><td>[1, 2, 5, 6, 7]</td><td>5</td></tr>
+<tr><td>8</td><td>4</td><td>3（第一个 ≥4 的是 5）</td><td>tail[3] = 4，替换</td><td>[1, 2, 4, 6, 7]</td><td>5</td></tr>
+</tbody></table></div>
+<div class="highlight-box green">
+<div class="hb-title">✅ 答案与验证</div>
+<p>结束时 <code class="inline-code">len = 5</code>，所以最长上升子序列长度为 <strong>5</strong>，其中一条是 <code class="inline-code">1, 2, 5, 6, 7</code>。容易错答成 4——只看到 <code class="inline-code">3, 5, 6, 7</code> 这一条就停了；但开头换成更小的 1 之后，后面反而能接更多元素。注意最后一步把 <code class="inline-code">tail[3]</code> 从 5 换成 4 时，len 并没有变——<strong>替换只让"结尾更小、后面更好接"，不会让长度回退</strong>。</p>
+</div>
+<div class="tip-box">
+<div class="tip-title">💡 手算小技巧</div>
+<p>手推时不必每次重抄整个 tail，只需要盯住两点：新元素比当前最大结尾还大 → len 加一；否则它一定会落在数组中间某个位置，把那个位置改小。整张表里 len 只增不减，所以最后一行就是答案。</p>
+</div>
+
+<h3>4.3 最大子段和：两个变量怎么滚动</h3>
+<p>数组 <code class="inline-code">a = [-2, 3, -1, 4, -5, 2]</code>，n = 6。<code class="inline-code">cur</code> 表示"以当前元素结尾的最大子段和"，<code class="inline-code">best</code> 是历史最大值。每一步只做两件事：决定"接上前面"还是"从自己重开"，然后更新 best。</p>
+<div class="table-wrapper"><table>
+<thead><tr><th>i</th><th>a[i]</th><th>cur + a[i]</th><th>a[i]（重开一段）</th><th>cur = max(两者)</th><th>best</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>-2</td><td>—</td><td>—</td><td>cur = -2（初值）</td><td>-2</td></tr>
+<tr><td>2</td><td>3</td><td>-2 + 3 = 1</td><td>3</td><td>max(1, 3) = <strong>3</strong></td><td>max(-2, 3) = <strong>3</strong></td></tr>
+<tr><td>3</td><td>-1</td><td>3 + (-1) = 2</td><td>-1</td><td>max(2, -1) = <strong>2</strong></td><td>max(3, 2) = <strong>3</strong></td></tr>
+<tr><td>4</td><td>4</td><td>2 + 4 = 6</td><td>4</td><td>max(6, 4) = <strong>6</strong></td><td>max(3, 6) = <strong>6</strong></td></tr>
+<tr><td>5</td><td>-5</td><td>6 + (-5) = 1</td><td>-5</td><td>max(1, -5) = <strong>1</strong></td><td>max(6, 1) = <strong>6</strong></td></tr>
+<tr><td>6</td><td>2</td><td>1 + 2 = 3</td><td>2</td><td>max(3, 2) = <strong>3</strong></td><td>max(6, 3) = <strong>6</strong></td></tr>
+</tbody></table></div>
+<div class="highlight-box green">
+<div class="hb-title">✅ 结果说明</div>
+<p>最终 <code class="inline-code">best = 6</code>，对应子段 <code class="inline-code">[3, -1, 4]</code>（3 − 1 + 4 = 6）。注意第 5 步遇到 −5 时 <code class="inline-code">cur</code> 掉到 1，但 <code class="inline-code">best</code> 仍保留 6——<strong>cur 负责"从现在往前看"，best 负责"记住历史最好"</strong>，两者分工不同，缺一个就错。</p>
+</div>
+<hr class="divider">
+
+</section>
+
+<section id="step5">
+<h2 class="section-num"><span class="num-badge">5</span> 五、常见陷阱</h2>
+
+<h3>陷阱 1：0/1 背包写成正序，同一件被选多次</h3>
+<div class="warning-box">
+<div class="wb-title">🚨 错在哪：内层循环从小到大</div>
+<p>正序时 <code class="inline-code">dp[c-w[i]]</code> 已经是本轮更新过的值，等于"这件物品已经放进去过一次"，再加 <code class="inline-code">v[i]</code> 就是放了两次。w=3, v=5, W=8 的小例子会输出 10 而不是 5。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">// 错误：正序，退化成了完全背包
+for (int c = w[i]; c &lt;= W; c++)
+    dp[c] = max(dp[c], dp[c - w[i]] + v[i]);
+
+// 正确：倒序，保证每件物品最多用一次
+for (int c = W; c &gt;= w[i]; c--)
+    dp[c] = max(dp[c], dp[c - w[i]] + v[i]);</code></pre></div>
+<p><strong>正确做法</strong>：0/1 背包内层一律 <code class="inline-code">for (int c = W; c &gt;= w[i]; c--)</code>，看到 <code class="inline-code">c++</code> 就该警觉。</p>
+</div>
+
+<h3>陷阱 2：完全背包写成倒序，退化成 0/1</h3>
+<div class="warning-box">
+<div class="wb-title">🚨 错在哪：把倒序当成了"标准写法"</div>
+<p>方向不是"越保险越好"，而是由题意决定的。完全背包允许同一件反复取，必须让 <code class="inline-code">dp[c-w[i]]</code> 用上本轮新值，所以只能正序。倒序会把它压成每件一次，答案偏小。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">// 错误：完全背包写成倒序，等于只让每件用一次
+for (int c = W; c &gt;= w[i]; c--)
+    dp[c] = max(dp[c], dp[c - w[i]] + v[i]);
+
+// 正确：完全背包正序
+for (int c = w[i]; c &lt;= W; c++)
+    dp[c] = max(dp[c], dp[c - w[i]] + v[i]);</code></pre></div>
+<p><strong>正确做法</strong>：先问自己"这件东西能不能重复拿"。能 → 正序；不能 → 倒序。</p>
+</div>
+
+<h3>陷阱 3：滚成一维后，还按二维的顺序理解</h3>
+<div class="warning-box">
+<div class="wb-title">🚨 错在哪：分不清"本轮"与"上一轮"</div>
+<p>二维时 <code class="inline-code">dp[i-1][j]</code> 和 <code class="inline-code">dp[i][j-1]</code> 一眼就能区分；滚成一维后两个都写成 <code class="inline-code">dp[...]</code>，只剩"有没有被覆盖"这一条线索。网格路径里 <code class="inline-code">dp[j]</code> 要旧的（上）、<code class="inline-code">dp[j-1]</code> 要新的（左），所以内层 j 必须<strong>正序</strong>；背包里 <code class="inline-code">dp[c-w]</code> 要旧的，所以 c 必须<strong>倒序</strong>。两个方向恰好相反，死记会翻车。</p>
+<p><strong>正确做法</strong>：写下转移时，逐项标注"这个下标此刻是旧值还是新值"，再由它决定枚举方向。</p>
+</div>
+
+<h3>陷阱 4：记忆化忘了写"查表返回"，退化为指数级</h3>
+<div class="warning-box">
+<div class="wb-title">🚨 错在哪：写了 memo 却从不读它</div>
+<p>只赋值不查询，等于白存。 <code class="inline-code">if (memo[n]) return memo[n];</code> 这一行才是把 O(2ⁿ) 变成 O(n) 的开关，删掉它复杂度立刻回到指数级——这也是真题里最爱考的"删掉某行后复杂度变成什么"。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">// 错误：存了但从不查，等于没记忆化
+int fib(int n) {
+    if (n &lt;= 1) return n;
+    memo[n] = fib(n - 1) + fib(n - 2);
+    return memo[n];
+}
+
+// 正确：先查表，命中就直接返回
+int fib(int n) {
+    if (n &lt;= 1) return n;
+    if (memo[n] != 0) return memo[n];
+    return memo[n] = fib(n - 1) + fib(n - 2);
+}</code></pre></div>
+<p><strong>正确做法</strong>：记忆化 = 查表 + 存表，两件事缺一不可。</p>
+</div>
+
+<h3>陷阱 5：用 <code class="inline-code">dp[i][j]</code> 的公式，却只开了一维数组</h3>
+<div class="warning-box">
+<div class="wb-title">🚨 错在哪：公式和数组维度不匹配</div>
+<p>把二维转移 <code class="inline-code">dp[i][j] = max(dp[i-1][j], dp[i-1][j-w] + v)</code> 直接抄进一维代码，编译器可能直接报"too many subscripts"，或者你把 <code class="inline-code">i</code> 删掉却没意识到 <code class="inline-code">dp[j]</code> 同时承担了"上一行"和"本行"两个角色。更隐蔽的情况是数组只开到 <code class="inline-code">W</code> 却没加 1，<code class="inline-code">dp[W]</code> 直接越界。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">// 错误：一维数组却写二维下标；且容量少开一位
+int dp[100];
+dp[i][j] = max(dp[i-1][j], dp[i-1][j-w[i]] + v[i]);
+
+// 正确：一维转移 + 多开一位防越界
+int dp[1005];
+dp[c] = max(dp[c], dp[c - w[i]] + v[i]);</code></pre></div>
+<p><strong>正确做法</strong>：数组大小写成 <code class="inline-code">W + 5</code>，下标只写一维；需要两个维度时老老实实开二维。</p>
+</div>
+
+<h3>陷阱 6：求最小值却把初值设成 0</h3>
+<div class="warning-box">
+<div class="wb-title">🚨 错在哪：min 从 0 开始，永远取不到正数答案</div>
+<p><code class="inline-code">dp</code> 初值为 0 时，<code class="inline-code">min(0, 任何正数) = 0</code>，答案全变 0。求最小值必须初始化成一个大数，且要防止 <code class="inline-code">INF + 1</code> 溢出。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">// 错误：初值 0，min 永远选 0
+int dp[10005] = {0};
+
+// 正确：用足够大的 INF，并把 dp[0] 单独设为 0
+const int INF = 0x3f3f3f3f;         // 约 10 亿，加几次也不溢出
+fill(dp, dp + amount + 1, INF);
+dp[0] = 0;                          // 金额 0 不需要硬币
+
+// 取用时记得判断"没被更新过"
+cout &lt;&lt; (dp[amount] &gt;= INF ? -1 : dp[amount]) &lt;&lt; endl;</code></pre></div>
+<p><strong>正确做法</strong>：求最大 → 初值 0 或 −INF；求最小 → 初值 INF，且 <code class="inline-code">dp[0]</code> 单独赋 0。</p>
+</div>
+<hr class="divider">
+
+</section>
+
+<section id="step6">
+<h2 class="section-num"><span class="num-badge">6</span> 六、真题实战</h2>
+
+<div class="card primary">
+<div class="card-title">📊 本讲真题概览</div>
+<p style="margin-bottom:4px">覆盖 2023年12月 ~ 2026年12月 共 <strong>12 场考试</strong>，含 <strong>16 道选择题</strong> + <strong>7 道判断题</strong>，共 23 题。</p>
+</div>
+
+
+<div class="card flat" style="border-left:4px solid var(--purple);background:var(--purple-light)">
+<div class="card-title" style="color:var(--purple-dark)">考点一：一维背包的枚举方向</div>
+<p>本组 2 题。核心只有一句：0/1 背包一维优化，容量必须从 W 递减到 w[i]，这样 <code class="inline-code">dp[c-w[i]]</code> 读到的才是"这件物品还没考虑"的旧值。</p>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 1（2026年6月第7题）</div>
+<p>下面代码是一维数组优化 0/1 背包的核心片段，其中 <code class="inline-code">w[i]</code> 表示第 i 件物品的重量，<code class="inline-code">v[i]</code> 表示第 i 件物品的价值。横线处应填入（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">for (int i = 1; i &lt;= n; i++) {
+    for (int c = W; c &gt;= w[i]; c--) {
+        __________;
+    }
+}</code></pre></div>
+<p>A. <code class="inline-code">dp[c] = max(dp[c], dp[c + w[i]] + v[i])</code></p><p>B. <code class="inline-code">dp[c] = min(dp[c], dp[c - w[i]] + v[i])</code></p><p>C. <code class="inline-code">dp[c] = dp[c - w[i]] + v[i]</code></p><p>D. <code class="inline-code">dp[c] = max(dp[c], dp[c - w[i]] + v[i])</code></p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：D</strong><br>解析：0/1 背包求最大价值，且要保留"不选第 i 件"的旧值，故为 <code class="inline-code">max(dp[c], dp[c-w[i]]+v[i])</code>。A 的下标方向反了，B 求最小值，C 丢掉了不选的情况。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 2（2026年9月第12题）</div>
+<p>下列代码是一维数组优化 0/1 背包的核心片段，执行后 <code class="inline-code">dp[8]</code> 的输出结果是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;algorithm&gt;
+using namespace std;
+int main() {
+    int w = 3, v = 5, W = 8;
+    int dp[9] = {0};
+    for (int c = W; c &gt;= w; c--)
+        dp[c] = max(dp[c], dp[c - w] + v);
+    cout &lt;&lt; dp[8] &lt;&lt; endl;
+    return 0;
+}</code></pre></div>
+<p>A. 0</p><p>B. 1</p><p>C. 3</p><p>D. 5</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：D</strong><br>解析：倒序枚举保证每件物品只用一次。c=8 时 <code class="inline-code">dp[8] = max(0, dp[5]+5) = 5</code>（此时 dp[5] 尚未被本轮更新）。后续 c=7,6,5,4,3 依次为 5，而 dp[8] 不再变化，输出 5。若把循环改成正序，dp[8] 会变成 10（同一物品被用两次），这正好说明枚举方向的作用。</div></div>
+</div>
+
+<div class="card flat" style="border-left:4px solid var(--purple);background:var(--purple-light)">
+<div class="card-title" style="color:var(--purple-dark)">考点二：线性最值 DP</div>
+<p>本组 5 题。一题推 <code class="inline-code">f[i] = max(f[i-1], f[i-2] + a[i])</code> 的手工结果，一题数递归输出的斐波那契值；都是"按定义一步步算"的送分题，错在粗心。</p>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 3（2026年6月第6题）</div>
+<p>已知 <code class="inline-code">f[0] = 0</code>，<code class="inline-code">f[1] = 2</code>，并且对 <code class="inline-code">i &gt;= 2</code> 有 <code class="inline-code">f[i] = max(f[i - 1], f[i - 2] + a[i])</code>。若 <code class="inline-code">a[1..5] = {2, 7, 9, 3, 1}</code>，则 <code class="inline-code">f[5]</code> 的值为（　　）。</p>
+<p>A. 10</p><p>B. 11</p><p>C. 12</p><p>D. 22</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：C</strong><br>解析：逐个推：f[2]=max(f[1], f[0]+a[2])=max(2,7)=7；f[3]=max(7, f[1]+9)=max(7,11)=11；f[4]=max(11, f[2]+3)=max(11,10)=11；f[5]=max(11, f[3]+1)=max(11,12)=12。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 4（2025年9月第11题）</div>
+<p>下面程序的输出为（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+int fib(int n) {
+    if (n == 0)
+        return 1;
+    return fib(n - 1) + fib(n - 2);
+}
+int main() {
+    cout &lt;&lt; fib(6) &lt;&lt; endl;
+    return 0;
+}</code></pre></div>
+<p>A. 8</p><p>B. 13</p><p>C. 21</p><p>D. 无法正常结束</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：D</strong><br>解析：本题的陷阱在基准条件只写了 <code class="inline-code">n == 0</code>。算 <code class="inline-code">fib(1)</code> 时会调用 <code class="inline-code">fib(0) + fib(-1)</code>，而 fib(-1) 又调用 fib(-2) + fib(-3)……参数一路变小，永远碰不到 n == 0，递归无法收敛，最终因调用栈耗尽而异常终止。正确写法应是 <code class="inline-code">if (n &lt;= 1) return 1;</code>（或 return n;）。若把基准改成 n &lt;= 1，按 1,1,2,3,5,8,13 才能得到 13。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 5（2023年12月第3题）</div>
+<p>下面代码可以用来求最长上升子序列（LIS）的长度，如果输入是：5 1 7 3 5 9，则输出是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int a[2023], f[2023];
+int main()
+{
+    int n, i, j, ans = -1;
+    cin &gt;&gt; n;
+    for (i = 1; i &lt;= n; i++) {
+        cin &gt;&gt; a[i];
+        f[i] = 1;
+    }
+    for (i = 1; i &lt;= n; i++)
+        for (j = 1; j &lt; i; j++)
+            if (a[j] &lt; a[i])
+                f[i] = max(f[i], f[j] + 1);
+    for (i = 1; i &lt;= n; i++) {
+        ans = max(ans, f[i]);
+        cout &lt;&lt; f[i] &lt;&lt; " ";
+    }
+    cout &lt;&lt; ans &lt;&lt; endl;
+    return 0;
+}</code></pre></div>
+<p>A. 9 7 5 1 1 9</p><p>B. 1 2 2 3 4 4</p><p>C. 1 3 5 7 9 9</p><p>D. 1 1 1 1 1 1</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：注意输入的第一个 5 是 n，真正参与计算的是 a = {1, 7, 3, 5, 9}。逐个推 f：f[1]=1；a[2]=7 只接在 1 后面 → f[2]=2；a[3]=3 只能接在 1 后面 → f[3]=2；a[4]=5 可接 1、3 → f[4]=3；a[5]=9 可接 1、7、3、5，取最长 f[4]+1=4 → f[5]=4。程序先输出 f[1..n]，再输出 ans=4，故为 <code class="inline-code">1 2 2 3 4 4</code>。<br>&gt;<br>&gt; 这题最容易被误读成"输出 LIS 本身"：其实前半段是<strong>每个位置结尾的 LIS 长度</strong>，最后一个数才是答案。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 6（2025年3月第10题）</div>
+<p>给定一个整数数组 nums，找到其中最长的严格上升子序列的长度。子序列是指从原数组中删除一些元素（或不删除）后，剩余元素保持原有顺序的序列。下面的程序横线处应该填入的是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int lengthOfLIS(vector&lt;int&gt;&amp; nums) {
+    int n = nums.size();
+    if (n == 0) return 0;
+    vector&lt;int&gt; dp(n, 1);
+    for (int i = 1; i &lt; n; i++) {
+        for (int j = 0; j &lt; i; j++) {
+            if (nums[i] &gt; nums[j]) {
+                _________________________
+            }
+        }
+    }
+    return *max_element(dp.begin(), dp.end());
+}</code></pre></div>
+<p>A. <code class="inline-code">dp[i] = max(dp[i], dp[j]);</code></p><p>B. <code class="inline-code">dp[i] = max(dp[i + 1], dp[j] + 1);</code></p><p>C. <code class="inline-code">dp[i] = max(dp[i], dp[j] - 1);</code></p><p>D. <code class="inline-code">dp[i] = max(dp[i], dp[j] + 1);</code></p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：D</strong><br>解析：<code class="inline-code">dp[i]</code> 表示以 <code class="inline-code">nums[i]</code> 结尾的最长上升子序列长度。当 <code class="inline-code">nums[i] &gt; nums[j]</code> 时，可以把 nums[i] 接在以 nums[j] 结尾的序列后面，长度成为 <code class="inline-code">dp[j] + 1</code>，再与已有的 <code class="inline-code">dp[i]</code> 取较大值，故为 D。<br>&gt;<br>&gt; A 少加 1（没有"接上"这个动作）；B 的下标 <code class="inline-code">dp[i+1]</code> 越界且方向错；C 减 1 与题意相反。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 23（2026年12月第13题）</div>
+<p>小杨要给 5 块排成一排的木板依次涂上红、绿、蓝三种颜色之一（编号 0、1、2），要求相邻两块木板颜色不同，第 i 块木板涂第 c 种颜色的费用为 <code class="inline-code">cost[i][c]</code>。下面程序用滚动数组 <code class="inline-code">dp[2][3]</code> 将动态规划空间复杂度优化为 O(1)，求出最小总费用。横线处应填入的是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;algorithm&gt;
+using namespace std;
+int main() {
+    int cost[5][3] = {
+        {5, 2, 8}, {6, 1, 4}, {3, 7, 2}, {4, 5, 1}, {2, 6, 3}
+    };
+    int dp[2][3] = {};
+    for (int c = 0; c &lt; 3; c++)
+        dp[0][c] = cost[0][c];
+    for (int i = 1; i &lt; 5; i++) {
+        int cur = i &amp; 1;
+        for (int c = 0; c &lt; 3; c++)
+            dp[cur][c] = cost[i][c] + __________;
+    }
+    int last = 4 &amp; 1;
+    cout &lt;&lt; min(dp[last][0], min(dp[last][1], dp[last][2])) &lt;&lt; endl;
+    return 0;
+}</code></pre></div>
+<p>A. <code class="inline-code">min(dp[cur][(c + 1) % 3], dp[cur][(c + 2) % 3])</code></p><p>B. <code class="inline-code">min(dp[cur ^ 1][(c + 1) % 3], dp[cur ^ 1][(c + 2) % 3])</code></p><p>C. <code class="inline-code">min(dp[cur ^ 1][c], dp[cur ^ 1][(c + 1) % 3])</code></p><p>D. <code class="inline-code">min(dp[cur ^ 1][0], min(dp[cur ^ 1][1], dp[cur ^ 1][2]))</code></p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：滚动数组里 <code class="inline-code">dp[cur]</code> 是「本行」（第 i 块木板），上一行（第 i−1 块）存在 <code class="inline-code">dp[cur ^ 1]</code>，转移必须读 <code class="inline-code">cur ^ 1</code>。又因为相邻两块不能同色，第 i 块取颜色 c 时上一块只能取 (c+1)%3 或 (c+2)%3 两种，取其中较小者，即 <code class="inline-code">min(dp[cur ^ 1][(c + 1) % 3], dp[cur ^ 1][(c + 2) % 3])</code>。A 读的是本行（正被本轮改写）；C、D 把上一块可以取颜色 c 的情形也算了进来，等于允许相邻同色。代入数据可算出最小总费用为 12（如 0→1→0→2→0，费用 5+1+3+1+2 = 12）。</div></div>
+</div>
+
+<div class="card flat" style="border-left:4px solid var(--purple);background:var(--purple-light)">
+<div class="card-title" style="color:var(--purple-dark)">考点三：记忆化与复杂度</div>
+<p>本组 9 题。判断"这段代码是 O(2ⁿ) 还是 O(n)"要看<strong>两件事</strong>：既要有 <code class="inline-code">if (memo[n]) return memo[n];</code> 这样的<strong>查表</strong>，也要有 <code class="inline-code">memo[n] = ...</code> 这样的<strong>写入</strong>——只查不写，备忘录永远是 0，复杂度照样是指数级（真题 4 就是这个坑）。判断"递推与递归谁更快"只看一句话：加了记忆化后两者复杂度相同。</p>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 7（2025年9月第12题）</div>
+<p>下面程序的时间复杂度为（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int rec_fib[MAX_N];
+int fib(int n) {
+    if (n &lt;= 1)
+        return n;
+    if (rec_fib[n] != 0)
+        return rec_fib[n];
+    return fib(n - 1) + fib(n - 2);
+}</code></pre></div>
+<p>A. O(φⁿ)，φ = (√5+1)/2</p><p>B. O(2ⁿ)</p><p>C. O(n²)</p><p>D. O(n)</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：A</strong><br>解析：这是本卷最具迷惑性的题。代码<strong>读了</strong>缓存 <code class="inline-code">rec_fib[n]</code>，却从头到尾<strong>没有写入</strong>缓存（缺少 <code class="inline-code">rec_fib[n] = fib(n-1)+fib(n-2)</code> 这一句），所以 rec_fib 恒为 0，缓存判断永远不成立，每次递归都要重新展开。因此复杂度仍是朴素递归的指数级；又因为斐波那契递归的调用次数按黄金比例 φ ≈ 1.618 增长（比 2ⁿ 更精确），答案取 O(φⁿ)。若补上写入缓存那一句，才是 O(n)。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 8（2024年12月第10题）</div>
+<p>以下关于动态规划的说法中，错误的是（　　）。</p>
+<p>A. 动态规划方法将原问题分解为一个或多个相似的子问题</p><p>B. 动态规划方法通常能够列出递推公式</p><p>C. 动态规划方法有递推和递归两种实现形式</p><p>D. 递推实现动态规划方法的时间复杂度总是不低于递归实现</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：D</strong><br>解析：加上记忆化的递归与递推复杂度相同；不加记忆化的递归往往更慢。因此"总是不低于"错误。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 9（2025年9月第10题）</div>
+<p>以下关于贪心法和动态规划的说法中，错误的是（　　）。</p>
+<p>A. 对特定的问题，贪心法不一定适用</p><p>B. 当特定的问题适用贪心法时，通常比动态规划的时间复杂度更低</p><p>C. 对很多问题，递推实现和递归实现动态规划方法的时间复杂度相当</p><p>D. 采用动态规划的算法一定具有多项式时间复杂度</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：D</strong><br>解析：状态数可能是指数级（如状态压缩 DP、部分计数问题），DP 不保证多项式时间。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 10（2024年6月第13题）</div>
+<p>下面程序的输出为（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+int fib(int n) {
+    if (n &lt;= 1)
+        return n;
+    return fib(n - 1) + fib(n - 2);
+}
+int main() {
+    cout &lt;&lt; fib(6) &lt;&lt; endl;
+    return 0;
+}</code></pre></div>
+<p>A. 5　　B. 8　　C. 13　　D. 无法正常结束</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：基准是 <code class="inline-code">n &lt;= 1</code> 返回 n，即 fib(0)=0、fib(1)=1，序列为 0,1,1,2,3,5,8，故 fib(6)=8。若基准写成 <code class="inline-code">return 1</code>（fib(0)=fib(1)=1），才会得到 13——这是最常见的失分点。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 11（2024年9月第14题）</div>
+<p>下面 fib 函数的时间复杂度为（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int fib_rcd[MAX_N];
+int fib(int n) {
+    if (n &lt;= 1)
+        return 1;
+    if (fib_rcd[n] &gt; 0)
+        return fib_rcd[n];
+    return fib(n - 1) + fib(n - 2);
+}</code></pre></div>
+<p>A. O(n)　　B. O(φⁿ)，φ = (√5+1)/2　　C. O(2ⁿ)　　D. 无法正常结束</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：这段代码只有<strong>查表</strong>（<code class="inline-code">if (fib_rcd[n] &gt; 0) return fib_rcd[n];</code>），却<strong>没有写表</strong>（缺 <code class="inline-code">fib_rcd[n] = ...</code>），数组恒为 0，判断永远不成立，每次都重新展开两棵子树，因此仍是指数级。斐波那契递归的精确量级是 φⁿ（φ≈1.618），比 2ⁿ 更紧，故取 B。<br>&gt;<br>&gt; 这类"只读不写"的陷阱在 2024年9月与 2025年9月 连续出现两次，而 2025年6月第12题把赋值补上后答案立刻变成 O(n)。三题对照看，"查表 + 写表"缺一不可。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 12（2024年3月第14题）</div>
+<p>下面程序的输出为（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+int down(int n) {
+    if (n &lt;= 1)
+        return n;
+    return down(n - 1) + down(n - 2) + down(n - 3);
+}
+int main() {
+    cout &lt;&lt; down(6) &lt;&lt; endl;
+    return 0;
+}</code></pre></div>
+<p>A. 6　　B. 13　　C. 20　　D. 无法正常结束</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：A</strong><br>解析：注意基准是 <code class="inline-code">n &lt;= 1</code> 时<strong>返回 n</strong>，所以 down(0)=0、down(1)=1、down(-1)=−1 都有定义，不会无限递归。逐个算：down(2)=1+0+(−1)=0；down(3)=0+1+0=1；down(4)=1+0+1=2；down(5)=2+1+0=3；down(6)=3+2+1=6。<br>&gt;<br>&gt; 这类"多项递推 + 非标准基准"的题一定要先把基准值算出来，不要想当然按斐波那契套 13。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 13（2025年6月第10题）</div>
+<p>以下关于动态规划的说法中，错误的是（　　）。</p>
+<p>A. 动态规划方法通常能够列出递推公式</p><p>B. 动态规划方法的时间复杂度通常为状态的个数</p><p>C. 动态规划方法有递推和递归两种实现形式</p><p>D. 对很多问题，递推实现和递归实现动态规划方法的时间复杂度相当</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：B 错。复杂度 = <strong>状态数 × 每个状态的转移代价</strong>，漏掉后半句就会得出"状态数就够"的错误结论。0/1 背包有 O(nW) 个状态、每个状态 O(1) 转移，总代价 O(nW)；区间 DP 有 O(n²) 个状态、每个状态 O(n) 转移，总代价是 O(n³)。A、C、D 都是 DP 的常规特征。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 14（2025年6月第11题）</div>
+<p>下面程序的输出为（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+int rec_fib[100];
+int fib(int n) {
+    if (n &lt;= 1)
+        return n;
+    if (rec_fib[n] == 0)
+        rec_fib[n] = fib(n - 1) + fib(n - 2);
+    return rec_fib[n];
+}
+int main() {
+    cout &lt;&lt; fib(6) &lt;&lt; endl;
+    return 0;
+}</code></pre></div>
+<p>A. 8　　B. 13　　C. 64　　D. 结果是随机的</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：A</strong><br>解析：基准是 <code class="inline-code">n &lt;= 1</code> 返回 n，即 fib(0)=0、fib(1)=1，于是 0,1,1,2,3,5,8，fib(6)=8。选 8 而不是 13，是因为斐波那契的起点比"1,1,2"整体前移了一位。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 15（2025年6月第12题）</div>
+<p>下面程序的时间复杂度为（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int rec_fib[MAX_N];
+int fib(int n) {
+    if (n &lt;= 1)
+        return n;
+    if (rec_fib[n] == 0)
+        rec_fib[n] = fib(n - 1) + fib(n - 2);
+    return rec_fib[n];
+}</code></pre></div>
+<p>A. O(2ⁿ)　　B. O(φⁿ)，φ = (√5−1)/2　　C. O(n²)　　D. O(n)</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：D</strong><br>解析：这段代码<strong>既查表又写表</strong>（<code class="inline-code">rec_fib[n] = ...</code>），每个 fib(k) 只会真正展开一次，其余直接返回缓存值，故为 O(n)。<br>&gt;<br>&gt; 请与本章「2025年9月第12题」对照：那题只有查表、没有写入，缓存永远是 0，于是退化为指数级。两题长得几乎一样，差别只有一行赋值。</div></div>
+</div>
+
+<div class="card flat" style="border-left:4px solid var(--purple);background:var(--purple-light)">
+<div class="card-title" style="color:var(--purple-dark)">考点四：判断题</div>
+<p>本组 7 题。判断题考的是"方向能不能反"和"空间能不能降"，每个选项都对应上面某一张表格里的一行。</p>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 16（2026年6月判断第3题）</div>
+<p>0/1 背包使用一维数组优化时，容量从小到大枚举也能保证每件物品最多被选一次。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：正序枚举时 <code class="inline-code">dp[c-w[i]]</code> 已被本轮更新，同一物品会被重复使用，变成完全背包。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 17（2025年12月判断第5题）</div>
+<p>求两个长度为 n 的序列的最长公共子序列（LCS）长度时，可以使用滚动数组将空间复杂度从 O(n²) 优化到 O(n)。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：LCS 的 <code class="inline-code">dp[i][j]</code> 只依赖上一行与左侧，滚动一维数组即可，但需额外变量保存 <code class="inline-code">dp[i-1][j-1]</code>。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 18（2024年12月判断第9题）</div>
+<p>动态规划有递推实现和递归实现，对于很多问题，通过记录子问题的解，两种实现的时间复杂度是相同的。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：记忆化后两者都只求解每个状态一次。<br><br>&gt; <strong>做完这 23 题，应该背下的三句话</strong><br>&gt;<br>&gt; ① 一维 0/1 背包<strong>倒序</strong>，一维完全背包<strong>正序</strong>，差别只在 <code class="inline-code">&gt;=</code> 与 <code class="inline-code">&lt;=</code>。<br>&gt; ② 记忆化 = <strong>查表 + 存表</strong>，少一半就退回指数级。<br>&gt; ③ 加了记忆化的递归与递推<strong>复杂度相同</strong>，但 DP 不保证多项式时间，也不保证比贪心快。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 19（2023年12月判断第4题）</div>
+<p>给定一个数字序列 A1, A2, A3, …, An，要求 i 和 j（1 ≤ i ≤ j ≤ n），使 Ai+…+Aj 最大，可以使用动态规划方法来求解。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：这就是"最大子段和"。令 dp[i] 表示以 i 结尾的最大子段和，转移为 <code class="inline-code">dp[i] = max(dp[i-1] + a[i], a[i])</code>，答案取所有 dp[i] 的最大值，O(n) 可解。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 20（2023年12月判断第8题）</div>
+<p>动态规划只要推导出状态转移方程，就可以写出递归程序来求出最优解。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：转移方程只是三要素之一。还需要正确的<strong>边界（初始条件）</strong>与<strong>终止条件</strong>；若状态之间存在循环依赖（如某些图上 DP），递归直接展开会陷入循环，必须先确定计算顺序。缺了边界，方程写得再对也跑不出结果。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 21（2024年3月判断第4题）</div>
+<p>能用动态规划解决的问题，一般也可以用贪心法解决，但动态规划的效率更高。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：两处都错。贪心要求"贪心选择性质"，绝大多数 DP 问题不存在这样的贪心策略；而且一旦贪心可用，贪心通常比 DP <strong>更快</strong>（典型如区间调度）。反过来，DP 才是"保底"的通用手段。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 22（2025年6月判断第9题）</div>
+<p>动态规划方法将原问题分解为一个或多个相似的子问题，因此必须使用递归实现。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：递推（自底向上循环填表）与递归 + 记忆化（自顶向下）是同一方程的两副面孔，递推还避免了栈溢出，是更常用的写法。</div></div>
+</div>
+
+<hr class="divider">
+</section>
+
+<section id="cheatsheet"><hr class="divider">
+<h2 class="section-num"><span class="num-badge">📋</span> 知识速查卡</h2>
+<h3>一、四种优化手段总表</h3>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>优化手段</th>
+<th>适用条件</th>
+<th>复杂度变化</th>
+<th>典型题</th>
+</tr></thead><tbody>
+<tr><td>滚动数组</td><td>只依赖相邻行 / 上一状态</td><td>空间降一维：O(nm) → O(m)</td><td>网格路径、0/1 背包、LCS</td></tr>
+<tr><td>枚举方向（倒序 / 正序）</td><td>一维背包类</td><td>时间不变，改变"用一次 / 用无限次"</td><td>0/1 背包（倒序）、完全背包（正序）</td></tr>
+<tr><td>前缀最值</td><td>转移只取前面所有状态的最值</td><td>O(n²) → O(n)</td><td>最大子段和、股票买卖、打家劫舍</td></tr>
+<tr><td>二分 + 单调数组</td><td>状态值单调（如 LIS 的 tail 数组）</td><td>O(n²) → O(n log n)</td><td>最长上升子序列 LIS</td></tr>
+<tr><td>记忆化</td><td>递归式有大量重复子问题</td><td>指数 → 多项式（O(2ⁿ) → O(n)）</td><td>fib、数字三角形、棋盘类计数</td></tr>
+</tbody></table></div>
+<h3>二、0/1 与完全背包的四行代码对照</h3>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>对比项</th>
+<th>0/1 背包</th>
+<th>完全背包</th>
+</tr></thead><tbody>
+<tr><td>第 1 行：外层</td><td><code class="inline-code">for (int i = 1; i &lt;= n; i++)</code></td><td><code class="inline-code">for (int i = 1; i &lt;= n; i++)</code></td></tr>
+<tr><td>第 2 行：内层起点</td><td><code class="inline-code">for (int c = W; c &gt;= w[i]; c--)</code></td><td><code class="inline-code">for (int c = w[i]; c &lt;= W; c++)</code></td></tr>
+<tr><td>第 3 行：转移</td><td><code class="inline-code">dp[c] = max(dp[c], dp[c - w[i]] + v[i]);</code></td><td><code class="inline-code">dp[c] = max(dp[c], dp[c - w[i]] + v[i]);</code></td></tr>
+<tr><td>第 4 行：答案</td><td><code class="inline-code">cout &lt;&lt; dp[W];</code></td><td><code class="inline-code">cout &lt;&lt; dp[W];</code></td></tr>
+<tr><td>dp[c-w[i]] 的含义</td><td>上一轮旧值（这件还没放）</td><td>本轮新值（这件可能已放）</td></tr>
+<tr><td>w=3, v=5, W=8 的结果</td><td>dp[8] = 5</td><td>dp[8] = 10</td></tr>
+</tbody></table></div>
+<h3>三、一页纸结论</h3>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>问题</th>
+<th>转移方程</th>
+<th>循环要点</th>
+<th>答案位置</th>
+</tr></thead><tbody>
+<tr><td>网格最大路径和</td><td><code class="inline-code">dp[j] = max(dp[j], dp[j-1]) + a[i][j]</code></td><td>i 外层正序，j 内层<strong>正序</strong></td><td><code class="inline-code">dp[m]</code></td></tr>
+<tr><td>0/1 背包</td><td><code class="inline-code">dp[c] = max(dp[c], dp[c-w]+v)</code></td><td>c <strong>倒序</strong></td><td><code class="inline-code">dp[W]</code></td></tr>
+<tr><td>完全背包</td><td><code class="inline-code">dp[c] = max(dp[c], dp[c-w]+v)</code></td><td>c <strong>正序</strong></td><td><code class="inline-code">dp[W]</code></td></tr>
+<tr><td>最大子段和</td><td><code class="inline-code">cur = max(cur + a[i], a[i])</code></td><td>边扫边更新 <code class="inline-code">best</code></td><td><code class="inline-code">best</code></td></tr>
+<tr><td>LIS（朴素）</td><td><code class="inline-code">dp[i] = max(dp[j]) + 1 (a[j] &lt; a[i])</code></td><td>双重循环 O(n²)</td><td><code class="inline-code">max(dp[i])</code></td></tr>
+<tr><td>LIS（二分）</td><td><code class="inline-code">tail[p] = a[i]</code></td><td><code class="inline-code">lower_bound</code> 找第一个 ≥ a[i]</td><td><code class="inline-code">len</code></td></tr>
+<tr><td>记忆化 fib</td><td><code class="inline-code">memo[n] = fib(n-1) + fib(n-2)</code></td><td>先查表再计算</td><td><code class="inline-code">memo[n]</code></td></tr>
+</tbody></table></div>
+<h3>四、易错清单（考前十分钟扫一遍）</h3>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>易错点</th>
+<th>错误表现</th>
+<th>一眼识别的方法</th>
+<th>正确写法</th>
+</tr></thead><tbody>
+<tr><td>0/1 背包正序</td><td>dp[8] 得到 10 而不是 5</td><td>内层出现 <code class="inline-code">c++</code></td><td><code class="inline-code">c--</code>，从 W 到 w[i]</td></tr>
+<tr><td>完全背包倒序</td><td>答案偏小，像每件只用一次</td><td>内层出现 <code class="inline-code">c--</code></td><td><code class="inline-code">c++</code>，从 w[i] 到 W</td></tr>
+<tr><td>网格路径写倒序</td><td>dp[j-1] 拿到的是上一行旧值</td><td>内层 j 递减</td><td>j 递增，让左方是新值</td></tr>
+<tr><td>记忆化不查表</td><td>复杂度仍是 O(2ⁿ)</td><td>函数里只有 <code class="inline-code">memo[n] =</code> 没有 <code class="inline-code">return memo[n]</code></td><td>先 <code class="inline-code">if (memo[n]) return memo[n];</code></td></tr>
+<tr><td>数组少开一位</td><td>dp[W] 越界、结果随机</td><td>大小写成 W</td><td>写成 W + 5</td></tr>
+<tr><td>求最小初值给 0</td><td>答案全是 0</td><td><code class="inline-code">min</code> 配 <code class="inline-code">= {0}</code></td><td>初值 INF，dp[0] 单独设 0</td></tr>
+</tbody></table></div>
+<p>&gt; <strong>最后一句提醒</strong></p>
+<p>&gt;</p>
+<p>&gt; 这一讲所有优化都建立在同一个前提上：<strong>先写出正确的二维转移，再看清楚它依赖哪些格子</strong>。依赖关系决定滚动方向，依赖的新旧决定枚举顺序。离开这个前提去背"背包倒序、网格正序"，一定会在变式题上翻车。</p>
+<p>下一讲预告：图的定义与遍历</p>
+<hr class="divider dashed" style="margin-top:40px">
+<p style="text-align:center;color:var(--text-tertiary);font-size:14px">下一讲预告：图的定义与遍历</p>
+</section>
+</div></main>
+<button class="back-to-top" id="backToTop">↑</button>
+<script>
+const navLinks=document.querySelectorAll('.nav-link');const secs=[];
+navLinks.forEach(l=>{const h=l.getAttribute('href');if(h&&h.startsWith('#')){const e=document.getElementById(h.slice(1));if(e)secs.push({el:e,link:l})}});
+function updateActive(){const sy=window.scrollY+80;let cur=secs[0];for(const s of secs){if(s.el.offsetTop<=sy)cur=s}for(const s of secs)s.link.classList.remove('active');if(cur)cur.link.classList.add('active')}
+window.addEventListener('scroll',updateActive);window.addEventListener('load',updateActive);
+const b=document.getElementById('backToTop');window.addEventListener('scroll',()=>b.classList.toggle('visible',window.scrollY>500));b.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+const mt=document.getElementById('menuToggle'),sb=document.getElementById('sidebar');mt.addEventListener('click',()=>{sb.classList.toggle('open');mt.textContent=sb.classList.contains('open')?'✕':'☰'});navLinks.forEach(l=>{l.addEventListener('click',()=>{if(window.innerWidth<=900){sb.classList.remove('open');mt.textContent='☰'}})});
+function toggleAnswer(b){const c=b.nextElementSibling;const o=c.classList.contains('open');if(o){c.classList.remove('open');b.classList.remove('open');b.innerHTML='<span class=\"arrow\">▶</span> 显示答案'}else{c.classList.add('open');b.classList.add('open');b.innerHTML='<span class=\"arrow\">▶</span> 隐藏答案'}}
+
+// Card Color Cycling
+document.addEventListener('DOMContentLoaded',function(){const colors=['purple','pink','teal','indigo','orange'];const cards=document.querySelectorAll('#step6>.card.success');cards.forEach((card,i)=>{card.classList.remove('success');card.classList.add(colors[i%colors.length])})});
+</script>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    document.querySelectorAll('pre code').forEach(function(block) {
+        hljs.highlightElement(block);
+    });
+});
+</script>
+</body></html>

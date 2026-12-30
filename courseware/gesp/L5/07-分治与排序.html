@@ -1,0 +1,1635 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>GESP五级培训 · 分治与排序</title>
+<style>
+:root{--bg:#fafbfc;--surface:#ffffff;--surface-alt:#f8f9fb;--text:#1a1d28;--text-secondary:#5a6072;--text-tertiary:#8b8fa3;--border:#e4e7ed;--border-light:#eef0f4;--primary:#4f6ef7;--primary-light:#eef2ff;--primary-dark:#3b54d4;--accent:#f59e0b;--accent-light:#fffbeb;--accent-dark:#d97706;--success:#10b981;--success-light:#ecfdf5;--danger:#ef4444;--danger-light:#fef2f2;--font-mono:'SF Mono','Cascadia Code','Consolas','Monaco',monospace;--font-sans:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;--purple:#8b5cf6;--purple-light:#f5f3ff;--purple-dark:#6d28d9;--pink:#ec4899;--pink-light:#fdf2f8;--pink-dark:#be185d;--teal:#14b8a6;--teal-light:#f0fdfa;--teal-dark:#0d9488;--orange:#f97316;--orange-light:#fff7ed;--orange-dark:#c2410c;--indigo:#6366f1;--indigo-light:#eef2ff;--indigo-dark:#4338ca;--gray-50:#f8fafc;--gray-100:#f1f5f9;--gray-800:#1e293b;--shadow-sm:0 1px 2px rgba(0,0,0,.05);--shadow-md:0 4px 12px rgba(0,0,0,.08);--shadow-lg:0 8px 24px rgba(0,0,0,.12)}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}body{font-family:var(--font-sans);background:var(--bg);color:var(--text);line-height:1.7;display:flex;flex-direction:row;min-height:100vh}
+nav.sidebar{position:fixed;top:0;left:0;width:236px;height:100vh;overflow-y:auto;background:var(--surface);border-right:1px solid var(--border);padding:20px 0;z-index:100;flex-shrink:0}
+.sidebar-logo{display:flex;align-items:center;gap:10px;padding:0 20px 16px;border-bottom:1px solid var(--border);margin-bottom:12px;font-weight:700;font-size:15px;color:var(--primary)}.sidebar-logo .icon{font-size:22px}
+.nav-section{margin-bottom:8px}.nav-section-title{padding:6px 20px;font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--text-tertiary);font-weight:600}
+.nav-link{display:block;padding:7px 20px 7px 24px;font-size:13.5px;color:var(--text-secondary);text-decoration:none;border-left:3px solid transparent;transition:all .15s;cursor:pointer}
+.nav-link:hover{color:var(--primary);background:var(--surface-alt)}.nav-link.active{color:var(--primary);border-left-color:var(--primary);background:var(--primary-light);font-weight:600}
+main.main-content{margin-left:236px;flex:1;min-width:0}.content-wrapper{max-width:880px;margin:0 auto;padding:40px 48px 80px}
+h1{font-size:2.2rem;font-weight:800;line-height:1.3;margin-bottom:4px;color:var(--text)}h1 .sub{display:block;font-size:1rem;font-weight:400;color:var(--text-secondary);margin-top:6px}
+.subtitle-main{color:var(--text-tertiary);font-size:15px;margin-bottom:32px;padding-bottom:20px;border-bottom:1px solid var(--border)}
+h2.section-num{font-size:1.35rem;font-weight:700;margin:44px 0 16px;color:var(--text);display:flex;align-items:center;gap:10px;background:linear-gradient(to right,var(--primary-light),transparent);padding-left:16px;border-left:4px solid var(--primary);border-bottom:none;padding-bottom:0}
+h2 .num-badge{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:8px;background:var(--primary);color:#fff;font-size:14px;font-weight:700;flex-shrink:0}
+h3{font-size:1.1rem;font-weight:600;margin:28px 0 10px;color:var(--text)}h4{font-size:1rem;font-weight:600;margin:20px 0 8px;color:var(--text-secondary)}
+p{margin-bottom:14px;color:var(--text-secondary)}strong{color:var(--text);font-weight:600}
+ul,ol{margin:8px 0 16px;padding-left:24px;color:var(--text-secondary)}li{margin-bottom:6px}
+.card{border-radius:12px;padding:18px 22px;margin:20px 0;border:1.5px solid}
+.card.accent{background:var(--accent-light);border-color:var(--accent)}.card.accent .card-title{color:var(--accent-dark)}
+.card.primary{background:var(--primary-light);border-color:var(--primary)}.card.primary .card-title{color:var(--primary-dark)}
+.card.success{background:var(--success-light);border-color:var(--success)}.card.success .card-title{color:#047857}
+.card.danger{background:var(--danger-light);border-color:var(--danger)}.card.danger .card-title{color:#b91c1c}
+.card.purple{background:var(--purple-light);border-color:var(--purple)}.card.purple .card-title{color:var(--purple-dark)}
+.card.pink{background:var(--pink-light);border-color:var(--pink)}.card.pink .card-title{color:var(--pink-dark)}
+.card.teal{background:var(--teal-light);border-color:var(--teal)}.card.teal .card-title{color:var(--teal-dark)}
+.card.indigo{background:var(--indigo-light);border-color:var(--indigo)}.card.indigo .card-title{color:var(--indigo-dark)}
+.card.orange{background:var(--orange-light);border-color:var(--orange)}.card.orange .card-title{color:var(--orange-dark)}
+.card.flat{background:var(--surface);border-color:var(--border);box-shadow:var(--shadow-sm)}.card.flat .card-title{color:var(--text-secondary)}
+.highlight-box{border-radius:10px;padding:16px 20px;margin:18px 0;border-left:4px solid;background:linear-gradient(135deg,var(--primary-light),#fff);font-size:14.5px}.highlight-box.green{background:linear-gradient(135deg,var(--success-light),#fff);border-color:var(--success)}.highlight-box.yellow{background:linear-gradient(135deg,var(--accent-light),#fff);border-color:var(--accent)}.highlight-box.purple{background:linear-gradient(135deg,var(--purple-light),#fff);border-color:var(--purple)}.highlight-box.red{background:linear-gradient(135deg,var(--danger-light),#fff);border-color:var(--danger)}.highlight-box .hb-title{font-weight:700;font-size:14px;margin-bottom:6px;display:flex;align-items:center;gap:6px}.highlight-box p:last-child{margin-bottom:0}
+.think-box{background:linear-gradient(135deg,#f0f4ff,#fff);border:1.5px dashed var(--indigo);border-radius:12px;padding:16px 20px;margin:18px 0}.think-box .tb-title{font-weight:700;color:var(--indigo-dark);font-size:14px;margin-bottom:6px;display:flex;align-items:center;gap:6px}.think-box p:last-child{margin-bottom:0}
+.warning-box{background:var(--danger-light);border:1.5px solid var(--danger);border-radius:10px;padding:14px 18px;margin:18px 0;font-size:14px;color:#991b1b}.warning-box .wb-title{font-weight:700;font-size:14px;margin-bottom:4px;display:flex;align-items:center;gap:6px;color:#b91c1c}.warning-box p:last-child{margin-bottom:0}.warning-box .code-block{margin:10px 0}
+.tip-box{background:linear-gradient(135deg,var(--accent-light),#fff);border:1.5px solid var(--accent);border-radius:10px;padding:14px 18px;margin:18px 0;font-size:14px}.tip-box .tip-title{font-weight:700;font-size:14px;margin-bottom:4px;display:flex;align-items:center;gap:6px;color:var(--accent-dark)}.tip-box p:last-child{margin-bottom:0}
+.key-point{display:inline-block;background:linear-gradient(135deg,var(--primary-light),#e0e7ff);color:var(--primary-dark);font-weight:600;padding:1px 10px;border-radius:4px;font-size:inherit}.key-point.success{background:linear-gradient(135deg,var(--success-light),#d1fae5);color:#047857}.key-point.warn{background:linear-gradient(135deg,var(--accent-light),#fef3c7);color:var(--accent-dark)}.key-point.danger{background:linear-gradient(135deg,var(--danger-light),#fee2e2);color:#b91c1c}
+.card-title{font-weight:700;font-size:14px;margin-bottom:8px;text-transform:uppercase;letter-spacing:.3px}.card p:last-child{margin-bottom:0}
+.quote-box{background:var(--accent-light);border-left:4px solid var(--accent);padding:14px 18px;margin:18px 0;border-radius:0 8px 8px 0;font-size:14.5px;color:var(--text-secondary)}
+.table-wrapper{overflow-x:auto;margin:16px 0}table{width:100%;border-collapse:collapse;font-size:14px}
+thead th{background:var(--surface-alt);color:var(--text-secondary);font-weight:600;padding:10px 14px;text-align:left;border-bottom:2px solid var(--border);font-size:13px}
+tbody td{padding:10px 14px;border-bottom:1px solid var(--border-light);color:var(--text-secondary)}tbody tr:hover{background:var(--surface-alt)}
+.mono{font-family:var(--font-mono);color:var(--primary);font-size:13px}
+.code-block{background:#1e293b;border-radius:10px;margin:16px 0;overflow:hidden;position:relative}
+.code-block .lang-tag{position:absolute;top:8px;right:10px;font-size:11px;color:#94a3b8;background:#334155;padding:2px 8px;border-radius:4px;font-family:var(--font-mono)}
+.code-block pre{padding:18px 20px;overflow-x:auto;font-family:var(--font-mono);font-size:13.5px;line-height:1.6;color:#e2e8f0;margin:0}
+
+.inline-code{font-family:var(--font-mono);background:var(--surface-alt);padding:2px 6px;border-radius:4px;font-size:13px;color:var(--primary);border:1px solid var(--border-light)}
+hr.divider{border:none;border-top:1px solid var(--border);margin:32px 0}hr.divider.dashed{border-top-style:dashed}
+.back-to-top{position:fixed;bottom:28px;right:28px;width:44px;height:44px;border-radius:50%;background:var(--surface);border:1px solid var(--border);color:var(--text-secondary);font-size:20px;cursor:pointer;display:none;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.08);z-index:200;transition:all .2s}
+.back-to-top:hover{background:var(--primary);color:#fff;border-color:var(--primary)}.back-to-top.visible{display:flex}
+.goal-box{background:linear-gradient(135deg,var(--primary-light),#fff);border:1.5px solid var(--primary);border-radius:12px;padding:18px 22px;margin:20px 0}
+.goal-box h3{color:var(--primary-dark);margin-top:0;font-size:15px}.goal-box ul{margin-bottom:0}
+.tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:4px;font-weight:600;margin-right:4px}
+.tag-blue{background:var(--primary-light);color:var(--primary)}.tag-green{background:var(--success-light);color:var(--success)}.tag-red{background:var(--danger-light);color:var(--danger)}.tag-yellow{background:var(--accent-light);color:var(--accent-dark)}
+.answer-toggle{display:inline-flex;align-items:center;gap:6px;margin-top:12px;padding:7px 16px;border:1.5px solid var(--primary);border-radius:6px;background:var(--primary-light);color:var(--primary);font-size:13px;font-weight:600;cursor:pointer;transition:all .2s;font-family:var(--font-sans)}
+.answer-toggle:hover{background:var(--primary);color:#fff}.answer-toggle .arrow{display:inline-block;transition:transform .25s;font-size:12px}
+.answer-toggle.open .arrow{transform:rotate(90deg)}.answer-content{max-height:0;overflow:hidden;transition:max-height .35s ease-out,opacity .25s;opacity:0}
+.answer-content.open{max-height:600px;opacity:1}.answer-content .quote-box{margin-top:12px;margin-bottom:0}
+.vis{background:linear-gradient(135deg,#f0f4ff,#fff);border:1.5px dashed var(--primary);border-radius:12px;padding:16px;margin:16px 0;text-align:center}
+.vis svg{max-width:100%;height:auto}.vis-caption{font-size:13px;color:var(--text-tertiary);margin-top:8px}
+@media(max-width:900px){
+nav.sidebar{transform:translateX(-100%);transition:transform .3s}nav.sidebar.open{transform:translateX(0)}
+.menu-toggle{display:flex!important;position:fixed;top:14px;left:14px;z-index:300;width:40px;height:40px;border-radius:8px;background:var(--surface);border:1px solid var(--border);align-items:center;justify-content:center;font-size:20px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+main.main-content{margin-left:0;padding-top:10px}.content-wrapper{padding:24px 20px 60px}h1{font-size:1.7rem}}
+@media(min-width:901px){.menu-toggle{display:none}}
+nav.sidebar::-webkit-scrollbar{width:4px}nav.sidebar::-webkit-scrollbar-track{background:transparent}nav.sidebar::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}.content-wrapper>*{animation:fadeUp .4s ease-out}
+</style>
+<link rel="stylesheet" href="/vendor/highlight/atom-one-dark.min.css">
+<script src="/vendor/highlight/highlight.min.js"></script>
+</head><body>
+<button class="menu-toggle" id="menuToggle">☰</button>
+<nav class="sidebar" id="sidebar">
+<div class="sidebar-logo"><span class="icon">🌳</span> GESP 五级 · 分治与排序</div>
+<div class="nav-section"><div class="nav-section-title">教学流程</div>
+<a class="nav-link active" href="#step1">第一步：生活引入</a>
+<a class="nav-link" href="#step2">第二步：核心概念</a>
+<a class="nav-link" href="#step3">第三步：语法详解</a>
+<a class="nav-link" href="#step4">第四步：手工模拟</a>
+<a class="nav-link" href="#step5">第五步：常见陷阱</a>
+<a class="nav-link" href="#step6">第六步：真题实战</a>
+<a class="nav-link" href="#cheatsheet">速查表</a>
+</div>
+<div class="nav-section"><div class="nav-section-title">课程导航</div>
+<a class="nav-link" href="01-初等数论与辗转相除.html">01 · 初等数论与辗转相除法</a>
+<a class="nav-link" href="02-素数筛.html">02 · 素数筛</a>
+<a class="nav-link" href="03-高精度运算.html">03 · 高精度运算</a>
+<a class="nav-link" href="04-链表.html">04 · 链表</a>
+<a class="nav-link" href="05-二分查找与二分答案.html">05 · 二分查找与二分答案</a>
+<a class="nav-link" href="06-贪心算法.html">06 · 贪心算法</a>
+<a class="nav-link" href="07-分治与排序.html">07 · 分治与排序</a>
+<a class="nav-link" href="08-递归.html">08 · 递归</a>
+<a class="nav-link" href="09-复杂度估算.html">09 · 复杂度估算</a>
+</div></nav>
+<main class="main-content"><div class="content-wrapper">
+<div class="hero-section" style="text-align:center;padding:40px 20px 28px;background:linear-gradient(135deg,#1a1d28 0%,#2a2d3a 60%,#1e293b 100%);border-radius:16px;margin-bottom:28px;border:1px solid #334155;position:relative;overflow:hidden">
+<div style="position:absolute;top:-40px;right:-40px;width:200px;height:200px;background:radial-gradient(circle,var(--primary) 0%,transparent 70%);opacity:.15;border-radius:50%"></div>
+<div style="position:absolute;bottom:-60px;left:-30px;width:180px;height:180px;background:radial-gradient(circle,var(--accent) 0%,transparent 70%);opacity:.1;border-radius:50%"></div>
+<h1 style="font-size:32px;font-weight:800;color:#fff;margin:0 0 6px;letter-spacing:-.5px;position:relative">🌳 GESP C++ 五级 · 分治与排序</h1>
+<p style="font-size:16px;color:#94a3b8;margin:0 0 20px;position:relative">分治三步、归并排序、快速排序与稳定性</p>
+<div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;position:relative">
+<span style="background:rgba(79,110,247,.2);color:#93a5ff;padding:5px 14px;border-radius:20px;font-size:13px;font-weight:600;border:1px solid rgba(79,110,247,.3)">⚡ 选择 39 题 + 判断 20 题</span>
+<span style="background:rgba(245,158,11,.15);color:#fbbf24;padding:5px 14px;border-radius:20px;font-size:13px;font-weight:600;border:1px solid rgba(245,158,11,.25)">📊 14 场考试中 14 场出现</span>
+<span style="background:rgba(16,185,129,.15);color:#34d399;padding:5px 14px;border-radius:20px;font-size:13px;font-weight:600;border:1px solid rgba(16,185,129,.25)">⭐ 本讲占客观题 17.4%</span>
+</div></div>
+<section id="step1">
+<h2 class="section-num"><span class="num-badge">1</span> 一、生活引入</h2>
+<div class="card accent">
+<div class="card-title">🎯 本节学习目标</div>
+<ul>
+<li>说清分治「分解—解决—合并」三步，判断一段代码是否属于分治</li>
+<li>手写归并排序，说明 <code class="inline-code">&lt;=</code> 为什么是稳定性的来源</li>
+<li>手写快速排序的划分，指出最坏 O(n²) 的触发条件与两种改进</li>
+<li>背下六种排序的时间、空间、稳定性，能逐条排除干扰项</li>
+<li>正确使用 <code class="inline-code">sort</code> 与比较函数，知道严格弱序的硬要求</li>
+</ul>
+</div>
+<h3>1.1 全班 40 人，怎么排队最快</h3>
+<div class="highlight-box">
+<div class="hb-title">🔑 🎯 本节学习目标</div>
+<ul>
+<li>说清分治「拆、治、合」三步，能判断一段代码是否属于分治</li>
+<li>手写归并排序，解释 <code class="inline-code">&lt;=</code> 为什么能保住稳定性</li>
+<li>手写快排划分，说出最坏 O(n²) 的触发条件</li>
+<li>背下六种排序的时间、空间与稳定性，能直接排除干扰项</li>
+</ul>
+</div>
+<p>体育课要按身高排队。如果让一个人从头到尾挨个比较，40 个人大约要比较 800 次，这就是 O(n²) 的冒泡与选择。</p>
+<p>换个办法：先把 40 人分成两队，每队 20 人各自排好；再把两列并成一列——每次只看两队的排头，谁矮谁先出列，出列后他后面的人补上。两列都排好时，合并只需要把 40 个人各看一遍。</p>
+<p>每队 20 人又可以用同样的办法拆成 10 人、5 人……拆到 1 人时天然有序。整件事就是「拆到底、再合上来」，拆的层数是 log₂40 约 6 层，每层总共看 40 人，总量约 240 次，比 800 次少得多。这就是归并排序。</p>
+<p>快排换了一个动作：随便挑一个人当「标杆」，比他矮的站左边，比他高的站右边，标杆自己站中间——他的位置就定了，以后不用再动。左右两拨人各自重复，直到每拨只剩一个人。</p>
+<h3>1.2 分治在生活里的样子</h3>
+<ul>
+<li>人口普查：全国拆到省、市、县、乡，逐级统计再汇总。</li>
+<li>快速幂：算 x¹⁶ 不必乘 16 次，先算 x⁸ 再平方，四次就够。</li>
+<li>查字典：每次翻到中间，比较后丢掉一半——这是「减治」，只拆不合。</li>
+</ul>
+<h3>1.3 本章三条主线</h3>
+<ol>
+<li>分治三步：拆、治、合。</li>
+<li>归并靠「合」，快排靠「拆」。</li>
+<li>稳定性单独背表：冒插归稳，选快堆不稳。</li>
+</ol>
+</section>
+<section id="step2">
+<h2 class="section-num"><span class="num-badge">2</span> 二、核心概念</h2>
+<h3>2.1 分治三步在两种排序里的样子</h3>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>步骤</th>
+<th>归并排序</th>
+<th>快速排序</th>
+</tr></thead>
+<tbody>
+<tr><td>分解</td><td>从中间对半分</td><td>按枢轴大小分</td></tr>
+<tr><td>解决</td><td>递归排左右两半</td><td>递归排左右两段</td></tr>
+<tr><td>合并</td><td>双指针合并两段有序数据</td><td>不需要，枢轴已归位</td></tr>
+<tr><td>工作量</td><td>主要在合并</td><td>主要在划分</td></tr>
+<tr><td>稳定性</td><td>稳定</td><td>不稳定</td></tr>
+</tbody></table></div>
+<h3>2.2 归并 vs 快排</h3>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>对比项</th>
+<th>归并排序</th>
+<th>快速排序</th>
+</tr></thead>
+<tbody>
+<tr><td>核心动作</td><td>先拆后合，合并是关键</td><td>先划分，枢轴归位</td></tr>
+<tr><td>划分依据</td><td>位置对半分</td><td>与枢轴比较</td></tr>
+<tr><td>最好</td><td>O(n log n)</td><td>O(n log n)</td></tr>
+<tr><td>平均</td><td>O(n log n)</td><td>O(n log n)</td></tr>
+<tr><td>最坏</td><td>O(n log n)</td><td>O(n²)</td></tr>
+<tr><td>额外空间</td><td>O(n) 临时数组</td><td>O(log n) 递归栈</td></tr>
+<tr><td>稳定性</td><td>稳定</td><td>不稳定</td></tr>
+<tr><td>适合场景</td><td>链表、要求稳定、外排序</td><td>数组、平均最快、原地</td></tr>
+</tbody></table></div>
+<h3>2.3 六种排序总表</h3>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>排序</th>
+<th>平均</th>
+<th>最坏</th>
+<th>空间</th>
+<th>稳定</th>
+<th>原地</th>
+</tr></thead>
+<tbody>
+<tr><td>冒泡</td><td>O(n²)</td><td>O(n²)</td><td>O(1)</td><td>稳定</td><td>是</td></tr>
+<tr><td>插入</td><td>O(n²)</td><td>O(n²)</td><td>O(1)</td><td>稳定</td><td>是</td></tr>
+<tr><td>选择</td><td>O(n²)</td><td>O(n²)</td><td>O(1)</td><td>不稳定</td><td>是</td></tr>
+<tr><td>归并</td><td>O(n log n)</td><td>O(n log n)</td><td>O(n)</td><td>稳定</td><td>否</td></tr>
+<tr><td>快排</td><td>O(n log n)</td><td>O(n²)</td><td>O(log n)</td><td>不稳定</td><td>是</td></tr>
+<tr><td>堆排</td><td>O(n log n)</td><td>O(n log n)</td><td>O(1)</td><td>不稳定</td><td>是</td></tr>
+</tbody></table></div>
+<h3>2.4 一棵树看懂「拆」与「合」</h3>
+<div class="vis">
+<svg viewBox="0 0 680 330" width="680" height="330" role="img" aria-label="归并排序分治树：向下拆分、向上合并">
+<defs>
+<marker id="arrD" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#94a3b8"/></marker>
+<marker id="arrU" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#10b981"/></marker>
+</defs>
+<rect x="0" y="0" width="680" height="330" fill="#f8fafc"/>
+<text x="340" y="17" text-anchor="middle" font-size="13" fill="#1e293b">归并排序：先向下拆到单元素，再向上两两合并</text>
+<text x="12" y="48" font-size="12" fill="#4f6ef7">拆</text>
+<line x1="340" y1="56" x2="180" y2="72" stroke="#94a3b8" stroke-width="1.2" marker-end="url(#arrD)"/>
+<line x1="340" y1="56" x2="490" y2="72" stroke="#94a3b8" stroke-width="1.2" marker-end="url(#arrD)"/>
+<line x1="180" y1="96" x2="72" y2="114" stroke="#94a3b8" stroke-width="1.2" marker-end="url(#arrD)"/>
+<line x1="180" y1="96" x2="180" y2="114" stroke="#94a3b8" stroke-width="1.2" marker-end="url(#arrD)"/>
+<line x1="490" y1="96" x2="392" y2="114" stroke="#94a3b8" stroke-width="1.2" marker-end="url(#arrD)"/>
+<line x1="490" y1="96" x2="510" y2="114" stroke="#94a3b8" stroke-width="1.2" marker-end="url(#arrD)"/>
+<line x1="72" y1="138" x2="37" y2="156" stroke="#94a3b8" stroke-width="1.2" marker-end="url(#arrD)"/>
+<line x1="72" y1="138" x2="83" y2="156" stroke="#94a3b8" stroke-width="1.2" marker-end="url(#arrD)"/>
+<line x1="180" y1="138" x2="175" y2="156" stroke="#94a3b8" stroke-width="1.2" marker-end="url(#arrD)"/>
+<line x1="392" y1="138" x2="357" y2="156" stroke="#94a3b8" stroke-width="1.2" marker-end="url(#arrD)"/>
+<line x1="392" y1="138" x2="403" y2="156" stroke="#94a3b8" stroke-width="1.2" marker-end="url(#arrD)"/>
+<line x1="510" y1="138" x2="509" y2="156" stroke="#94a3b8" stroke-width="1.2" marker-end="url(#arrD)"/>
+<rect x="250" y="32" width="180" height="24" rx="6" fill="#eef2ff" stroke="#4f6ef7"/>
+<text x="340" y="49" text-anchor="middle" font-size="12" fill="#1e293b">5 2 4 1 3 8</text>
+<rect x="120" y="74" width="120" height="22" rx="6" fill="#eef2ff" stroke="#4f6ef7"/>
+<text x="180" y="89" text-anchor="middle" font-size="11" fill="#1e293b">5 2 4</text>
+<rect x="430" y="74" width="120" height="22" rx="6" fill="#eef2ff" stroke="#4f6ef7"/>
+<text x="490" y="89" text-anchor="middle" font-size="11" fill="#1e293b">1 3 8</text>
+<rect x="30" y="116" width="84" height="22" rx="6" fill="#eef2ff" stroke="#4f6ef7"/>
+<text x="72" y="131" text-anchor="middle" font-size="11" fill="#1e293b">5 2</text>
+<rect x="158" y="116" width="44" height="22" rx="6" fill="#eef2ff" stroke="#4f6ef7"/>
+<text x="180" y="131" text-anchor="middle" font-size="11" fill="#1e293b">4</text>
+<rect x="350" y="116" width="84" height="22" rx="6" fill="#eef2ff" stroke="#4f6ef7"/>
+<text x="392" y="131" text-anchor="middle" font-size="11" fill="#1e293b">1 3</text>
+<rect x="488" y="116" width="44" height="22" rx="6" fill="#eef2ff" stroke="#4f6ef7"/>
+<text x="510" y="131" text-anchor="middle" font-size="11" fill="#1e293b">8</text>
+<rect x="20" y="158" width="34" height="20" rx="5" fill="#ffffff" stroke="#94a3b8"/>
+<text x="37" y="172" text-anchor="middle" font-size="11" fill="#1e293b">5</text>
+<rect x="66" y="158" width="34" height="20" rx="5" fill="#ffffff" stroke="#94a3b8"/>
+<text x="83" y="172" text-anchor="middle" font-size="11" fill="#1e293b">2</text>
+<rect x="158" y="158" width="34" height="20" rx="5" fill="#ffffff" stroke="#94a3b8"/>
+<text x="175" y="172" text-anchor="middle" font-size="11" fill="#1e293b">4</text>
+<rect x="340" y="158" width="34" height="20" rx="5" fill="#ffffff" stroke="#94a3b8"/>
+<text x="357" y="172" text-anchor="middle" font-size="11" fill="#1e293b">1</text>
+<rect x="386" y="158" width="34" height="20" rx="5" fill="#ffffff" stroke="#94a3b8"/>
+<text x="403" y="172" text-anchor="middle" font-size="11" fill="#1e293b">3</text>
+<rect x="492" y="158" width="34" height="20" rx="5" fill="#ffffff" stroke="#94a3b8"/>
+<text x="509" y="172" text-anchor="middle" font-size="11" fill="#1e293b">8</text>
+<text x="12" y="198" font-size="12" fill="#047857">合</text>
+<text x="340" y="198" text-anchor="middle" font-size="11" fill="#047857">从单元素开始，两两合并，箭头向上</text>
+<line x1="70" y1="290" x2="168" y2="270" stroke="#10b981" stroke-width="1.2" marker-end="url(#arrU)"/>
+<line x1="178" y1="290" x2="178" y2="270" stroke="#10b981" stroke-width="1.2" marker-end="url(#arrU)"/>
+<line x1="390" y1="290" x2="468" y2="270" stroke="#10b981" stroke-width="1.2" marker-end="url(#arrU)"/>
+<line x1="508" y1="290" x2="482" y2="270" stroke="#10b981" stroke-width="1.2" marker-end="url(#arrU)"/>
+<line x1="175" y1="248" x2="332" y2="228" stroke="#10b981" stroke-width="1.2" marker-end="url(#arrU)"/>
+<line x1="475" y1="248" x2="348" y2="228" stroke="#10b981" stroke-width="1.2" marker-end="url(#arrU)"/>
+<rect x="250" y="206" width="180" height="22" rx="6" fill="#ecfdf5" stroke="#10b981"/>
+<text x="340" y="221" text-anchor="middle" font-size="11" fill="#065f46">1 2 3 4 5 8</text>
+<rect x="125" y="248" width="100" height="22" rx="6" fill="#ecfdf5" stroke="#10b981"/>
+<text x="175" y="263" text-anchor="middle" font-size="11" fill="#065f46">2 4 5</text>
+<rect x="425" y="248" width="100" height="22" rx="6" fill="#ecfdf5" stroke="#10b981"/>
+<text x="475" y="263" text-anchor="middle" font-size="11" fill="#065f46">1 3 8</text>
+<rect x="40" y="290" width="60" height="22" rx="6" fill="#ecfdf5" stroke="#10b981"/>
+<text x="70" y="305" text-anchor="middle" font-size="11" fill="#065f46">2 5</text>
+<rect x="158" y="290" width="40" height="22" rx="6" fill="#ecfdf5" stroke="#10b981"/>
+<text x="178" y="305" text-anchor="middle" font-size="11" fill="#065f46">4</text>
+<rect x="360" y="290" width="60" height="22" rx="6" fill="#ecfdf5" stroke="#10b981"/>
+<text x="390" y="305" text-anchor="middle" font-size="11" fill="#065f46">1 3</text>
+<rect x="488" y="290" width="40" height="22" rx="6" fill="#ecfdf5" stroke="#10b981"/>
+<text x="508" y="305" text-anchor="middle" font-size="11" fill="#065f46">8</text>
+</svg>
+<div class="vis-caption">上半部分向下拆到单元素，下半部分向上合并；每个内部结点合并一次，6 个元素共 5 次</div>
+</div>
+</section>
+<section id="step3">
+<h2 class="section-num"><span class="num-badge">3</span> 三、语法详解</h2>
+<h3>3.1 归并排序模板</h3>
+<div class="code-block"><span class="lang-tag">CPP</span>
+<pre><code class="language-cpp">const int N = 100005;
+int a[N], tmp[N];
+
+void merge(int l, int m, int r) {
+    int i = l, j = m + 1, k = l;      // i 左段、j 右段、k 临时数组
+    while (i &lt;= m &amp;&amp; j &lt;= r) {
+        if (a[i] &lt;= a[j]) tmp[k++] = a[i++];  // 相等取左边，保证稳定
+        else              tmp[k++] = a[j++];
+    }
+    while (i &lt;= m) tmp[k++] = a[i++]; // 左段剩余
+    while (j &lt;= r) tmp[k++] = a[j++]; // 右段剩余
+    for (int p = l; p &lt;= r; p++) a[p] = tmp[p]; // 必须写回
+}
+
+void mergeSort(int l, int r) {
+    if (l &gt;= r) return;               // 只剩一个元素
+    int m = l + (r - l) / 2;          // 防溢出写法
+    mergeSort(l, m);
+    mergeSort(m + 1, r);
+    merge(l, m, r);
+}</code></pre></div>
+<p>记住三句话：中点防溢出写 <code class="inline-code">l + (r - l) / 2</code>；比较用 <code class="inline-code">&lt;=</code> 保稳定；临时数组必须写回。</p>
+<div class="vis">
+<svg viewBox="0 0 680 222" width="680" height="222" role="img" aria-label="归并 merge 的双指针示意">
+<defs>
+<marker id="arrP" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#f59e0b"/></marker>
+</defs>
+<rect x="0" y="0" width="680" height="222" fill="#f8fafc"/>
+<text x="340" y="17" text-anchor="middle" font-size="13" fill="#1e293b">merge 双指针：每次比较两个队首，小的先进入结果</text>
+<text x="30" y="37" font-size="11" fill="#4f6ef7">A 段（已有序）</text>
+<text x="390" y="37" font-size="11" fill="#4f6ef7">B 段（已有序）</text>
+<text x="56" y="53" text-anchor="middle" font-size="11" fill="#b91c1c">i</text>
+<text x="416" y="53" text-anchor="middle" font-size="11" fill="#b91c1c">j</text>
+<rect x="30" y="58" width="52" height="30" rx="5" fill="#eef2ff" stroke="#4f6ef7"/>
+<text x="56" y="78" text-anchor="middle" font-size="13" fill="#1e293b">2</text>
+<rect x="88" y="58" width="52" height="30" rx="5" fill="#eef2ff" stroke="#4f6ef7"/>
+<text x="114" y="78" text-anchor="middle" font-size="13" fill="#1e293b">4</text>
+<rect x="146" y="58" width="52" height="30" rx="5" fill="#eef2ff" stroke="#4f6ef7"/>
+<text x="172" y="78" text-anchor="middle" font-size="13" fill="#1e293b">5</text>
+<rect x="390" y="58" width="52" height="30" rx="5" fill="#fef3c7" stroke="#f59e0b"/>
+<text x="416" y="78" text-anchor="middle" font-size="13" fill="#1e293b">1</text>
+<rect x="448" y="58" width="52" height="30" rx="5" fill="#fef3c7" stroke="#f59e0b"/>
+<text x="474" y="78" text-anchor="middle" font-size="13" fill="#1e293b">3</text>
+<rect x="506" y="58" width="52" height="30" rx="5" fill="#fef3c7" stroke="#f59e0b"/>
+<text x="532" y="78" text-anchor="middle" font-size="13" fill="#1e293b">8</text>
+<line x1="416" y1="88" x2="140" y2="116" stroke="#f59e0b" stroke-width="1.2" marker-end="url(#arrP)"/>
+<line x1="56" y1="88" x2="198" y2="116" stroke="#f59e0b" stroke-width="1.2" marker-end="url(#arrP)"/>
+<text x="110" y="112" font-size="11" fill="#4f6ef7">result</text>
+<rect x="110" y="120" width="52" height="30" rx="5" fill="#ecfdf5" stroke="#10b981"/>
+<text x="136" y="140" text-anchor="middle" font-size="13" fill="#1e293b">1</text>
+<rect x="168" y="120" width="52" height="30" rx="5" fill="#ecfdf5" stroke="#10b981"/>
+<text x="194" y="140" text-anchor="middle" font-size="13" fill="#1e293b">2</text>
+<rect x="226" y="120" width="52" height="30" rx="5" fill="#ecfdf5" stroke="#10b981"/>
+<text x="252" y="140" text-anchor="middle" font-size="13" fill="#1e293b">3</text>
+<rect x="284" y="120" width="52" height="30" rx="5" fill="#ecfdf5" stroke="#10b981"/>
+<text x="310" y="140" text-anchor="middle" font-size="13" fill="#1e293b">4</text>
+<rect x="342" y="120" width="52" height="30" rx="5" fill="#ecfdf5" stroke="#10b981"/>
+<text x="368" y="140" text-anchor="middle" font-size="13" fill="#1e293b">5</text>
+<rect x="400" y="120" width="52" height="30" rx="5" fill="#ecfdf5" stroke="#10b981"/>
+<text x="426" y="140" text-anchor="middle" font-size="13" fill="#1e293b">8</text>
+<text x="30" y="180" font-size="11" fill="#475569">① 1 ≤ 2，取 B[0]=1　② 2 ≤ 3，取 A[0]=2　③ 3 ≤ 4，取 B[1]=3</text>
+<text x="30" y="200" font-size="11" fill="#475569">④ 依次取 4、5，B 段取空后把 A 剩余元素原样搬入，得到 1 2 3 4 5 8</text>
+</svg>
+<div class="vis-caption">两个指针各扫一段，谁小取谁；一段取空后，另一段剩余元素直接搬到末尾</div>
+</div>
+<h3>3.2 快速排序模板</h3>
+<div class="code-block"><span class="lang-tag">CPP</span>
+<pre><code class="language-cpp">int partition(int a[], int low, int high) {
+    int pivot = a[low];               // 以首元素为枢轴
+    int i = low, j = high;
+    while (i &lt; j) {
+        while (i &lt; j &amp;&amp; a[j] &gt;= pivot) j--;  // 必须 j 先走
+        while (i &lt; j &amp;&amp; a[i] &lt;= pivot) i++;
+        if (i &lt; j) swap(a[i], a[j]);
+    }
+    swap(a[low], a[i]);               // 枢轴归位到 i
+    return i;
+}
+
+void quickSort(int a[], int low, int high) {
+    if (low &gt;= high) return;
+    int p = partition(a, low, high);
+    quickSort(a, low, p - 1);
+    quickSort(a, p + 1, high);
+}</code></pre></div>
+<p>以首元素为枢轴时，j 必须先走，最后 <code class="inline-code">swap(a[low], a[i])</code> 让枢轴归位。</p>
+<h3>3.3 写错 → 现象</h3>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>写法</th>
+<th>现象</th>
+<th>原因</th>
+</tr></thead>
+<tbody>
+<tr><td>归并把 <code class="inline-code">&lt;=</code> 写成 <code class="inline-code">&lt;</code></td><td>结果看似有序，相等元素次序反转</td><td>相等时取了右边，稳定性丢失</td></tr>
+<tr><td>临时数组写回从 0 开始</td><td>只有前一段对，后面全乱</td><td>临时数组对应 <code class="inline-code">[l,r]</code>，应写 <code class="inline-code">a[l+p]</code></td></tr>
+<tr><td>忘记写回原数组</td><td>递归各层都排了，原数组没变</td><td>merge 只改了 <code class="inline-code">tmp</code></td></tr>
+<tr><td><code class="inline-code">while (i &lt;= j)</code> 写成 <code class="inline-code">while (i &lt; j)</code></td><td>划分不全，有元素没归位</td><td>i 与 j 相等时还剩一个元素</td></tr>
+<tr><td>首元素作枢轴却让 i 先走</td><td>枢轴换到错误位置，可能越界</td><td>只有 j 先走，i 才停在小于枢轴处</td></tr>
+<tr><td><code class="inline-code">sort</code> 的比较函数写 <code class="inline-code">&lt;=</code></td><td>RE 或死循环</td><td>违反严格弱序，<code class="inline-code">cmp(x,x)</code> 为真</td></tr>
+</tbody></table></div>
+</section>
+<section id="step4">
+<h2 class="section-num"><span class="num-badge">4</span> 四、手工模拟</h2>
+<h3>4.1 归并：{5,2,4,1} 的拆分与合并</h3>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>层</th>
+<th>子数组</th>
+<th>操作</th>
+<th>合并结果</th>
+</tr></thead>
+<tbody>
+<tr><td>第 3 层</td><td><code class="inline-code">[5] [2] [4] [1]</code></td><td>长度 1，天然有序</td><td>不变</td></tr>
+<tr><td>第 2 层</td><td><code class="inline-code">[5,2]</code></td><td>比 5 与 2，先取 2 再取 5</td><td><code class="inline-code">[2,5]</code></td></tr>
+<tr><td>第 2 层</td><td><code class="inline-code">[4,1]</code></td><td>比 4 与 1，先取 1 再取 4</td><td><code class="inline-code">[1,4]</code></td></tr>
+<tr><td>第 1 层</td><td><code class="inline-code">[2,5]</code> 与 <code class="inline-code">[1,4]</code></td><td>依次取 1、2、4、5</td><td><code class="inline-code">[1,2,4,5]</code></td></tr>
+</tbody></table></div>
+<p>最后一层合并时：2 与 1 比，取 1；2 与 4 比，取 2；5 与 4 比，取 4；左段取空，把 5 补上。两个指针各走一遍，合计比较 4 次。</p>
+<h3>4.2 快排：{5,2,4,1} 一轮划分</h3>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>步</th>
+<th>动作</th>
+<th>i</th>
+<th>j</th>
+<th>数组状态</th>
+</tr></thead>
+<tbody>
+<tr><td>0</td><td><code class="inline-code">pivot = a[0] = 5</code></td><td>0</td><td>3</td><td>5 2 4 1</td></tr>
+<tr><td>1</td><td><code class="inline-code">a[3] = 1 &lt; 5</code>，j 停下</td><td>0</td><td>3</td><td>5 2 4 1</td></tr>
+<tr><td>2</td><td><code class="inline-code">a[0]=5 ≤ 5</code>，i→1；<code class="inline-code">a[1]=2 ≤ 5</code>，i→2；<code class="inline-code">a[2]=4 ≤ 5</code>，i→3</td><td>3</td><td>3</td><td>5 2 4 1</td></tr>
+<tr><td>3</td><td><code class="inline-code">i == j</code>，退出循环</td><td>3</td><td>3</td><td>5 2 4 1</td></tr>
+<tr><td>4</td><td><code class="inline-code">swap(a[0], a[3])</code>，枢轴归位</td><td>3</td><td>3</td><td>1 2 4 5</td></tr>
+<tr><td>5</td><td>返回 3，左段 <code class="inline-code">[0,2]</code>，右段为空</td><td>—</td><td>—</td><td>1 2 4 5</td></tr>
+</tbody></table></div>
+<p>枢轴 5 恰好是当前最大值，这一轮划分成「左边 3 个、右边 0 个」，极不均衡。它正是「有序数组取端点作枢轴会退化」的缩影。</p>
+<h3>4.3 继续递归左右两段</h3>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>调用区间</th>
+<th>枢轴</th>
+<th>划分后</th>
+<th>归位元素</th>
+</tr></thead>
+<tbody>
+<tr><td><code class="inline-code">[0,3]</code></td><td>5</td><td><code class="inline-code">[1,2,4]</code> 与空</td><td>5</td></tr>
+<tr><td><code class="inline-code">[0,2]</code></td><td>1</td><td>空与 <code class="inline-code">[2,4]</code></td><td>1</td></tr>
+<tr><td><code class="inline-code">[1,2]</code></td><td>2</td><td>空与 <code class="inline-code">[4]</code></td><td>2</td></tr>
+<tr><td><code class="inline-code">[3,3]</code></td><td>—</td><td>单元素，直接返回</td><td>4</td></tr>
+</tbody></table></div>
+<p>最终数组为 1 2 4 5。快排不需要合并，每一轮只负责让一个枢轴落到最终位置。</p>
+</section>
+<section id="step5">
+<h2 class="section-num"><span class="num-badge">5</span> 五、常见陷阱</h2>
+<div class="warning-box">
+<div class="wb-title">🚨 陷阱一：归并把 <code class="inline-code">&lt;=</code> 写成 <code class="inline-code">&lt;</code></div>
+<p><code class="inline-code">if (a[i] &lt; a[j])</code> 时，相等元素会先取右边。<code class="inline-code">(2,a)</code> 与 <code class="inline-code">(2,b)</code> 原来 a 在前，排完可能变成 b 在前，稳定性当场丢失。正确写法是 <code class="inline-code">a[i] &lt;= a[j]</code>，相等取左边。</p>
+</div>
+<div class="warning-box">
+<div class="wb-title">🚨 陷阱二：快排对有序数组退化成 O(n²)</div>
+<p>以首元素为枢轴，输入已经升序时，第一个元素最小，每次划分都是「左边空、右边 n−1 个」，递归 n 层、每层扫 n 个，总 O(n²)。随机枢轴或三数取中可以避开。</p>
+</div>
+<div class="warning-box">
+<div class="wb-title">🚨 陷阱三：比较函数写 <code class="inline-code">&lt;=</code> 会 RE</div>
+<p><code class="inline-code">sort</code> 要求 <code class="inline-code">cmp(x, x) == false</code>。写成 <code class="inline-code">return a &lt;= b;</code> 后相等元素互相「小于」，内部循环可能越界，运行时报段错误或死循环，而不是简单地把顺序排错。</p>
+</div>
+<div class="warning-box">
+<div class="wb-title">🚨 陷阱四：忘记把临时数组复制回原数组</div>
+<p>归并的 merge 只把结果写进 <code class="inline-code">tmp</code>，如果不写 <code class="inline-code">for (p = l; p &lt;= r; p++) a[p] = tmp[p];</code>，递归每层都白干，原数组一点没变。写回时下标要从 <code class="inline-code">l</code> 开始，不能从 0 开始。</p>
+</div>
+<div class="warning-box">
+<div class="wb-title">🚨 陷阱五：把「分治」等同于「递归」</div>
+<p>递归只是实现手段。二分查找有递归，但只拆不合，叫减治；递归求阶乘既没有拆成多个子问题，也没有合并。分治必须同时具备「分解」和「合并」两个动作。</p>
+</div>
+</section>
+<section id="step6">
+<h2 class="section-num"><span class="num-badge">6</span> 六、真题实战</h2>
+<div class="card primary">
+<div class="card-title">📊 本讲真题概览</div>
+<p style="margin-bottom:4px">覆盖 2023年9月 ~ 2026年12月 共 <strong>14 场</strong>考试，含 <strong>39 道选择题</strong> + <strong>20 道判断题</strong>，共 59 题。</p>
+<p style="margin:0;font-size:14px;color:var(--text-tertiary)">提示：点击「显示答案」按钮查看答案及解析。建议先自己做一遍再看。</p>
+</div>
+<div class="card flat" style="border-left:4px solid var(--purple);background:var(--purple-light)">
+<div class="card-title" style="color:var(--purple-dark)">🔹 分治三步：拆、治、合（12 题）</div>
+<p>先问「有没有把区间变小后递归」和「有没有把子结果合起来」，再判断思想归属。</p>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 1（2024年3月判断第5题）</div>
+<p>分治算法的核心思想是将一个大问题分解成多个相同或相似的子问题进行解决，最后合并得到原问题的解。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：把大问题分解成相同或相似的子问题，分别求解再合并，三步齐全，子问题与原问题同型，正是分治的标准定义，分解、解决、合并三词都能对应上，判断正确。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 2（2024年6月第10题）</div>
+<p>关于分治算法，以下哪个说法正确（　　）</p>
+<p>A. 分治算法将问题分成子问题，然后分别解决子问题，最后合并结果。</p>
+<p>B. 归并排序不是分治算法的应用。</p>
+<p>C. 分治算法通常用于解决小规模问题。</p>
+<p>D. 分治算法的时间复杂度总是优于 O(n log(n))。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：A</strong><br>解析：A 完整说出了分解、求解、合并；B 与事实相反，归并正是分治；C 说反了适用规模；D 的「总是优于」忽略了快排最坏 O(n²)。四个选项里只有 A 无懈可击。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 3（2024年6月判断第9题）</div>
+<p>在进行全国人口普查时，将其分解为对每个省市县乡来进行普查和统计。这是典型的分治策略。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：全国普查按省、市、县、乡逐层拆分统计，再逐级汇总，每一层只处理自己范围内的数据，层与层靠汇总衔接，正是「分解—求解—合并」，判断正确。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 4（2024年9月第12题）</div>
+<p>关于分治算法，以下哪个说法正确（　　）</p>
+<p>A. 分治算法将问题分成子问题，然后分别解决子问题，最后合并结果。</p>
+<p>B. 归并排序不是分治算法的应用。</p>
+<p>C. 分治算法通常用于解决小规模问题。</p>
+<p>D. 分治算法的时间复杂度总是优于 O(n log(n))。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：A</strong><br>解析：分治的核心就是分解、分别解决、合并结果；B 把归并排除在外，C 把大小规模说反，D 把「通常」说成「总是」，只有 A 完整准确，其余三项各错一处。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 5（2024年9月判断第7题）</div>
+<p>引入分治策略往往可以提升算法效率。一方面，分治策略减少了操作数量；另一方面，分治后有利于系统的并行优化。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：分治把大问题拆成规模更小的子问题，每层只处理一部分数据，总操作数随之下降；子问题之间相互独立，还能并行处理，两方面的收益都成立，判断正确。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 6（2024年12月第14题）</div>
+<p>关于分治算法，以下说法中不正确的是（　　）。</p>
+<p>A. 分治算法将问题分成子问题，然后分别解决子问题，最后合并结果。</p>
+<p>B. 归并排序采用了分治思想。</p>
+<p>C. 快速排序采用了分治思想。</p>
+<p>D. 冒泡排序采用了分治思想。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：D</strong><br>解析：冒泡排序从头到尾只做相邻元素的比较与交换，既没有把区间拆成子问题，也没有合并子结果的步骤；归并和快排才具备完整的拆分与合并过程。题目问「不正确」，选 D。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 7（2025年3月第14题）</div>
+<p>函数 int findMax(int arr[], int low, int high) 计算数组中最大元素，其中数组 arr 从索引 low 到 high ,( )正确实现了分治逻辑（　　）</p>
+<p>A. if (low == high)<br>return arr[low];<br>int mid = (low + high) / 2;<br>return arr[mid];</p>
+<p>B. if (low &gt;= high)<br>return arr[low];<br>int mid = (low + high) / 2;<br>int leftMax = findMax(arr, low, mid - 1);<br>int rightMax = findMax(arr, mid, high);<br>return leftMax + rightMax;</p>
+<p>C. if (low &gt; high)<br>return 0;<br>int mid = low + (high - low) / 2;<br>int leftMax = findMax(arr, low, mid);<br>int rightMax = findMax(arr, mid + 1, high);<br>return leftMax * rightMax;</p>
+<p>D. if (low == high)<br>return arr[low];<br>int mid = low + (high - low) / 2;<br>int leftMax = findMax(arr, low, mid);<br>int rightMax = findMax(arr, mid + 1, high);<br>return (leftMax &gt; rightMax) ? leftMax : rightMax;</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：D</strong><br>解析：出口 <code class="inline-code">low == high</code> 返回单元素，取中点分两半，返回左右最大值的较大者。A 只取中点；B、C 用加、乘合并，且区间切分有重叠。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 8（2025年6月第9题）</div>
+<p>下面的C++代码，用于求一系列数据中的最大值。有关其算法说法错误的是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int find_max_recursive(const vector&lt;int&gt;&amp; nums, int left, int right) {
+    if (left == right)
+        return nums[left];
+
+    int mid = left + (right - left) / 2;
+    int left_max = find_max_recursive(nums, left, mid);
+    int right_max = find_max_recursive(nums, mid + 1, right);
+
+    return max(left_max, right_max);
+}
+
+int find_max(const vector&lt;int&gt;&amp; nums) {
+    if (nums.empty()) {
+        throw invalid_argument("输入数组不能为空");
+    }
+return find_max_recursive(nums, 0, nums.size() - 1);
+}</code></pre></div>
+<p>A. 该算法采用分治算法</p>
+<p>B. 该算法是递归实现</p>
+<p>C. 该算法采用贪心算法</p>
+<p>D. 该算法不是递推算法</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：C</strong><br>解析：代码把区间从中间二分，递归求出左右两半的最大值，再用 max 合并结果，是标准的分治加递归；它每一步都依赖子问题的完整解，不是只顾眼前的贪心。题目问「错误」，选 C。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 9（2025年6月判断第8题）</div>
+<p>分治算法将原问题可以分解成规模更小的子问题，使得求解问题的难度降低。但由于分治算法需要将问题进行分解，并且需要将多个子问题的解合并为原问题的解，所以分治算法的效率通常比直接求解原问题的效率低。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：错在「效率通常比直接求解低」。分治把排序从 O(n²) 降到 O(n log n)，子问题规模更小且彼此独立，还能并行处理，效率通常更高，分解与合并的开销早被层级收益抵消。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 10（2026年6月第7题）</div>
+<p>下面代码实现了计算 xn 的快速幂算法，该算法体现的编程思想是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">long long power(long long x, int n) {
+    if (n == 0) return 1;
+    long long res = power(x, n / 2);
+    if (n % 2 == 0) return res * res;
+    else return res * res * x;
+}</code></pre></div>
+<p>A. 枚举</p>
+<p>B. 贪心</p>
+<p>C. 分治</p>
+<p>D. 模拟</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：C</strong><br>解析：每层把指数减半，用 <code class="inline-code">res * res</code> 复用子结果，是标准的分治（快速幂）；枚举、贪心、模拟都没有这种「拆半再合」的结构，只有分治能解释这个递归式。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 11（2026年6月判断第5题）</div>
+<p>分治法通常将一个规模较大的问题拆分为若干个规模较小、结构相似的子问题，分别求解后再合并子问题的结果。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：把规模较大的问题拆成若干规模更小、结构相似的子问题，分别求解后再合并子问题的结果，这正是分治「分解—解决—合并」的标准表述，判断正确。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 58（2026年12月判断第6题）</div>
+<p>归并排序和快速排序都采用了分治思想。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：归并排序把数组对半拆开，分别排好后再合并；快速排序选枢轴划分成左右两段，再对两段递归排序。两者都是「分解—解决—合并」的分治结构，区别在归并的合并代价 O(n)、快排的划分代价 O(n)。这句话成立，判断正确。</div></div>
+</div>
+<div class="card flat" style="border-left:4px solid var(--purple);background:var(--purple-light)">
+<div class="card-title" style="color:var(--purple-dark)">🔹 归并与最大子段：分治的典型应用（12 题）</div>
+<p>归并看「拆分—合并」，最大子段看「左、右、跨中点」三选一，先认思想再算复杂度。</p>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 12（2023年9月第13题）</div>
+<p>在上题的归并排序算法中，mergeSort(listData, start, middle); 和 mergeSort(listData, middle + 1, end); 涉及到的算法为（　　）。</p>
+<p>A. 搜索算法</p>
+<p>B. 分治算法</p>
+<p>C. 贪心算法</p>
+<p>D. 递推算法</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：mergeSort 把区间一分为二，递归处理左右两半后再调用 merge 合并，完整具备「分解—解决—合并」三步，是分治；搜索、贪心、递推都没有这种先拆后合的结构。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 13（2023年9月第14题）</div>
+<p>归并排序算法的基本思想是（　　）。</p>
+<p>A. 将数组分成两个子数组，分别排序后再合并。</p>
+<p>B. 随机选择一个元素作为枢轴，将数组划分为两个部分。</p>
+<p>C. 从数组的最后一个元素开始，依次与前一个元素比较并交换位置。</p>
+<p>D. 比较相邻的两个元素，如果顺序错误就交换位置。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：A</strong><br>解析：归并排序的基本思想是把数组分成两个子数组，分别排好序后再合并成一段，A 对；B 描述的是快排的枢轴划分，C 是选择或插入类，D 是冒泡的相邻交换。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 14（2024年3月第12题）</div>
+<p>归并排序的基本思想是（　　）。</p>
+<p>A. 动态规划</p>
+<p>B. 分治</p>
+<p>C. 贪心算法</p>
+<p>D. 回溯算法</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：归并排序先把数组对半拆开，递归排好左右两半，再用双指针合并，完整走完分治三步；动态规划、贪心、回溯都没有这种「先拆后合」的结构，所以选分治。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 15（2024年3月判断第6题）</div>
+<p>分治算法的典型应用之一是归并排序，其时间复杂度为O(N log N)。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：归并排序是分治的典型应用：每层把所有元素合并一遍，工作量 O(N)，递归树共 log N 层，相乘得到 O(N log N)，说法与量级都正确。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 16（2024年6月第13题）</div>
+<p>设A和B是两个长度为n的有序数组，现将A和B合并成一个有序数组，归并排序算法在最坏情况下至少要做（　　）次比较。</p>
+<p>A. n2</p>
+<p>B. n log n</p>
+<p>C. 2n − 1</p>
+<p>D. n</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：C</strong><br>解析：最坏时两段元素交替被取出，每取一个都要比较一次，直到一方只剩最后一个，共比较 2n−1 次；n 次是「一段全部小于另一段」的最好情况，n log n 是整体排序的量级。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 17（2024年12月第10题）</div>
+<p>下面关于归并排序，描述正确的是（　　）。</p>
+<p>A. 归并排序是一个不稳定的排序算法。</p>
+<p>B. 归并排序的时间复杂度在最优、最差和平均情况下都是O(n log n)。</p>
+<p>C. 归并排序需要额外的O(1)空间。</p>
+<p>D. 对于输入数组 {12, 11, 13, 5, 6, 7},代码输出结果为：7 6 5 13 12 11。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：归并排序在最好、最坏、平均三种情况下都是 O(n log n)，B 对；它是稳定排序，需要 O(n) 的临时数组；D 给出的是降序结果，与升序代码的输出不符。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 18（2025年3月判断第10题）</div>
+<p>归并排序算法体现了分治算法，每次将大的待排序数组分成大小大致相等的两个小数组，然后分别对两个小数组进行排序，最后对排好序的两个小数组合并成有序数组。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：每次把待排序数组分成大小大致相等的两半，分别递归排好，再把两个有序数组合并成一个有序数组，准确描述了归并排序的分治过程，判断正确。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 19（2025年6月判断第4题）</div>
+<p>下面的C++代码实现归并排序。代码在执行时，将输出一次 HERE 字符串，因为merge()函数仅被调用一次。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">void merge(std::vector&lt;int&gt;&amp; arr, int left, int mid, int right) {
+    std::vector&lt;int&gt; temp(right - left + 1);
+
+    int i = left;
+    int j = mid + 1;
+    int k = 0;
+
+    while (i &lt;= mid &amp;&amp; j &lt;= right) {
+        if (arr[i] &lt;= arr[j]) {
+            temp[k++] = arr[i++];
+        } else {
+        temp[k++] = arr[j++];
+    }
+}
+
+while (i &lt;= mid) {
+    temp[k++] = arr[i++];
+}
+
+while (j &lt;= right) {
+    temp[k++] = arr[j++];
+}
+
+for (int p = 0; p &lt; k; ++p) {
+    arr[left + p] = temp[p];
+}
+}
+
+void mergeSort(std::vector&lt;int&gt;&amp; arr, int left, int right) {
+    if (left &gt;= right) {
+        return;
+    }
+
+int mid = left + (right - left) / 2;
+
+mergeSort(arr, left, mid);
+mergeSort(arr, mid + 1, right);
+
+std::cout &lt;&lt; "HERE";
+merge(arr, left, mid, right);
+}</code></pre></div>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：每个非叶结点都调用一次 merge，n 个元素共 n−1 次；只有 1 个元素时才是 0 次，不可能只输出一次 HERE，所以题述结论不成立，判断错误。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 20（2025年9月第14题）</div>
+<p>给定一个整数数组 nums ,下面代码找到一个具有最大和的连续子数组，并返回该最大和。则下面说法错误的是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int crossSum(vector&lt;int&gt;&amp; nums, int left, int mid, int right) {
+    int leftSum = INT_MIN, rightSum = INT_MIN;
+    int sum = 0;
+    for (int i = mid; i &gt;= left; i--) {
+        sum += nums[i];
+        leftSum = max(leftSum, sum);
+    }
+sum = 0;
+for (int i = mid + 1; i &lt;= right; i++) {
+    sum += nums[i];
+    rightSum = max(rightSum, sum);
+}
+return leftSum + rightSum;
+}
+
+int helper(vector&lt;int&gt;&amp; nums, int left, int right) {
+    if (left == right)
+        return nums[left];
+    int mid = left + (right - left) / 2;
+    int leftMax = helper(nums, left, mid);
+    int rightMax = helper(nums, mid + 1, right);
+    int crossMax = crossSum(nums, left, mid, right);
+    return max({leftMax, rightMax, crossMax});
+}
+
+int maxSubArray(vector&lt;int&gt;&amp; nums) {
+    return helper(nums, 0, nums.size() - 1);
+}</code></pre></div>
+<p>A. 上述代码采用分治算法实现</p>
+<p>B. 上述代码采用贪心算法</p>
+<p>C. 上述代码时间复杂度为 O(n log n)</p>
+<p>D. 上述代码采用递归方式实现</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：代码二分区间、跨中点求 crossSum 再取三者最大，是分治；每层 O(n)、共 log n 层，故 O(n log n)，不是贪心，B 的说法错误。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 21（2025年12月第9题）</div>
+<p>下面代码实现了归并排序。下述关于归并排序的说法中，不正确的是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">void merge(vector&lt;int&gt;&amp; arr, vector&lt;int&gt;&amp; temp, int l, int mid, int r) {
+    int i = l, j = mid + 1, k = l;
+    while (i &lt;= mid &amp;&amp; j &lt;= r) {
+        if (arr[i] &lt;= arr[j]) temp[k++] = arr[i++];
+        else temp[k++] = arr[j++];
+    }
+while (i &lt;= mid) temp[k++] = arr[i++];
+while (j &lt;= r) temp[k++] = arr[j++];
+for (int p = l; p &lt;= r; p++) arr[p] = temp[p];
+}
+
+void mergeSort(vector&lt;int&gt;&amp; arr, vector&lt;int&gt;&amp; temp, int l, int r) {
+    if (l &gt;= r) return;
+    int mid = l + (r - l) / 2;
+    mergeSort(arr, temp, l, mid);
+    mergeSort(arr, temp, mid + 1, r);
+    merge(arr, temp, l, mid, r);
+}</code></pre></div>
+<p>A. 归并排序的平均复杂度是O(n log n)。</p>
+<p>B. 归并排序需要O(n)的额外空间。</p>
+<p>C. 归并排序在最坏情况的时间复杂度是O(n2)。</p>
+<p>D. 归并排序适合大规模数据。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：C</strong><br>解析：归并排序在最好、最坏、平均三种情况下都是 O(n log n)，不会退化成 O(n²)，C 的说法错误；平均复杂度、O(n) 额外空间、适合大规模数据都成立。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 22（2026年6月第12题）</div>
+<p>下面哪句话最符合归并排序的思想?( )（　　）</p>
+<p>A. 每次选择最小元素放到前面</p>
+<p>B. 将数组分成两半分别排序，再合并两个有序部分</p>
+<p>C. 相邻元素两两交换</p>
+<p>D. 从左到右把元素插入有序区</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：归并排序的核心是先把数组分成两半，分别排序，再把两个有序部分合并，B 对；A 描述选择排序，C 描述冒泡的相邻交换，D 描述插入排序。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 23（2026年9月第14题）</div>
+<p>下面函数使用迭代方法求最大连续子段和。对于数组 {-2, 3, -1, 5, -6, 2} ,函数返回值是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int maxSubArray(const vector&lt;int&gt; &amp;a) {
+    int best = a[0];
+    int current = a[0];
+    for (int i = 1; i &lt; (int)a.size(); i++) {
+        current = max(a[i], current + a[i]);
+        best = max(best, current);
+    }
+return best;
+}</code></pre></div>
+<p>A. 5</p>
+<p>B. 6</p>
+<p>C. 7</p>
+<p>D. 8</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：C</strong><br>解析：从第一个元素开始逐项更新 current，依次得到 −2、3、2、7、1、3，best 每轮取当前最大值，最终为 7，对应子段 3、−1、5。选项里只有 7 出现过，8 和 6 都不在候选之列。</div></div>
+</div>
+<div class="card flat" style="border-left:4px solid var(--purple);background:var(--purple-light)">
+<div class="card-title" style="color:var(--purple-dark)">🔹 归并合并：双指针与边界（9 题）</div>
+<p>合并段的每个 <code class="inline-code">&lt;=</code>、每个下标都决定答案，先核对区间，再核对写回。</p>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 24（2023年9月第12题）</div>
+<p>下面代码用于归并排序，其中 merge() 函数被调用次数为（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+void mergeSort(int * listData, int start, int end);
+void merge(int * listData, int start, int middle, int end);
+void mergeSort(int * listData, int start, int end) {
+    if (start &gt;= end)
+        return;
+    int middle = (start + end) / 2;
+    mergeSort(listData, start, middle);
+    mergeSort(listData, middle + 1, end);
+    merge(listData, start, middle, end);
+}
+void merge(int * listData, int start, int middle, int end) {
+    int leftSize = middle - start + 1;
+    int rightSize = end - middle;
+    int * left = new int[leftSize];
+    int * right = new int[rightSize];
+    for (int i = 0; i &lt; leftSize; i++)
+        left[i] = listData[start + i];
+    for (int j = 0; j &lt; rightSize; j++)
+        right[j] = listData[middle + 1 + j];
+    int i = 0, j = 0, k = start;
+    while (i &lt; leftSize &amp;&amp; j &lt; rightSize) {
+        if (left[i] &lt;= right[j]) {
+            listData[k] = left[i];
+            i++;
+        } else {
+        listData[k] = right[j];
+        j++;
+    }
+k++;
+}
+while (i &lt; leftSize) {
+    listData[k] = left[i];
+    i++;
+    k++;
+}
+while (j &lt; rightSize) {
+    listData[k] = right[j];
+    j++;
+    k++;
+}
+delete[] left;
+delete[] right;
+}
+int main() {
+    int lstA[] = {1, 3, 2, 7, 11, 5, 3};
+    int size = sizeof(lstA) / sizeof(lstA[0]);
+    mergeSort(lstA, 0, size - 1); // 对lstA执行归并排序
+    for (int i = 0; i &lt; size; i++)
+        cout &lt;&lt; lstA[i] &lt;&lt; " ";
+    cout &lt;&lt; endl;
+    return 0;
+}</code></pre></div>
+<p>A. 0</p>
+<p>B. 1</p>
+<p>C. 6</p>
+<p>D. 7</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：C</strong><br>解析：7 个元素的归并树有 7 个叶子结点和 6 个内部结点，从下往上每个内部结点都要把两段合并一次，所以 merge 共调用 6 次，正好符合 n−1 的规律。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 25（2023年12月第2题）</div>
+<p>下面C++代码以递归方式实现合并排序，并假设 merge (int T[], int R[], int s, int m, int t) 函数将有序(同样排序规则)的T[s..m]和T[m+1..t]归并到R[s..t]中。横线处应填上代码是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">void mergeSort(int SList[], int TList[], int s, int t, int len)
+{
+    if (s == t){
+        TList[s] = SList[s];
+        return;
+    }
+int *T2 = new int[len]; // 保存中间结果
+int m = (s + t) / 2;
+_____________________;
+merge(T2, SList, s, m, t);
+delete T2;
+return ;
+}</code></pre></div>
+<p>A. mergeSort(SList, T2, s, m,len), mergeSort(SList, T2, m,t,len)</p>
+<p>B. mergeSort(SList, T2, s, m-1,len), mergeSort(SList, T2, m+1,t,len)</p>
+<p>C. mergeSort(SList, T2, s, m,len), mergeSort(SList, T2, m+1,t,len)</p>
+<p>D. mergeSort(SList, T2, s, m-1,len), mergeSort(SList, T2, m-1,t,len)</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：C</strong><br>解析：左半是 <code class="inline-code">[s,m]</code>、右半是 <code class="inline-code">[m+1,t]</code>，两次递归都写入 T2，C 的区间正确；A 的第二段从 m 开始，重叠了一个元素；B、D 的边界更乱。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 26（2025年9月第12题）</div>
+<p>下述C++代码实现了归并排序算法，则横线上应填写（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">void merge(vector&lt;int&gt; &amp;nums, int left, int mid, int right) {
+    // 左子数组区间为 [left, mid], 右子数组区间为 [mid+1, right]
+    vector&lt;int&gt; tmp(right - left + 1);
+    int i = left, j = mid + 1, k = 0;
+    while (i &lt;= mid &amp;&amp; j &lt;= right) {
+        if (nums[i] &lt;= nums[j])
+            tmp[k++] = nums[i++];
+        else
+            tmp[k++] = nums[j++];
+    }
+while (i &lt;= mid) {
+    tmp[k++] = nums[i++];
+}
+while (________) { // 在此处填入代码
+    tmp[k++] = nums[j++];
+}
+for (k = 0; k &lt; tmp.size(); k++) {
+    nums[left + k] = tmp[k];
+}
+}
+
+void mergeSort(vector&lt;int&gt; &amp;nums, int left, int right) {
+    if (left &gt;= right)
+        return;
+
+    int mid = (left + right) / 2;
+    mergeSort(nums, left, mid);
+    mergeSort(nums, mid + 1, right);
+    merge(nums, left, mid, right);
+}</code></pre></div>
+<p>A. i &lt; mid</p>
+<p>B. j &lt; right</p>
+<p>C. i &lt;= mid</p>
+<p>D. j &lt;= right</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：D</strong><br>解析：右段区间是 <code class="inline-code">[mid+1, right]</code>，收尾循环必须写 <code class="inline-code">j &lt;= right</code>，D 对；写成 <code class="inline-code">j &lt; right</code> 会漏掉最后一个元素，C 的 <code class="inline-code">i &lt;= mid</code> 是左段的收尾条件。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 27（2026年3月第12题）</div>
+<p>游戏大赛决赛，两组选手分别按得分从小到大排好队，现在要把他们合并成一个有序排行榜。 A组：A = {12, 35, 67, 89} ,B组：B = {20, 45, 55, 78} ,下面是归并合并函数的核心循环，横线处应填入（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int i = 0, j = 0;
+vector&lt;int&gt; result;
+
+while (i &lt; A.size() &amp;&amp; j &lt; B.size()) {
+    if (___________________) {
+        result.push_back(A[i++]);
+    } else {
+    result.push_back(B[j++]);
+}
+}
+
+while (i &lt; A.size()) {
+    result.push_back(A[i++]);
+}
+
+while (j &lt; B.size()) {
+    result.push_back(B[j++]);
+}</code></pre></div>
+<p>A. A[i] &gt;= B[j]</p>
+<p>B. A[i] &lt;= B[j]</p>
+<p>C. i &gt;= j</p>
+<p>D. i &lt;= j</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：升序合并要取较小者，<code class="inline-code">A[i] &lt;= B[j]</code> 时取 A，B 对；写 <code class="inline-code">&gt;=</code> 会先取大的，破坏有序；C、D 比较的是下标，其余选项都会破坏顺序。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 28（2026年3月判断第5题）</div>
+<p>在一个数组中，如果两个元素 a[i] 和 a[j] 满足 i &lt; j 且 a[i] &gt; a[j] ,则 a[i] 和 a[j] 是一个逆序对。 下面代码可以正确统计数组 a 区间 [l,r] 内的逆序对总数。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">long long cnt=0;
+void merge_count(vector&lt;int&gt;&amp; a, int l, int m, int r){
+    int i = l, j = m + 1;
+    while(i &lt;= m &amp;&amp; j &lt;= r) {
+        if(a[i] &lt;= a[j]) i++;
+        else {
+            cnt += (m - i+ 1);
+            j++;
+        }
+}
+}</code></pre></div>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：这段只有合并时的计数片段，既没有递归划分左右区间，也没有把临时结果写回，单靠它统计不出 <code class="inline-code">[l,r]</code> 的全部逆序对，判断错误。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 29（2026年6月第13题）</div>
+<p>在对长度为 n(n ≥ 1)的数组进行归并排序的过程中，mergeArray 函数(合并两个有序子数组的操作)被调用的次数是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">const int MAXN = 100005;
+
+int a[MAXN];
+int tempArr[MAXN];
+
+void mergeArray(int left, int mid, int right) {
+    int i = left; // 左半部分起点
+    int j = mid + 1; // 右半部分起点
+    int k = left; // 临时数组下标
+
+    while (i &lt;= mid &amp;&amp; j &lt;= right) {
+        if (a[i] &lt;= a[j]) {
+            tempArr[k++] = a[i++];
+        } else {
+        tempArr[k++] = a[j++];
+    }
+}
+
+while (i &lt;= mid) {
+    tempArr[k++] = a[i++];
+}
+
+while (j &lt;= right) {
+    tempArr[k++] = a[j++];
+}
+
+for (int p = left; p &lt;= right; p++) {
+    a[p] = tempArr[p];
+}
+}
+
+void mergeSort(int left, int right) {
+    if (left &gt;= right) {
+        return;
+    }
+
+int mid = left + (right - left) / 2;
+
+mergeSort(left, mid);
+mergeSort(mid + 1, right);
+
+mergeArray(left, mid, right);
+}</code></pre></div>
+<p>A. n-1</p>
+<p>B. log n</p>
+<p>C. n log n</p>
+<p>D. 2n</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：A</strong><br>解析：把归并过程画成二叉树，n 个叶子对应 n 个元素，内部结点恰好有 n−1 个；每个内部结点执行一次合并，所以 mergeArray 共调用 n−1 次。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 30（2026年6月判断第4题）</div>
+<p>在归并排序的合并操作中，如下代码片段可以正确地将两个已排序的子数组 L 和 R 合并回原数组 arr 中。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">void merge(int arr[], int left, int mid, int right) {
+    int n1 = mid - left + 1;
+    int n2 = right - mid;
+    vector&lt;int&gt; L(n1), R(n2);
+
+    for (int i = 0; i &lt; n1; i++) L[i] = arr[left + i];
+    for (int j = 0; j &lt; n2; j++) R[j] = arr[mid + 1 + j];
+    int i = 0, j = 0, k = left;
+    while (i &lt; n1 &amp;&amp; j &lt; n2) {
+        if (L[i] &lt;= R[j]) arr[k++] = L[i++];
+        else arr[k++] = R[j++];
+    }
+while (i &lt; n1) arr[k++] = L[i++];
+while (j &lt; n2) arr[k++] = R[j++];
+}</code></pre></div>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：代码先把左右两段复制到 L、R，再用双指针每次取较小者，最后补齐剩余元素；<code class="inline-code">&lt;=</code> 保证相等时取左边，合并不丢数据也不破坏稳定性，判断正确。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 31（2026年9月第11题）</div>
+<p>下面是归并排序中合并两个有序区间(升序排序)的部分代码。若希望排序保持稳定，横线处应填写（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">while (i &lt;= mid &amp;&amp; j &lt;= right) {
+    if (__________________) {
+        temp.push_back(a[i++]);
+    } else {
+    temp.push_back(a[j++]);
+}
+}</code></pre></div>
+<p>A. a[i] &lt; a[j]</p>
+<p>B. a[i] &gt; a[j]</p>
+<p>C. a[i] &gt;= a[j]</p>
+<p>D. a[i] &lt;= a[j]</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：D</strong><br>解析：要保证稳定，遇到相等元素时必须先取左边，条件应写 <code class="inline-code">a[i] &lt;= a[j]</code>，D 对；写成 <code class="inline-code">a[i] &lt; a[j]</code> 会把右边的相等元素先取走，二者相对次序反转。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 56（2026年12月第11题）</div>
+<p>归并排序在合并两个已经升序排列的子序列 {2, 5, 8} 和 {1, 4, 6, 9} 时，每次比较两个区间尚未取出的首元素，将较小者取出；一个区间取完后直接复制另一区间剩余元素。两个区间首元素之间一共进行多少次比较（　　）。</p>
+<p>A. 5</p>
+<p>B. 6</p>
+<p>C. 7</p>
+<p>D. 12</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：逐次比较：2 与 1 取 1；2 与 4 取 2；5 与 4 取 4；5 与 6 取 5；8 与 6 取 6；8 与 9 取 8。此时左区间已空，剩余的 9 直接复制，不再比较，共 6 次。12 是两区间元素总数，7 多算了一次取空后的复制，5 少算了一次。</div></div>
+</div>
+<div class="card flat" style="border-left:4px solid var(--purple);background:var(--purple-light)">
+<div class="card-title" style="color:var(--purple-dark)">🔹 快速排序：枢轴与划分（13 题）</div>
+<p>认准枢轴位置、指针先后、循环边界，再用最坏情况反推复杂度。</p>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 32（2023年12月第7题）</div>
+<p>下面的C++代码实现对list的快速排序，有关说法，错误的是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">vector&lt;int&gt; operator +(vector&lt;int&gt;lA,vector&lt;int&gt;lB)
+{
+    vector&lt;int&gt;lst;
+    for (int i = 1; i &lt; lA.size(); i++)
+        lst.push_back(lA[i]);
+    for (int i = 1; i &lt; lB.size(); i++)
+        lst.push_back(lB[i]);
+    return lst;
+}
+vector&lt;int&gt;qSort(vector&lt;int&gt;lst)
+{
+    if (lst.size() &lt; 2)
+        return lst;
+    int pivot = lst[0];
+    vector&lt;int&gt;less, greater;
+    for (int i = 1; i &lt; lst.size(); i++)
+        if (lst[i] &lt;= pivot) less.push_back(lst[i]);
+    else greater.push_back(lst[i]);
+    for (int i = 1; i &lt; lst.size(); i++)
+        if (lst[i] &lt;= pivot) less.push_back(lst[i]);
+    else greater.push_back(lst[i]);
+    return _____________________;
+}</code></pre></div>
+<p>A. qSort(less) + qSort(greater) + (vector&lt;int&gt;)pivot</p>
+<p>B. (vector&lt;int&gt;)pivot + (qSort(less) + qSort(greater))</p>
+<p>C. (qSort(less) + (vector&lt;int&gt;)pivot + qSort(greater))</p>
+<p>D. qSort(less) + pivot + qSort(greater)</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：C</strong><br>解析：快排结果必须是「小于枢轴的部分 + 枢轴 + 大于枢轴的部分」，C 的括号保证了相加顺序；A、B 把枢轴放在最前或最后，D 的 pivot 不是 vector，类型不匹配。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 33（2023年12月第15题）</div>
+<p>下面的排序算法都要处理多趟数据，哪种排序算法不能保证在下一趟处理时从待处理数据中选出最大或最小的数据?( )（　　）</p>
+<p>A. 选择排序</p>
+<p>B. 快速排序</p>
+<p>C. 堆排序</p>
+<p>D. 冒泡排序</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：选择排序每趟选出最小值，堆排序每趟取出堆顶极值，冒泡每趟把最大或最小元素推到一端；快排每趟只让枢轴归位，枢轴不一定是极值，所以选 B。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 34（2024年3月第13题）</div>
+<p>在快速排序中，选择的主元素(pivot)会影响算法的（　　）。</p>
+<p>A. 不影响</p>
+<p>B. 时间复杂度</p>
+<p>C. 空间复杂度</p>
+<p>D. 时间复杂度和空间复杂度</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：枢轴选得好不好决定每次划分是否均衡，进而决定递归深度与比较次数，所以直接影响时间复杂度；空间复杂度随递归深度变化，是划分结果的次生影响。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 35（2024年6月第9题）</div>
+<p>为了正确实现快速排序，下面横线上的代码应为（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">void qsort(vector&lt;int&gt;&amp; arr, int left, int right) {
+    int i, j, mid;
+    int pivot;
+
+    i = left;
+    j = right;
+    mid = (left + right) / 2; // 计算中间元素的索引
+    pivot = arr[mid]; // 选择中间元素作为基准值
+
+    do {
+        while (arr[i] &lt; pivot) i++;
+        while (arr[j] &gt; pivot) j--;
+        if (i &lt;= j) {
+            swap(arr[i], arr[j]); // 交换两个元素
+            i++; j--;
+        }
+} ________________________________; // 在此处填入代码
+if (left &lt; j) qsort(arr, left, j); // 对左子数组进行快速排序
+if (i &lt; right) qsort(arr, i, right); // 对右子数组进行快速排序
+}</code></pre></div>
+<p>A. while (i &lt;= mid)</p>
+<p>B. while (i &lt; mid)</p>
+<p>C. while (i &lt; j)</p>
+<p>D. while (i &lt;= j)</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：D</strong><br>解析：do-while 应在 i、j 交错后停止，条件写 <code class="inline-code">while (i &lt;= j)</code>；用 mid 或 <code class="inline-code">i &lt; j</code> 都会提前退出，留下未划分的元素。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 36（2024年9月第9题）</div>
+<p>假设快速排序算法的输入是一个长度为n的已排序数组，且该快速排序算法在分治过程总是选择第一个元素作为基准元素。下面选项（　　）描述的是在这种情况下的快速排序行为。</p>
+<p>A. 快速排序对于此类输入的表现最好，因为数组已经排序。</p>
+<p>B. 快速排序对于此类输入的时间复杂度是O(n log n)。</p>
+<p>C. 快速排序对于此类输入的时间复杂度是O(n2)。</p>
+<p>D. 快速排序无法对此类数组进行排序，因为数组已经排序。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：C</strong><br>解析：输入已经有序且每次取首元素作枢轴，第一个元素就是最小值，划分后左边为空、右边 n−1 个，递归深度达到 n，每层扫 n 个元素，总时间 O(n²)。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 37（2024年12月第9题）</div>
+<p>考虑以下C++代码实现的快速排序算法：以下关于快速排序的说法，正确的是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int partition(vector&lt;int&gt;&amp; arr, int left, int right) {
+    int pivot = arr[right]; // 基准值
+    int i = left - 1;
+
+    for (int j = left; j &lt; right; j++) {
+        if (arr[j] &lt; pivot) {
+            i++;
+            swap(arr[i], arr[j]);
+        }
+}
+swap(arr[i + 1], arr[right]);
+return i + 1;
+}
+
+// 快速排序
+void quickSort(vector&lt;int&gt;&amp; arr, int left, int right) {
+    if (left &lt; right) {
+        int pi = partition(arr, left, right);
+        quickSort(arr, left, pi - 1);
+        quickSort(arr, pi + 1, right);
+    }
+}</code></pre></div>
+<p>A. 快速排序通过递归对子问题进行求解。</p>
+<p>B. 快速排序的最坏时间复杂度是O(n log n)。</p>
+<p>C. 快速排序是一个稳定的排序算法。</p>
+<p>D. 在最优情况下，快速排序的时间复杂度是O(n)。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：A</strong><br>解析：快排通过递归分别求解左右子问题，A 对；它的最坏时间是 O(n²) 而不是 O(n log n)，且不稳定，最优是 O(n log n) 而不是 O(n)，B、C、D 都错。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 38（2025年3月第10题）</div>
+<p>考虑以下C++代码实现的快速排序算法，将数据从小到大排序，则横线上应填的最佳代码是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int partition(vector&lt;int&gt;&amp; arr, int low, int high) {
+    int pivot = arr[high]; // 基准值
+    int i = low - 1;
+
+    for (int j = low; j &lt; high; j++) {
+        ________________________________ // 在此处填入代码
+    }
+swap(arr[i + 1], arr[high]);
+return i + 1;
+}
+
+// 快速排序
+void quickSort(vector&lt;int&gt;&amp; arr, int low, int high) {
+    if (low &lt; high) {
+        int pi = partition(arr, low, high);
+        quickSort(arr, low, pi - 1);
+        quickSort(arr, pi + 1, high);
+    }
+}</code></pre></div>
+<p>A. if (arr[j] &gt; pivot) {<br>i++;<br>swap(arr[i], arr[j]);<br>}</p>
+<p>B. if (arr[j] &lt; pivot) {<br>i++;<br>swap(arr[i], arr[j]);<br>}</p>
+<p>C. if (arr[j] &lt; pivot) {<br>swap(arr[i], arr[j]);<br>i++;<br>}</p>
+<p>D. if (arr[j] == pivot) {<br>i++;<br>swap(arr[i], arr[j]);<br>}</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：升序划分要把小于枢轴的元素推到左边，条件 <code class="inline-code">arr[j] &lt; pivot</code>，先 i++ 再交换，B 对；A 方向反，C 顺序反，D 只处理相等。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 39（2025年6月第14题）</div>
+<p>关于下述C++代码的快速排序算法，说法错误的是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int randomPartition(std::vector&lt;int&gt;&amp; arr, int low, int high) {
+    int random = low + rand() % (high - low + 1);
+    std::swap(arr[random], arr[high]);
+
+    int pivot = arr[high];
+    int i = low - 1;
+
+    for (int j = low; j &lt; high; j++) {
+        if (arr[j] &lt;= pivot) {
+            i++;
+            std::swap(arr[i], arr[j]);
+        }
+}
+std::swap(arr[i + 1], arr[high]);
+return i + 1;
+}
+
+void quickSort(std::vector&lt;int&gt;&amp; arr, int low, int high) {
+    if (low &lt; high) {
+        int pi = randomPartition(arr, low, high);
+
+        quickSort(arr, low, pi - 1);
+        quickSort(arr, pi + 1, high);
+    }
+}</code></pre></div>
+<p>A. 在 randomPartition 函数中，变量 i 的作用是记录大于基准值的元素的边界</p>
+<p>B. randomPartition 函数随机选择基准值，可以避免输入数据特定模式导致的最坏情况下时间复杂度O(n2)</p>
+<p>C. 快速排序平均时间复杂度是O(n log n)</p>
+<p>D. 快速排序是稳定排序算法</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：D</strong><br>解析：快排划分时的交换跨度很大，相等元素的相对次序会被打乱，属于不稳定排序，D 错；随机选择基准能避开特定输入的最坏情况，平均 O(n log n) 也成立。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 40（2025年9月第11题）</div>
+<p>下述C++代码实现了快速排序算法，下面说法错误的是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int partition(vector&lt;int&gt;&amp; arr, int low, int high) {
+    int i = low, j = high;
+    int pivot = arr[low]; // 以首元素为基准
+    while (i &lt; j) {
+        while (i &lt; j &amp;&amp; arr[j] &gt;= pivot) j--; //从右往左查找
+        while (i &lt; j &amp;&amp; arr[i] &lt;= pivot) i++; //从左往右查找
+        if (i &lt; j) swap(arr[i], arr[j]);
+    }
+swap(arr[i], arr[low]);
+return i;
+}
+
+void quickSort(vector&lt;int&gt;&amp; arr, int low, int high) {
+    if (low &gt;= high) return;
+    int p = partition(arr, low, high);
+    quickSort(arr, low, p - 1);
+    quickSort(arr, p + 1, high);
+}</code></pre></div>
+<p>A. 快速排序之所以叫“快速”,是因为它在平均情况下运行速度较快，常数小、就地排序，实践中通常比归并排序更高效。</p>
+<p>B. 在平均情况下，划分的递归层数为 log n,每层中的总循环数为 n,总时间为 O(n log n)。</p>
+<p>C. 在最差情况下，每轮划分操作都将长度为 n 的数组划分为长度为 0 和 n-1 的两个子数组，此时递归层数达到 n,每层中的循环数为 n,总时间为 O(n2)。</p>
+<p>D. 划分函数 partition 中“从右往左查找”与“从左往右查找”的顺序可以交换。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：D</strong><br>解析：以首元素为枢轴时必须让 j 先走，这样 i 最终会停在小于枢轴的元素上，交换 <code class="inline-code">a[low]</code> 才正确；若让 i 先走，i 会停在大于枢轴处，枢轴归位错误甚至越界。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 41（2025年12月判断第6题）</div>
+<p>通过在数组的第一个、最中间和最后一个这3个数据中选择中间值作为枢轴(比较基准),快速排序算法可降低落入最坏情况的概率。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：三数取中先从首、中、尾三个数里选出中位数作枢轴，避开每次取到极值而划分成 0 与 n−1 的极端情况，从而降低退化到 O(n²) 的概率，判断正确。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 42（2026年6月第11题）</div>
+<p>下面代码段实现了快速排序的划分操作(以首元素为基准),横线处代码应填入（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int partition(vector&lt;int&gt;&amp; arr, int low, int high) {
+    int pivot = arr[low];
+    int i = low, j = high;
+    while (i &lt; j) {
+        while (i &lt; j &amp;&amp; arr[j] &gt;= pivot) j--;
+        while (i &lt; j &amp;&amp; arr[i] &lt;= pivot) i++;
+        if (i &lt; j) swap(arr[i], arr[j]);
+    }
+________________; // 在此处填入代码
+return i;
+}</code></pre></div>
+<p>A. swap(arr[low], arr[high])</p>
+<p>B. swap(arr[low], arr[i])</p>
+<p>C. swap(arr[i], arr[high])</p>
+<p>D. arr[i] = pivot</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：循环结束时 i 就是枢轴应放的位置，应把 <code class="inline-code">arr[low]</code> 与 <code class="inline-code">arr[i]</code> 交换，B 对；换 high 或直接赋值都会破坏数据。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 43（2026年9月第12题）</div>
+<p>下面快速排序的划分函数以 a[right] 为枢轴，并把不大于枢轴的元素移动到左侧。横线处应填写（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int partition(int a[], int left, int right) {
+    int pivot = a[right];
+    int i = left - 1;
+    for (int j = left; j &lt; right; j++) {
+        if (__________________) {
+            i++;
+            swap(a[i], a[j]);
+        }
+}
+swap(a[i + 1], a[right]);
+return i + 1;
+}</code></pre></div>
+<p>A. a[j] &lt;= pivot</p>
+<p>B. a[j] &gt; pivot</p>
+<p>C. a[i] &lt;= pivot</p>
+<p>D. a[right] &lt; a[j]</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：A</strong><br>解析：题目要求把不大于枢轴的元素移到左侧，所以遇到 <code class="inline-code">a[j] &lt;= pivot</code> 就交换到 i 的位置，A 对；写 <code class="inline-code">&gt;</code> 会把大的移到左边，C 比较的是 a[i] 而不是 a[j]。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 57（2026年12月第12题）</div>
+<p>下面函数实现快速排序的一次划分操作。对数组 {6, 2, 7, 3, 5} 调用 partition(a, 0, 4) 后，数组内容为（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int partition(int a[], int l, int r) {
+    int pivot = a[r];
+    int k = l;
+    for (int i = l; i &lt; r; i++) {
+        if (a[i] &lt; pivot) {
+            swap(a[k], a[i]);
+            k++;
+        }
+    }
+    swap(a[k], a[r]);
+    return k;
+}</code></pre></div>
+<p>A. {2, 3, 5, 7, 6}</p>
+<p>B. {3, 2, 5, 6, 7}</p>
+<p>C. {2, 3, 5, 6, 7}</p>
+<p>D. {2, 5, 3, 6, 7}</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：C</strong><br>解析：枢轴 pivot = a[4] = 5，k 指向待放置小于枢轴元素的位置。i = 0 时 6 不小于 5，跳过；i = 1 时 2 &lt; 5，与 a[0] 交换得 {2, 6, 7, 3, 5}，k 变 1；i = 2 时 7 跳过；i = 3 时 3 &lt; 5，与 a[1] 交换得 {2, 3, 7, 6, 5}，k 变 2。最后交换 a[2] 与 a[4]，得到 {2, 3, 5, 6, 7}，枢轴落在下标 2。</div></div>
+</div>
+<div class="card flat" style="border-left:4px solid var(--purple);background:var(--purple-light)">
+<div class="card-title" style="color:var(--purple-dark)">🔹 稳定性与 sort（13 题）</div>
+<p>先判「相等元素是否换位」，再看比较函数是否严格弱序。</p>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 44（2023年9月第7题）</div>
+<p>根据下面C++代码的注释，两个横线处应分别填入（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;algorithm&gt;
+using namespace std;
+bool isOdd(int N) {
+    return N % 2 == 1;
+}
+bool compare(int a, int b) {
+    if (a % 2 == 0 &amp;&amp; b % 2 == 1)
+        return true;
+    return false;
+}
+int main() {
+    vector&lt;int&gt; lstA; // lstA是一个整型向量
+    for (int i = 1; i &lt; 100; i++) {
+        lstA.push_back(i);
+    }
+// 对lstA成员按比较函数执行结果排序
+sort(lstA.begin(), lstA.end(), ________); // 此处填写代码1
+vector&lt;int&gt; lstB;
+for (int i = 0; i &lt; lstA.size(); i++) // lstB成员全为奇数
+if (________) // 此处填写代码2
+lstB.push_back(lstA[i]);
+cout &lt;&lt; "lstA: ";
+for (int i = 0; i &lt; lstA.size(); i++)
+    cout &lt;&lt; lstA[i] &lt;&lt; " ";
+cout &lt;&lt; endl;
+cout &lt;&lt; "lstB: ";
+for (int i = 0; i &lt; lstB.size(); i++)
+    cout &lt;&lt; lstB[i] &lt;&lt; " ";
+cout &lt;&lt; endl;
+return 0;
+}</code></pre></div>
+<p>A. compare 和 isOdd(lstA[i])</p>
+<p>B. compare(x1,y1) 和 isOdd</p>
+<p>C. compare 和 isOdd</p>
+<p>D. compare(x1,y1) 和 isOdd(lstA[i])</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：A</strong><br>解析：sort 第三个参数传函数名 <code class="inline-code">compare</code>，筛选时对元素调用 <code class="inline-code">isOdd(lstA[i])</code>，A 对；B、C 漏参数，D 在调用处写了形参。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 45（2023年9月判断第8题）</div>
+<p>C++语言中的 qsort 库函数是不稳定排序。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：qsort 只根据比较函数的返回值决定先后，两个元素相等时谁前谁后没有约定，原有次序可能被交换打乱，因此它属于不稳定排序，这句话判断正确。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 46（2023年9月判断第10题）</div>
+<p>下面的C++代码执行后将输出 0 5 1 6 2 3 4 。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;algorithm&gt;
+using namespace std;
+bool compareModulo5(int a, int b) {
+    return a % 5 &lt; b % 5;
+}
+int main() {
+    int lst[7];
+    for (int i = 0; i &lt; 7; i++)
+        lst[i] = i;
+    // 对序列所有元素按compareModulo5结果排序
+    sort(lst, lst + 7, compareModulo5);
+    for (int i = 0; i &lt; 7; i++)
+        cout &lt;&lt; lst[i] &lt;&lt; " ";
+    cout &lt;&lt; endl;
+    return 0;
+}</code></pre></div>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：按余数分组后是余 0 的 0、5，余 1 的 1、6，再 2、3、4；小规模下 sort 走插入排序，保持了相等元素的次序，输出与题述一致。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 47（2023年12月第4题）</div>
+<p>下面的C++用于对 lstA 排序，使得偶数在前奇数在后，横线处应填入（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">bool isEven(int N)
+{
+    return N % 2 == 0;
+}
+void swap(int &amp;a, int &amp;b)
+{
+    int t;
+    t=a,a=b,b=t;
+    return;
+}
+void sortA(int lstA[], int n)
+{
+    int i,j,t;
+    for (i = n-1; i &gt; 0; i--)
+        for (j = 0; j &lt; i; j++)
+        if(__________________)
+        swap(lstA[j], lstA[j+1]);
+    return;
+}</code></pre></div>
+<p>A. !isEven(lstA[j]) &amp;&amp; isEven(lstA[j+1])</p>
+<p>B. isEven(lstA[j]) &amp;&amp; !isEven(lstA[j+1])</p>
+<p>C. lstA[j] &gt; lstA[j+1]</p>
+<p>D. lstA[j] &lt; lstA[j+1]</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：A</strong><br>解析：目标是偶数在前，当前偶后奇时交换，即 <code class="inline-code">!isEven(a[j]) &amp;&amp; isEven(a[j+1])</code>，A 对；B 方向反，C、D 按大小排。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 48（2023年12月判断第8题）</div>
+<p>对数组 int arr[] = {2, 6, 3, 5, 4, 8, 1, 0, 9, 10} 执行 sort(arr, arr+10) ,则执行后 arr 中的数据调整为 {0, 1, 2, 3, 4, 5, 6, 8, 9, 10} 。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：sort 在不给比较函数时默认按升序排列，原数组排序后正是 0、1、2、3、4、5、6、8、9、10，与题述序列逐项一致，没有漏数也没有多数，判断正确。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 49（2024年6月判断第7题）</div>
+<p>归并排序和快速排序都采用递归实现，也都是不稳定排序。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：前半句正确，归并和快排通常都用递归实现；错在后半句，归并排序是稳定的，只有快排不稳定，不能把两者都说成不稳定，判断错误。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 50（2025年3月第9题）</div>
+<p>下算法中，( )是不稳定的排序（　　）</p>
+<p>A. 选择排序</p>
+<p>B. 插入排序</p>
+<p>C. 归并排序</p>
+<p>D. 冒泡排序</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：A</strong><br>解析：选择排序把最小值与 a[i] 远距离交换，可能直接跨过中间的相等元素，使它们的次序反转，所以不稳定；插入、归并、冒泡都只在相邻或有序位置移动，可保持稳定。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 51（2025年9月判断第7题）</div>
+<p>快速排序和归并排序都是稳定的排序算法。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：归并排序在相等时取左边，是稳定的；快速排序的划分交换会打乱相等元素的次序，是不稳定的。这句话把两者都说成稳定，错在「都是」二字。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 52（2025年12月第8题）</div>
+<p>下列关于排序的说法，正确的是（　　）。</p>
+<p>A. 快速排序是稳定排序</p>
+<p>B. 归并排序通常是稳定的</p>
+<p>C. 插入排序是不稳定排序</p>
+<p>D. 冒泡排序不是原地排序</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：归并排序通常是稳定的，B 对；快排不稳定，插入排序稳定，冒泡只借用常数个临时变量、属于原地排序，A、C、D 的说法都与事实相反。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 53（2026年3月第14题）</div>
+<p>下面关于排序算法的描述中，不正确的是（　　）。</p>
+<p>A. 冒泡排序和插入排序都是稳定的排序算法</p>
+<p>B. 快速排序和归并排序都是不稳定的排序算法</p>
+<p>C. 冒泡排序和插入排序最好时间复杂度均为 O(n)</p>
+<p>D. 归并排序在最好、最坏和平均三种情况的时间复杂度均为 O(n log n)</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：归并排序相等时取左边，是稳定的，B 说「都是不稳定」错误；冒泡、插入稳定，两者最好都是 O(n)，归并三种情况均 O(n log n)，A、C、D 都正确。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 54（2026年3月判断第3题）</div>
+<p>快速排序只要每次都选取中间元素作为枢轴，就一定是稳定排序。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：稳定性取决于排序过程中相等元素是否保持原有次序，与枢轴选在首、中、尾哪里无关；快排划分时的远距离交换仍会打乱相等元素，选中间也不稳定，判断错误。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 55（2026年6月判断第10题）</div>
+<p>归并排序和快速排序在平均情况下的时间复杂度均为 O(n log n)。但在稳定性方面，归并排序通常是不稳定的，而快速排序是稳定的。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：前半句「平均都是 O(n log n)」正确；后半句说反了，归并排序稳定、快速排序不稳定。题目把两者的稳定性对调，判断时抓住「归并稳定、快排不稳定」即可，整句话错误。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 59（2026年12月判断第7题）</div>
+<p>归并排序在合并两个有序区间时，如果关键字相等总是优先取右区间的元素，则仍能保证排序的稳定性。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：稳定性要求相等元素保持原来的先后次序。合并时左区间元素原本在右区间元素之前，若相等时优先取右区间，就会把右区间的相等元素排到左区间前面，相对次序被颠倒，排序不再稳定。稳定写法是相等时取左区间，即比较条件用 a[i] &lt;= a[j]，判断错误。</div></div>
+</div>
+</section>
+<section id="cheatsheet"><hr class="divider">
+<h2 class="section-num"><span class="num-badge">📋</span> 知识速查卡</h2>
+<h3>归并排序速查</h3>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>步骤</th>
+<th>代码要点</th>
+</tr></thead>
+<tbody>
+<tr><td>递归出口</td><td><code class="inline-code">if (l &gt;= r) return;</code></td></tr>
+<tr><td>取中点</td><td><code class="inline-code">m = l + (r - l) / 2</code>，防溢出</td></tr>
+<tr><td>递归两半</td><td><code class="inline-code">mergeSort(l,m); mergeSort(m+1,r);</code></td></tr>
+<tr><td>合并</td><td>双指针，<code class="inline-code">&lt;=</code> 取左，保证稳定</td></tr>
+<tr><td>写回</td><td><code class="inline-code">a[p] = tmp[p]</code>，p 从 l 到 r</td></tr>
+<tr><td>复杂度</td><td>三者均 O(n log n)，空间 O(n)</td></tr>
+<tr><td>合并次数</td><td>n 个元素共 n−1 次</td></tr>
+</tbody></table></div>
+<h3>快速排序速查</h3>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>步骤</th>
+<th>代码要点</th>
+</tr></thead>
+<tbody>
+<tr><td>枢轴</td><td><code class="inline-code">pivot = a[low]</code>，或随机、三数取中</td></tr>
+<tr><td>划分</td><td>j 先走找小于枢轴的，i 后走找大于枢轴的</td></tr>
+<tr><td>归位</td><td><code class="inline-code">swap(a[low], a[i])</code></td></tr>
+<tr><td>递归</td><td><code class="inline-code">[low, p-1]</code> 与 <code class="inline-code">[p+1, high]</code></td></tr>
+<tr><td>最坏</td><td>有序数组取端点作枢轴，退化成 O(n²)</td></tr>
+<tr><td>空间</td><td>递归栈 O(log n)，最坏 O(n)</td></tr>
+<tr><td>稳定性</td><td>不稳定</td></tr>
+</tbody></table></div>
+<h3>排序性质总表</h3>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>排序</th>
+<th>平均</th>
+<th>最坏</th>
+<th>空间</th>
+<th>稳定</th>
+</tr></thead>
+<tbody>
+<tr><td>冒泡</td><td>O(n²)</td><td>O(n²)</td><td>O(1)</td><td>稳定</td></tr>
+<tr><td>插入</td><td>O(n²)</td><td>O(n²)</td><td>O(1)</td><td>稳定</td></tr>
+<tr><td>选择</td><td>O(n²)</td><td>O(n²)</td><td>O(1)</td><td>不稳定</td></tr>
+<tr><td>归并</td><td>O(n log n)</td><td>O(n log n)</td><td>O(n)</td><td>稳定</td></tr>
+<tr><td>快排</td><td>O(n log n)</td><td>O(n²)</td><td>O(log n)</td><td>不稳定</td></tr>
+<tr><td>堆排</td><td>O(n log n)</td><td>O(n log n)</td><td>O(1)</td><td>不稳定</td></tr>
+</tbody></table></div>
+<div class="card danger">
+<div class="card-title">🦸 本章黄金法则</div>
+<ol>
+<li>分治 = 拆（分解）→ 治（递归求解）→ 合（合并），子问题必须同型、独立、规模缩小。</li>
+<li>归并排序：对半拆到底，再用双指针把两段有序数据合起来；<code class="inline-code">a[i] &lt;= a[j]</code> 取左边，排序才稳定。</li>
+<li>快速排序：选枢轴、划分、递归两侧；枢轴越接近中位数越快，每次取到极值就退化成 O(n²)。</li>
+<li>稳定 = 相等元素的相对次序不变：冒泡、插入、归并稳定；选择、快排、堆不稳定。</li>
+<li><code class="inline-code">sort</code> 的比较函数必须满足严格弱序，相等必须返回 <code class="inline-code">false</code>；写 <code class="inline-code">&lt;=</code> 会越界，写 <code class="inline-code">&gt;</code> 得到降序。</li>
+</ol>
+</div>
+</section>
+</div></main>
+<button class="back-to-top" id="backToTop">↑</button>
+<script>
+const navLinks=document.querySelectorAll('.nav-link');const secs=[];
+navLinks.forEach(l=>{const h=l.getAttribute('href');if(h&&h.startsWith('#')){const e=document.getElementById(h.slice(1));if(e)secs.push({el:e,link:l})}});
+function updateActive(){const sy=window.scrollY+80;let cur=secs[0];for(const s of secs){if(s.el.offsetTop<=sy)cur=s}for(const s of secs)s.link.classList.remove('active');if(cur)cur.link.classList.add('active')}
+window.addEventListener('scroll',updateActive);window.addEventListener('load',updateActive);
+const b=document.getElementById('backToTop');window.addEventListener('scroll',()=>b.classList.toggle('visible',window.scrollY>500));b.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+const mt=document.getElementById('menuToggle'),sb=document.getElementById('sidebar');mt.addEventListener('click',()=>{sb.classList.toggle('open');mt.textContent=sb.classList.contains('open')?'✕':'☰'});navLinks.forEach(l=>{l.addEventListener('click',()=>{if(window.innerWidth<=900){sb.classList.remove('open');mt.textContent='☰'}})});
+function toggleAnswer(b){const c=b.nextElementSibling;const o=c.classList.contains('open');if(o){c.classList.remove('open');b.classList.remove('open');b.innerHTML='<span class=\"arrow\">▶</span> 显示答案'}else{c.classList.add('open');b.classList.add('open');b.innerHTML='<span class=\"arrow\">▶</span> 隐藏答案'}}
+
+// Card Color Cycling
+document.addEventListener('DOMContentLoaded',function(){const colors=['purple','pink','teal','indigo','orange'];const cards=document.querySelectorAll('#step6>.card.success');cards.forEach((card,i)=>{card.classList.remove('success');card.classList.add(colors[i%colors.length])})});
+</script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    document.querySelectorAll('pre code').forEach(function(block) {
+        hljs.highlightElement(block);
+    });
+});
+</script>
+</body></html>

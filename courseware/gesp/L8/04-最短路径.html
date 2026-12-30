@@ -1,0 +1,1149 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>GESP八级培训 · 第四章 最短路径</title>
+<style>
+:root{--bg:#fafbfc;--surface:#ffffff;--surface-alt:#f8f9fb;--text:#1a1d28;--text-secondary:#5a6072;--text-tertiary:#8b8fa3;--border:#e4e7ed;--border-light:#eef0f4;--primary:#4f6ef7;--primary-light:#eef2ff;--primary-dark:#3b54d4;--accent:#f59e0b;--accent-light:#fffbeb;--accent-dark:#d97706;--success:#10b981;--success-light:#ecfdf5;--danger:#ef4444;--danger-light:#fef2f2;--font-mono:'SF Mono','Cascadia Code','Consolas','Monaco',monospace;--font-sans:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;--purple:#8b5cf6;--purple-light:#f5f3ff;--purple-dark:#6d28d9;--pink:#ec4899;--pink-light:#fdf2f8;--pink-dark:#be185d;--teal:#14b8a6;--teal-light:#f0fdfa;--teal-dark:#0d9488;--orange:#f97316;--orange-light:#fff7ed;--orange-dark:#c2410c;--indigo:#6366f1;--indigo-light:#eef2ff;--indigo-dark:#4338ca;--gray-50:#f8fafc;--gray-100:#f1f5f9;--gray-800:#1e293b;--shadow-sm:0 1px 2px rgba(0,0,0,.05);--shadow-md:0 4px 12px rgba(0,0,0,.08);--shadow-lg:0 8px 24px rgba(0,0,0,.12)}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}body{font-family:var(--font-sans);background:var(--bg);color:var(--text);line-height:1.7;display:flex;flex-direction:row;min-height:100vh}
+nav.sidebar{position:fixed;top:0;left:0;width:236px;height:100vh;overflow-y:auto;background:var(--surface);border-right:1px solid var(--border);padding:20px 0;z-index:100;flex-shrink:0}
+.sidebar-logo{display:flex;align-items:center;gap:10px;padding:0 20px 16px;border-bottom:1px solid var(--border);margin-bottom:12px;font-weight:700;font-size:15px;color:var(--primary)}.sidebar-logo .icon{font-size:22px}
+.nav-section{margin-bottom:8px}.nav-section-title{padding:6px 20px;font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--text-tertiary);font-weight:600}
+.nav-link{display:block;padding:7px 20px 7px 24px;font-size:13.5px;color:var(--text-secondary);text-decoration:none;border-left:3px solid transparent;transition:all .15s;cursor:pointer}
+.nav-link:hover{color:var(--primary);background:var(--surface-alt)}.nav-link.active{color:var(--primary);border-left-color:var(--primary);background:var(--primary-light);font-weight:600}
+main.main-content{margin-left:236px;flex:1;min-width:0}.content-wrapper{max-width:880px;margin:0 auto;padding:40px 48px 80px}
+h1{font-size:2.2rem;font-weight:800;line-height:1.3;margin-bottom:4px;color:var(--text)}h1 .sub{display:block;font-size:1rem;font-weight:400;color:var(--text-secondary);margin-top:6px}
+.subtitle-main{color:var(--text-tertiary);font-size:15px;margin-bottom:32px;padding-bottom:20px;border-bottom:1px solid var(--border)}
+h2.section-num{font-size:1.35rem;font-weight:700;margin:44px 0 16px;color:var(--text);display:flex;align-items:center;gap:10px;background:linear-gradient(to right,var(--primary-light),transparent);padding-left:16px;border-left:4px solid var(--primary);border-bottom:none;padding-bottom:0}
+h2 .num-badge{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:8px;background:var(--primary);color:#fff;font-size:14px;font-weight:700;flex-shrink:0}
+h3{font-size:1.1rem;font-weight:600;margin:28px 0 10px;color:var(--text)}h4{font-size:1rem;font-weight:600;margin:20px 0 8px;color:var(--text-secondary)}
+p{margin-bottom:14px;color:var(--text-secondary)}strong{color:var(--text);font-weight:600}
+ul,ol{margin:8px 0 16px;padding-left:24px;color:var(--text-secondary)}li{margin-bottom:6px}
+.card{border-radius:12px;padding:18px 22px;margin:20px 0;border:1.5px solid}
+.card.accent{background:var(--accent-light);border-color:var(--accent)}.card.accent .card-title{color:var(--accent-dark)}
+.card.primary{background:var(--primary-light);border-color:var(--primary)}.card.primary .card-title{color:var(--primary-dark)}
+.card.success{background:var(--success-light);border-color:var(--success)}.card.success .card-title{color:#047857}
+.card.danger{background:var(--danger-light);border-color:var(--danger)}.card.danger .card-title{color:#b91c1c}
+.card.purple{background:var(--purple-light);border-color:var(--purple)}.card.purple .card-title{color:var(--purple-dark)}
+.card.pink{background:var(--pink-light);border-color:var(--pink)}.card.pink .card-title{color:var(--pink-dark)}
+.card.teal{background:var(--teal-light);border-color:var(--teal)}.card.teal .card-title{color:var(--teal-dark)}
+.card.indigo{background:var(--indigo-light);border-color:var(--indigo)}.card.indigo .card-title{color:var(--indigo-dark)}
+.card.orange{background:var(--orange-light);border-color:var(--orange)}.card.orange .card-title{color:var(--orange-dark)}
+.card.flat{background:var(--surface);border-color:var(--border);box-shadow:var(--shadow-sm)}.card.flat .card-title{color:var(--text-secondary)}
+.highlight-box{border-radius:10px;padding:16px 20px;margin:18px 0;border-left:4px solid;background:linear-gradient(135deg,var(--primary-light),#fff);font-size:14.5px}.highlight-box.green{background:linear-gradient(135deg,var(--success-light),#fff);border-color:var(--success)}.highlight-box.yellow{background:linear-gradient(135deg,var(--accent-light),#fff);border-color:var(--accent)}.highlight-box.purple{background:linear-gradient(135deg,var(--purple-light),#fff);border-color:var(--purple)}.highlight-box.red{background:linear-gradient(135deg,var(--danger-light),#fff);border-color:var(--danger)}.highlight-box .hb-title{font-weight:700;font-size:14px;margin-bottom:6px;display:flex;align-items:center;gap:6px}.highlight-box p:last-child{margin-bottom:0}
+.think-box{background:linear-gradient(135deg,#f0f4ff,#fff);border:1.5px dashed var(--indigo);border-radius:12px;padding:16px 20px;margin:18px 0}.think-box .tb-title{font-weight:700;color:var(--indigo-dark);font-size:14px;margin-bottom:6px;display:flex;align-items:center;gap:6px}.think-box p:last-child{margin-bottom:0}
+.warning-box{background:var(--danger-light);border:1.5px solid var(--danger);border-radius:10px;padding:14px 18px;margin:18px 0;font-size:14px;color:#991b1b}.warning-box .wb-title{font-weight:700;font-size:14px;margin-bottom:4px;display:flex;align-items:center;gap:6px;color:#b91c1c}.warning-box p:last-child{margin-bottom:0}.warning-box .code-block{margin:10px 0}
+.tip-box{background:linear-gradient(135deg,var(--accent-light),#fff);border:1.5px solid var(--accent);border-radius:10px;padding:14px 18px;margin:18px 0;font-size:14px}.tip-box .tip-title{font-weight:700;font-size:14px;margin-bottom:4px;display:flex;align-items:center;gap:6px;color:var(--accent-dark)}.tip-box p:last-child{margin-bottom:0}
+.key-point{display:inline-block;background:linear-gradient(135deg,var(--primary-light),#e0e7ff);color:var(--primary-dark);font-weight:600;padding:1px 10px;border-radius:4px;font-size:inherit}.key-point.success{background:linear-gradient(135deg,var(--success-light),#d1fae5);color:#047857}.key-point.warn{background:linear-gradient(135deg,var(--accent-light),#fef3c7);color:var(--accent-dark)}.key-point.danger{background:linear-gradient(135deg,var(--danger-light),#fee2e2);color:#b91c1c}
+.card-title{font-weight:700;font-size:14px;margin-bottom:8px;text-transform:uppercase;letter-spacing:.3px}.card p:last-child{margin-bottom:0}
+.quote-box{background:var(--accent-light);border-left:4px solid var(--accent);padding:14px 18px;margin:18px 0;border-radius:0 8px 8px 0;font-size:14.5px;color:var(--text-secondary)}
+.table-wrapper{overflow-x:auto;margin:16px 0}table{width:100%;border-collapse:collapse;font-size:14px}
+thead th{background:var(--surface-alt);color:var(--text-secondary);font-weight:600;padding:10px 14px;text-align:left;border-bottom:2px solid var(--border);font-size:13px}
+tbody td{padding:10px 14px;border-bottom:1px solid var(--border-light);color:var(--text-secondary)}tbody tr:hover{background:var(--surface-alt)}
+.mono{font-family:var(--font-mono);color:var(--primary);font-size:13px}
+.code-block{background:#1e293b;border-radius:10px;margin:16px 0;overflow:hidden;position:relative}
+.code-block .lang-tag{position:absolute;top:8px;right:10px;font-size:11px;color:#94a3b8;background:#334155;padding:2px 8px;border-radius:4px;font-family:var(--font-mono)}
+.code-block pre{padding:18px 20px;overflow-x:auto;font-family:var(--font-mono);font-size:13.5px;line-height:1.6;color:#e2e8f0;margin:0}
+
+.inline-code{font-family:var(--font-mono);background:var(--surface-alt);padding:2px 6px;border-radius:4px;font-size:13px;color:var(--primary);border:1px solid var(--border-light)}
+hr.divider{border:none;border-top:1px solid var(--border);margin:32px 0}hr.divider.dashed{border-top-style:dashed}
+.back-to-top{position:fixed;bottom:28px;right:28px;width:44px;height:44px;border-radius:50%;background:var(--surface);border:1px solid var(--border);color:var(--text-secondary);font-size:20px;cursor:pointer;display:none;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.08);z-index:200;transition:all .2s}
+.back-to-top:hover{background:var(--primary);color:#fff;border-color:var(--primary)}.back-to-top.visible{display:flex}
+.goal-box{background:linear-gradient(135deg,var(--primary-light),#fff);border:1.5px solid var(--primary);border-radius:12px;padding:18px 22px;margin:20px 0}
+.goal-box h3{color:var(--primary-dark);margin-top:0;font-size:15px}.goal-box ul{margin-bottom:0}
+.tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:4px;font-weight:600;margin-right:4px}
+.tag-blue{background:var(--primary-light);color:var(--primary)}.tag-green{background:var(--success-light);color:var(--success)}.tag-red{background:var(--danger-light);color:var(--danger)}.tag-yellow{background:var(--accent-light);color:var(--accent-dark)}
+.answer-toggle{display:inline-flex;align-items:center;gap:6px;margin-top:12px;padding:7px 16px;border:1.5px solid var(--primary);border-radius:6px;background:var(--primary-light);color:var(--primary);font-size:13px;font-weight:600;cursor:pointer;transition:all .2s;font-family:var(--font-sans)}
+.answer-toggle:hover{background:var(--primary);color:#fff}.answer-toggle .arrow{display:inline-block;transition:transform .25s;font-size:12px}
+.answer-toggle.open .arrow{transform:rotate(90deg)}.answer-content{max-height:0;overflow:hidden;transition:max-height .35s ease-out,opacity .25s;opacity:0}
+.answer-content.open{max-height:600px;opacity:1}.answer-content .quote-box{margin-top:12px;margin-bottom:0}
+.vis{background:linear-gradient(135deg,#f0f4ff,#fff);border:1.5px dashed var(--primary);border-radius:12px;padding:16px;margin:16px 0;text-align:center}
+.vis svg{max-width:100%;height:auto}.vis-caption{font-size:13px;color:var(--text-tertiary);margin-top:8px}
+@media(max-width:900px){
+nav.sidebar{transform:translateX(-100%);transition:transform .3s}nav.sidebar.open{transform:translateX(0)}
+.menu-toggle{display:flex!important;position:fixed;top:14px;left:14px;z-index:300;width:40px;height:40px;border-radius:8px;background:var(--surface);border:1px solid var(--border);align-items:center;justify-content:center;font-size:20px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+main.main-content{margin-left:0;padding-top:10px}.content-wrapper{padding:24px 20px 60px}h1{font-size:1.7rem}}
+@media(min-width:901px){.menu-toggle{display:none}}
+nav.sidebar::-webkit-scrollbar{width:4px}nav.sidebar::-webkit-scrollbar-track{background:transparent}nav.sidebar::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}.content-wrapper>*{animation:fadeUp .4s ease-out}
+</style>
+<link rel="stylesheet" href="/vendor/highlight/atom-one-dark.min.css">
+<script src="/vendor/highlight/highlight.min.js"></script>
+</head><body>
+<button class="menu-toggle" id="menuToggle">☰</button>
+<nav class="sidebar" id="sidebar">
+<div class="sidebar-logo"><span class="icon">💎</span> GESP 八级 · 最短路径</div>
+<div class="nav-section"><div class="nav-section-title">教学流程</div>
+<a class="nav-link active" href="#step1">一、生活引入</a>
+<a class="nav-link" href="#step2">二、核心概念</a>
+<a class="nav-link" href="#step3">三、算法与代码详解</a>
+<a class="nav-link" href="#step4">四、手工模拟</a>
+<a class="nav-link" href="#step5">五、常见陷阱</a>
+<a class="nav-link" href="#step6">六、真题实战</a>
+<a class="nav-link" href="#cheatsheet">知识速查卡</a>
+</div>
+</nav>
+<main class="main-content"><div class="content-wrapper">
+
+<div class="hero-section" style="text-align:center;padding:40px 20px 28px;background:linear-gradient(135deg,#1a1d28 0%,#2a2d3a 60%,#1e293b 100%);border-radius:16px;margin-bottom:28px;border:1px solid #334155;position:relative;overflow:hidden">
+<div style="position:absolute;top:-40px;right:-40px;width:200px;height:200px;background:radial-gradient(circle,var(--primary) 0%,transparent 70%);opacity:.15;border-radius:50%"></div>
+<div style="position:absolute;bottom:-60px;left:-30px;width:180px;height:180px;background:radial-gradient(circle,var(--accent) 0%,transparent 70%);opacity:.1;border-radius:50%"></div>
+<h1 style="font-size:32px;font-weight:800;color:#fff;margin:0 0 6px;letter-spacing:-.5px;position:relative">💎 GESP C++ 八级 · 最短路径</h1>
+<p style="font-size:16px;color:#94a3b8;margin:0 0 20px;position:relative">Shortest Path — Dijkstra picks the nearest, Floyd tries every detour</p>
+<div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;position:relative">
+<span style="background:rgba(79,110,247,.2);color:#93a5ff;padding:5px 14px;border-radius:20px;font-size:13px;font-weight:600;border:1px solid rgba(79,110,247,.3)">⚡ 21 道选择题 + 6 道判断题</span>
+<span style="background:rgba(245,158,11,.15);color:#fbbf24;padding:5px 14px;border-radius:20px;font-size:13px;font-weight:600;border:1px solid rgba(245,158,11,.25)">📊 覆盖 12 场考试</span>
+<span style="background:rgba(16,185,129,.15);color:#34d399;padding:5px 14px;border-radius:20px;font-size:13px;font-weight:600;border:1px solid rgba(16,185,129,.25)">⭐ 占客观题 ≈ 8.3%</span>
+</div></div>
+
+<section id="step1">
+<h2 class="section-num"><span class="num-badge">1</span> 一、生活引入</h2>
+
+<p>最短路径这一章在八级考卷里出现 27 次，是「代码填空」的第一大户。但它要解决的问题，其实你每天都在用：出门前点开导航，它会告诉你「走哪条路最快」。这一节先用两个生活场景，把「最短路径」这个抽象名字背后的两件具体事情分清楚。</p>
+
+<h3>1.1 导航软件：一个出发地，所有目的地</h3>
+<p><strong>问题</strong>：你在学校门口点开导航，输入「回家」。软件一秒不到就给出了三条候选路线，还顺手告诉你「到超市 6 分钟、到地铁站 9 分钟」。它凭什么这么快？</p>
+<p><strong>分析</strong>：把地图简化一下：每个路口是一个<strong>点</strong>，每段路是一条<strong>边</strong>，每段路要花的时间就是这条边的<strong>长度</strong>（也叫边权）。导航要算的，是从「学校」这一个点出发，到<strong>所有</strong>其他点的最短时间。它的做法不是一条一条路去试，而是像水波扩散：先把离学校最近的那个路口定下来，再借这个路口去修正它周围路口的估计值，一圈一圈往外推。</p>
+<p><strong>类比</strong>：往平静的湖面扔一颗石子，波纹总是先到近处的岸边、后到远处的岸边。只要波纹扩散的速度处处一样（也就是每段路的时间都不是负数），那么「波纹第一次到达某个岸边的时刻」就一定是真实的最早时刻，不会被后来的波推翻。这就是后面 Dijkstra 算法的全部直觉。</p>
+<p><strong>结论</strong>：从一个起点出发、求它到其余所有点的最短路，叫<strong>单源最短路</strong>。它的关键动作只有两个：每轮<strong>挑出当前估计值最小的点</strong>，再用这个点去<strong>修正</strong>它邻居的估计值。</p>
+
+<div class="highlight-box">
+<div class="hb-title">🔑 一句话记住</div>
+<p>单源最短路 = 「每次先解决最近的那个点，再借它去修正别人」。近的先定，远的后定，定过的不再改。</p>
+</div>
+
+<hr class="divider">
+
+<h3>1.2 自驾游路书：任意两座城市之间</h3>
+<p><strong>问题</strong>：暑假自驾，你手里有一张 20 座城市的高速路网图，每段高速标着过路费。出发前你想知道：<strong>任意两座城市之间</strong>最省钱的走法各是多少？</p>
+<p><strong>分析</strong>：这里没有「唯一的出发地」——每座城市都可能是起点。<如果对每座城市各跑一次 1.1 里的算法，也能算出答案，但要跑 20 次。另一种思路更直接：干脆一次算完，把所有点对之间的最省费用填成一张 20 × 20 的表。</p>
+<p><strong>类比</strong>：想象你手上有一张空白的价格表，一开始只填了「直达」的价格。然后你依次允许「经过 1 号城市中转」「再允许经过 2 号城市中转」……每放开一个中转城市，就检查一遍所有点对：绕一下这个城市会不会更便宜？会就改小。等 20 个城市全部放开，表里剩下的就是最终答案。</p>
+<p><strong>结论</strong>：求任意两点之间的最短路，叫<strong>全源最短路</strong>。它不需要指定起点，答案是一张二维表。这就是 Floyd 算法的做法。</p>
+
+<hr class="divider">
+
+<h3>1.3 为什么「多绕一个路口」反而更快</h3>
+<p><strong>问题</strong>：从家到公司，直走一条大路要 40 分钟；先拐进小路、再穿一个巷子、最后汇入主路，看上去绕了一圈，却只要 28 分钟。绕路怎么会更快？</p>
+<p><strong>分析</strong>：因为「绕」增加的是一段很短的路，省下的却是一段很堵的路。判断两条路线谁更优，比的不是「经过几个路口」，而是<strong>把沿途每一段的长度加起来</strong>，看总数谁小。</p>
+<p><strong>类比</strong>：这一条正是本章最容易丢分的地方。很多手算题故意给出「直达很贵、绕一个点便宜很多」的图，比如直达要 100、绕两个点只要 12。只盯着直达边看的人，一定会选错。</p>
+<p><strong>结论</strong>：比较路径的唯一标准是<strong>各段长度之和</strong>，与经过几个点无关。手算时务必把所有候选路径都列出来，尤其别漏掉「多绕一两个点」的组合。</p>
+
+<div class="tip-box">
+<div class="tip-title">💡 本章在考卷上的样子</div>
+<p>27 道题里，8 道是给一段 Dijkstra 或 Floyd 代码挖空，6 道是问复杂度，4 道是给一张邻接矩阵或邻接表让你手算两点间距离，剩下几道是概念判断。挖空题只考四个位置：Dijkstra 的「选点条件」与「松弛条件」，Floyd 的「松弛条件」与「k 的含义」。</p>
+</div>
+</section>
+
+<section id="step2">
+<h2 class="section-num"><span class="num-badge">2</span> 二、核心概念</h2>
+
+<h3>2.1 四个必须说清的定义</h3>
+<div class="table-wrapper"><table>
+<thead><tr><th>名词</th><th>含义</th><th>本章记号</th></tr></thead>
+<tbody>
+<tr><td><strong>顶点</strong>（结点）</td><td>图里的一个对象，比如一个路口、一座城市</td><td><code class="inline-code">u</code>、<code class="inline-code">v</code>，编号 1..n</td></tr>
+<tr><td><strong>边</strong>与<strong>边权</strong></td><td>两个顶点之间的连接，以及走这条连接要付的代价</td><td><code class="inline-code">w(u,v)</code> 或 <code class="inline-code">g[u][v]</code></td></tr>
+<tr><td><strong>路径长度</strong></td><td>一条路径上所有边权之和（不是边数）</td><td><code class="inline-code">Σ w</code></td></tr>
+<tr><td><strong>最短路</strong></td><td>所有从 u 到 v 的路径中，长度最小的那一条的长度</td><td><code class="inline-code">dis[v]</code> 或 <code class="inline-code">dis[u][v]</code></td></tr>
+</tbody></table></div>
+
+<p>注意最后一行：<strong>最短路径求的是「长度」这个数，不是「路线」本身</strong>。考试里的手算题问的都是「最短距离为多少」，只要给出数字。</p>
+
+<h3>2.2 四种情形对照表</h3>
+<p>选算法不是看心情，而是看三个条件：图有没有权、边权是否非负、要单源还是全源。这张表是本章的总纲，八级所有选择题都能落进其中一格。</p>
+
+<div class="table-wrapper"><table>
+<thead><tr><th>图的特征</th><th>首选算法</th><th>时间复杂度</th><th>八级考卷中的地位</th></tr></thead>
+<tbody>
+<tr><td>无权图（边权都视为 1）</td><td>BFS 广度优先搜索</td><td>O(V + E)</td><td>第三章已考，本章不重复</td></tr>
+<tr><td><strong>非负权</strong>，单源</td><td><strong>Dijkstra</strong></td><td>朴素 O(V²)；堆优化 O((V+E)log V)</td><td>本章第一大户，15 题</td></tr>
+<tr><td>含负权边，单源</td><td>Bellman-Ford / SPFA</td><td>O(VE)</td><td>只作为概念对比出现</td></tr>
+<tr><td>任意两点（含负权边）</td><td><strong>Floyd</strong></td><td>O(V³)</td><td>本章第二大户，6 题</td></tr>
+</tbody></table></div>
+
+<div class="warning-box">
+<div class="wb-title">🚨 两个边界条件，必须先背下来</div>
+<p><strong>①</strong> Dijkstra 不能处理负权边。它假设「已确定的最短距离不会再变小」，一条负权边就能推翻这个假设。</p>
+<p style="margin-top:6px"><strong>②</strong> Floyd 可以处理负权边，但不能有负权环。负环上绕一圈长度就变小一次，最短路会无限变小，问题本身失去意义。</p>
+</div>
+
+<h3>2.3 复杂度对照表</h3>
+<p>这一张表直接对应 6 道真题。记住的原则是：<strong>复杂度取决于「怎么选点」和「怎么存图」，不取决于算法名字</strong>。</p>
+
+<div class="table-wrapper"><table>
+<thead><tr><th>实现方式</th><th>选下一个点</th><th>松弛邻居</th><th>总复杂度</th></tr></thead>
+<tbody>
+<tr><td>Dijkstra + 邻接矩阵</td><td>线性扫 V 个点，共 V 轮</td><td>每轮扫 V 个点</td><td><strong>O(V²)</strong></td></tr>
+<tr><td>Dijkstra + 邻接表 + 线性选点</td><td>仍是线性扫 V 个点，共 V 轮</td><td>总计 O(E)</td><td><strong>O(V² + E) = O(V²)</strong></td></tr>
+<tr><td>Dijkstra + 邻接表 + 二叉堆</td><td>堆顶 O(log V)，共 O(V) 次</td><td>每次成功松弛入堆 O(log V)，共 O(E) 次</td><td><strong>O((V + E) log V)</strong></td></tr>
+<tr><td>Dijkstra + 斐波那契堆</td><td>均摊 O(log V)</td><td>O(1) 减值</td><td><strong>O(E + V log V)</strong></td></tr>
+<tr><td>Floyd</td><td colspan="2">三重循环，每层 1..n</td><td><strong>O(V³)</strong></td></tr>
+<tr><td>Bellman-Ford</td><td colspan="2">V − 1 轮，每轮扫全部 E 条边</td><td><strong>O(VE)</strong></td></tr>
+</tbody></table></div>
+
+<div class="highlight-box yellow">
+<div class="hb-title">📐 为什么「邻接表 + 线性找最小」还是 O(V²)</div>
+<p>存储方式只影响「松弛邻居」这一步的代价，不影响「选点」这一步。只要你还在用一个 for 循环扫遍 V 个顶点找最小值，V 轮就是 V × V = V²。后面 4 道真题（2024/12 第 13 题、2025/09 第 11 题等）全是冲着这一点出的。</p>
+</div>
+
+<h3>2.4 Dijkstra 的贪心前提：为什么必须非负</h3>
+<p>Dijkstra 每一步都在做一件看起来很冒险的事：<strong>把当前 dis 最小的点直接宣布为「已确定」，以后再也不改</strong>。凭什么敢这么做？</p>
+
+<div class="formula-box" style="background:linear-gradient(135deg,var(--purple-light),#fff);border-left:4px solid var(--purple);padding:14px 18px;border-radius:0 8px 8px 0;margin:16px 0;font-size:14.5px">
+<strong>正确性依据</strong>：设 u 是当前未确定点中 dis 最小的一个。若存在一条比 dis[u] 更短的 s→u 路径，这条路径必然要从「未确定集合」中的某个点 x 第一次踏进来，而它到 x 的那一段长度 ≥ dis[x] ≥ dis[u]。只要所有边权 ≥ 0，后面剩下的部分只会让总长继续增长，不可能短于 dis[u]。故 dis[u] 已是最终答案。
+</div>
+
+<p>这段推理里唯一的支撑点就是「边权 ≥ 0」。一旦存在负权边，「后面剩下的部分」就可能把总长拉回去，u 定早了。</p>
+
+<div class="card danger">
+<div class="card-title">经典反例（记住这个数）</div>
+<p>s→a 权 2，s→b 权 5，b→a 权 −4。</p>
+<p style="margin-top:6px">Dijkstra 第一轮选中 a（dis = 2）并永久确定；第二轮选中 b（dis = 5），用 b 松弛发现 a 可以是 5 + (−4) = 1，比 2 更小——但 a 已经确定，不会改了。而真实最短路是 s→b→a = 1。</p>
+<p style="margin-top:6px">这个反例正对应 2026/06 判断第 6 题：<strong>「没有负权环」并不能救 Dijkstra，它要求的是「所有边权非负」</strong>。</p>
+</div>
+
+<h3>2.5 Floyd 的 DP 阶段含义</h3>
+<p>Floyd 的三重循环为什么必须是 <code class="inline-code">k</code> 在最外层？因为它不是「三重枚举」，而是一个<strong>按阶段推进的动态规划</strong>。</p>
+
+<div class="formula-box" style="background:linear-gradient(135deg,var(--teal-light),#fff);border-left:4px solid var(--teal);padding:14px 18px;border-radius:0 8px 8px 0;margin:16px 0;font-size:14.5px">
+<strong>状态定义</strong>：<code class="inline-code">dis[i][j]</code> 在第 k 轮结束后 = 「只允许用编号 ≤ k 的顶点作为中转点」时，i 到 j 的最短距离。<br>
+<strong>转移方程</strong>：<code class="inline-code">dis[i][j] = min(dis[i][j], dis[i][k] + dis[k][j])</code><br>
+<strong>初值</strong>：<code class="inline-code">dis[i][i] = 0</code>；有边 i→j 则 <code class="inline-code">dis[i][j] = w</code>；否则 <code class="inline-code">INF</code>。
+</div>
+
+<p>把 <code class="inline-code">k</code> 理解成「阶段」之后，两件事就都通了：</p>
+<ul>
+<li><strong>k 必须在最外层</strong>：第 k 轮的转移要用到第 k−1 轮的结果。k 放内层，等于「用一个还没算好的 <code class="inline-code">dis[i][k]</code> 去更新别人」，阶段顺序被打乱，结果不可信。</li>
+<li><strong>k 的含义是中转点的最大编号</strong>，不是起点、不是终点、也不是路径长度。这正是 2026/09 第 12 题的答案。</li>
+</ul>
+
+<div class="think-box">
+<div class="tb-title">🤔 为什么 Floyd 只改小、不改大</div>
+<p>转移里只有 <code class="inline-code">min</code>，没有任何一步会把 <code class="inline-code">dis[i][j]</code> 变大。所以如果传进去的矩阵本身已经是真正的最短路，那么对任意 i、j、k 都已有 <code class="inline-code">dis[i][j] ≤ dis[i][k] + dis[k][j]</code>（三角不等式），条件永不成立，矩阵一个数都不会变。这就是「Floyd 的幂等性」，2026/03 第 8 题考的就是它。</p>
+</div>
+
+<h3>2.6 松弛：本章唯一的一个动作</h3>
+<p>Dijkstra 和 Floyd 的代码长得不一样，但核心动作是同一个词——<strong>松弛</strong>（relax）。</p>
+
+<div class="formula-box" style="background:linear-gradient(135deg,var(--primary-light),#fff);border-left:4px solid var(--primary);padding:14px 18px;border-radius:0 8px 8px 0;margin:16px 0;font-size:14.5px">
+<strong>Dijkstra 松弛</strong>：<code class="inline-code">if (dis[v] &gt; dis[u] + w(u,v)) dis[v] = dis[u] + w(u,v);</code><br>
+<strong>Floyd 松弛</strong>：<code class="inline-code">if (dis[i][j] &gt; dis[i][k] + dis[k][j]) dis[i][j] = dis[i][k] + dis[k][j];</code>
+</div>
+
+<p>两者的形状完全一样：<strong>「原来的估计」比「新算出来的候选」更长，就换成候选</strong>。所以判断条件里的不等号方向永远是「旧 &gt; 新」，赋值永远是把「新」写进「旧」。八级考卷里 8 道挖空题，有 5 道就是在这一点上做文章：把不等号写反，或者把两边写错量纲。</p>
+</section>
+
+<section id="step3">
+<h2 class="section-num"><span class="num-badge">3</span> 三、算法与代码详解</h2>
+
+<p>三段代码，对应三个必考模板。<strong>每段都能直接编译运行</strong>：把输入按注释喂进去，就能得到邻接矩阵里的最短路。看代码时请盯住两个位置——「选点」和「松弛」，挖空题从不考别的地方。</p>
+
+<h3>3.1 朴素 Dijkstra：邻接矩阵 + 布尔数组，O(V²)</h3>
+<p>它解决「非负权图、单源最短路、点数不超过 1000」的情形。用一个 <code class="inline-code">vis</code> 数组标记「已确定」的顶点，一个 <code class="inline-code">dis</code> 数组存「到目前为止的估计值」。</p>
+
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+
+const int N = 105;
+const int INF = 0x3f3f3f3f;
+int g[N][N];        // 邻接矩阵，g[u][v] = 0 表示 u 到 v 没有边
+int dis[N];         // dis[v] = 目前已知的 s 到 v 的最短距离
+bool vis[N];        // vis[v] = true 表示 v 的最短距离已经最终确定
+
+void dijkstra(int s, int n) {
+    for (int i = 1; i &lt;= n; i++) {          // ① 初始化：全部设为无穷，全部未确定
+        dis[i] = INF;
+        vis[i] = false;
+    }
+    dis[s] = 0;                              // 起点到自己是 0
+    for (int i = 1; i &lt;= n; i++) {           // 共 n 轮，每轮确定一个点
+        int u = -1;
+        for (int j = 1; j &lt;= n; j++)         // ② 选点：在未确定的点里找 dis 最小的
+            if (!vis[j] &amp;&amp; (u == -1 || dis[j] &lt; dis[u]))
+                u = j;
+        if (u == -1 || dis[u] == INF) break; // 剩下的点全都不可达，提前结束
+        vis[u] = true;                       // ③ 一旦选中，永不修改
+        for (int v = 1; v &lt;= n; v++)         // ④ 松弛：用 u 去修它的所有邻居
+            if (g[u][v] != 0 &amp;&amp; dis[v] &gt; dis[u] + g[u][v])
+                dis[v] = dis[u] + g[u][v];
+    }
+}
+
+int main() {
+    int n, m, s;
+    cin &gt;&gt; n &gt;&gt; m &gt;&gt; s;                      // n 个点、m 条无向边、起点 s
+    for (int u = 1; u &lt;= n; u++)
+        for (int v = 1; v &lt;= n; v++)
+            g[u][v] = 0;
+    for (int i = 0; i &lt; m; i++) {
+        int a, b, c;
+        cin &gt;&gt; a &gt;&gt; b &gt;&gt; c;
+        g[a][b] = c;
+        g[b][a] = c;                         // 无向图要两个方向都存
+    }
+    dijkstra(s, n);
+    for (int v = 1; v &lt;= n; v++)
+        cout &lt;&lt; dis[v] &lt;&lt; " ";               // 输出 s 到每个点的最短距离
+    cout &lt;&lt; endl;
+    return 0;
+}</code></pre></div>
+
+<div class="highlight-box">
+<div class="hb-title">🔑 这段代码里挖空题会挖的两个地方</div>
+<p><strong>选点条件</strong>：<code class="inline-code">!vis[j] &amp;&amp; dis[j] &lt; dis[u]</code>。两条都要，少一条就错——漏了 <code class="inline-code">!vis[j]</code> 会在已确定的点里挑；写成 <code class="inline-code">&gt;</code> 就变成了找最大值。</p>
+<p style="margin-top:6px"><strong>松弛条件</strong>：<code class="inline-code">dis[v] &gt; dis[u] + g[u][v]</code>。被更新的是<strong>终点 v</strong>，新值是 <code class="inline-code">dis[u] + 边权</code>，绝不能只写边权。</p>
+</div>
+
+<h3>3.2 堆优化 Dijkstra：邻接表 + priority_queue，O((V+E)log V)</h3>
+<p>它解决「点数到 10⁵、边数到 10⁵」的稀疏图，把「线性扫 V 个点找最小」换成「从堆顶直接取最小」。</p>
+
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;queue&gt;
+using namespace std;
+
+typedef pair&lt;int, int&gt; PII;      // first = 距离，second = 顶点编号
+const int N = 100005;
+const int INF = 0x3f3f3f3f;
+
+vector&lt;PII&gt; adj[N];              // 邻接表：adj[u] 里存 (邻点, 边权)
+int dis[N];
+
+void dijkstra(int s, int n) {
+    for (int i = 1; i &lt;= n; i++) dis[i] = INF;
+    dis[s] = 0;
+
+    // 小根堆：按 first（距离）升序，堆顶永远是当前最小的
+    priority_queue&lt;PII, vector&lt;PII&gt;, greater&lt;PII&gt; &gt; pq;
+    pq.push({0, s});                         // ① 起点入堆
+
+    while (!pq.empty()) {
+        PII t = pq.top();
+        pq.pop();
+        int d = t.first, u = t.second;       // ② 取出「距离 + 编号」这一对
+        if (d &gt; dis[u]) continue;            // ③ 过期条目：这个距离已被更优值取代，跳过
+        for (size_t i = 0; i &lt; adj[u].size(); i++) {
+            int v = adj[u][i].first;
+            int w = adj[u][i].second;
+            if (dis[v] &gt; dis[u] + w) {       // ④ 松弛成功才入堆
+                dis[v] = dis[u] + w;
+                pq.push({dis[v], v});
+            }
+        }
+    }
+}
+
+int main() {
+    int n, m, s;
+    cin &gt;&gt; n &gt;&gt; m &gt;&gt; s;
+    for (int i = 0; i &lt; m; i++) {
+        int a, b, c;
+        cin &gt;&gt; a &gt;&gt; b &gt;&gt; c;
+        adj[a].push_back({b, c});
+        adj[b].push_back({a, c});            // 无向图加两条
+    }
+    dijkstra(s, n);
+    for (int v = 1; v &lt;= n; v++)
+        cout &lt;&lt; dis[v] &lt;&lt; " ";
+    cout &lt;&lt; endl;
+    return 0;
+}</code></pre></div>
+
+<div class="tip-box">
+<div class="tip-title">💡 堆里到底存什么（2026/09 第 11 题原题）</div>
+<p>必须存 <code class="inline-code">pair&lt;距离, 顶点编号&gt;</code>。<strong>距离</strong>用来决定堆序（谁先出堆），<strong>编号</strong>用来找到它的邻接表。<strong>只存编号</strong>，出堆后不知道该点当前距离多少；<strong>只存边权</strong>，根本不知道是哪个点的边。C++ 的 <code class="inline-code">priority_queue</code> 默认按 <code class="inline-code">first</code> 排序，所以距离一定要放在 <code class="inline-code">first</code>。</p>
+</div>
+
+<div class="warning-box">
+<div class="wb-title">🚨 为什么要有「过期条目」这一步</div>
+<p>同一个顶点可能被多次入堆（每被成功松弛一次就入一次堆）。堆里那些「距离已经不是最新值」的旧条目就是过期条目，用 <code class="inline-code">if (d &gt; dis[u]) continue;</code> 直接丢掉。去掉这一行不会算错答案（因为松弛条件本身会拦住），但会让复杂度退化，是典型的写法不完整。</p>
+<p style="margin-top:6px">另外注意 <code class="inline-code">&gt; &gt;</code> 之间要留空格，否则老编译器会把它当成右移运算符。</p>
+</div>
+
+<h3>3.3 Floyd：三重循环，O(V³)</h3>
+<p>它解决「点数不超过 500、要求任意两点之间的最短路」的情形。代码只有四行，但 <code class="inline-code">k</code> 的位置和 <code class="inline-code">INF</code> 的判断是两个高频考点。</p>
+
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+
+const int N = 505;
+const int INF = 0x3f3f3f3f;
+int dis[N][N];                   // dis[i][j] = i 到 j 的当前最短距离
+
+void floyd(int n) {
+    for (int k = 1; k &lt;= n; k++)             // ① k 是阶段，必须在最外层
+        for (int i = 1; i &lt;= n; i++)
+            for (int j = 1; j &lt;= n; j++)
+                // ② 先判两端都可达，避免 INF + 数值 溢出成负数
+                if (dis[i][k] != INF &amp;&amp; dis[k][j] != INF &amp;&amp;
+                    dis[i][j] &gt; dis[i][k] + dis[k][j])
+                    dis[i][j] = dis[i][k] + dis[k][j];   // ③ 绕道 k 更短就更新
+}
+
+int main() {
+    int n, m;
+    cin &gt;&gt; n &gt;&gt; m;
+    for (int i = 1; i &lt;= n; i++)             // 初始化：自己到自己是 0，其余无穷
+        for (int j = 1; j &lt;= n; j++)
+            dis[i][j] = (i == j ? 0 : INF);
+    for (int i = 0; i &lt; m; i++) {
+        int a, b, c;
+        cin &gt;&gt; a &gt;&gt; b &gt;&gt; c;
+        dis[a][b] = min(dis[a][b], c);       // 有重边时取小的那条
+        dis[b][a] = min(dis[b][a], c);       // 无向图两个方向都写
+    }
+    floyd(n);
+    for (int i = 1; i &lt;= n; i++) {
+        for (int j = 1; j &lt;= n; j++)
+            cout &lt;&lt; dis[i][j] &lt;&lt; " ";
+        cout &lt;&lt; "\n";
+    }
+    return 0;
+}</code></pre></div>
+
+<div class="highlight-box purple">
+<div class="hb-title">🔑 三层循环各管什么</div>
+<p><code class="inline-code">k</code>：这一轮允许用哪个点当中转（阶段）。<code class="inline-code">i</code>：起点。<code class="inline-code">j</code>：终点。</p>
+<p style="margin-top:6px">所以这一行的读法是：「i 到 j，如果先到 k 再到 j 更短，就改成这条」。<strong>中转点在前，起点终点在后</strong>，顺序不能换。</p>
+</div>
+
+<h3>3.4 四个必背复杂度</h3>
+<div class="code-block"><span class="lang-tag">记忆卡</span>
+<pre><code class="language-plaintext">朴素 Dijkstra（邻接矩阵，每轮线性扫 V 个点，共 V 轮）：O(V^2)
+朴素 Dijkstra（邻接表 + 线性找最小）：O(V^2 + E) = O(V^2)
+堆优化 Dijkstra：O((V + E) log V)，稀疏图下约 O(E log V)
+Floyd：O(V^3)</code></pre></div>
+
+<p>一句话总结第二行：<strong>换了存储方式，没换选点方式，复杂度就不变</strong>。这是本章最容易被绕进去的判断。</p>
+</section>
+
+<section id="step4">
+<h2 class="section-num"><span class="num-badge">4</span> 四、手工模拟</h2>
+
+<p>用 2024/03 第 15 题那张邻接矩阵，把 Dijkstra 的每一轮都摊开算一遍。这张图只有 4 个点，但四条候选路径分别给出 100、16、13、12 四个不同答案，正好把干扰项全占了。</p>
+
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int weight[4][4] = {
+    {  0,   1,   7, 100},
+    {  1,   0,   5,  15},
+    {  7,   5,   0,   6},
+    {100,  15,   6,   0}};</code></pre></div>
+
+<h3>4.1 先把图翻译成人话</h3>
+<p>这是一个<strong>无向图</strong>（矩阵对称），4 个顶点编号 0、1、2、3，边和权值如下：</p>
+<div class="table-wrapper"><table>
+<thead><tr><th>边</th><th>0–1</th><th>0–2</th><th>0–3</th><th>1–2</th><th>1–3</th><th>2–3</th></tr></thead>
+<tbody>
+<tr><td>权值</td><td>1</td><td>7</td><td>100</td><td>5</td><td>15</td><td>6</td></tr>
+</tbody></table></div>
+<p>矩阵对角线上的 0 表示「自己到自己」，不代表有边；100 是一个很大的数，但它<strong>不是无穷</strong>，因为矩阵里确实写了 0→3 这条边。</p>
+
+<h3>4.2 Dijkstra 逐轮推演（起点 0）</h3>
+<p>初始：<code class="inline-code">dis = [0, ∞, ∞, ∞]</code>，<code class="inline-code">vis</code> 全为 false。下表每一行是「一轮」的完整状态，加粗的数字就是这一轮被确定下来的点。</p>
+
+<div class="table-wrapper"><table>
+<thead><tr><th>轮次</th><th>本轮选中的点<br>（未确定中 dis 最小）</th><th>选中时的 dis</th><th>松弛动作</th><th>dis[0]</th><th>dis[1]</th><th>dis[2]</th><th>dis[3]</th></tr></thead>
+<tbody>
+<tr><td>初始</td><td>—</td><td>—</td><td>只把 dis[0] 置 0</td><td>0</td><td>∞</td><td>∞</td><td>∞</td></tr>
+<tr><td>第 1 轮</td><td><strong>0</strong></td><td><strong>0</strong></td><td>用 0 松弛：1 得 0+1=1；2 得 0+7=7；3 得 0+100=100</td><td>0</td><td>1</td><td>7</td><td>100</td></tr>
+<tr><td>第 2 轮</td><td><strong>1</strong></td><td><strong>1</strong></td><td>用 1 松弛：2 试 1+5=6 &lt; 7，改 6；3 试 1+15=16 &lt; 100，改 16</td><td>0</td><td>1</td><td>6</td><td>16</td></tr>
+<tr><td>第 3 轮</td><td><strong>2</strong></td><td><strong>6</strong></td><td>用 2 松弛：3 试 6+6=12 &lt; 16，改 12</td><td>0</td><td>1</td><td>6</td><td>12</td></tr>
+<tr><td>第 4 轮</td><td><strong>3</strong></td><td><strong>12</strong></td><td>3 没有未确定的邻居，无动作</td><td>0</td><td>1</td><td>6</td><td>12</td></tr>
+</tbody></table></div>
+
+<p>最终 <code class="inline-code">dis[3] = 12</code>。注意第 2 轮结束时 <code class="inline-code">dis[3]</code> 已经是 16 了，第 3 轮又被改小到 12——<strong>一个点的估计值在被确定之前，可以被改小任意多次</strong>。这正是「松弛」两个字的含义。</p>
+
+<div class="think-box">
+<div class="tb-title">🤔 为什么第 2 轮选的是 1 而不是 2</div>
+<p>第 1 轮结束后未确定的点是 {1, 2, 3}，dis 分别是 1、7、100，最小的 1 对应顶点 1。Dijkstra 每轮只看「当前 dis」，不看「编号顺序」，也不看「离起点的边数」。这也是手算时最容易手滑的一步：一不小心就按 0,1,2,3 的编号顺序往下推了。</p>
+</div>
+
+<h3>4.3 四条候选路径对比</h3>
+<p>手算题最快的做法是「枚举所有简单路径」再比大小。从 0 到 3，一共只有四条不重复经过点的路径：</p>
+
+<div class="table-wrapper"><table>
+<thead><tr><th>候选路径</th><th>计算过程</th><th>总长度</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td>0 → 3</td><td>100</td><td>100</td><td>直达，正是干扰项 A</td></tr>
+<tr><td>0 → 1 → 3</td><td>1 + 15</td><td>16</td><td>对应干扰项 B</td></tr>
+<tr><td>0 → 2 → 3</td><td>7 + 6</td><td>13</td><td>对应干扰项 D，最容易误选</td></tr>
+<tr><td><strong>0 → 1 → 2 → 3</strong></td><td>1 + 5 + 6</td><td><strong>12</strong></td><td>正确答案 C，多绕一个点反而最短</td></tr>
+</tbody></table></div>
+
+<p>四条路里，经过顶点最多的一条反而总长最小。干扰项 D（13）就是为「只枚举到两个中转点就收手」的人准备的。</p>
+
+<div class="highlight-box green">
+<div class="hb-title">✅ 手算三步法</div>
+<p><strong>第一步</strong>：把矩阵还原成边集，写清每条边的两个端点和权值（无向图别漏反向）。</p>
+<p style="margin-top:6px"><strong>第二步</strong>：从起点出发枚举所有简单路径，逐条求和。点数 ≤ 5 时，这一步比画 Dijkstra 表格更快。</p>
+<p style="margin-top:6px"><strong>第三步</strong>：取最小值，并回头核对选项——如果算出的值不在选项里，八成是漏了某条多绕一个点的路径。</p>
+</div>
+
+<h3>4.4 邻接表也要能还原</h3>
+<p>2025/09 第 15 题给的是出边邻接表。还原的关键是看清 <code class="inline-code">addEdge</code> 里做了<strong>两次</strong> <code class="inline-code">emplace_back</code>：</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">void addEdge(int s, int d, int w) {
+    vve[s].emplace_back(d, w);   // s → d
+    vve[d].emplace_back(s, w);   // d → s，所以这是无向图
+}</code></pre></div>
+<p>只要看到这种「两个方向都塞一次」的写法，就立刻按无向图处理。<code class="inline-code">g.addEdge(0, 1, 8)</code> 意味着 0–1 权 8，而不是「只能从 0 走到 1」。</p>
+</section>
+
+<section id="step5">
+<h2 class="section-num"><span class="num-badge">5</span> 五、常见陷阱</h2>
+
+<p>下面五个坑，每一个都至少对应一道真题。考前把这五条过一遍，比再刷十道题管用。</p>
+
+<div class="warning-box">
+<div class="wb-title">🚨 陷阱一：用了邻接表，就以为自己是堆优化</div>
+<p>存图方式与选点方式<strong>是两件独立的事</strong>。邻接表只让「找邻居」变快，没让「找最小 dis」变快。如果代码里还是这样选点：</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">for (int i = 0; i &lt; v; i++)              // 线性扫全部 v 个顶点
+    if (visited[i] == 0 &amp;&amp; min &gt; dis[i]) { min = dis[i]; minv = i; }</code></pre></div>
+<p>那么复杂度仍是 O(V²)，与用邻接矩阵时一模一样。2024/12 第 13 题、2025/09 第 11 题给的都是「邻接表 + 线性选点」的代码，答案都是 O(v²)。</p>
+</div>
+
+<div class="warning-box">
+<div class="wb-title">🚨 陷阱二：Floyd 把 k 写在内层</div>
+<p>写成 <code class="inline-code">for (i) for (j) for (k)</code> 不一定报错，但结果会错。因为 <code class="inline-code">k</code> 是 DP 的<strong>阶段</strong>：第 k 轮的转移必须建立在「前 k−1 个中转点已经全部考虑过」的基础上。k 在内层时，同一轮里 <code class="inline-code">dis[i][k]</code> 可能还没被当前阶段更新完，等于用半成品去算成品。</p>
+<p style="margin-top:6px">判断口诀：<strong>最外层永远是「中转点」，中间是「起点」，最内层是「终点」</strong>。</p>
+</div>
+
+<div class="warning-box">
+<div class="wb-title">🚨 陷阱三：松弛条件的不等号方向写反</div>
+<p>正确的是「旧的比新的大，才更新」：<code class="inline-code">dis[v] &gt; dis[u] + w</code>。写成 <code class="inline-code">dis[v] &lt; dis[u] + w</code> 就变成了「只在更差时更新」，会把距离越改越大。</p>
+<p style="margin-top:6px">同理，Floyd 里是 <code class="inline-code">dis[i][j] &gt; dis[i][k] + dis[k][j]</code>，不是 <code class="inline-code">&lt;</code>。2024/09 第 12 题、2024/09 第 13 题、2025/03 第 12 题、2025/12 第 5 题全在这个点上设选项。</p>
+</div>
+
+<div class="warning-box">
+<div class="wb-title">🚨 陷阱四：以为「没有负环」就能用 Dijkstra</div>
+<p>Dijkstra 的正确性依赖「边权全部非负」，比「无负环」强得多。一条孤立的负权边就足以让答案出错，不需要构成环。</p>
+<p style="margin-top:6px">反例：s→a 权 2，s→b 权 5，b→a 权 −4。图里没有任何环，Dijkstra 仍会给出 dis[a] = 2，而真值是 1。所以「只要不存在负权环，Dijkstra 就能处理负权图」这句话是<strong>错的</strong>（2026/06 判断第 6 题）。</p>
+</div>
+
+<div class="warning-box">
+<div class="wb-title">🚨 陷阱五：INF 加一个数就溢出</div>
+<p>常见写法 <code class="inline-code">const int INF = 0x3f3f3f3f;</code>（约 1.06 × 10⁹）。两个 INF 相加约 2.1 × 10⁹，已经越过 <code class="inline-code">int</code> 的上界 2.147 × 10⁹ 附近的警戒线；而如果你用的是 <code class="inline-code">0x7fffffff</code>（2.147 × 10⁹），<code class="inline-code">INF + 5</code> 会直接<strong>溢出成负数</strong>，反而满足「比原来的更小」，于是不可达的点被写进一个负距离。</p>
+<p style="margin-top:6px">两种解法：① 用 <code class="inline-code">0x3f3f3f3f</code> 这种「两倍也不溢出」的值；② 在判断里先拦住不可达：</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">// 错：INF + 数值 可能溢出成负数
+if (dis[i][j] &gt; dis[i][k] + dis[k][j]) ...
+// 对：先确认两端都可达
+if (dis[i][k] != INF &amp;&amp; dis[k][j] != INF &amp;&amp; dis[i][j] &gt; dis[i][k] + dis[k][j]) ...</code></pre></div>
+<p style="margin-top:6px">2026/03 第 11 题正是用这一点排除掉了「只判更短、不判 INF」的选项 A。</p>
+</div>
+
+<div class="highlight-box red">
+<div class="hb-title">🧠 考前 30 秒自检清单</div>
+<p>① 选点条件里有没有 <code class="inline-code">!vis[j]</code>？② 松弛是不是「旧 &gt; 新」？③ 被更新的是终点还是起点？④ k 在最外层吗？⑤ INF 参与加法前判了吗？⑥ 这张图是单源还是全源？</p>
+</div>
+</section>
+
+<section id="step6">
+<h2 class="section-num"><span class="num-badge">6</span> 六、真题实战</h2>
+
+<p>27 道真题按三个子考点分组：<strong>Dijkstra 的代码与复杂度</strong>（15 题）、<strong>Floyd 的代码与性质</strong>（6 题）、<strong>手算最短路</strong>（6 题）。建议先自己算，再展开答案对照。</p>
+
+<div class="card flat" style="border-left:4px solid var(--purple);background:var(--purple-light)">
+<div class="card-title" style="color:var(--purple-dark)">🔹 考点一：单源最短路的代码与复杂度</div>
+<p>本组共 15 题，考查选点条件、松弛条件、堆里存什么、四种实现的复杂度，以及「Dijkstra 能不能处理负权」。八级最常出的一组，务必逐题吃透。</p>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 1（2024年9月第12题）</div>
+<p>下列 Dijkstra 算法中，横线处应该填入的是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">#define N 100
+int n, e, s;
+const int inf = 0x7fffff;
+int dis[N + 1];
+int cheak[N + 1];
+int graph[N + 1][N + 1];
+int main() {
+    for (int i = 1; i &lt;= N; i++)
+        dis[i] = inf;
+    cin &gt;&gt; n &gt;&gt; e;
+    for (int i = 1; i &lt;= e; i++) {
+        int a, b, c;
+        cin &gt;&gt; a &gt;&gt; b &gt;&gt; c;
+        graph[a][b] = c;
+    }
+    cin &gt;&gt; s;
+    dis[s] = 0;
+    for (int i = 1; i &lt;= n; i++) {
+        int minn = inf, minx;
+        for (int j = 1; j &lt;= n; j++) {
+            if (__________) {
+                minn = dis[j];
+                minx = j;
+            }
+        }
+        cheak[minx] = 1;
+        for (int j = 1; j &lt;= n; j++) {
+            if (graph[minx][j] &gt; 0) {
+                if (minn + graph[minx][j] &lt; dis[j]) {
+                    dis[j] = minn + graph[minx][j];
+                }
+            }
+        }
+    }
+}</code></pre></div>
+<p>A. <code class="inline-code">dis[j] &gt; minn &amp;&amp; cheak[j] == 0</code></p>
+<p>B. <code class="inline-code">dis[j] &lt; minn &amp;&amp; cheak[j] == 0</code></p>
+<p>C. <code class="inline-code">dis[j] &gt;= minn &amp;&amp; cheak[j] == 0</code></p>
+<p>D. <code class="inline-code">dis[j] &lt; minn &amp;&amp; cheak[j] != 0</code></p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：这一段在「未确定的顶点中挑出距离最小者」，条件有两条：该点还没确定（<code class="inline-code">cheak[j] == 0</code>），且它的距离比当前记录的最小值更小（<code class="inline-code">dis[j] &lt; minn</code>）。A 找的是最大值；C 用 <code class="inline-code">&gt;=</code> 会在距离相等时反复覆盖，语义不对；D 把「未确定」写反，等于在已确定的点里挑。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 2（2024年12月第12题）</div>
+<p>下列 Dijkstra 算法中，横线处应该填入的是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">typedef struct Edge {
+    int in, out;    // 从下标in顶点到下标out顶点的边
+    int len;        // 边长度
+    struct Edge * next;
+} Edge;
+// v：顶点个数，graph：出边邻接表，start：起点下标，dis：输出每个顶点的最短距离
+void dijkstra(int v, Edge * graph[], int start, int * dis) {
+    const int MAX_DIS = 0x7fffff;
+    for (int i = 0; i &lt; v; i++)
+        dis[i] = MAX_DIS;
+    dis[start] = 0;
+    int * visited = new int[v];
+    for (int i = 0; i &lt; v; i++)
+        visited[i] = 0;
+    visited[start] = 1;
+    for (int t = 0; ; t++) {
+        int min = MAX_DIS, minv = -1;
+        for (int i = 0; i &lt; v; i++) {
+            if (visited[i] == 0 &amp;&amp; min &gt; dis[i]) {
+                min = dis[i];
+                minv = i;
+            }
+        }
+        if (minv &lt; 0)
+            break;
+        visited[minv] = 1;
+        for (Edge * e = graph[minv]; e != NULL; e = e-&gt;next) {
+            ________;
+        }
+    }
+    delete[] visited;
+}</code></pre></div>
+<p>A. <code class="inline-code">if (dis[e-&gt;out] &gt; e-&gt;len) dis[e-&gt;out] = e-&gt;len;</code></p>
+<p>B. <code class="inline-code">if (dis[e-&gt;out] &gt; min + e-&gt;len) dis[e-&gt;out] = min + e-&gt;len;</code></p>
+<p>C. <code class="inline-code">if (dis[e-&gt;in] &gt; e-&gt;len) dis[e-&gt;in] = e-&gt;len;</code></p>
+<p>D. <code class="inline-code">if (dis[e-&gt;in] &gt; min + e-&gt;len) dis[e-&gt;in] = min + e-&gt;len;</code></p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：这是从 minv 出发松弛它的所有出边。两条判断：① 要更新的是终点 <code class="inline-code">e-&gt;out</code>，不是起点 <code class="inline-code">e-&gt;in</code>；② 新路径长度是 <code class="inline-code">min + e-&gt;len</code>，即「起点到 minv 的距离 + 这条边长」，不是裸的 <code class="inline-code">e-&gt;len</code>。A 只用了边长，等于把每条边的起点都当成起点 s；C、D 更新错了端点。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 3（2025年12月第5题）</div>
+<p>下面是使用邻接矩阵实现的 Dijkstra 算法的核心片段，用于求单源最短路径。在找到当前距离起点最近的顶点 u 后，需要更新其邻接点 j 的距离。横线处应填入的代码是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">for (int j = 1; j &lt;= n; j++) {
+    if (!visited[j] &amp;&amp; graph[u][j] &lt; INF) {
+        if (________) {
+            dis[j] = dis[u] + graph[u][j];
+        }
+    }
+}</code></pre></div>
+<p>A. <code class="inline-code">dis[j] &lt; dis[u] + graph[u][j]</code></p>
+<p>B. <code class="inline-code">dis[j] &gt; dis[u] + graph[u][j]</code></p>
+<p>C. <code class="inline-code">graph[u][j] &gt; dis[u] + dis[j]</code></p>
+<p>D. <code class="inline-code">dis[j] &gt; graph[u][j]</code></p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：松弛的本质是「新算出来的路径更短才更新」，即 <code class="inline-code">dis[u] + w &lt; dis[j]</code>，等价于 B 的 <code class="inline-code">dis[j] &gt; dis[u] + graph[u][j]</code>。A 方向反了；C 两边混了量纲；D 漏了 <code class="inline-code">dis[u]</code>，等于把 u 当成起点。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 4（2026年9月第11题）</div>
+<p>在使用小根堆（优先队列）优化的 Dijkstra 算法中，堆中每个元素通常存储的是（　　）。</p>
+<p>A. 顶点编号和该顶点当前的最短距离</p>
+<p>B. 边的权值和边的终点</p>
+<p>C. 顶点的入度</p>
+<p>D. 父结点编号和边权</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：A</strong><br>解析：堆的作用是「快速取出当前 dis 最小的顶点」，所以要存 (距离, 顶点编号) 这一对。C++ 里通常写成 <code class="inline-code">pair&lt;int,int&gt;</code>，<code class="inline-code">first</code> 放距离（决定堆序），<code class="inline-code">second</code> 放编号（用来找邻接表）。B、D 都丢了「距离」这一维，无法比较大小；C 与最短路无关。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 5（2026年3月第6题）</div>
+<p>在一个有向带权图中，使用 Dijkstra 算法求单源最短路时，若使用优先队列（小根堆）优化，其时间复杂度为（　　）。</p>
+<p>A. O(V²)</p>
+<p>B. O(V − E)</p>
+<p>C. O((V + E) log V)</p>
+<p>D. O(V² log V)</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：C</strong><br>解析：每条边最多入堆一次（松弛成功时），共 O(E) 次入堆/出堆，每次 O(log V)；再加上每个顶点出堆一次，故 O((V + E) log V)。选项 B 的 O(V − E) 是无意义的量级（边数通常远大于顶点数，V − E 会是负数），属于纯干扰项。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 6（2024年6月判断第5题）</div>
+<p>在一个包含 v 个顶点、e 条边的带权连通简单有向图上使用 Dijkstra 算法求最短路径，时间复杂度为 O(v²)，可进一步优化至 O(e + v log v)。（　　）</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：√</strong><br>解析：朴素实现 O(v²) 正确；用斐波那契堆优化可达到 O(e + v log v)，这也是理论上 Dijkstra 的最优界。命题中的两个复杂度都对。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 7（2024年12月第13题）</div>
+<p>假设图 graph 中顶点数 v、边数 e，上题程序的时间复杂度为（　　）。</p>
+<p>A. O(e)</p>
+<p>B. O(v²)</p>
+<p>C. O(v log v + e)</p>
+<p>D. O((v + e) log v)</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：上题程序用出边邻接表存储，但「找当前 dis 最小的顶点」是用一个 for 循环线性扫描全部 v 个顶点，外层还有一层循环最多执行 v 次，所以这一部分是 O(v²)；松弛所有边总计 O(e)。合计 O(v² + e) = O(v²)（因为 e ≤ v²）。关键：用了邻接表不等于堆优化，只要选点是线性的，复杂度就是 O(v²)。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 8（2025年9月第11题）</div>
+<p>下列 Dijkstra 算法，假设图 G = (V, E) 中顶点数 V、边数 E，则程序的时间复杂度为（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">typedef struct Edge {
+    int in, out;
+    int len;
+    struct Edge * next;
+} Edge;
+void dijkstra(int v, Edge * graph[], int start, int * dis) {
+    const int MAX_DIS = 0x7fffff;
+    for (int i = 0; i &lt; v; i++)
+        dis[i] = MAX_DIS;
+    dis[start] = 0;
+    int * visited = new int[v];
+    for (int i = 0; i &lt; v; i++)
+        visited[i] = 0;
+    visited[start] = 1;
+    for (int t = 0; ; t++) {
+        int min = MAX_DIS, minv = -1;
+        for (int i = 0; i &lt; v; i++) {
+            if (visited[i] == 0 &amp;&amp; min &gt; dis[i]) {
+                min = dis[i];
+                minv = i;
+            }
+        }
+        if (minv &lt; 0)
+            break;
+        visited[minv] = 1;
+        for (Edge * e = graph[minv]; e != NULL; e = e-&gt;next)
+            if (dis[e-&gt;out] &gt; e-&gt;len)
+                dis[e-&gt;out] = e-&gt;len;
+    }
+    delete[] visited;
+}</code></pre></div>
+<p>A. O(v²)</p>
+<p>B. O(v log v + e)</p>
+<p>C. O((v + e) log v)</p>
+<p>D. O(v + e)</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：A</strong><br>解析：与真题 7 是同一份代码，答案同为 O(v²)：选点用线性扫描（v 轮 × v 个顶点），边松弛总量 O(e)。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 9（2025年9月判断第9题）</div>
+<p>Dijkstra 算法的时间复杂度为 O(V²)，其中 V 为图中顶点的数量。（　　）</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：×</strong><br>解析：Dijkstra 的复杂度取决于实现，不存在唯一的复杂度：邻接矩阵朴素实现 O(V²)，邻接表 + 线性选点 O(V²)，二叉堆优化 O((V+E)log V)，斐波那契堆 O(E + V log V)。笼统地说「时间复杂度为 O(V²)」不准确，故判错。对比 2026/09 判断第 4 题：明确限定「邻接表存储 + 朴素实现」时，O(V²) 就是对的。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 10（2026年9月判断第4题）</div>
+<p>使用邻接表存储图时，Dijkstra 算法的朴素实现（不使用堆优化）的时间复杂度为 O(V²)，其中 V 为结点数。（　　）</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：√</strong><br>解析：朴素实现每轮都要线性扫描 V 个顶点找最小 dis，共 V 轮，得 O(V²)；边松弛总量 O(E) 被 O(V²) 吸收。命题加了「朴素实现」这个限定，表述严谨，正确。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 11（2026年6月判断第6题）</div>
+<p>只要图中不存在负权环，Dijkstra 算法就一定能正确处理带负权边的图。（　　）</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：×</strong><br>解析：Dijkstra 要求所有边权非负，这是它正确性的前提，与有没有负权环无关。反例：s→a 权 2，s→b 权 5，b→a 权 −4。Dijkstra 先确定 a 距离为 2，之后就不再更新 a，但真实最短路是 s→b→a = 1。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 12（2026年3月第7题）</div>
+<p>对于含 n 个顶点（n ≥ 2）的连通加权有向图，若图中不存在负权环，则任意两点之间的最短路径（简单路径）最多包含（　　）条边。</p>
+<p>A. n</p>
+<p>B. n − 1</p>
+<p>C. n + 1</p>
+<p>D. 无法确定，取决于图的具体边数</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：简单路径不重复经过顶点，n 个顶点的简单路径最多经过 n 个顶点，边数为 n − 1。若存在含 n 条边的路径，必然重复顶点，那就构成环；无负环时去掉环不会变长，故最短路径一定是简单路径，最多 n − 1 条边。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 13（2026年3月第9题）</div>
+<p>关于图论中的最短路径算法，下列说法中严格正确的是（　　）。</p>
+<p>A. Dijkstra 算法能够高效处理包含负权边的有向图。</p>
+<p>B. Floyd 算法可以求出任意两点间的最短路径，且允许图中存在负权边（但不能有负权环）。</p>
+<p>C. 单源最短路径算法无法用于无向图，无向图只能通过 BFS 求解。</p>
+<p>D. Dijkstra 算法的每一步必定从当前未访问的节点中，选取距离起始点最远的节点进行松弛操作。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：B 是 Floyd 的标准适用条件。A 错（Dijkstra 不能处理负权边）；C 错（无向图把每条边看成两条反向弧即可，Dijkstra、Floyd 都能用，BFS 只适用于无权图）；D 错在「最远」，应选「最近」。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 14（2025年12月判断第6题）</div>
+<p>使用二叉堆优化的 Dijkstra 最短路算法，在某些特殊情况下时间复杂度不如朴素实现的 O(V²)。（　　）</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：√</strong><br>解析：堆优化是 O((V+E)log V)。当图非常稠密（E ≈ V²）时，(V+E)log V ≈ V²log V，反而比朴素 O(V²) 更慢。所以「某些情况下不如朴素实现」成立。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 27（2026年12月判断第5题）</div>
+<p>在一个边权均非负的带权图中，已知若干个顶点为源点，在求每个顶点到离它最近的源点的最短距离时，必须对每个源点各运行一次单源最短路算法，无法只运行一次 Dijkstra 算法就得到所有顶点的答案。（　　）</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：×</strong><br>解析：多源最短路的标准做法：新建一个超级源点，向每个源点连一条权为 0 的边，再从超级源点跑一次 Dijkstra。所有边权仍非负，dist[v] 恰好是 v 到最近源点的距离，只需一次 Dijkstra（也可一开始把所有源点入队、dist 置 0）。命题说「必须每个源点各跑一次」，错。</div></div>
+</div>
+
+<div class="card flat" style="border-left:4px solid var(--teal);background:var(--teal-light)">
+<div class="card-title" style="color:var(--teal-dark)">🔹 考点二：全源最短路的代码与性质</div>
+<p>本组共 6 题，考查松弛条件的写法、赋值写在哪一格、三重循环的复杂度、k 的含义，以及 Floyd 的幂等性。</p>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 15（2024年9月第13题）</div>
+<p>下面 Floyd 算法中，横线处应该填入的是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">#define N 21
+#define INF 99999999
+int map[N][N];
+int main() {
+    int n, m, t1, t2, t3;
+    cin &gt;&gt; n &gt;&gt; m;
+    for (int i = 1; i &lt;= n; i++) {
+        for (int j = 1; j &lt;= n; j++) {
+            if (i == j)
+                map[i][j] = 0;
+            else
+                map[i][j] = INF;
+        }
+    }
+    for (int i = 1; i &lt;= m; i++) {
+        cin &gt;&gt; t1 &gt;&gt; t2 &gt;&gt; t3;
+        map[t1][t2] = t3;
+    }
+    for (int k = 1; k &lt;= n; k++)
+        for (int i = 1; i &lt;= n; i++)
+            for (int j = 1; j &lt;= n; j++)
+                if (__________)
+                    map[i][j] = map[i][k] + map[k][j];
+    // 输出略
+}</code></pre></div>
+<p>A. <code class="inline-code">map[i][j] &lt; map[i][k] + map[k][j]</code></p>
+<p>B. <code class="inline-code">map[i][j] &gt; map[i][k] + map[k][j]</code></p>
+<p>C. <code class="inline-code">map[i][j] &gt; map[i][k] - map[k][j]</code></p>
+<p>D. <code class="inline-code">map[i][j] &lt; map[i][k] - map[k][j]</code></p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：松弛条件是「绕道 k 更短则更新」，即 <code class="inline-code">map[i][j] &gt; map[i][k] + map[k][j]</code>。A 方向反（只在更长时更新）；C、D 用了减号，语义完全变了。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 16（2025年3月第12题）</div>
+<p>下面 Floyd 算法中，横线处应该填入的是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">for (int k = 1; k &lt;= n; k++)
+    for (int i = 1; i &lt;= n; i++)
+        for (int j = 1; j &lt;= n; j++)
+            if (map[i][j] &gt; map[i][k] + map[k][j])
+                ________;</code></pre></div>
+<p>A. <code class="inline-code">map[i][j] = map[i][k] + map[k][j]</code></p>
+<p>B. <code class="inline-code">map[i][k] = map[i][j] - map[k][j]</code></p>
+<p>C. <code class="inline-code">map[i][j] = map[i][k] - map[k][j]</code></p>
+<p>D. <code class="inline-code">map[k][j] = map[i][j] - map[i][k]</code></p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：A</strong><br>解析：条件已给出「<code class="inline-code">map[i][j]</code> 比绕道 k 更长」，赋值就是把更短的绕道值写回 <code class="inline-code">map[i][j]</code>，即 A。B、D 更新的是 <code class="inline-code">map[i][k]</code>、<code class="inline-code">map[k][j]</code>，那是中转列/行，会破坏其他位置的计算。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 17（2025年3月第13题）</div>
+<p>下面 Floyd 算法程序的时间复杂度为（　　）。</p>
+<p>A. O(N)</p>
+<p>B. O(N²)</p>
+<p>C. O(N³)</p>
+<p>D. O(N² log N)</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：C</strong><br>解析：三重循环，每层都是 1 到 n，总运算次数 n³。这是 Floyd 的固有代价，也是它只能用于 n ≤ 500 左右的原因。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 18（2026年3月第11题）</div>
+<p>下列代码试图实现 Floyd 算法求所有点对之间的最短路径，横线处应填入（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">void floyd(int n, int dist[][MAXN]) {
+    for (int k = 0; k &lt; n; k++)
+        for (int i = 0; i &lt; n; i++)
+            for (int j = 0; j &lt; n; j++)
+                if (__________)
+                    dist[i][j] = dist[i][k] + dist[k][j];
+}</code></pre></div>
+<p>A. <code class="inline-code">dist[i][k] + dist[k][j] &lt; dist[i][j]</code></p>
+<p>B. <code class="inline-code">dist[i][k] != INF &amp;&amp; dist[k][j] != INF</code></p>
+<p>C. <code class="inline-code">dist[i][k] != INF &amp;&amp; dist[k][j] != INF &amp;&amp; dist[i][k] + dist[k][j] &lt; dist[i][j]</code></p>
+<p>D. <code class="inline-code">dist[i][j] == INF</code></p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：C</strong><br>解析：完整条件要三件事：i→k 可达、k→j 可达、绕道更短。只有 C 三者齐全。B 漏了「更短」，会在不可达时也覆盖（把 INF 换成更大的值）；A 没判 INF，<code class="inline-code">INF + 数值</code> 在 int 里可能溢出成负数，反而被当成「更短」；D 只在不可达时更新，逻辑反了。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 19（2026年3月第8题）</div>
+<p>在使用 Floyd 算法求任意两点间最短路径时，时间复杂度为 O(V³)。若在某次算法执行前，已经用 Dijkstra 算法正确求出了所有点对的最短路并存入了 dist 数组。如果此时继续对该 dist 数组执行一次完整的 Floyd 算法过程（无任何提前终止），执行完毕后 dist 数组内的值（　　）。</p>
+<p>A. 会发生改变，因为 Floyd 又做了一次松弛</p>
+<p>B. 不会发生改变</p>
+<p>C. 可能变大，因为未针对已有最短路优化</p>
+<p>D. 可能在某些负权图中陷入死循环</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：Floyd 只会把值改小。若 dist 已经是真正的最短路，那么对任意 i、j、k 都有 <code class="inline-code">dist[i][j] ≤ dist[i][k] + dist[k][j]</code>（三角不等式），条件永不成立，矩阵保持不变。这就是 Floyd 的幂等性。D 错：Floyd 是三重定长循环，不存在死循环。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 20（2026年9月第12题）</div>
+<p>在 Floyd 算法的经典三重循环 for (k) for (i) for (j) 中，最外层变量 k 表示（　　）。</p>
+<p>A. 当前允许作为中间顶点的最大编号（即只允许编号不超过 k 的顶点作为中间点）</p>
+<p>B. 当前起点</p>
+<p>C. 当前终点</p>
+<p>D. 当前最短路径的长度</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：A</strong><br>解析：Floyd 是区间 DP，k 是「阶段」：第 k 轮结束后，<code class="inline-code">dis[i][j]</code> 表示「只允许经过编号 ≤ k 的顶点中转」时的最短路。k 必须放在最外层，就是因为它代表阶段，不能与被更新的 i、j 混在一起。</div></div>
+</div>
+
+<div class="card flat" style="border-left:4px solid var(--orange);background:var(--orange-light)">
+<div class="card-title" style="color:var(--orange-dark)">🔹 考点三：手算两点间距离</div>
+<p>本组共 6 题，给出邻接矩阵或邻接表，让你求两点间的最短距离。核心技巧是从起点枚举所有简单路径，别漏掉「多绕一个点反而更短」的组合。</p>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 21（2024年3月第15题）</div>
+<p>下面的程序使用邻接矩阵表达的带权无向图，则从顶点 0 到顶点 3 的最短距离为（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int weight[4][4] = {
+    {  0,   1,   7, 100},
+    {  1,   0,   5,  15},
+    {  7,   5,   0,   6},
+    {100,  15,   6,   0}};</code></pre></div>
+<p>A. 100</p>
+<p>B. 16</p>
+<p>C. 12</p>
+<p>D. 13</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：C</strong><br>解析：列出 0→3 的候选路径：直达 0→3 = 100；0→1→3 = 1 + 15 = 16；0→2→3 = 7 + 6 = 13；0→1→2→3 = 1 + 5 + 6 = 12。最小为 12。D 的 13 正是漏了「0→1→2→3」这条多绕一个点的路。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 22（2025年6月第15题）</div>
+<p>下面的程序使用邻接矩阵表达的带权无向图，则从顶点 0 到顶点 3 的最短距离为（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int weight[4][4] = {
+    { 0,  5,  8, 10},
+    { 5,  0,  1,  7},
+    { 8,  1,  0,  3},
+    {10,  7,  3,  0}};</code></pre></div>
+<p>A. 9</p>
+<p>B. 10</p>
+<p>C. 11</p>
+<p>D. 12</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：A</strong><br>解析：候选路径：直达 10；0→1→3 = 5 + 7 = 12；0→2→3 = 8 + 3 = 11；0→1→2→3 = 5 + 1 + 3 = 9。最小 9。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 23（2025年9月第15题）</div>
+<p>下面的程序使用出边邻接表表达的带权无向图，则从顶点 0 到顶点 3 的最短距离为（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">class Edge {
+public:
+    int dest;
+    int weight;
+    Edge(int d, int w) : dest(d), weight(w) {}
+};
+class Graph {
+private:
+    int num_vertex;
+    vector&lt;vector&lt;Edge&gt;&gt; vve;
+public:
+    Graph(int v) : num_vertex(v), vve(v) {}
+    void addEdge(int s, int d, int w) {
+        vve[s].emplace_back(d, w);
+        vve[d].emplace_back(s, w);
+    }
+};
+int main() {
+    Graph g(4);
+    g.addEdge(0, 1, 8);
+    g.addEdge(0, 2, 5);
+    g.addEdge(1, 2, 1);
+    g.addEdge(1, 3, 3);
+    g.addEdge(2, 3, 7);
+    return 0;
+}</code></pre></div>
+<p>A. 12</p>
+<p>B. 11</p>
+<p>C. 10</p>
+<p>D. 9</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：D</strong><br>解析：先还原边集（<code class="inline-code">addEdge</code> 双向添加）：0-1(8)、0-2(5)、1-2(1)、1-3(3)、2-3(7)。候选路径：0→2→1→3 = 5 + 1 + 3 = 9；0→1→3 = 8 + 3 = 11；0→2→3 = 5 + 7 = 12。最小 9。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 24（2026年6月第10题）</div>
+<p>有向非负权图边为 1→2(3)、2→4(4)、1→3(10)、3→4(1)、2→3(2)。使用 Dijkstra 算法从 1 号顶点出发到 4 号顶点的最短距离为（　　）。</p>
+<p>A. 6</p>
+<p>B. 7</p>
+<p>C. 8</p>
+<p>D. 11</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：A</strong><br>解析：候选路径：1→2→4 = 3 + 4 = 7；1→3→4 = 10 + 1 = 11；1→2→3→4 = 3 + 2 + 1 = 6。最小 6。注意 1→3 直达要 10，绕道 1→2→3 只要 5，这正是「多绕一个点更短」的典型。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 25（2026年12月第13题）</div>
+<p>某通信网络有 6 座基站（编号 1 到 6），双向链路用 (u, v, w) 表示基站 u 与 v 之间链路的干扰值 w，依次为：(1, 2, 7)、(1, 3, 4)、(2, 3, 5)、(2, 4, 3)、(2, 5, 8)、(3, 5, 6)、(4, 5, 2)、(4, 6, 9)、(5, 6, 4)。定义一条通信路径的瓶颈干扰值为该路径上所经过全部链路干扰值的最大值。在所有从基站 1 到基站 6 的路径中，瓶颈干扰值的最小值是（　　）。</p>
+<p>A. 5</p>
+<p>B. 6</p>
+<p>C. 7</p>
+<p>D. 4</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：A</strong><br>解析：最小瓶颈路：把边按权值逐条加入并查集，直到 1 与 6 连通，最后加入的那条边权即答案。依次加入 4-5(2)、2-4(3)、1-3(4)、5-6(4)、2-3(5)，此时 1-3-2-4-5-6 已连通，答案为 5。直接验算：路径 1→3→2→4→5→6 上最大边权为 5；只保留权值 ≤ 4 的边时，1 只与 3 相连，到不了 6，故 4 不可能。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 26（2026年12月第14题）</div>
+<p>某景区有 6 个站点（编号 1 到 6），单向道路 (u, v, w) 表示从站点 u 到站点 v 需耗时 w 分钟，依次为：(1, 2, 4)、(1, 3, 9)、(2, 3, 2)、(2, 4, 10)、(3, 5, 7)、(4, 6, 3)、(5, 6, 2)。小杨从 1 号站出发前往 6 号站，持有一张免时券，可将所选路径上至多一条道路的耗时降为 0。小杨到达 6 号站的最短耗时是（　　）分钟。</p>
+<p>A. 8</p>
+<p>B. 9</p>
+<p>C. 7</p>
+<p>D. 6</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：C</strong><br>解析：枚举 1→6 的全部路径再免掉其中最大的一条边：① 1→2→3→5→6 = 4 + 2 + 7 + 2 = 15，免 7 得 8；② 1→2→4→6 = 4 + 10 + 3 = 17，免 10 得 7；③ 1→3→5→6 = 9 + 7 + 2 = 18，免 9 得 9。最小为 7。规范做法是分层图（dis[i][0/1] 表示未用/已用免时券），在 2n 个状态上跑 Dijkstra。</div></div>
+</div>
+</section>
+
+<hr class="divider">
+<h2 class="section-num" style="background:linear-gradient(to right,var(--success-light),transparent);border-left-color:var(--success)"><span class="num-badge" style="background:var(--success)">✓</span> 本章结论汇总</h2>
+
+<p>一整章压缩成一张表。考前只看这一页也够。</p>
+
+<div class="table-wrapper"><table>
+<thead><tr><th>维度</th><th>Dijkstra</th><th>Floyd</th><th>Bellman-Ford</th></tr></thead>
+<tbody>
+<tr><td>解决什么问题</td><td>单源最短路</td><td>全源最短路</td><td>单源最短路</td></tr>
+<tr><td>边权要求</td><td><strong>必须全部非负</strong></td><td>可含负权，<strong>不可有负环</strong></td><td>可含负权，可判负环</td></tr>
+<tr><td>核心动作</td><td>选点 + 松弛该点的出边</td><td>以 k 为中转，松弛所有点对</td><td>每轮松弛全部边</td></tr>
+<tr><td>外层循环含义</td><td>已确定顶点的个数（最多 V 轮）</td><td>阶段 k：允许编号 ≤ k 的点中转</td><td>最多经过的边数（V − 1 轮）</td></tr>
+<tr><td>正确性依据</td><td>边权非负 → 最近的点的距离不会再变小</td><td>DP 阶段推进 + 三角不等式</td><td>最短路最多 V − 1 条边</td></tr>
+<tr><td>复杂度</td><td>O(V²) / O((V+E)log V)</td><td><strong>O(V³)</strong></td><td>O(VE)</td></tr>
+<tr><td>适用规模</td><td>V ≤ 10⁵（堆优化）</td><td>V ≤ 500</td><td>V·E ≤ 10⁷</td></tr>
+<tr><td>松弛写法</td><td><code class="inline-code">dis[v] &gt; dis[u] + w</code></td><td><code class="inline-code">dis[i][j] &gt; dis[i][k] + dis[k][j]</code></td><td>同 Dijkstra</td></tr>
+<tr><td>挖空题常挖的位置</td><td>选点条件、松弛条件</td><td>松弛条件、赋值目标</td><td>（本章不考代码）</td></tr>
+</tbody></table></div>
+
+<div class="highlight-box green">
+<div class="hb-title">✅ 三句话带走这一讲</div>
+<p><strong>选算法</strong>：无权 BFS、非负 Dijkstra、负权 Bellman-Ford、全源 Floyd。四个格子对号入座。</p>
+<p style="margin-top:6px"><strong>看代码</strong>：所有挖空题都在「旧 &gt; 新」这一个条件上做文章，认清被更新的那一格是终点。</p>
+<p style="margin-top:6px"><strong>手算题</strong>：枚举所有简单路径逐条求和，永远别漏「多绕一个点」的那条。</p>
+</div>
+
+<section id="cheatsheet"><hr class="divider">
+<h2 class="section-num"><span class="num-badge">📋</span> 知识速查卡</h2>
+
+<h3>看到什么关键词 → 用什么结论</h3>
+<div class="table-wrapper"><table>
+<thead><tr><th>题目里出现的话</th><th>立刻反应</th><th>关联真题</th></tr></thead>
+<tbody>
+<tr><td>「非负权」「单源」「选距离最小的点」</td><td>Dijkstra，选点条件必带 <code class="inline-code">!vis[j]</code> 且 <code class="inline-code">dis[j] &lt; min</code></td><td>1、3</td></tr>
+<tr><td>「横线处填入」+ 遍历出边指针 <code class="inline-code">e-&gt;next</code></td><td>被更新的是 <code class="inline-code">e-&gt;out</code>，新值是 <code class="inline-code">min + e-&gt;len</code></td><td>2</td></tr>
+<tr><td>「小根堆 / 优先队列里存什么」</td><td>(当前最短距离, 顶点编号) 这一对，距离放 first</td><td>4</td></tr>
+<tr><td>「堆优化」「优先队列」问复杂度</td><td>O((V + E) log V)</td><td>5</td></tr>
+<tr><td>「斐波那契堆」「理论最优」</td><td>O(E + V log V)</td><td>6</td></tr>
+<tr><td>代码用邻接表，但选点是 for 循环扫全部点</td><td><strong>还是 O(V²)</strong>，邻接表不等于堆优化</td><td>7、8、10</td></tr>
+<tr><td>笼统说「Dijkstra 复杂度是 O(V²)」</td><td>错。复杂度取决于实现，没有唯一值</td><td>9</td></tr>
+<tr><td>「无负环 → Dijkstra 能处理负权」</td><td>错。要求是全部边权非负</td><td>11</td></tr>
+<tr><td>「最短路径最多几条边」</td><td>简单路径，n 个点最多 n − 1 条边</td><td>12</td></tr>
+<tr><td>「Floyd 允许负权吗」</td><td>允许，但不能有负权环</td><td>13</td></tr>
+<tr><td>「堆优化一定更快吗」</td><td>不一定，稠密图 E ≈ V² 时慢于 O(V²)</td><td>14</td></tr>
+<tr><td>Floyd 的 <code class="inline-code">if</code> 条件</td><td><code class="inline-code">dis[i][j] &gt; dis[i][k] + dis[k][j]</code></td><td>15、16</td></tr>
+<tr><td>Floyd 的赋值写在哪一格</td><td>只写 <code class="inline-code">dis[i][j]</code>，绝不写 <code class="inline-code">dis[i][k]</code> 或 <code class="inline-code">dis[k][j]</code></td><td>16</td></tr>
+<tr><td>「三重循环 for k for i for j」问复杂度</td><td>O(N³)</td><td>17</td></tr>
+<tr><td>Floyd 条件里出现 <code class="inline-code">INF</code></td><td>必须先判两端可达，再判更短，三件事缺一不可</td><td>18</td></tr>
+<tr><td>「对已是最短路的矩阵再跑一次 Floyd」</td><td>不变。三角不等式已成立，幂等</td><td>19</td></tr>
+<tr><td>「k 表示什么」</td><td>当前允许作为中转点的最大编号（阶段）</td><td>20</td></tr>
+<tr><td>给邻接矩阵，求 0 到 3</td><td>枚举四条路径求和，注意「多绕一个点更短」</td><td>21、22</td></tr>
+<tr><td>给邻接表 + <code class="inline-code">addEdge</code> 双向添加</td><td>先还原成无向图边集，再枚举路径</td><td>23</td></tr>
+<tr><td>给有向边列表，问 Dijkstra 结果</td><td>直接枚举所有有向路径求和</td><td>24</td></tr>
+</tbody></table></div>
+
+<h3>四个必背复杂度</h3>
+<div class="table-wrapper"><table>
+<thead><tr><th>实现</th><th>复杂度</th><th>一句话</th></tr></thead>
+<tbody>
+<tr><td>Dijkstra 朴素（矩阵）</td><td>O(V²)</td><td>V 轮 × 每轮扫 V 个点选最小</td></tr>
+<tr><td>Dijkstra 邻接表 + 线性选点</td><td>O(V²)</td><td>换了存储没换选点，量级不变</td></tr>
+<tr><td>Dijkstra 二叉堆</td><td>O((V+E)log V)</td><td>每条边最多入堆一次</td></tr>
+<tr><td>Dijkstra 斐波那契堆</td><td>O(E + V log V)</td><td>理论上界</td></tr>
+<tr><td>Floyd</td><td>O(V³)</td><td>三重循环，n ≤ 500 才敢用</td></tr>
+</tbody></table></div>
+
+<h3>必背代码模板（最小可运行版）</h3>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">const int INF = 0x3f3f3f3f;          // 两倍也不溢出 int
+
+// ① 朴素 Dijkstra 的两步
+for (int j = 1; j &lt;= n; j++)         // 选点：未确定 + 最小
+    if (!vis[j] &amp;&amp; dis[j] &lt; dis[u]) u = j;
+for (int v = 1; v &lt;= n; v++)         // 松弛：旧 &gt; 新 才更新
+    if (g[u][v] &amp;&amp; dis[v] &gt; dis[u] + g[u][v])
+        dis[v] = dis[u] + g[u][v];
+
+// ② 堆优化：小根堆 + pair(距离, 编号)
+priority_queue&lt;PII, vector&lt;PII&gt;, greater&lt;PII&gt; &gt; pq;
+pq.push({0, s});
+while (!pq.empty()) {
+    PII t = pq.top(); pq.pop();
+    int d = t.first, u = t.second;
+    if (d &gt; dis[u]) continue;        // 过期条目
+    for (auto &amp;e : adj[u])
+        if (dis[e.first] &gt; dis[u] + e.second) {
+            dis[e.first] = dis[u] + e.second;
+            pq.push({dis[e.first], e.first});
+        }
+}
+
+// ③ Floyd：k 最外层，先判 INF 再判更短
+for (int k = 1; k &lt;= n; k++)
+    for (int i = 1; i &lt;= n; i++)
+        for (int j = 1; j &lt;= n; j++)
+            if (dis[i][k] != INF &amp;&amp; dis[k][j] != INF &amp;&amp;
+                dis[i][j] &gt; dis[i][k] + dis[k][j])
+                dis[i][j] = dis[i][k] + dis[k][j];</code></pre></div>
+
+<hr class="divider dashed" style="margin-top:40px">
+<p style="text-align:center;color:var(--text-tertiary);font-size:14px">下一讲预告：最小生成树 · 从「连通所有点最省」到 Kruskal 与 Prim</p>
+</section>
+</div></main>
+<button class="back-to-top" id="backToTop">↑</button>
+<script>
+const navLinks=document.querySelectorAll('.nav-link');const secs=[];
+navLinks.forEach(l=>{const h=l.getAttribute('href');if(h&&h.startsWith('#')){const e=document.getElementById(h.slice(1));if(e)secs.push({el:e,link:l})}});
+function updateActive(){const sy=window.scrollY+80;let cur=secs[0];for(const s of secs){if(s.el.offsetTop<=sy)cur=s}for(const s of secs)s.link.classList.remove('active');if(cur)cur.link.classList.add('active')}
+window.addEventListener('scroll',updateActive);window.addEventListener('load',updateActive);
+const b=document.getElementById('backToTop');window.addEventListener('scroll',()=>b.classList.toggle('visible',window.scrollY>500));b.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+const mt=document.getElementById('menuToggle'),sb=document.getElementById('sidebar');mt.addEventListener('click',()=>{sb.classList.toggle('open');mt.textContent=sb.classList.contains('open')?'✕':'☰'});navLinks.forEach(l=>{l.addEventListener('click',()=>{if(window.innerWidth<=900){sb.classList.remove('open');mt.textContent='☰'}})});
+function toggleAnswer(b){const c=b.nextElementSibling;const o=c.classList.contains('open');if(o){c.classList.remove('open');b.classList.remove('open');b.innerHTML='<span class=\"arrow\">▶</span> 显示答案'}else{c.classList.add('open');b.classList.add('open');b.innerHTML='<span class=\"arrow\">▶</span> 隐藏答案'}}
+
+// Card Color Cycling
+document.addEventListener('DOMContentLoaded',function(){const colors=['purple','pink','teal','indigo','orange'];const cards=document.querySelectorAll('#step6>.card.success');cards.forEach((card,i)=>{card.classList.remove('success');card.classList.add(colors[i%colors.length])})});
+</script>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    document.querySelectorAll('pre code').forEach(function(block) {
+        hljs.highlightElement(block);
+    });
+});
+</script>
+
+</body></html>

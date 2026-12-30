@@ -1,0 +1,1177 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>GESP八级培训 · C++ 语言特性：类、数组与指针</title>
+<style>
+:root{--bg:#fafbfc;--surface:#ffffff;--surface-alt:#f8f9fb;--text:#1a1d28;--text-secondary:#5a6072;--text-tertiary:#8b8fa3;--border:#e4e7ed;--border-light:#eef0f4;--primary:#4f6ef7;--primary-light:#eef2ff;--primary-dark:#3b54d4;--accent:#f59e0b;--accent-light:#fffbeb;--accent-dark:#d97706;--success:#10b981;--success-light:#ecfdf5;--danger:#ef4444;--danger-light:#fef2f2;--font-mono:'SF Mono','Cascadia Code','Consolas','Monaco',monospace;--font-sans:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;--purple:#8b5cf6;--purple-light:#f5f3ff;--purple-dark:#6d28d9;--pink:#ec4899;--pink-light:#fdf2f8;--pink-dark:#be185d;--teal:#14b8a6;--teal-light:#f0fdfa;--teal-dark:#0d9488;--orange:#f97316;--orange-light:#fff7ed;--orange-dark:#c2410c;--indigo:#6366f1;--indigo-light:#eef2ff;--indigo-dark:#4338ca;--gray-50:#f8fafc;--gray-100:#f1f5f9;--gray-800:#1e293b;--shadow-sm:0 1px 2px rgba(0,0,0,.05);--shadow-md:0 4px 12px rgba(0,0,0,.08);--shadow-lg:0 8px 24px rgba(0,0,0,.12)}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}body{font-family:var(--font-sans);background:var(--bg);color:var(--text);line-height:1.7;display:flex;flex-direction:row;min-height:100vh}
+nav.sidebar{position:fixed;top:0;left:0;width:236px;height:100vh;overflow-y:auto;background:var(--surface);border-right:1px solid var(--border);padding:20px 0;z-index:100;flex-shrink:0}
+.sidebar-logo{display:flex;align-items:center;gap:10px;padding:0 20px 16px;border-bottom:1px solid var(--border);margin-bottom:12px;font-weight:700;font-size:15px;color:var(--primary)}.sidebar-logo .icon{font-size:22px}
+.nav-section{margin-bottom:8px}.nav-section-title{padding:6px 20px;font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--text-tertiary);font-weight:600}
+.nav-link{display:block;padding:7px 20px 7px 24px;font-size:13.5px;color:var(--text-secondary);text-decoration:none;border-left:3px solid transparent;transition:all .15s;cursor:pointer}
+.nav-link:hover{color:var(--primary);background:var(--surface-alt)}.nav-link.active{color:var(--primary);border-left-color:var(--primary);background:var(--primary-light);font-weight:600}
+main.main-content{margin-left:236px;flex:1;min-width:0}.content-wrapper{max-width:880px;margin:0 auto;padding:40px 48px 80px}
+h1{font-size:2.2rem;font-weight:800;line-height:1.3;margin-bottom:4px;color:var(--text)}h1 .sub{display:block;font-size:1rem;font-weight:400;color:var(--text-secondary);margin-top:6px}
+.subtitle-main{color:var(--text-tertiary);font-size:15px;margin-bottom:32px;padding-bottom:20px;border-bottom:1px solid var(--border)}
+h2.section-num{font-size:1.35rem;font-weight:700;margin:44px 0 16px;color:var(--text);display:flex;align-items:center;gap:10px;background:linear-gradient(to right,var(--primary-light),transparent);padding-left:16px;border-left:4px solid var(--primary);border-bottom:none;padding-bottom:0}
+h2 .num-badge{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:8px;background:var(--primary);color:#fff;font-size:14px;font-weight:700;flex-shrink:0}
+h3{font-size:1.1rem;font-weight:600;margin:28px 0 10px;color:var(--text)}h4{font-size:1rem;font-weight:600;margin:20px 0 8px;color:var(--text-secondary)}
+p{margin-bottom:14px;color:var(--text-secondary)}strong{color:var(--text);font-weight:600}
+ul,ol{margin:8px 0 16px;padding-left:24px;color:var(--text-secondary)}li{margin-bottom:6px}
+.card{border-radius:12px;padding:18px 22px;margin:20px 0;border:1.5px solid}
+.card.accent{background:var(--accent-light);border-color:var(--accent)}.card.accent .card-title{color:var(--accent-dark)}
+.card.primary{background:var(--primary-light);border-color:var(--primary)}.card.primary .card-title{color:var(--primary-dark)}
+.card.success{background:var(--success-light);border-color:var(--success)}.card.success .card-title{color:#047857}
+.card.danger{background:var(--danger-light);border-color:var(--danger)}.card.danger .card-title{color:#b91c1c}
+.card.purple{background:var(--purple-light);border-color:var(--purple)}.card.purple .card-title{color:var(--purple-dark)}
+.card.pink{background:var(--pink-light);border-color:var(--pink)}.card.pink .card-title{color:var(--pink-dark)}
+.card.teal{background:var(--teal-light);border-color:var(--teal)}.card.teal .card-title{color:var(--teal-dark)}
+.card.indigo{background:var(--indigo-light);border-color:var(--indigo)}.card.indigo .card-title{color:var(--indigo-dark)}
+.card.orange{background:var(--orange-light);border-color:var(--orange)}.card.orange .card-title{color:var(--orange-dark)}
+.card.flat{background:var(--surface);border-color:var(--border);box-shadow:var(--shadow-sm)}.card.flat .card-title{color:var(--text-secondary)}
+.highlight-box{border-radius:10px;padding:16px 20px;margin:18px 0;border-left:4px solid;background:linear-gradient(135deg,var(--primary-light),#fff);font-size:14.5px}.highlight-box.green{background:linear-gradient(135deg,var(--success-light),#fff);border-color:var(--success)}.highlight-box.yellow{background:linear-gradient(135deg,var(--accent-light),#fff);border-color:var(--accent)}.highlight-box.purple{background:linear-gradient(135deg,var(--purple-light),#fff);border-color:var(--purple)}.highlight-box.red{background:linear-gradient(135deg,var(--danger-light),#fff);border-color:var(--danger)}.highlight-box .hb-title{font-weight:700;font-size:14px;margin-bottom:6px;display:flex;align-items:center;gap:6px}.highlight-box p:last-child{margin-bottom:0}
+.think-box{background:linear-gradient(135deg,#f0f4ff,#fff);border:1.5px dashed var(--indigo);border-radius:12px;padding:16px 20px;margin:18px 0}.think-box .tb-title{font-weight:700;color:var(--indigo-dark);font-size:14px;margin-bottom:6px;display:flex;align-items:center;gap:6px}.think-box p:last-child{margin-bottom:0}
+.warning-box{background:var(--danger-light);border:1.5px solid var(--danger);border-radius:10px;padding:14px 18px;margin:18px 0;font-size:14px;color:#991b1b}.warning-box .wb-title{font-weight:700;font-size:14px;margin-bottom:4px;display:flex;align-items:center;gap:6px;color:#b91c1c}.warning-box p:last-child{margin-bottom:0}.warning-box .code-block{margin:10px 0}
+.tip-box{background:linear-gradient(135deg,var(--accent-light),#fff);border:1.5px solid var(--accent);border-radius:10px;padding:14px 18px;margin:18px 0;font-size:14px}.tip-box .tip-title{font-weight:700;font-size:14px;margin-bottom:4px;display:flex;align-items:center;gap:6px;color:var(--accent-dark)}.tip-box p:last-child{margin-bottom:0}
+.key-point{display:inline-block;background:linear-gradient(135deg,var(--primary-light),#e0e7ff);color:var(--primary-dark);font-weight:600;padding:1px 10px;border-radius:4px;font-size:inherit}.key-point.success{background:linear-gradient(135deg,var(--success-light),#d1fae5);color:#047857}.key-point.warn{background:linear-gradient(135deg,var(--accent-light),#fef3c7);color:var(--accent-dark)}.key-point.danger{background:linear-gradient(135deg,var(--danger-light),#fee2e2);color:#b91c1c}
+.card-title{font-weight:700;font-size:14px;margin-bottom:8px;text-transform:uppercase;letter-spacing:.3px}.card p:last-child{margin-bottom:0}
+.quote-box{background:var(--accent-light);border-left:4px solid var(--accent);padding:14px 18px;margin:18px 0;border-radius:0 8px 8px 0;font-size:14.5px;color:var(--text-secondary)}
+.table-wrapper{overflow-x:auto;margin:16px 0}table{width:100%;border-collapse:collapse;font-size:14px}
+thead th{background:var(--surface-alt);color:var(--text-secondary);font-weight:600;padding:10px 14px;text-align:left;border-bottom:2px solid var(--border);font-size:13px}
+tbody td{padding:10px 14px;border-bottom:1px solid var(--border-light);color:var(--text-secondary)}tbody tr:hover{background:var(--surface-alt)}
+.mono{font-family:var(--font-mono);color:var(--primary);font-size:13px}
+.code-block{background:#1e293b;border-radius:10px;margin:16px 0;overflow:hidden;position:relative}
+.code-block .lang-tag{position:absolute;top:8px;right:10px;font-size:11px;color:#94a3b8;background:#334155;padding:2px 8px;border-radius:4px;font-family:var(--font-mono)}
+.code-block pre{padding:18px 20px;overflow-x:auto;font-family:var(--font-mono);font-size:13.5px;line-height:1.6;color:#e2e8f0;margin:0}
+
+.inline-code{font-family:var(--font-mono);background:var(--surface-alt);padding:2px 6px;border-radius:4px;font-size:13px;color:var(--primary);border:1px solid var(--border-light)}
+hr.divider{border:none;border-top:1px solid var(--border);margin:32px 0}hr.divider.dashed{border-top-style:dashed}
+.back-to-top{position:fixed;bottom:28px;right:28px;width:44px;height:44px;border-radius:50%;background:var(--surface);border:1px solid var(--border);color:var(--text-secondary);font-size:20px;cursor:pointer;display:none;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.08);z-index:200;transition:all .2s}
+.back-to-top:hover{background:var(--primary);color:#fff;border-color:var(--primary)}.back-to-top.visible{display:flex}
+.goal-box{background:linear-gradient(135deg,var(--primary-light),#fff);border:1.5px solid var(--primary);border-radius:12px;padding:18px 22px;margin:20px 0}
+.goal-box h3{color:var(--primary-dark);margin-top:0;font-size:15px}.goal-box ul{margin-bottom:0}
+.tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:4px;font-weight:600;margin-right:4px}
+.tag-blue{background:var(--primary-light);color:var(--primary)}.tag-green{background:var(--success-light);color:var(--success)}.tag-red{background:var(--danger-light);color:var(--danger)}.tag-yellow{background:var(--accent-light);color:var(--accent-dark)}
+.answer-toggle{display:inline-flex;align-items:center;gap:6px;margin-top:12px;padding:7px 16px;border:1.5px solid var(--primary);border-radius:6px;background:var(--primary-light);color:var(--primary);font-size:13px;font-weight:600;cursor:pointer;transition:all .2s;font-family:var(--font-sans)}
+.answer-toggle:hover{background:var(--primary);color:#fff}.answer-toggle .arrow{display:inline-block;transition:transform .25s;font-size:12px}
+.answer-toggle.open .arrow{transform:rotate(90deg)}.answer-content{max-height:0;overflow:hidden;transition:max-height .35s ease-out,opacity .25s;opacity:0}
+.answer-content.open{max-height:600px;opacity:1}.answer-content .quote-box{margin-top:12px;margin-bottom:0}
+.vis{background:linear-gradient(135deg,#f0f4ff,#fff);border:1.5px dashed var(--primary);border-radius:12px;padding:16px;margin:16px 0;text-align:center}
+.vis svg{max-width:100%;height:auto}.vis-caption{font-size:13px;color:var(--text-tertiary);margin-top:8px}
+@media(max-width:900px){
+nav.sidebar{transform:translateX(-100%);transition:transform .3s}nav.sidebar.open{transform:translateX(0)}
+.menu-toggle{display:flex!important;position:fixed;top:14px;left:14px;z-index:300;width:40px;height:40px;border-radius:8px;background:var(--surface);border:1px solid var(--border);align-items:center;justify-content:center;font-size:20px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+main.main-content{margin-left:0;padding-top:10px}.content-wrapper{padding:24px 20px 60px}h1{font-size:1.7rem}}
+@media(min-width:901px){.menu-toggle{display:none}}
+nav.sidebar::-webkit-scrollbar{width:4px}nav.sidebar::-webkit-scrollbar-track{background:transparent}nav.sidebar::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}.content-wrapper>*{animation:fadeUp .4s ease-out}
+</style>
+<link rel="stylesheet" href="/vendor/highlight/atom-one-dark.min.css">
+<script src="/vendor/highlight/highlight.min.js"></script>
+</head><body>
+<button class="menu-toggle" id="menuToggle">☰</button>
+<nav class="sidebar" id="sidebar">
+<div class="sidebar-logo"><span class="icon">💎</span> GESP 八级 · 语言特性</div>
+<div class="nav-section"><div class="nav-section-title">教学流程</div>
+<a class="nav-link active" href="#step1">第一步：生活引入</a>
+<a class="nav-link" href="#step2">第二步：核心概念</a>
+<a class="nav-link" href="#step3">第三步：代码详解</a>
+<a class="nav-link" href="#step4">第四步：手工模拟</a>
+<a class="nav-link" href="#step5">第五步：常见陷阱</a>
+<a class="nav-link" href="#step6">第六步：真题实战</a>
+<a class="nav-link" href="#cheatsheet">速查表</a>
+</div>
+</nav>
+<main class="main-content"><div class="content-wrapper">
+
+<div class="hero-section" style="text-align:center;padding:40px 20px 28px;background:linear-gradient(135deg,#1a1d28 0%,#2a2d3a 60%,#1e293b 100%);border-radius:16px;margin-bottom:28px;border:1px solid #334155;position:relative;overflow:hidden">
+<div style="position:absolute;top:-40px;right:-40px;width:200px;height:200px;background:radial-gradient(circle,var(--primary) 0%,transparent 70%);opacity:.15;border-radius:50%"></div>
+<div style="position:absolute;bottom:-60px;left:-30px;width:180px;height:180px;background:radial-gradient(circle,var(--accent) 0%,transparent 70%);opacity:.1;border-radius:50%"></div>
+<h1 style="font-size:32px;font-weight:800;color:#fff;margin:0 0 6px;letter-spacing:-.5px;position:relative">💎 GESP C++ 八级 · C++ 语言特性：类、数组与指针</h1>
+<p style="font-size:16px;color:#94a3b8;margin:0 0 20px;position:relative">Classes, arrays and pointers — the 40 questions that show up in every single exam</p>
+<div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;position:relative">
+<span style="background:rgba(79,110,247,.2);color:#93a5ff;padding:5px 14px;border-radius:20px;font-size:13px;font-weight:600;border:1px solid rgba(79,110,247,.3)">⚡ 21 道选择题 + 21 道判断题</span>
+<span style="background:rgba(245,158,11,.15);color:#fbbf24;padding:5px 14px;border-radius:20px;font-size:13px;font-weight:600;border:1px solid rgba(245,158,11,.25)">📊 覆盖 13 场考试</span>
+<span style="background:rgba(16,185,129,.15);color:#34d399;padding:5px 14px;border-radius:20px;font-size:13px;font-weight:600;border:1px solid rgba(16,185,129,.25)">⭐ 占客观题 12.9%</span>
+</div></div>
+
+<section id="step1">
+<h2 class="section-num"><span class="num-badge">1</span> 一、生活引入</h2>
+
+<p>这一章的三块内容——类、数组指针、表达式细节——在八级大纲里一个字都没提，却是<strong>每场必考、合计 42 题</strong>的稳定得分区。它们全部来自三到七级的旧知识，八级只是换了更刁钻的角度重考。所以本讲的目标不是"学新东西"，而是<strong>把旧知识里的坑一次性踩完</strong>。</p>
+
+<h3>1.1 模板与成品：什么是「类」和「对象」</h3>
+<p><strong>问题</strong>：月饼模子只有一个，月饼却可以做出成千上万个。模子决定了每个月饼的形状、花纹、大小，但模子本身不能吃。</p>
+<p><strong>分析</strong>：模子就是<strong>类</strong>（class）——它只是一张"长什么样"的图纸或模板，本身不占"一个月的产量"。从模子里压出来的每个月饼才是<strong>对象</strong>（object）——它们各自独立，有自己的馅料（成员变量的值），可以单独被咬掉一口（被修改、被销毁）。</p>
+<p><strong>类比</strong>：模子决定了"有没有蛋黄"，但不决定"这个蛋黄是什么味道"；每个月饼自己带自己的味道。换成代码就是：类规定"有哪些成员、有哪些函数"，对象各自保存自己那份数据。</p>
+<p><strong>结论</strong>：正因为模子和成品是两个东西，所以<strong>类可以只声明不使用</strong>，程序照常编译；而"造月饼"这个动作（构造）和"扔月饼"这个动作（析构），在对象出生和消亡时一定会自动发生。这一条直接决定了本章一半的选择题答案。</p>
+
+<div class="highlight-box">
+<div class="hb-title">🔑 一句话记住</div>
+<p>类是<strong>图纸</strong>，对象是<strong>按图纸造出来的实物</strong>；图纸可以画好放在抽屉里一辈子不用，实物一出生就会执行构造函数、一销毁就会执行析构函数。</p>
+</div>
+
+<hr class="divider">
+
+<h3>1.2 房门钥匙与门牌号：什么是「引用」和「指针」</h3>
+<p><strong>问题</strong>：你要告诉快递员"把包裹放到我家"，有两种说法。第一种：<em>你拿着我家的一把钥匙，钥匙开的就是我家那扇门</em>。第二种：<em>你记下我家的门牌号 302，照着号码去找</em>。这两句话的差别在哪里？</p>
+<p><strong>分析</strong>：第一种是<strong>引用</strong>（reference）。钥匙从配好的那一刻起就锁死了某一扇门，你这辈子只能开这扇门，想换门只能重新配一把——这就是"引用必须在定义时初始化、且终身不能改绑"。而且钥匙本身不是房子，它不额外占一套房——所以引用不占独立存储空间，它就是那扇门的另一个名字。</p>
+<p>第二种是<strong>指针</strong>（pointer）。门牌号写在一张纸上，这张纸可以擦掉改成 305，也可以写 0 表示"没有"——这就是"指针可以改指向，也可以为空"。但那张纸本身是要占地方的：在 64 位机器上，一张"纸"固定 8 字节。</p>
+<p><strong>结论</strong>：引用是"别名"，指针是"存地址的变量"。所以 <code class="inline-code">sizeof(引用)</code> 得到的是被引用对象的大小，而 <code class="inline-code">sizeof(指针)</code> 永远是 8。这个差别正是 2026 年 3 月那道 6 个空格的输出题的全部命题点。</p>
+
+<div class="table-wrapper"><table>
+<thead><tr><th>日常比喻</th><th>代码概念</th><th>关键性质</th><th>典型考法</th></tr></thead>
+<tbody>
+<tr><td>月饼模子</td><td>类 class</td><td>只是图纸，可以不被使用</td><td>"抽象类必须被继承吗"→ 不必</td></tr>
+<tr><td>月饼</td><td>对象 object</td><td>出生执行构造，消亡执行析构</td><td>"构造函数可以是虚函数吗"→ 不能</td></tr>
+<tr><td>配好的一把钥匙</td><td>引用 &amp;</td><td>定义时必须绑定，终身不能改绑</td><td><code class="inline-code">int &amp;b = a; b = 20;</code> 后 a 是 20</td></tr>
+<tr><td>写着门牌号的纸条</td><td>指针 *</td><td>可改指向、可为空、占 8 字节</td><td><code class="inline-code">sizeof(p)</code> 恒为 8</td></tr>
+<tr><td>一整排连号的储物柜</td><td>数组 [ ]</td><td>内存连续，下标从 0 开始</td><td>二维数组只有第一维可省</td></tr>
+</tbody></table></div>
+
+<hr class="divider">
+
+<h3>1.3 储物柜的编号规则：为什么二维数组只有第一维能省</h3>
+<p><strong>问题</strong>：一排储物柜，每个柜子有 4 个小格。你要找"第 3 个柜子的第 2 格"，管理员只需要你说出"每个柜子 4 格"，就能算出它的绝对位置：<code class="inline-code">(3-1)×4 + (2-1)</code>。可如果你只说"第 3 个柜子"，不说每柜几格，管理员就彻底没法算了。</p>
+<p><strong>分析</strong>：这就是二维数组作函数形参时<strong>后面几维必须写出长度、第一维可以省略</strong>的原因。第一维只是"总共几个柜子"，不影响定位公式；第二维是"每柜几格"，是定位公式里的乘数，缺了它就没法算 <code class="inline-code">a[i][j]</code> 的地址。</p>
+<p><strong>结论</strong>：<code class="inline-code">int a[][10]</code> 合法，<code class="inline-code">int a[5][]</code> 非法，<code class="inline-code">int a[][]</code> 更非法。本章 4 道选择题（真题 20、22、23 及同类）全部围着这一条转。</p>
+
+<div class="goal-box">
+<h3>🎯 本讲学完你要能做到</h3>
+<ul>
+<li>默写构造/析构的四条铁律，说清"构造正序、析构逆序"</li>
+<li>看到 <code class="inline-code">B b;</code> 就能立刻写出 <code class="inline-code">AB~B~A</code> 这种输出</li>
+<li>不查表说出 public / protected / private 三种继承方式下成员权限的变化</li>
+<li>判断任意一个二维数组形参写法是合法还是非法，并说明理由</li>
+<li>算出 <code class="inline-code">sizeof(a) sizeof(p) sizeof(p+1) sizeof(q+1) (p+1)-p (q+1)-q</code> 这六个值</li>
+<li>看到 <code class="inline-code">'3' + '5'</code> 立刻反应出 104 而不是 <code class="inline-code">'8'</code></li>
+</ul>
+</div>
+
+</section>
+
+<section id="step2">
+<h2 class="section-num"><span class="num-badge">2</span> 二、核心概念</h2>
+
+<h3>2.1 构造与析构的四条铁律</h3>
+<p>本章 19 道类与对象真题，几乎全部可以由下面四条推出。请把它们当成"乘法口诀"一样背下来。</p>
+<div class="highlight-box purple">
+<div class="hb-title">📜 四条铁律</div>
+<p><strong>① 构造函数</strong>：函数名与类名相同、无返回值、<strong>可以重载</strong>（多个版本）、<strong>不能是虚函数</strong>。</p>
+<p style="margin-top:6px"><strong>② 析构函数</strong>：写作 <code class="inline-code">~类名</code>、无参数、无返回值、<strong>不能重载</strong>（只能有一个）、<strong>可以是虚函数</strong>。</p>
+<p style="margin-top:6px"><strong>③ 创建派生类对象</strong>：先调用<strong>基类</strong>构造，再调用<strong>派生类</strong>构造。</p>
+<p style="margin-top:6px"><strong>④ 销毁派生类对象</strong>：先调用<strong>派生类</strong>析构，再调用<strong>基类</strong>析构（与构造严格相反）。</p>
+</div>
+<p>③④ 可以用一句话概括：<span class="key-point">构造从外到内（先父后子），析构从内到外（先子后父）</span>。为什么会这样？因为派生类对象里"包含"着一个基类子对象，必须先把这个底座造好才能往上盖；拆的时候当然要先把楼上拆掉，才能动地基。</p>
+
+<div class="tip-box">
+<div class="tip-title">💡 构造函数为什么不能是虚函数</div>
+<p>虚函数的调用依赖对象的<strong>虚函数表指针（vptr）</strong>，而 vptr 本身是在构造函数执行时才被填好的。构造期间对象还没"成型"，vptr 还没就位，此时去查虚函数表等于查一张空表。所以 C++ 标准直接禁止构造函数为虚。</p>
+<p style="margin-top:6px">反过来，<strong>析构函数应当为虚</strong>：当用基类指针 <code class="inline-code">delete</code> 一个派生类对象时，若析构不是虚函数，只会调用基类析构，派生类申请的资源就泄漏了。</p>
+</div>
+
+<h3>2.2 继承方式 × 成员权限（三行表）</h3>
+<p>这张表是 2025 年 12 月第 11 题、2026 年 6 月第 14 题、2026 年 9 月判断第 8 题共同的考点。规律只有一条：<strong>继承方式的"严格程度"只会让权限变低，不会变高</strong>。</p>
+<div class="table-wrapper"><table>
+<thead><tr><th>继承方式</th><th>基类 public 成员<br>在派生类中</th><th>基类 protected 成员<br>在派生类中</th><th>基类 private 成员<br>在派生类中</th></tr></thead>
+<tbody>
+<tr><td><code class="inline-code">public</code> 公有继承</td><td><strong>public</strong></td><td>protected</td><td>不可访问</td></tr>
+<tr><td><code class="inline-code">protected</code> 保护继承</td><td><strong>protected</strong></td><td>protected</td><td>不可访问</td></tr>
+<tr><td><code class="inline-code">private</code> 私有继承</td><td><strong>private</strong></td><td><strong>private</strong></td><td>不可访问</td></tr>
+</tbody></table></div>
+<div class="highlight-box red">
+<div class="hb-title">⚠️ 两个必须记住的结论</div>
+<p><strong>一</strong>：private 继承会让基类的 public 成员在派生类中降为 <strong>private</strong>，绝不会"仍为 public"（这就是 2026/09 判断第 8 题判 × 的原因）。</p>
+<p style="margin-top:6px"><strong>二</strong>：基类的 private 成员<strong>在任何继承方式下都不可直接访问</strong>，想访问只能靠基类提供的 public / protected 接口或友元。</p>
+</div>
+
+<h3>2.3 指针 vs 引用 对照表</h3>
+<div class="table-wrapper"><table>
+<thead><tr><th>比较项</th><th>指针 <code class="inline-code">int *p</code></th><th>引用 <code class="inline-code">int &amp;r</code></th></tr></thead>
+<tbody>
+<tr><td>本质</td><td>一个变量，里面存地址</td><td>一个别名，不占独立空间</td></tr>
+<tr><td>是否必须初始化</td><td>可以不初始化（但很危险）</td><td><strong>必须在定义时绑定</strong></td></tr>
+<tr><td>能否改指向</td><td>能，<code class="inline-code">p = &amp;x;</code></td><td><strong>不能</strong>，<code class="inline-code">r = x;</code> 是赋值不是改绑</td></tr>
+<tr><td>能否为空</td><td>能，<code class="inline-code">int *p = NULL;</code></td><td>不能，引用必须绑到一个真实对象</td></tr>
+<tr><td><code class="inline-code">sizeof</code></td><td>8（64 位下始终是 8）</td><td>等于被引用对象的大小</td></tr>
+<tr><td>能否绑右值</td><td>能（<code class="inline-code">int *p = &amp;5;</code> 非法，但可绑临时量地址需谨慎）</td><td>普通引用不行，<code class="inline-code">const int &amp;</code> 可以</td></tr>
+<tr><td>多级</td><td>可以 <code class="inline-code">int *&#42;pp</code></td><td>没有"引用的引用"</td></tr>
+</tbody></table></div>
+<div class="highlight-box green">
+<div class="hb-title">✅ 对应三道真题</div>
+<p>2025/12 第 8 题：<code class="inline-code">int a = 10; int &amp;b = a; b = 20;</code> → a 变成 <strong>20</strong>（别名同步）。</p>
+<p style="margin-top:6px">2025/12 判断第 2 题：引用初始化后不能改绑 → <strong>√</strong>。</p>
+<p style="margin-top:6px">2026/03 判断第 3 题：<code class="inline-code">const int &amp;</code> 既能绑左值也能绑右值 → <strong>√</strong>。</p>
+</div>
+
+<h3>2.4 二维数组作形参：五种写法一次分清</h3>
+<p>C++ 要求<strong>除第一维外，其余维度必须给出长度</strong>，因为编译器要据此计算行内偏移。<code class="inline-code">a[i][j]</code> 的地址 = 首地址 + <code class="inline-code">(i × 第二维长度 + j) × sizeof(元素)</code>。第二维长度一缺，这个乘法就做不下去。</p>
+<div class="table-wrapper"><table>
+<thead><tr><th>写法</th><th>判定</th><th>理由</th></tr></thead>
+<tbody>
+<tr><td><code class="inline-code">void f(int a[][10], int n);</code></td><td>✅ 合法</td><td>第二维 10 已知，可接收二维数组名</td></tr>
+<tr><td><code class="inline-code">void f(int a[5][10], int n);</code></td><td>✅ 合法</td><td>两维都给出，第一维的 5 会被忽略</td></tr>
+<tr><td><code class="inline-code">void f(int a[5][], int n);</code></td><td>❌ 非法</td><td>第二维缺失，无法计算行偏移</td></tr>
+<tr><td><code class="inline-code">void f(int a[][], int n);</code></td><td>❌ 非法</td><td>两维都缺失</td></tr>
+<tr><td><code class="inline-code">void f(int (*a)[10], int n);</code></td><td>✅ 合法</td><td>数组指针，与第一种完全等价</td></tr>
+<tr><td><code class="inline-code">void f(int *&#42;a, int n);</code></td><td>⚠️ 语法合法，但接不了</td><td>二维数组名退化为 <code class="inline-code">int (*)[10]</code>，与 <code class="inline-code">int *&#42;</code> 类型不符</td></tr>
+<tr><td><code class="inline-code">void f(int *a[10], int n);</code></td><td>⚠️ 是"指针数组"</td><td>形参退化为 <code class="inline-code">int *&#42;</code>，同样接不了二维数组名</td></tr>
+</tbody></table></div>
+<div class="highlight-box yellow">
+<div class="hb-title">📐 一个括号决定身份</div>
+<p><code class="inline-code">int (*a)[10]</code>：<strong>先看括号</strong>，a 是指针，指向"含 10 个 int 的数组"——二维数组的行指针。</p>
+<p style="margin-top:6px"><code class="inline-code">int *a[10]</code>：<strong>没有括号</strong>，按"先右后左"读，a 是数组，装 10 个 <code class="inline-code">int*</code>——指针数组。</p>
+<p style="margin-top:6px">口诀：<strong>有括号是指针，没括号是数组</strong>。</p>
+</div>
+
+<h3>2.5 字符参与算术：ASCII 码是幕后真身</h3>
+<p>字符在 C++ 里的本质就是一串 ASCII 整数。<code class="inline-code">'0'</code> = 48、<code class="inline-code">'3'</code> = 51、<code class="inline-code">'5'</code> = 53、<code class="inline-code">'8'</code> = 56、<code class="inline-code">'9'</code> = 57。一旦字符参与 <code class="inline-code">+ - * / &amp; | ^</code> 运算，它会先被"整型提升"为 int，字符身份随之消失。</p>
+<div class="table-wrapper"><table>
+<thead><tr><th>表达式</th><th>展开后的计算</th><th>结果</th><th>类型</th></tr></thead>
+<tbody>
+<tr><td><code class="inline-code">'3' + '5'</code></td><td><code class="inline-code">51 + 53</code></td><td><strong>104</strong></td><td>int</td></tr>
+<tr><td><code class="inline-code">'3' &amp; 1</code></td><td><code class="inline-code">51 &amp; 1</code>（51 = 110011₂）</td><td><strong>1</strong></td><td>int</td></tr>
+<tr><td><code class="inline-code">'5' - 3.0</code></td><td><code class="inline-code">53 - 3.0</code></td><td><strong>50.0</strong></td><td>double</td></tr>
+<tr><td><code class="inline-code">'9' ^ 3</code></td><td><code class="inline-code">57 ^ 3</code>（111001₂ ^ 11₂ = 111010₂）</td><td><strong>58</strong></td><td>int</td></tr>
+<tr><td><code class="inline-code">'3' + ('5' - '0')</code></td><td><code class="inline-code">51 + 5</code></td><td><strong>56</strong>，即 <code class="inline-code">'8'</code></td><td>int</td></tr>
+</tbody></table></div>
+<div class="highlight-box red">
+<div class="hb-title">⚠️ 两条铁则</div>
+<p><strong>一</strong>：字符参与算术，结果一定是<strong>整数</strong>（或浮点），不再是字符。</p>
+<p style="margin-top:6px"><strong>二</strong>：<code class="inline-code">^</code> 是<strong>按位异或</strong>，不是乘方。C++ 里没有乘方运算符，要乘方用 <code class="inline-code">pow</code> 或连乘。</p>
+</div>
+
+</section>
+
+<section id="step3">
+<h2 class="section-num"><span class="num-badge">3</span> 三、代码详解</h2>
+
+<h3>3.1 构造与析构的完整顺序（解决"输出是什么"这一整类题）</h3>
+<p>下面这段程序就是 2026 年 9 月第 15 题的原题。它只有 4 行有效代码，却完整演出了铁律 ③④，值得逐行读三遍。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+
+class A {                          // 基类
+public:
+    A()  { cout &lt;&lt; "A"; }          // 基类构造函数
+    ~A() { cout &lt;&lt; "~A"; }         // 基类析构函数
+};
+
+class B : public A {               // 派生类，public 继承
+public:
+    B()  { cout &lt;&lt; "B"; }          // 派生类构造函数
+    ~B() { cout &lt;&lt; "~B"; }         // 派生类析构函数
+};
+
+int main() {
+    B b;          // 进入作用域：先 A() 再 B()，屏幕上是 "AB"
+    return 0;     // 离开作用域：先 ~B() 再 ~A()，屏幕上是 "~B~A"
+}
+// 最终输出：AB~B~A</code></pre></div>
+<p>关键在 <code class="inline-code">return 0;</code> 这一行：<strong>它不只是"返回 0"，它同时意味着 main 的作用域结束</strong>，局部对象 <code class="inline-code">b</code> 必须在这里销毁。所以 <code class="inline-code">~B()</code>、<code class="inline-code">~A()</code> 的输出都发生在 <code class="inline-code">return</code> 之后、程序真正退出之前。</p>
+
+<div class="think-box">
+<div class="tb-title">🤔 如果写成 A *p = new B; delete p; 会怎样</div>
+<p>构造依旧先 A 后 B，和栈上一样。但 <code class="inline-code">delete p</code> 时，如果 <code class="inline-code">~A()</code> <strong>不是虚函数</strong>，编译器只会按 p 的静态类型 <code class="inline-code">A*</code> 调用 <code class="inline-code">~A()</code>，派生类的 <code class="inline-code">~B()</code> 根本不会被调用——这就是"基类析构应当是虚函数"的真正理由。本题里 <code class="inline-code">b</code> 是栈对象，类型明确是 B，不涉及多态，所以即使析构不是虚函数，顺序也完全正确。</p>
+</div>
+
+<h3>3.2 四种二维数组形参写法：哪些能编译</h3>
+<p>下面这段程序把 2.4 节的表变成可执行的验证：注释掉的三个声明会让编译器报错，留下的一行能正常跑通。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+
+// void f1(int a[5][],  int n) {}   // ❌ 第二维缺失，编译报错
+// void f2(int a[][],   int n) {}   // ❌ 两维都缺失，编译报错
+// void f3(int *&#42;a,     int n) {}   // ⚠️ 语法通过，但传 a 进去会类型不匹配
+
+void f4(int a[][10], int n) {       // ✅ 合法：第二维 10 已知
+    cout &lt;&lt; a[1][2] &lt;&lt; endl;        //    偏移 = (1*10 + 2) 个 int
+}
+
+void f5(int (*a)[10], int n) {      // ✅ 合法：与 f4 完全等价
+    cout &lt;&lt; a[0][0] &lt;&lt; endl;
+}
+
+int main() {
+    int a[3][10] = {};
+    a[1][2] = 42;
+    f4(a, 3);       // 输出 42
+    f5(a, 3);       // 输出 0
+    return 0;
+}</code></pre></div>
+<p>注意 <code class="inline-code">f4</code> 和 <code class="inline-code">f5</code> 的形参在编译器眼里是<strong>同一种类型</strong>——<code class="inline-code">int (*)[10]</code>。数组作为形参时会自动"退化"为指向首元素的指针，所以 <code class="inline-code">int a[][10]</code> 与 <code class="inline-code">int (*a)[10]</code> 只是两种写法，不是两种东西。</p>
+
+<h3>3.3 sizeof 与指针运算：一道题考六个值</h3>
+<p>这是 2026 年 3 月第 15 题的原题。它把"数组"、"数组指针"、"元素指针"、"sizeof"、"指针减法"五个概念塞进 6 个输出里，是本章信息密度最高的一题。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int a[4] = {1, 2, 3, 4};
+    int (*p)[4] = &amp;a;      // p 的类型是 int(*)[4]，指向「含 4 个 int 的数组」
+    int *q = a;            // q 的类型是 int*，指向首元素 a[0]
+
+    cout &lt;&lt; sizeof(a)     &lt;&lt; " ";   // 16  整个数组：4 × 4 字节
+    cout &lt;&lt; sizeof(p)     &lt;&lt; " ";   // 8   指针本身，64 位下恒为 8
+    cout &lt;&lt; sizeof(p + 1) &lt;&lt; " ";   // 8   p+1 仍是指针，类型没变
+    cout &lt;&lt; sizeof(q + 1) &lt;&lt; " ";   // 8   同理
+    cout &lt;&lt; (p + 1) - p   &lt;&lt; " ";   // 1   跨过 1 个 int[4]
+    cout &lt;&lt; (q + 1) - q   &lt;&lt; endl;  // 1   跨过 1 个 int
+    return 0;
+}
+// 输出：16 8 8 8 1 1</code></pre></div>
+<p>两个"反直觉"的地方值得单独说：</p>
+<ul>
+<li><code class="inline-code">sizeof(p + 1)</code> 不是 12 也不是 16，而是 8。因为 <code class="inline-code">sizeof</code> 作用于<strong>表达式</strong>时只看<strong>类型</strong>，<code class="inline-code">p + 1</code> 的类型仍是 <code class="inline-code">int(*)[4]</code>，而指针类型的大小恒为 8。<strong>sizeof 在编译期就定了，不会真的去算 p+1。</strong></li>
+<li><code class="inline-code">(p + 1) - p</code> 等于 1 而不是 16。因为指针相减的语义是"相隔多少个<strong>元素</strong>"，不是"相隔多少字节"。p 的元素类型是 <code class="inline-code">int[4]</code>，所以跨过的距离计为 1 个元素——尽管字节上跨了 16 个。</li>
+</ul>
+
+<div class="highlight-box purple">
+<div class="hb-title">📏 三句结论，覆盖这一类题</div>
+<p>① <code class="inline-code">sizeof(数组名)</code> = 元素个数 × 元素大小；<code class="inline-code">sizeof(任意指针)</code> = 8（64 位）。</p>
+<p style="margin-top:6px">② <code class="inline-code">指针 + 1</code> 跨越的字节数 = 它指向的<strong>类型的大小</strong>；<code class="inline-code">sizeof(指针 + 1)</code> 仍是 8。</p>
+<p style="margin-top:6px">③ <code class="inline-code">指针 - 指针</code> 得到<strong>元素个数</strong>，与元素多大无关。</p>
+</div>
+
+</section>
+
+<section id="step4">
+<h2 class="section-num"><span class="num-badge">4</span> 四、手工模拟</h2>
+
+<h3>4.1 六个输出逐项推演</h3>
+<p>拿 <code class="inline-code">int a[4]; int (*p)[4] = &amp;a; int *q = a;</code> 这三行，我们一项一项算，把"为什么"写清楚。假设是 64 位环境，<code class="inline-code">int</code> 占 4 字节，指针占 8 字节。</p>
+<div class="table-wrapper"><table>
+<thead><tr><th>#</th><th>表达式</th><th>结果</th><th>逐步推理</th></tr></thead>
+<tbody>
+<tr><td>①</td><td><code class="inline-code">sizeof(a)</code></td><td><strong>16</strong></td><td>a 是 <code class="inline-code">int[4]</code>，共 4 个元素 × 4 字节 = 16</td></tr>
+<tr><td>②</td><td><code class="inline-code">sizeof(p)</code></td><td><strong>8</strong></td><td>p 是 <code class="inline-code">int(*)[4]</code>，任何指针在 64 位下都是 8 字节，与它指向什么无关</td></tr>
+<tr><td>③</td><td><code class="inline-code">sizeof(p + 1)</code></td><td><strong>8</strong></td><td><code class="inline-code">p + 1</code> 的类型仍是 <code class="inline-code">int(*)[4]</code>；sizeof 只看类型，不看值</td></tr>
+<tr><td>④</td><td><code class="inline-code">sizeof(q + 1)</code></td><td><strong>8</strong></td><td><code class="inline-code">q + 1</code> 的类型是 <code class="inline-code">int*</code>，同样是指针，8 字节</td></tr>
+<tr><td>⑤</td><td><code class="inline-code">(p + 1) - p</code></td><td><strong>1</strong></td><td>p 的元素类型是 <code class="inline-code">int[4]</code>，加 1 跨过一整个 <code class="inline-code">int[4]</code>，按元素计为 1</td></tr>
+<tr><td>⑥</td><td><code class="inline-code">(q + 1) - q</code></td><td><strong>1</strong></td><td>q 的元素类型是 <code class="inline-code">int</code>，加 1 跨过一个 int，按元素计为 1</td></tr>
+</tbody></table></div>
+<p>于是完整输出是 <code class="inline-code">16 8 8 8 1 1</code>，对应选项 A。四个选项的差别很能说明命题人的心思：B 把第③项写成 16（以为 p+1 变成了数组）；C 把第⑤⑥项写成 4（把字节差当成了元素差）；D 把第⑤项写成 4。也就是说，<strong>只要错一个概念，就会掉进某一个特定的错误选项</strong>——所以这题不能靠"感觉"，必须逐项落地。</p>
+
+<div class="table-wrapper"><table>
+<thead><tr><th>易混点</th><th>错误想法</th><th>正确想法</th><th>差多少</th></tr></thead>
+<tbody>
+<tr><td>p 指向什么</td><td>"p 指向 a[0]，是个 int 指针"</td><td>p 指向<strong>整个数组</strong>，类型 <code class="inline-code">int(*)[4]</code></td><td>p+1 跨 16 字节而非 4 字节</td></tr>
+<tr><td>sizeof 何时求值</td><td>"sizeof 会算出 p+1 的结果再量"</td><td>sizeof 只看<strong>类型</strong>，编译期常量</td><td>③ 恒为 8，与偏移无关</td></tr>
+<tr><td>指针相减</td><td>"地址差 16，所以是 16"</td><td>按<strong>元素个数</strong>算，16 字节 ÷ 16 字节 = 1</td><td>数值上差 15</td></tr>
+</tbody></table></div>
+
+<h3>4.2 继承构造析构的时间轴</h3>
+<p>把 3.1 节那段程序按"时间"摊开，就得到下面这条时间轴。注意 <code class="inline-code">main</code> 的函数体夹在中间：进入时造对象，退出时拆对象。</p>
+
+<div class="vis">
+<svg viewBox="0 0 720 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="派生类对象 B 的构造与析构时间轴">
+<rect x="0" y="0" width="720" height="300" fill="#ffffff" opacity="0.6" rx="8"/>
+<text x="360" y="26" text-anchor="middle" font-family="-apple-system,'PingFang SC',sans-serif" font-size="15" font-weight="700" fill="#1a1d28">B b; 的完整生命周期（构造正序，析构逆序）</text>
+
+<line x1="50" y1="150" x2="680" y2="150" stroke="#94a3b8" stroke-width="2"/>
+<line x1="680" y1="150" x2="670" y2="144" stroke="#94a3b8" stroke-width="2"/>
+<line x1="680" y1="150" x2="670" y2="156" stroke="#94a3b8" stroke-width="2"/>
+<text x="686" y="154" font-size="11" fill="#8b8fa3" font-family="monospace">t</text>
+
+<circle cx="110" cy="150" r="6" fill="#4f6ef7"/>
+<circle cx="215" cy="150" r="6" fill="#4f6ef7"/>
+<circle cx="405" cy="150" r="6" fill="#ef4444"/>
+<circle cx="510" cy="150" r="6" fill="#ef4444"/>
+
+<rect x="110" y="72" width="105" height="46" rx="6" fill="#4f6ef7" opacity="0.14"/>
+<text x="162" y="92" text-anchor="middle" font-size="12.5" font-weight="700" fill="#3b54d4" font-family="-apple-system,'PingFang SC',sans-serif">① A()</text>
+<text x="162" y="110" text-anchor="middle" font-size="11.5" fill="#5a6072" font-family="monospace">输出 "A"</text>
+
+<rect x="215" y="186" width="105" height="46" rx="6" fill="#4f6ef7" opacity="0.14"/>
+<text x="267" y="206" text-anchor="middle" font-size="12.5" font-weight="700" fill="#3b54d4" font-family="-apple-system,'PingFang SC',sans-serif">② B()</text>
+<text x="267" y="224" text-anchor="middle" font-size="11.5" fill="#5a6072" font-family="monospace">输出 "B"</text>
+
+<rect x="330" y="72" width="150" height="46" rx="6" fill="#f1f5f9"/>
+<text x="405" y="92" text-anchor="middle" font-size="12.5" font-weight="700" fill="#334155" font-family="-apple-system,'PingFang SC',sans-serif">③ main 函数体</text>
+<text x="405" y="110" text-anchor="middle" font-size="11.5" fill="#64748b" font-family="-apple-system,'PingFang SC',sans-serif">对象存活，可用</text>
+
+<rect x="405" y="186" width="105" height="46" rx="6" fill="#ef4444" opacity="0.12"/>
+<text x="457" y="206" text-anchor="middle" font-size="12.5" font-weight="700" fill="#b91c1c" font-family="-apple-system,'PingFang SC',sans-serif">④ ~B()</text>
+<text x="457" y="224" text-anchor="middle" font-size="11.5" fill="#991b1b" font-family="monospace">输出 "~B"</text>
+
+<rect x="510" y="72" width="105" height="46" rx="6" fill="#ef4444" opacity="0.12"/>
+<text x="562" y="92" text-anchor="middle" font-size="12.5" font-weight="700" fill="#b91c1c" font-family="-apple-system,'PingFang SC',sans-serif">⑤ ~A()</text>
+<text x="562" y="110" text-anchor="middle" font-size="11.5" fill="#991b1b" font-family="monospace">输出 "~A"</text>
+
+<text x="110" y="258" font-size="11.5" fill="#5a6072" font-family="-apple-system,'PingFang SC',sans-serif">蓝色：构造阶段，先基类后派生类 → 依次拼出 A、B</text>
+<text x="110" y="280" font-size="11.5" fill="#5a6072" font-family="-apple-system,'PingFang SC',sans-serif">红色：析构阶段，先派生类后基类 → 依次拼出 ~B、~A</text>
+<text x="510" y="132" text-anchor="middle" font-size="11" font-weight="700" fill="#b91c1c" font-family="-apple-system,'PingFang SC',sans-serif">return 0;</text>
+</svg>
+<div class="vis-caption">图 1　栈对象 b 的生命周期：① → ② → ③ → ④ → ⑤，对应的输出串接起来正是 AB~B~A</div>
+</div>
+
+<p>把这五步写成一行字符串就是：<code class="inline-code">"A" + "B" + "~B" + "~A" = "AB~B~A"</code>。三个干扰项也各有来历：</p>
+<div class="table-wrapper"><table>
+<thead><tr><th>选项</th><th>串</th><th>它是怎么被想出来的</th></tr></thead>
+<tbody>
+<tr><td>A</td><td><code class="inline-code">BA~A~B</code></td><td>把构造当成了"先派生后基类"，析构还跟着倒过来</td></tr>
+<tr><td>B</td><td><code class="inline-code">BA~B~A</code></td><td>构造反了，析构对了</td></tr>
+<tr><td>C</td><td><code class="inline-code">AB~A~B</code></td><td>构造对了，析构反了（以为析构也是先基类）</td></tr>
+<tr><td>D</td><td><code class="inline-code">AB~B~A</code></td><td>构造正序、析构逆序，完全正确</td></tr>
+</tbody></table></div>
+<p>可以看出，<strong>只要把"构造"和"析构"两个方向分别想清楚，四个选项就自动分开了</strong>。考场上不要靠背答案，靠这两个方向。</p>
+
+<h3>4.3 二维数组在内存里长什么样</h3>
+<p>真题 24 考"二维数组最后一维连续、第一维可能不连续"，这是错的。我们用 <code class="inline-code">int a[3][4]</code> 实地验一遍。</p>
+<div class="table-wrapper"><table>
+<thead><tr><th>元素</th><th>相对首地址的字节偏移</th><th>偏移公式代入</th></tr></thead>
+<tbody>
+<tr><td><code class="inline-code">a[0][0]</code></td><td>0</td><td>(0×4 + 0) × 4 = 0</td></tr>
+<tr><td><code class="inline-code">a[0][3]</code></td><td>12</td><td>(0×4 + 3) × 4 = 12</td></tr>
+<tr><td><code class="inline-code">a[1][0]</code></td><td><strong>16</strong></td><td>(1×4 + 0) × 4 = 16，紧跟 a[0][3] 之后</td></tr>
+<tr><td><code class="inline-code">a[1][3]</code></td><td>28</td><td>(1×4 + 3) × 4 = 28</td></tr>
+<tr><td><code class="inline-code">a[2][0]</code></td><td><strong>32</strong></td><td>(2×4 + 0) × 4 = 32，紧跟 a[1][3] 之后</td></tr>
+<tr><td><code class="inline-code">a[2][3]</code></td><td>44</td><td>(2×4 + 3) × 4 = 44，最后一个字节是 47</td></tr>
+</tbody></table></div>
+<p>整块占 48 字节，<strong>从头到尾没有一个空隙</strong>。所谓"第一维可能不连续"是把 Java 的"数组的数组"（每行是独立对象）套到了 C++ 上——C++ 的二维数组是一整块连续内存，只是编译器帮你把二维下标换算成一维偏移。<code class="inline-code">a[1][0]</code> 的偏移 16 恰好等于 <code class="inline-code">a[0][3]</code> 的偏移 12 加 4，这就是"连续"的直接证据。</p>
+
+<h3>4.4 字符算式的逐步展开</h3>
+<p>真题 36 说 <code class="inline-code">'3' + '5'</code> 的结果是 <code class="inline-code">'8'</code>、类型 char；真题 39 说 <code class="inline-code">'5' - 3.0</code> 的结果是 2.0。我们把两个都拆开算。</p>
+<div class="table-wrapper"><table>
+<thead><tr><th>步骤</th><th>对 <code class="inline-code">'3' + '5'</code></th><th>对 <code class="inline-code">'5' - 3.0</code></th></tr></thead>
+<tbody>
+<tr><td>① 取 ASCII</td><td>'3' → 51，'5' → 53</td><td>'5' → 53</td></tr>
+<tr><td>② 整型提升</td><td>两个 char 都提升为 int</td><td>char 提升为 int，再与 double 运算时转 double</td></tr>
+<tr><td>③ 运算</td><td>51 + 53 = 104</td><td>53.0 − 3.0 = 50.0</td></tr>
+<tr><td>④ 结果类型</td><td><strong>int</strong></td><td><strong>double</strong></td></tr>
+<tr><td>⑤ 与命题对比</td><td>命题说 = '8'（56）、char → <strong>×</strong></td><td>命题说 = 2.0、double → 类型对，值错，<strong>×</strong></td></tr>
+</tbody></table></div>
+<p>想真正得到字符 <code class="inline-code">'8'</code>，必须显式做一次"字符转数字"再"数字转字符"：<code class="inline-code">char('0' + ('3' - '0') + ('5' - '0'))</code>，也就是 <code class="inline-code">48 + 3 + 5 = 56</code>。任何一步偷懒，得到的都是 ASCII 码之和 104。</p>
+
+</section>
+
+<section id="step5">
+<h2 class="section-num"><span class="num-badge">5</span> 五、常见陷阱</h2>
+
+<h3>陷阱 1：以为构造函数可以是虚函数</h3>
+<div class="warning-box">
+<div class="wb-title">🚨 构造函数永远不能是虚函数</div>
+<p><strong>错在哪</strong>：虚函数的调用要经过对象的虚函数表指针 vptr，而 vptr 恰恰是在构造函数里才被建立的。构造期间对象还没成型，vptr 还没指向正确的虚表，此时"按虚函数调用"等于查一张还没填好的表。所以标准禁止构造函数为虚，编译器会直接报错。</p>
+<p><strong>易混点</strong>：析构函数<strong>可以</strong>是虚函数，而且"用基类指针 delete 派生类对象"时<strong>必须</strong>是虚函数。但"必须"的适用范围仅限这种多态删除的场景，命题若说"析构函数必须声明为虚函数"，仍然判错（2025/03 第 3 题就是这么做错的）。</p>
+<p><strong>正确说法</strong>：构造不能虚，析构可以虚（视需要而定）。</p>
+</div>
+
+<h3>陷阱 2：以为析构函数能重载</h3>
+<div class="warning-box">
+<div class="wb-title">🚨 一个类只能有一个析构函数</div>
+<p><strong>错在哪</strong>：重载的前提是"参数列表不同、可以区分"。析构函数<strong>不带任何参数</strong>，根本无法造出第二个版本来区分，所以一个类只能有一个析构函数。构造函数可以重载（无参、带参、拷贝构造……），析构函数不行。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">class T {
+public:
+    T()  { }                 // ✅ 构造函数 1
+    T(int x) { }             // ✅ 构造函数 2，重载合法
+    ~T() { }                 // ✅ 唯一的析构函数
+    // ~T(int x) { }         // ❌ 编译错误：析构函数不能带参数
+};</code></pre></div>
+<p><strong>正确说法</strong>：构造可多个，析构只能一个。2024/06 判断第 7 题与 2025/12 判断第 9 题都在考这一条。</p>
+</div>
+
+<h3>陷阱 3：把 class 和 struct 的默认权限记反</h3>
+<div class="warning-box">
+<div class="wb-title">🚨 class 默认 private，struct 默认 public</div>
+<p><strong>错在哪</strong>：很多人受 C 语言习惯影响，觉得"结构体里的东西当然都能直接访问"，于是把 struct 的默认权限记成 private，或者把 class 的记成 public。实际上 C++ 里这两者的<strong>唯一实质差别</strong>就是默认访问权限，而且方向相反。</p>
+<div class="table-wrapper"><table>
+<thead><tr><th>关键字</th><th>成员默认权限</th><th>继承默认方式</th></tr></thead>
+<tbody>
+<tr><td><code class="inline-code">class</code></td><td><strong>private</strong></td><td>private</td></tr>
+<tr><td><code class="inline-code">struct</code></td><td><strong>public</strong></td><td>public</td></tr>
+</tbody></table></div>
+<p><strong>正确说法</strong>：class 私、struct 公。2024/09 第 1 题的 D 选项就是因为写反了才成为答案。</p>
+</div>
+
+<h3>陷阱 4：以为二维数组可以省掉后面的维度</h3>
+<div class="warning-box">
+<div class="wb-title">🚨 只有第一维可以省略</div>
+<p><strong>错在哪</strong>：把"第一维可以省"推广成"哪一维都能省"。编译器计算 <code class="inline-code">a[i][j]</code> 的地址时需要一个乘数——第二维长度。缺了它，公式 <code class="inline-code">(i × 列数 + j)</code> 根本算不出来，所以第二维及以后都必须写死。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">void f1(int a[][10], int n);   // ✅ 第二维在，第一维省了也行
+void f2(int a[5][],  int n);   // ❌ 第二维缺，报错
+void f3(int a[][],   int n);   // ❌ 两维都缺，报错
+int  b[][3] = {{1,2,3}};       // ✅ 初始化时行数可推出
+int  c[2][] = {{1,2,3}};       // ❌ 初始化也不能省第二维</code></pre></div>
+<p><strong>正确说法</strong>：形参与初始化都遵循同一规则——<strong>后面的维度必须给出，最前面那一维才可以省</strong>。</p>
+</div>
+
+<h3>陷阱 5：把 ^ 当成乘方，把字符当成数字</h3>
+<div class="warning-box">
+<div class="wb-title">🚨 ^ 是按位异或；字符参与算术会变成 int</div>
+<p><strong>错在哪（上半）</strong>：数学里上标表示乘方，很多人顺手在代码里写 <code class="inline-code">x ^ 2</code> 想表达"x 的平方"。但 C++ 的 <code class="inline-code">^</code> 是<strong>按位异或</strong>，5 ^ 2 得 7，不是 25。乘方要写 <code class="inline-code">x * x</code> 或 <code class="inline-code">pow(x, 2)</code>。</p>
+<p><strong>错在哪（下半）</strong>：<code class="inline-code">'3'</code> 在屏幕上看着是"数字 3"，但它存的其实是 51。任何算术运算都会先把它提升成 int，算完就再也不是字符了。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">cout &lt;&lt; (5 ^ 2)      &lt;&lt; endl;   // 7    ❌ 不是 25（101 ^ 010 = 111）
+cout &lt;&lt; ('3' + '5')  &lt;&lt; endl;   // 104  ❌ 不是 '8'（51 + 53）
+cout &lt;&lt; ('5' - 3.0)  &lt;&lt; endl;   // 50   ❌ 不是 2.0（53 - 3.0）
+cout &lt;&lt; ('9' ^ 3)    &lt;&lt; endl;   // 58   ❌ 不是 27 或 729
+// ✅ 想要数值 8：
+cout &lt;&lt; ('3' - '0') + ('5' - '0') &lt;&lt; endl;   // 8</code></pre></div>
+<p><strong>正确说法</strong>：字符先减 <code class="inline-code">'0'</code> 才变成数字；乘方用连乘或 <code class="inline-code">pow</code>；异或只用于位运算和状态翻转。</p>
+</div>
+
+<div class="highlight-box red">
+<div class="hb-title">📌 五个陷阱的共同根源</div>
+<p>全都来自"<strong>用日常直觉或别的语言的规则代替 C++ 的规则</strong>"：模子能随便改（其实类不能虚构造）、名字一样就能多一个（其实析构没参数不能重载）、struct 就是公开的（其实要看关键字）、数组哪维都能省（其实只有第一维）、上标就是乘方（其实是异或）。做题时把这五条反过来默念一遍，本章一半的坑就躲过去了。</p>
+</div>
+
+</section>
+
+<section id="step6">
+<h2 class="section-num"><span class="num-badge">6</span> 六、真题实战</h2>
+
+<div class="card primary">
+<div class="card-title">📊 本讲真题概览</div>
+<p style="margin-bottom:4px">覆盖 2023年12月 ~ 2026年12月 共 <strong>13 场</strong>考试，含 <strong>21 道选择题</strong> + <strong>21 道判断题</strong>，共 42 题。</p>
+<p style="margin:0;font-size:14px;color:var(--text-tertiary)">按考点分为三组：类与对象 19 题（真题 1~19）、数组指针引用 11 题（真题 20~30）、表达式细节 10 题（真题 31~40）。点击「显示答案」查看解析，建议先自己判断再看。</p>
+</div>
+
+<div class="card flat" style="border-left:4px solid var(--purple);background:var(--purple-light)">
+<div class="card-title" style="color:var(--purple-dark)">🔹 考点一：类与对象（19 题）</div>
+<p>本组共 19 题，考查构造/析构的四条铁律、虚函数的限制、继承与访问权限、拷贝构造与重载。做题要点：凡是"必须""一定""总是"这类绝对化表述，先怀疑它在把"可以"偷换成"必须"；凡是问构造析构顺序，先写"构造正序、析构逆序"。</p>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 1（2023年12月第3题）</div>
+<p>下面有关 C++ 类和对象的说法，错误的是（　　）。</p>
+<p>A. 对象的生命周期开始时，会执行构造函数。</p>
+<p>B. 对象的生命周期结束时，会执行析构函数。</p>
+<p>C. 类的析构函数可以为虚函数。</p>
+<p>D. 类的构造函数可以为虚函数。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：D</strong><br>解析：构造函数不能是虚函数——虚函数机制依赖对象的虚函数表指针 vptr，而 vptr 要在构造函数执行时才建立，构造期间对象尚未成型，无法定位虚函数表。C 正确且是推荐做法（基类析构应为虚）。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 2（2024年3月第4题）</div>
+<p>下面有关 C++ 拷贝构造函数的说法，错误的是（　　）。</p>
+<p>A. 必须实现拷贝构造函数，否则一定会出现编译错误。</p>
+<p>B. 对象作为函数参数、以值传递方式传入函数时，会自动调用拷贝构造函数。</p>
+<p>C. 对象作为函数返回值、以值传递方式从函数返回时，会自动调用拷贝构造函数。</p>
+<p>D. 使用一个对象初始化另一个对象时，会自动调用拷贝构造函数。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：A</strong><br>解析：A 错。若不写拷贝构造函数，编译器会自动生成一个默认版本（逐成员浅拷贝），不会编译错误。只有类中含指针成员等需要深拷贝的情形，才必须自己实现。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 3（2024年6月第9题）</div>
+<p>下面有关 C++ 重载的说法，错误的是（　　）。</p>
+<p>A. 两个参数个数不同的函数可以重名。</p>
+<p>B. 两个参数类型不同的函数可以重名。</p>
+<p>C. 两个类的方法可以重名。</p>
+<p>D. 所有 C++ 运算符均可以重载。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：D</strong><br>解析：D 错。以下运算符不能重载：<code class="inline-code">.</code>（成员访问）、<code class="inline-code">.*</code>（成员指针访问）、<code class="inline-code">::</code>（作用域解析）、<code class="inline-code">?:</code>（三目）、<code class="inline-code">sizeof</code>、<code class="inline-code">typeid</code>。A、B 是函数重载的定义；C 正确，不同类中的同名方法是各自独立的。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 4（2024年6月判断第7题）</div>
+<p>C++ 语言中，可以为同一个类定义多个析构函数。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：×</strong><br>解析：析构函数不能重载——它不带参数、也不返回类型，无法通过参数列表区分不同版本，所以一个类只能有一个析构函数。可以定义多个的是构造函数。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 5（2024年9月第1题）</div>
+<p>下面关于 C++ 类和对象的说法，错误的是（　　）。</p>
+<p>A. 类的析构函数可以为虚函数。</p>
+<p>B. 类的构造函数不可以为虚函数。</p>
+<p>C. class 中成员的默认访问权限为 private。</p>
+<p>D. struct 中成员的默认访问权限为 private。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：D</strong><br>解析：D 错。<code class="inline-code">struct</code> 的成员默认是 <code class="inline-code">public</code>，<code class="inline-code">class</code> 的成员默认是 <code class="inline-code">private</code>，这是两者在 C++ 中最重要的实质差别。A、B、C 都正确。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 6（2024年12月第3题）</div>
+<p>下面关于 C++ 类继承的说法，错误的是（　　）。</p>
+<p>A. 一个类可以继承多个类。</p>
+<p>B. 一个类可以被多个类继承。</p>
+<p>C. 一个类可以继承另一个类的子类。</p>
+<p>D. 抽象类必须被至少一个类继承，否则会编译错误。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：D</strong><br>解析：D 错。抽象类完全可以不被任何类继承，这只是"设计上没用到"，不是语法错误，编译照常通过；只有用它定义对象时才会报错。A 指多继承（C++ 支持）；B、C 是继承的正常用法。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 7（2025年3月第3题）</div>
+<p>下面关于 C++ 类构造和析构函数的说法，错误的是（　　）。</p>
+<p>A. 构造函数不能声明为虚函数。</p>
+<p>B. 析构函数必须声明为虚函数。</p>
+<p>C. 类的默认构造函数可以被声明为 private。</p>
+<p>D. 类的析构函数可以被声明为 private。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：B 错在"必须"。析构函数<strong>可以</strong>是虚函数，而且在"用基类指针管理派生类对象"时必须为虚；但并非所有类都必须如此。C 正确（可用于单例模式）；D 正确（可以私有，但此时对象不能在栈上销毁）。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 8（2025年3月判断第2题）</div>
+<p>在 C++ 语言中，如果想要在一个函数内调用一个类的私有方法，可以在该类中将该函数声明为友元函数。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：√</strong><br>解析：友元函数不是类的成员，但拥有访问该类 private / protected 成员的权限。声明方式是在类内写 <code class="inline-code">friend void func();</code>。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 9（2025年3月判断第6题）</div>
+<p>C++ 是一种面向对象编程语言，C 则不是。多态是面向对象三大特性之一，虚函数是动态多态的代表特性。因此，使用 C 语言无法实现虚函数。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：×</strong><br>解析：C 语言虽无 <code class="inline-code">virtual</code> 关键字，但可以用"结构体 + 函数指针"手工实现虚函数表，从而获得多态行为（这也是 C++ 编译器的常见实现方式）。所以"无法实现"过于绝对。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 10（2025年6月第3题）</div>
+<p>下列关于 C++ 类和对象的说法，错误的是（　　）。</p>
+<p>A. 通过语句 <code class="inline-code">const int x = 5;</code> 定义了一个对象 x。</p>
+<p>B. 通过语句 <code class="inline-code">std::string t = "12345";</code> 定义了一个对象 t。</p>
+<p>C. 通过语句 <code class="inline-code">void (*fp)() = NULL;</code> 定义了一个对象 fp。</p>
+<p>D. 通过语句 <code class="inline-code">class MyClass;</code> 定义了一个类 MyClass。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：D</strong><br>解析：D 错。<code class="inline-code">class MyClass;</code> 只是<strong>前向声明</strong>（告诉编译器"有这么个类"），并没有定义类的成员，不能用来创建对象。A、B 定义的都是对象（C++ 中对象不限于类类型，任何变量都是对象）；C 定义了一个函数指针变量，也属于对象。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 11（2025年6月判断第6题）</div>
+<p>C++ 是一种面向对象编程语言，C 则不是。继承是面向对象三大特性之一，因此，使用 C 语言无法实现继承。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：×</strong><br>解析：与真题 9 同构。C 语言可以用"结构体嵌套基类结构体作为第一个成员"的方式模拟继承（C++ 的单继承实现也常这么做），从而让派生结构体指针可以安全转换为基类指针。所以"无法实现"不成立。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 12（2025年9月第3题）</div>
+<p>下列关于 C++ 类的说法，错误的是（　　）。</p>
+<p>A. 派生类对象占用的内存总是不小于基类对象。</p>
+<p>B. 派生类可以不实现基类的虚函数。</p>
+<p>C. 如果一个类包含纯虚函数，则它不能包含成员变量。</p>
+<p>D. 如果一个类包含纯虚函数，则不能用它定义对象。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：C</strong><br>解析：C 错。抽象类（含纯虚函数的类）完全可以有成员变量，只是不能实例化。这正是"接口 + 数据"可以共存的原因。A 正确（派生类在基类布局之上追加成员）；B 正确（只要该类自身也是抽象类，就可以把纯虚函数继续挂着不实现）；D 正确。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 13（2025年9月判断第6题）</div>
+<p>运算符重载是 C++ 语言静态多态的一种典型体现，而使用 C 语言则无法实现运算符重载。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：√</strong><br>解析：运算符重载在编译期由参数类型决定调用哪个函数，属于静态多态（编译期多态）。C 语言没有运算符重载机制，也无法用宏完全模拟（宏没有类型检查）。命题两句话都成立。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 14（2025年12月第11题）</div>
+<p>在 C++ 语言中，关于类的继承和访问权限，下列说法正确的是（　　）。</p>
+<p>A. 派生类可以访问基类的 private 成员。</p>
+<p>B. 基类的 protected 成员在私有继承（private inheritance）后，在派生类中变为 public。</p>
+<p>C. 派生类对象在创建时，会先调用基类的构造函数，再调用派生类自己的构造函数。</p>
+<p>D. 派生类对象在销毁时，会先调用基类的析构函数，再调用派生类自己的析构函数。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：C</strong><br>解析：C 正确（构造顺序：基类 → 成员对象 → 派生类）。A 错（private 成员任何情况下都不可直接访问）；B 错（private 继承后 protected 成员在派生类中变为 private，不是 public）；D 错（析构顺序与构造相反：派生类 → 成员 → 基类）。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 15（2025年12月判断第9题）</div>
+<p>在 C++ 语言中，一个类可以拥有多个构造函数，也可以拥有多个析构函数。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：×</strong><br>解析：前半句对，后半句错。构造函数可以重载（无参、带参、拷贝构造……可以有多个），析构函数不能重载，一个类只能有一个。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 16（2026年3月判断第1题）</div>
+<p>在 C++ 中，若结构体中包含一个 static 成员变量，则该变量的存储空间属于结构体对象的一部分。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：×</strong><br>解析：static 成员变量属于<strong>类 / 结构体本身</strong>，全局只有一份，所有对象共享，不占用任何对象的内存空间，也不计入 <code class="inline-code">sizeof</code>。它必须在类外单独定义并初始化。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 17（2026年6月第14题）</div>
+<p>在 C++ 中，关于类的继承和构造、析构顺序，下列说法正确的是（　　）。</p>
+<p>A. 派生类可以直接访问基类的 private 成员。</p>
+<p>B. 基类的 protected 成员在私有继承后会变成派生类的 public 成员。</p>
+<p>C. 创建派生类对象时，会先调用基类构造函数，再调用派生类构造函数。</p>
+<p>D. 销毁派生类对象时，会先调用基类析构函数，再调用派生类析构函数。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：C</strong><br>解析：与真题 14 完全同构，答案同为 C。八级在 2025/12 与 2026/06 连考两次同一考点，说明"构造正序、析构逆序"是必拿的送分点。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 18（2026年9月第15题）</div>
+<p>下列程序的输出结果为（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+class A {
+public:
+    A()  { cout &lt;&lt; "A"; }
+    ~A() { cout &lt;&lt; "~A"; }
+};
+class B : public A {
+public:
+    B()  { cout &lt;&lt; "B"; }
+    ~B() { cout &lt;&lt; "~B"; }
+};
+int main() {
+    B b;
+    return 0;
+}</code></pre></div>
+<p>A. BA~A~B</p>
+<p>B. BA~B~A</p>
+<p>C. AB~A~B</p>
+<p>D. AB~B~A</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：D</strong><br>解析：构造先基类后派生类 → 输出 <code class="inline-code">A</code> 再 <code class="inline-code">B</code>，得 <code class="inline-code">AB</code>；析构先派生类后基类 → 输出 <code class="inline-code">~B</code> 再 <code class="inline-code">~A</code>，得 <code class="inline-code">~B~A</code>。合起来 <code class="inline-code">AB~B~A</code>。记忆口诀：<strong>构造从外到内（先父后子），析构从内到外（先子后父）</strong>。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 19（2026年9月判断第8题）</div>
+<p>在 C++ 语言的私有继承中，基类的 public 成员在派生类中仍为 public 成员。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：×</strong><br>解析：private 继承会把基类的 public 与 protected 成员<strong>全部降为派生类的 private 成员</strong>，基类的 private 成员则不可访问。所以"仍为 public"错。</div></div>
+</div>
+
+<div class="card flat" style="border-left:4px solid var(--teal);background:var(--teal-light)">
+<div class="card-title" style="color:var(--teal-dark)">🔹 考点二：数组、指针与引用（12 题）</div>
+<p>本组共 12 题，考查二维数组作形参的合法写法、二维数组的内存布局、下标越界的后果、引用的绑定规则、以及 sizeof 与指针运算。做题要点：形参只有第一维可省；引用不能改绑；sizeof 看类型，指针相减看元素个数。</p>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 20（2023年12月第2题）</div>
+<p>以下哪个函数声明是符合语法的，且在调用时可以将二维数组的名字作为实际参数传递给形式参数 a？（　　）</p>
+<p>A. <code class="inline-code">void QuickSort(int a[][10], int n);</code></p>
+<p>B. <code class="inline-code">void QuickSort(int a[5][], int m);</code></p>
+<p>C. <code class="inline-code">void QuickSort(int a[][], int n, int m);</code></p>
+<p>D. <code class="inline-code">void QuickSort(int *&#42; a, int n, int m);</code></p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：A</strong><br>解析：二维数组作形参时，<strong>除第一维外其余维度必须给出长度</strong>（编译器要据此计算行偏移）。A 给出了第二维 10，合法且能接收二维数组名。B、C 第二维为空，非法。D 的 <code class="inline-code">int *&#42;</code> 是"指向指针的指针"，与二维数组的存储布局不同，不能直接接收二维数组名（二维数组名退化为 <code class="inline-code">int (*)[10]</code>）。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 21（2024年3月第3题）</div>
+<p>以下二维数组的初始化，哪个是符合语法的？（　　）</p>
+<p>A. <code class="inline-code">int a[][] = {{1, 2}, {3, 4}};</code></p>
+<p>B. <code class="inline-code">int a[][2] = {};</code></p>
+<p>C. <code class="inline-code">int a[2][2] = {{1, 2, 3}, {4, 5, 6}};</code></p>
+<p>D. <code class="inline-code">int a[2][] = {{1, 2, 3}, {4, 5, 6}};</code></p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：B 合法——第一维可由初始化列表推出，第二维必须写出。A、D 第二维缺失；C 每行给了 3 个元素但第二维只有 2，越界。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 22（2024年6月第8题）</div>
+<p>以下函数声明，哪个是符合 C++ 语法的？（　　）</p>
+<p>A. <code class="inline-code">void BubbleSort(char a[][], int n);</code></p>
+<p>B. <code class="inline-code">void BubbleSort(char a[][20], int n);</code></p>
+<p>C. <code class="inline-code">void BubbleSort(char a[10][], int n);</code></p>
+<p>D. <code class="inline-code">void BubbleSort(char[,] a, int n);</code></p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：同真题 20 的规则，第二维必须给出长度，B 正确。A、C 第二维为空；D 是完全不存在的语法。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 23（2024年12月第5题）</div>
+<p>以下将二维数组作为参数的函数声明，哪个是符合语法的？（　　）</p>
+<p>A. <code class="inline-code">void Bubble(int a[10][], int m);</code></p>
+<p>B. <code class="inline-code">void Bubble(int a[][], int n, int m);</code></p>
+<p>C. <code class="inline-code">void Bubble(int (*a)[20], int n);</code></p>
+<p>D. <code class="inline-code">void Bubble(int * a[20], int n);</code></p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：C</strong><br>解析：C 用的是"数组指针" <code class="inline-code">int (*a)[20]</code>，含义是"指向含 20 个 int 的数组的指针"，与 <code class="inline-code">int a[][20]</code> 完全等价，合法。D 的 <code class="inline-code">int *a[20]</code> 是"20 个 int 指针组成的数组"，是实参数组本体而非指针，作形参时会退化为 <code class="inline-code">int *&#42;</code>，不能接收二维数组名。A、B 第二维缺失。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 24（2024年12月判断第4题）</div>
+<p>二维数组的最后一维在内存中一定是连续的，但第一维在内存中可能不连续。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：×</strong><br>解析：C/C++ 的二维数组是按行优先<strong>整体连续</strong>存放的，所有维度都连续。<code class="inline-code">int a[3][4]</code> 占 48 个字节连续内存，<code class="inline-code">a[i][j]</code> 的地址 = 首地址 + (i×4 + j)×4。不存在"第一维不连续"的情况。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 25（2025年6月判断第2题）</div>
+<p>C++ 语言中，访问数据发生下标越界时，总是会产生运行时错误，从而使程序异常退出。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：×</strong><br>解析：越界访问是<strong>未定义行为</strong>，不一定崩溃。可能恰好访问到相邻变量的内存而"正常"运行（结果错误但不报错），也可能触发段错误。C++ 不做数组边界检查，所以"总是"不成立。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 26（2025年9月判断第2题）</div>
+<p>下列 C++ 语言代码，能够安全地输出 arr[5] 的值。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int n = 5;
+int arr[n] = {1, 2, 3};
+std::cout &lt;&lt; arr[5];</code></pre></div>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：×</strong><br>解析：两处问题。① <code class="inline-code">int arr[n]</code> 是变长数组（VLA），C++ 标准不支持（部分编译器作为扩展允许），且用变量初始化数组违反标准。② <code class="inline-code">arr[5]</code> 越界：长度 5 的数组合法下标是 0~4，<code class="inline-code">arr[5]</code> 已在数组之外，读取值是未定义行为。故"安全"不成立。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 27（2025年12月第8题）</div>
+<p>已知 <code class="inline-code">int a = 10;</code>，执行 <code class="inline-code">int &amp;b = a; b = 20;</code> 后，变量 a 的值是（　　）。</p>
+<p>A. 10</p>
+<p>B. 20</p>
+<p>C. 30</p>
+<p>D. 编译错误</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：<code class="inline-code">int &amp;b = a;</code> 让 b 成为 a 的别名，两者指向同一块内存。对 b 赋值 20 等于对 a 赋值 20，故 a = 20。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 28（2025年12月判断第2题）</div>
+<p>在 C++ 语言中，引用一旦被初始化，就不能再改为引用另一个变量。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：√</strong><br>解析：引用的绑定在定义时确定且不可更改。之后的 <code class="inline-code">b = c;</code> 是<strong>赋值</strong>（把 c 的值写给 b 所引用的对象），不是"改绑"。要改变指向应使用指针。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 29（2026年3月第15题）</div>
+<p>在 64 位操作系统下（LP64 / LLP64 模型），下面代码的输出结果是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int a[4] = {1, 2, 3, 4};
+    int (*p)[4] = &amp;a;
+    int *q = a;
+
+    cout &lt;&lt; sizeof(a) &lt;&lt; " ";
+    cout &lt;&lt; sizeof(p) &lt;&lt; " ";
+    cout &lt;&lt; sizeof(p + 1) &lt;&lt; " ";
+    cout &lt;&lt; sizeof(q + 1) &lt;&lt; " ";
+    cout &lt;&lt; (p + 1) - p &lt;&lt; " ";
+    cout &lt;&lt; (q + 1) - q &lt;&lt; endl;
+}</code></pre></div>
+<p>A. 16 8 8 8 1 1</p>
+<p>B. 16 8 16 8 1 1</p>
+<p>C. 16 8 8 4 4 1</p>
+<p>D. 16 8 8 8 4 1</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：A</strong><br>解析：① <code class="inline-code">sizeof(a)</code> = 4 个 int × 4 字节 = 16；② <code class="inline-code">sizeof(p)</code> = 指针在 64 位下 8 字节；③ <code class="inline-code">sizeof(p + 1)</code> 仍是指针类型，8 字节；④ <code class="inline-code">sizeof(q + 1)</code> 同理 8；⑤ 指针相减是"相隔多少个元素"，p 的类型是 <code class="inline-code">int(*)[4]</code>，加 1 跨过一整个 int[4]，故差 1；⑥ q 是 <code class="inline-code">int*</code>，加 1 跨过一个 int，也差 1。关键：<code class="inline-code">sizeof</code> 作用于指针永远得指针大小，与它指向什么无关；而指针相减得到的是<strong>元素个数</strong>，与元素大小无关。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 30（2026年3月判断第3题）</div>
+<p>在 C++ 中，若函数参数类型为 <code class="inline-code">const int &amp;</code>，则该参数既可以绑定左值，也可以绑定右值。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：√</strong><br>解析：<code class="inline-code">const</code> 引用可以绑定临时对象（右值），编译器会延长临时量的生命周期至该引用作用域结束。非 const 引用则只能绑定左值。这是 <code class="inline-code">const T&amp;</code> 被广泛用作"只读传参"的原因。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 42（2026年12月第4题）</div>
+<p>下面 C++ 程序中的 reorder 函数借助指针遍历左闭右开区间 [begin, end)，将区间内所有奇数交换到数组的前半部分（保持奇数原有的相对顺序），偶数留在后半部分。横线处应填入的是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+void reorder(int *begin, int *end) {
+    int *slow = begin;
+    for (int *fast = begin; fast &lt; end; fast++) {
+        if (*fast % 2 != 0) {
+            int tmp = *slow;
+            *slow = *fast;
+            *fast = tmp;
+            ________;
+        }
+    }
+}
+int main() {
+    int a[6] = {4, 7, 2, 9, 5, 6};
+    reorder(a, a + 6);
+    for (int i = 0; i &lt; 6; i++)
+        cout &lt;&lt; a[i] &lt;&lt; " ";
+    cout &lt;&lt; endl;
+    return 0;
+}</code></pre></div>
+<p>A. (*slow)++</p>
+<p>B. slow = fast</p>
+<p>C. slow++</p>
+<p>D. fast++</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：C</strong><br>解析：交换后 <code class="inline-code">*slow</code> 已就位一个奇数，<code class="inline-code">slow</code> 必须向后再指一位，所以移动的是指针本身：<code class="inline-code">slow++</code>。<code class="inline-code">(*slow)++</code> 改的是数组里的数值（会把刚放好的奇数加 1），<code class="inline-code">slow = fast</code> 会让 <code class="inline-code">slow</code> 越过中间元素、不再是「下一个待填位置」，<code class="inline-code">fast++</code> 与 for 的自增叠加会漏检元素。运行结果为 <code class="inline-code">7 9 5 4 2 6</code>，奇数 7、9、5 保持原相对顺序。</div></div>
+</div>
+
+<div class="card flat" style="border-left:4px solid var(--orange);background:var(--orange-light)">
+<div class="card-title" style="color:var(--orange-dark)">🔹 考点三：表达式与语言细节（11 题）</div>
+<p>本组共 11 题，考查"哪些写法根本无法编译"（给表达式赋值、逗号表达式）、浮点交换的可靠性、变量定义位置、结构体的作用域、字符参与算术、以及两道读程序题。做题要点：赋值左边必须是左值；字符算术结果一定不是字符；<code class="inline-code">^</code> 是异或。</p>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 31（2023年12月判断第1题）</div>
+<p>C++ 语言非常强大，可以用来求解方程的解。例如，如果变量 x 为 double 类型的变量，则执行语句 <code class="inline-code">x * 2 - 4 = 0;</code> 后，变量 x 的值会变为 2.0。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：×</strong><br>解析：<code class="inline-code">x * 2 - 4 = 0</code> 中，赋值号左边是"表达式的结果"，不是可修改的左值，编译器会直接报错。C++ 不是符号计算系统，不存在"解方程"的语句。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 32（2024年3月判断第1题）</div>
+<p>已知 int 类型的变量 a 和 b，则执行语句 <code class="inline-code">a, b = b, a;</code> 后，变量 a 和 b 的值会互换。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：×</strong><br>解析：逗号表达式的值是最后一个子表达式的值，而这里只有 <code class="inline-code">b = b</code>（再把 a 作为无副作用的子表达式求值一次）。a 根本没被赋值，b 也没变。要交换必须 <code class="inline-code">swap(a, b)</code> 或 <code class="inline-code">t = a; a = b; b = t;</code>。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 33（2024年6月判断第2题）</div>
+<p>已知 double 类型的变量 a 和 b，则执行语句 <code class="inline-code">a = a + b; b = a - b; a = a - b;</code> 后，变量 a 和 b 的值会互换。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：×</strong><br>解析：数学上成立，但浮点运算有舍入误差：<code class="inline-code">a + b</code> 再减 <code class="inline-code">b</code> 未必等于原来的 <code class="inline-code">a</code>；且若 a、b 很大，<code class="inline-code">a + b</code> 可能溢出成 inf。所以"会互换"在浮点下不保证成立。规范写法是用临时变量或 <code class="inline-code">std::swap</code>。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 34（2024年9月判断第2题）</div>
+<p>在 C++ 语言中，变量定义必须在某一个函数定义之内。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：×</strong><br>解析：变量可以定义在全局作用域（任何函数之外），也可以定义在命名空间、类内（作为成员）、甚至结构体内。只有"语句"必须在函数内，定义可以不在。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 35（2024年9月判断第10题）</div>
+<p>诚实国公民只说实话，说谎国公民只说谎话。你来到一处分岔口，一条通往诚实国，一条通往往说谎国，但不知是哪一条通往哪里。正在为难之际，走来两位路人，他们都自称是诚实国公民，都说对方是说谎国公民。你想去说谎国，可以这样问其中一位路人：「我要去说谎国，如果我去问另一个路人，他会指向哪一条路？」</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：√</strong><br>解析：这是经典的双人指路谜题，问法与目标匹配。若问到诚实国的人，他会如实转述说谎者的错误答案；若问到说谎国的人，他会歪曲诚实者的正确答案。两人给出的都是<strong>错误方向</strong>，因此按他们指的反方向走即可到达目的地。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 36（2024年12月判断第1题）</div>
+<p>表达式 <code class="inline-code">'3' + '5'</code> 的结果为 <code class="inline-code">'8'</code>，类型为 <code class="inline-code">char</code>。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：×</strong><br>解析：<code class="inline-code">'3'</code> 是 51、<code class="inline-code">'5'</code> 是 53，相加得 104，类型是 <code class="inline-code">int</code>（字符在算术运算中会被整型提升），不是 <code class="inline-code">char</code>，值也不是字符 <code class="inline-code">'8'</code>（后者 ASCII 为 56）。要得到 <code class="inline-code">'8'</code> 必须写 <code class="inline-code">'3' + ('5' - '0')</code> 之类的显式换算。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 37（2024年12月判断第2题）</div>
+<p>在 C++ 语言中，可以在函数内定义结构体，但该结构体类型只能在该函数内使用。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：√</strong><br>解析：在函数体内定义的结构体具有块作用域，出了这个函数就不可见。若要在多个函数间共用，必须定义在全局或命名空间 / 类作用域。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 38（2025年3月第9题）</div>
+<p>2025 是个神奇的数字，因为它是由两个数 20 和 25 拼接而成，而且 2025 = (20 + 25)²。小杨决定写个程序找找小于 N 的正整数中共有多少这样神奇的数字。下面程序横线处应填入的是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">#include &lt;string&gt;
+int count_miracle(int N) {
+    int cnt = 0;
+    for (int n = 1; n * n &lt; N; n++) {
+        int n2 = n * n;
+        std::string s = std::to_string(n2);
+        for (int i = 1; i &lt; s.length(); i++)
+            if (s[i] != '0') {
+                std::string sl = s.substr(0, i);
+                std::string sr = s.substr(i);
+                int nl = std::stoi(sl);
+                int nr = std::stoi(sr);
+                if (_________) // 在此处填入选项
+                    cnt++;
+            }
+    }
+    return cnt;
+}</code></pre></div>
+<p>A. <code class="inline-code">nl + nr == n</code></p>
+<p>B. <code class="inline-code">nl + nr == n2</code></p>
+<p>C. <code class="inline-code">(nl + nr) * (nl + nr) == n</code></p>
+<p>D. <code class="inline-code">(nl + nr) ^ 2 == n2</code></p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：A</strong><br>解析：外层枚举 n，内层把 n² 的十进制串在位置 i 切成两段，得到 nl 与 nr。要验证 "n² = (nl + nr)²"，等价于 <code class="inline-code">nl + nr == n</code>（因为 n、nl、nr 都非负）。故选 A。B 写成与 n2 比较，逻辑上恒不成立（nl+nr 通常远小于 n2）；C 方向反了；D 用了 <code class="inline-code">^</code>（按位异或）。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 39（2025年3月判断第1题）</div>
+<p>表达式 <code class="inline-code">'5' - 3.0</code> 的结果为 2.0，类型为 double。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：×</strong><br>解析：<code class="inline-code">'5'</code> 的 ASCII 是 53，53 − 3.0 = 50.0，结果是 double 类型没错，但值是 50.0 不是 2.0。若想得到 2.0 必须写 <code class="inline-code">'5' - '0' - 3.0</code>（先转成数值 5）。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 40（2025年12月第12题）</div>
+<p>当输入 6 时，下列程序的输出结果为（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+int f(int n) {
+    if (n &lt;= 3) return n;
+    return f(n - 1) + f(n - 2) + 2 * f(n - 3);
+}
+int main() {
+    int n;
+    cin &gt;&gt; n;
+    cout &lt;&lt; f(n) &lt;&lt; endl;
+    return 0;
+}</code></pre></div>
+<p>A. 14</p>
+<p>B. 27</p>
+<p>C. 28</p>
+<p>D. 15</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：逐项递推，边界 f(1)=1、f(2)=2、f(3)=3：f(4) = 3 + 2 + 2 = 7；f(5) = 7 + 3 + 4 = 14；f(6) = 14 + 7 + 6 = 27。选项 A 的 14 是 f(5)，D 的 15 是算错了系数。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 41（2026年12月第1题）</div>
+<p>下面 C++ 程序的输出结果是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+int main() {
+    int x = 11, cnt = 0;
+    do {
+        switch (x % 3) {
+            case 0:
+                x /= 3;
+                break;
+            case 1:
+                x += 5;
+                break;
+            default:
+                x -= 1;
+                break;
+        }
+        cnt++;
+    } while (x &gt; 2);
+    cout &lt;&lt; cnt &lt;&lt; " " &lt;&lt; x &lt;&lt; endl;
+    return 0;
+}</code></pre></div>
+<p>A. 6 3</p>
+<p>B. 6 1</p>
+<p>C. 7 3</p>
+<p>D. 7 1</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：D</strong><br>解析：逐轮跟踪 (x, x % 3, 执行分支)：(11, 2, x−=1→10)、(10, 1, x+=5→15)、(15, 0, x/=3→5)、(5, 2, x−=1→4)、(4, 1, x+=5→9)、(9, 0, x/=3→3)、(3, 0, x/=3→1)，共 7 轮；此时 <code class="inline-code">x &gt; 2</code> 不成立，do-while 结束，输出 <code class="inline-code">7 1</code>。<code class="inline-code">do-while</code> 先执行后判断，至少会做一轮；选 6 3 是把它当作先判断的 while，漏掉最后一轮。</div></div>
+</div>
+
+<hr class="divider">
+
+<div class="card accent">
+<div class="card-title">📈 42 题看下来，规律只有四条</div>
+<p><strong>① 顺序</strong>：构造正序（基类→派生类），析构逆序（派生类→基类）。凡是把某个方向说反的，错。</p>
+<p style="margin-top:6px"><strong>② 绝对化</strong>：出现"必须""一定""总是""所有"时先怀疑。析构不"必须"虚、抽象类不"必须"被继承、越界不"总是"崩溃。</p>
+<p style="margin-top:6px"><strong>③ 维度</strong>：二维数组只有第一维可省，形参和初始化都是这条规则。</p>
+<p style="margin-top:6px"><strong>④ 字符</strong>：字符参与算术一律变成 int，<code class="inline-code">'3' + '5'</code> 是 104；<code class="inline-code">^</code> 是异或不是乘方。</p>
+</div>
+
+</section>
+
+<section id="cheatsheet"><hr class="divider">
+<h2 class="section-num"><span class="num-badge">📋</span> 知识速查卡</h2>
+
+<h3>一、本章核心结论汇总表</h3>
+<div class="table-wrapper"><table>
+<thead><tr><th>知识点</th><th>正确结论</th><th>常见错说法</th><th>对应真题</th></tr></thead>
+<tbody>
+<tr><td>构造函数</td><td>名同类名、无返回值、可重载、<strong>不能虚</strong></td><td>"构造函数可以是虚函数"</td><td>1、5、7</td></tr>
+<tr><td>析构函数</td><td><code class="inline-code">~类名</code>、无参、无返回值、<strong>只能一个</strong>、可以虚</td><td>"可以有多个析构函数"</td><td>4、15</td></tr>
+<tr><td>构造顺序</td><td>基类 → 成员对象 → 派生类</td><td>"先派生类再基类"</td><td>14、17、18</td></tr>
+<tr><td>析构顺序</td><td>派生类 → 成员对象 → 基类</td><td>"先基类再派生类"</td><td>14、17、18</td></tr>
+<tr><td>默认权限</td><td><code class="inline-code">class</code> 私有、<code class="inline-code">struct</code> 公有</td><td>"struct 成员默认 private"</td><td>5</td></tr>
+<tr><td>private 继承</td><td>public 与 protected 成员全部降为 private</td><td>"public 成员仍为 public"</td><td>19、14</td></tr>
+<tr><td>抽象类</td><td>不能定义对象，可以不被继承，可以有成员变量</td><td>"必须被继承""不能有成员变量"</td><td>6、12</td></tr>
+<tr><td>static 成员</td><td>属于类，不属于对象，不计入 <code class="inline-code">sizeof</code></td><td>"属于对象的一部分"</td><td>16</td></tr>
+<tr><td>二维数组形参</td><td>只有第一维可省，其余必须给长度</td><td>"<code class="inline-code">a[5][]</code> 合法"</td><td>20、22、23</td></tr>
+<tr><td>二维数组内存</td><td>整体连续，按行优先</td><td>"第一维可能不连续"</td><td>24</td></tr>
+<tr><td>下标越界</td><td>未定义行为，不保证报错</td><td>"总是运行时错误"</td><td>25、26</td></tr>
+<tr><td>引用</td><td>必须初始化、不能改绑、是别名</td><td>"引用可以改绑"</td><td>27、28</td></tr>
+<tr><td><code class="inline-code">const T&amp;</code></td><td>可绑左值也可绑右值</td><td>"只能绑左值"</td><td>30</td></tr>
+<tr><td><code class="inline-code">sizeof</code> 与指针</td><td>指针恒 8；<code class="inline-code">sizeof(p+1)</code> 仍为 8</td><td>"p+1 变成数组，得 16"</td><td>29</td></tr>
+<tr><td>指针相减</td><td>得到元素个数，不是字节差</td><td>"<code class="inline-code">(p+1)-p</code> 得 16"</td><td>29</td></tr>
+<tr><td>赋值左值</td><td>赋值号左边必须是可修改的左值</td><td>"<code class="inline-code">x*2-4=0</code> 能解方程"</td><td>31</td></tr>
+<tr><td>逗号表达式</td><td>值为最后一个子表达式，不交换</td><td>"<code class="inline-code">a,b=b,a;</code> 能交换"</td><td>32</td></tr>
+<tr><td>浮点交换</td><td>有舍入误差与溢出风险，不可靠</td><td>"a+b 法总能交换"</td><td>33</td></tr>
+<tr><td>变量定义位置</td><td>可在全局 / 命名空间 / 类内 / 函数内</td><td>"必须在函数内"</td><td>34</td></tr>
+<tr><td>字符算术</td><td>结果为 int，<code class="inline-code">'3'+'5' = 104</code></td><td>"结果是 <code class="inline-code">'8'</code>"</td><td>36、39</td></tr>
+<tr><td>结构体作用域</td><td>函数内定义则仅该函数可见</td><td>"定义在哪都全局可见"</td><td>37</td></tr>
+</tbody></table></div>
+
+<h3>二、关键词速查表（看到什么 → 想什么）</h3>
+<div class="table-wrapper"><table>
+<thead><tr><th>题目里出现</th><th>立刻反应</th><th>结论</th></tr></thead>
+<tbody>
+<tr><td>"构造函数可以是虚函数"</td><td>vptr 在构造时才建立</td><td>错，构造不能虚</td></tr>
+<tr><td>"析构函数必须为虚"</td><td>只有多态删除才必须</td><td>错，去掉"必须"才对</td></tr>
+<tr><td>"多个析构函数"</td><td>析构无参数，无法重载</td><td>错，只能一个</td></tr>
+<tr><td>"私有继承后仍为 public"</td><td>继承只会降权限</td><td>错，降为 private</td></tr>
+<tr><td>"抽象类必须被继承"</td><td>不用它定义对象就没事</td><td>错，可以不被继承</td></tr>
+<tr><td>"含纯虚函数不能有成员变量"</td><td>抽象类只是不能实例化</td><td>错，可以有成员变量</td></tr>
+<tr><td>"static 成员占对象空间"</td><td>属于类，全局一份</td><td>错，不计入 sizeof</td></tr>
+<tr><td>"<code class="inline-code">a[5][]</code> / <code class="inline-code">a[][]</code>"</td><td>只有第一维可省</td><td>非法</td></tr>
+<tr><td>"<code class="inline-code">int (*a)[20]</code>"</td><td>有括号 → 指针 → 数组指针</td><td>合法，等价 <code class="inline-code">a[][20]</code></td></tr>
+<tr><td>"<code class="inline-code">int *a[20]</code>"</td><td>无括号 → 数组 → 指针数组</td><td>退化为 <code class="inline-code">int*&#42;</code>，接不了</td></tr>
+<tr><td>"越界总是报错"</td><td>未定义行为</td><td>错，可能静默算错</td></tr>
+<tr><td>"引用可以改绑"</td><td>引用是别名，终身绑定</td><td>错</td></tr>
+<tr><td>"<code class="inline-code">sizeof(p+1)</code>"</td><td>表达式仍是指针类型</td><td>8</td></tr>
+<tr><td>"<code class="inline-code">(p+1)-p</code>"</td><td>按元素个数相减</td><td>1</td></tr>
+<tr><td>"<code class="inline-code">x*2-4 = 0</code>"</td><td>左边不是左值</td><td>编译错误，不能解方程</td></tr>
+<tr><td>"字符 + 字符 / 字符 − 数"</td><td>先取 ASCII 再算</td><td>结果是 int / double</td></tr>
+<tr><td>"<code class="inline-code">^</code>"</td><td>按位异或</td><td>不是乘方</td></tr>
+<tr><td>"函数内定义的结构体"</td><td>块作用域</td><td>仅该函数可见，正确</td></tr>
+</tbody></table></div>
+
+<h3>三、必背代码模板</h3>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+
+// ① 构造析构顺序：构造正序，析构逆序
+class A {
+public:
+    A()  { cout &lt;&lt; "A"; }
+    virtual ~A() { cout &lt;&lt; "~A"; }      // 基类析构写成虚，防止 delete 泄漏
+};
+class B : public A {
+public:
+    B()  { cout &lt;&lt; "B"; }
+    ~B() { cout &lt;&lt; "~B"; }
+};
+
+// ② 二维数组形参：只有第一维可省
+void f(int a[][10], int n);     // 等价于 void f(int (*a)[10], int n);
+void g(int (*a)[10], int n);    // 两者是同一种类型
+
+// ③ 引用与指针
+void demo() {
+    int a = 10;
+    int &amp;r = a;            // 别名，必须初始化，不能改绑
+    r = 20;                // a 变成 20
+    int *p = &amp;a;            // 指针，占 8 字节，可改指向
+    *p = 30;               // a 变成 30
+}
+
+// ④ 字符转数字：先减 '0'
+int digit(char c) { return c - '0'; }   // '3' → 3
+
+int main() {
+    B b;                    // 输出 AB
+    return 0;               // 输出 ~B~A，合计 AB~B~A
+}</code></pre></div>
+
+<div class="highlight-box green">
+<div class="hb-title">✅ 四句话带走这一讲</div>
+<p><strong>顺序</strong>：构造从外到内，析构从内到外；构造不能虚，析构可以虚。</p>
+<p style="margin-top:6px"><strong>权限</strong>：公有继承保持、保护继承降保护、私有继承全降私有；基类 private 永远摸不到。</p>
+<p style="margin-top:6px"><strong>维度</strong>：二维数组只有第一维可省，形参和初始化同一规则。</p>
+<p style="margin-top:6px"><strong>值</strong>：指针 sizeof 恒 8、相减得元素数；字符算术结果是整数，<code class="inline-code">^</code> 是异或。</p>
+</div>
+
+<hr class="divider dashed" style="margin-top:40px">
+<p style="text-align:center;color:var(--text-tertiary);font-size:14px">下一讲预告：C++ 八级 · 综合模拟与应试策略</p>
+</section>
+
+</div></main>
+<button class="back-to-top" id="backToTop">↑</button>
+<script>
+const navLinks=document.querySelectorAll('.nav-link');const secs=[];
+navLinks.forEach(l=>{const h=l.getAttribute('href');if(h&&h.startsWith('#')){const e=document.getElementById(h.slice(1));if(e)secs.push({el:e,link:l})}});
+function updateActive(){const sy=window.scrollY+80;let cur=secs[0];for(const s of secs){if(s.el.offsetTop<=sy)cur=s}for(const s of secs)s.link.classList.remove('active');if(cur)cur.link.classList.add('active')}
+window.addEventListener('scroll',updateActive);window.addEventListener('load',updateActive);
+const b=document.getElementById('backToTop');window.addEventListener('scroll',()=>b.classList.toggle('visible',window.scrollY>500));b.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+const mt=document.getElementById('menuToggle'),sb=document.getElementById('sidebar');mt.addEventListener('click',()=>{sb.classList.toggle('open');mt.textContent=sb.classList.contains('open')?'✕':'☰'});navLinks.forEach(l=>{l.addEventListener('click',()=>{if(window.innerWidth<=900){sb.classList.remove('open');mt.textContent='☰'}})});
+function toggleAnswer(b){const c=b.nextElementSibling;const o=c.classList.contains('open');if(o){c.classList.remove('open');b.classList.remove('open');b.innerHTML='<span class=\"arrow\">▶</span> 显示答案'}else{c.classList.add('open');b.classList.add('open');b.innerHTML='<span class=\"arrow\">▶</span> 隐藏答案'}}
+
+// Card Color Cycling
+document.addEventListener('DOMContentLoaded',function(){const colors=['purple','pink','teal','indigo','orange'];const cards=document.querySelectorAll('#step6>.card.success');cards.forEach((card,i)=>{card.classList.remove('success');card.classList.add(colors[i%colors.length])})});
+</script>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    document.querySelectorAll('pre code').forEach(function(block) {
+        hljs.highlightElement(block);
+    });
+});
+</script>
+
+</body></html>

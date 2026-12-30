@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>GESP七级培训 · 图的定义与遍历</title>
+<style>
+:root{--bg:#fafbfc;--surface:#ffffff;--surface-alt:#f8f9fb;--text:#1a1d28;--text-secondary:#5a6072;--text-tertiary:#8b8fa3;--border:#e4e7ed;--border-light:#eef0f4;--primary:#4f6ef7;--primary-light:#eef2ff;--primary-dark:#3b54d4;--accent:#f59e0b;--accent-light:#fffbeb;--accent-dark:#d97706;--success:#10b981;--success-light:#ecfdf5;--danger:#ef4444;--danger-light:#fef2f2;--font-mono:'SF Mono','Cascadia Code','Consolas','Monaco',monospace;--font-sans:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;--purple:#8b5cf6;--purple-light:#f5f3ff;--purple-dark:#6d28d9;--pink:#ec4899;--pink-light:#fdf2f8;--pink-dark:#be185d;--teal:#14b8a6;--teal-light:#f0fdfa;--teal-dark:#0d9488;--orange:#f97316;--orange-light:#fff7ed;--orange-dark:#c2410c;--indigo:#6366f1;--indigo-light:#eef2ff;--indigo-dark:#4338ca;--gray-50:#f8fafc;--gray-100:#f1f5f9;--gray-800:#1e293b;--shadow-sm:0 1px 2px rgba(0,0,0,.05);--shadow-md:0 4px 12px rgba(0,0,0,.08);--shadow-lg:0 8px 24px rgba(0,0,0,.12)}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}body{font-family:var(--font-sans);background:var(--bg);color:var(--text);line-height:1.7;display:flex;flex-direction:row;min-height:100vh}
+nav.sidebar{position:fixed;top:0;left:0;width:236px;height:100vh;overflow-y:auto;background:var(--surface);border-right:1px solid var(--border);padding:20px 0;z-index:100;flex-shrink:0}
+.sidebar-logo{display:flex;align-items:center;gap:10px;padding:0 20px 16px;border-bottom:1px solid var(--border);margin-bottom:12px;font-weight:700;font-size:15px;color:var(--primary)}.sidebar-logo .icon{font-size:22px}
+.nav-section{margin-bottom:8px}.nav-section-title{padding:6px 20px;font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--text-tertiary);font-weight:600}
+.nav-link{display:block;padding:7px 20px 7px 24px;font-size:13.5px;color:var(--text-secondary);text-decoration:none;border-left:3px solid transparent;transition:all .15s;cursor:pointer}
+.nav-link:hover{color:var(--primary);background:var(--surface-alt)}.nav-link.active{color:var(--primary);border-left-color:var(--primary);background:var(--primary-light);font-weight:600}
+main.main-content{margin-left:236px;flex:1;min-width:0}.content-wrapper{max-width:880px;margin:0 auto;padding:40px 48px 80px}
+h1{font-size:2.2rem;font-weight:800;line-height:1.3;margin-bottom:4px;color:var(--text)}h1 .sub{display:block;font-size:1rem;font-weight:400;color:var(--text-secondary);margin-top:6px}
+.subtitle-main{color:var(--text-tertiary);font-size:15px;margin-bottom:32px;padding-bottom:20px;border-bottom:1px solid var(--border)}
+h2.section-num{font-size:1.35rem;font-weight:700;margin:44px 0 16px;color:var(--text);display:flex;align-items:center;gap:10px;background:linear-gradient(to right,var(--primary-light),transparent);padding-left:16px;border-left:4px solid var(--primary);border-bottom:none;padding-bottom:0}
+h2 .num-badge{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:8px;background:var(--primary);color:#fff;font-size:14px;font-weight:700;flex-shrink:0}
+h3{font-size:1.1rem;font-weight:600;margin:28px 0 10px;color:var(--text)}h4{font-size:1rem;font-weight:600;margin:20px 0 8px;color:var(--text-secondary)}
+p{margin-bottom:14px;color:var(--text-secondary)}strong{color:var(--text);font-weight:600}
+ul,ol{margin:8px 0 16px;padding-left:24px;color:var(--text-secondary)}li{margin-bottom:6px}
+.card{border-radius:12px;padding:18px 22px;margin:20px 0;border:1.5px solid}
+.card.accent{background:var(--accent-light);border-color:var(--accent)}.card.accent .card-title{color:var(--accent-dark)}
+.card.primary{background:var(--primary-light);border-color:var(--primary)}.card.primary .card-title{color:var(--primary-dark)}
+.card.success{background:var(--success-light);border-color:var(--success)}.card.success .card-title{color:#047857}
+.card.danger{background:var(--danger-light);border-color:var(--danger)}.card.danger .card-title{color:#b91c1c}
+.card.purple{background:var(--purple-light);border-color:var(--purple)}.card.purple .card-title{color:var(--purple-dark)}
+.card.pink{background:var(--pink-light);border-color:var(--pink)}.card.pink .card-title{color:var(--pink-dark)}
+.card.teal{background:var(--teal-light);border-color:var(--teal)}.card.teal .card-title{color:var(--teal-dark)}
+.card.indigo{background:var(--indigo-light);border-color:var(--indigo)}.card.indigo .card-title{color:var(--indigo-dark)}
+.card.orange{background:var(--orange-light);border-color:var(--orange)}.card.orange .card-title{color:var(--orange-dark)}
+.card.flat{background:var(--surface);border-color:var(--border);box-shadow:var(--shadow-sm)}.card.flat .card-title{color:var(--text-secondary)}
+.highlight-box{border-radius:10px;padding:16px 20px;margin:18px 0;border-left:4px solid;background:linear-gradient(135deg,var(--primary-light),#fff);font-size:14.5px}.highlight-box.green{background:linear-gradient(135deg,var(--success-light),#fff);border-color:var(--success)}.highlight-box.yellow{background:linear-gradient(135deg,var(--accent-light),#fff);border-color:var(--accent)}.highlight-box.purple{background:linear-gradient(135deg,var(--purple-light),#fff);border-color:var(--purple)}.highlight-box.red{background:linear-gradient(135deg,var(--danger-light),#fff);border-color:var(--danger)}.highlight-box .hb-title{font-weight:700;font-size:14px;margin-bottom:6px;display:flex;align-items:center;gap:6px}.highlight-box p:last-child{margin-bottom:0}
+.think-box{background:linear-gradient(135deg,#f0f4ff,#fff);border:1.5px dashed var(--indigo);border-radius:12px;padding:16px 20px;margin:18px 0}.think-box .tb-title{font-weight:700;color:var(--indigo-dark);font-size:14px;margin-bottom:6px;display:flex;align-items:center;gap:6px}.think-box p:last-child{margin-bottom:0}
+.warning-box{background:var(--danger-light);border:1.5px solid var(--danger);border-radius:10px;padding:14px 18px;margin:18px 0;font-size:14px;color:#991b1b}.warning-box .wb-title{font-weight:700;font-size:14px;margin-bottom:4px;display:flex;align-items:center;gap:6px;color:#b91c1c}.warning-box p:last-child{margin-bottom:0}.warning-box .code-block{margin:10px 0}
+.tip-box{background:linear-gradient(135deg,var(--accent-light),#fff);border:1.5px solid var(--accent);border-radius:10px;padding:14px 18px;margin:18px 0;font-size:14px}.tip-box .tip-title{font-weight:700;font-size:14px;margin-bottom:4px;display:flex;align-items:center;gap:6px;color:var(--accent-dark)}.tip-box p:last-child{margin-bottom:0}
+.key-point{display:inline-block;background:linear-gradient(135deg,var(--primary-light),#e0e7ff);color:var(--primary-dark);font-weight:600;padding:1px 10px;border-radius:4px;font-size:inherit}.key-point.success{background:linear-gradient(135deg,var(--success-light),#d1fae5);color:#047857}.key-point.warn{background:linear-gradient(135deg,var(--accent-light),#fef3c7);color:var(--accent-dark)}.key-point.danger{background:linear-gradient(135deg,var(--danger-light),#fee2e2);color:#b91c1c}
+.card-title{font-weight:700;font-size:14px;margin-bottom:8px;text-transform:uppercase;letter-spacing:.3px}.card p:last-child{margin-bottom:0}
+.quote-box{background:var(--accent-light);border-left:4px solid var(--accent);padding:14px 18px;margin:18px 0;border-radius:0 8px 8px 0;font-size:14.5px;color:var(--text-secondary)}
+.table-wrapper{overflow-x:auto;margin:16px 0}table{width:100%;border-collapse:collapse;font-size:14px}
+thead th{background:var(--surface-alt);color:var(--text-secondary);font-weight:600;padding:10px 14px;text-align:left;border-bottom:2px solid var(--border);font-size:13px}
+tbody td{padding:10px 14px;border-bottom:1px solid var(--border-light);color:var(--text-secondary)}tbody tr:hover{background:var(--surface-alt)}
+.mono{font-family:var(--font-mono);color:var(--primary);font-size:13px}
+.code-block{background:#1e293b;border-radius:10px;margin:16px 0;overflow:hidden;position:relative}
+.code-block .lang-tag{position:absolute;top:8px;right:10px;font-size:11px;color:#94a3b8;background:#334155;padding:2px 8px;border-radius:4px;font-family:var(--font-mono)}
+.code-block pre{padding:18px 20px;overflow-x:auto;font-family:var(--font-mono);font-size:13.5px;line-height:1.6;color:#e2e8f0;margin:0}
+
+.inline-code{font-family:var(--font-mono);background:var(--surface-alt);padding:2px 6px;border-radius:4px;font-size:13px;color:var(--primary);border:1px solid var(--border-light)}
+hr.divider{border:none;border-top:1px solid var(--border);margin:32px 0}hr.divider.dashed{border-top-style:dashed}
+.back-to-top{position:fixed;bottom:28px;right:28px;width:44px;height:44px;border-radius:50%;background:var(--surface);border:1px solid var(--border);color:var(--text-secondary);font-size:20px;cursor:pointer;display:none;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.08);z-index:200;transition:all .2s}
+.back-to-top:hover{background:var(--primary);color:#fff;border-color:var(--primary)}.back-to-top.visible{display:flex}
+.goal-box{background:linear-gradient(135deg,var(--primary-light),#fff);border:1.5px solid var(--primary);border-radius:12px;padding:18px 22px;margin:20px 0}
+.goal-box h3{color:var(--primary-dark);margin-top:0;font-size:15px}.goal-box ul{margin-bottom:0}
+.tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:4px;font-weight:600;margin-right:4px}
+.tag-blue{background:var(--primary-light);color:var(--primary)}.tag-green{background:var(--success-light);color:var(--success)}.tag-red{background:var(--danger-light);color:var(--danger)}.tag-yellow{background:var(--accent-light);color:var(--accent-dark)}
+.answer-toggle{display:inline-flex;align-items:center;gap:6px;margin-top:12px;padding:7px 16px;border:1.5px solid var(--primary);border-radius:6px;background:var(--primary-light);color:var(--primary);font-size:13px;font-weight:600;cursor:pointer;transition:all .2s;font-family:var(--font-sans)}
+.answer-toggle:hover{background:var(--primary);color:#fff}.answer-toggle .arrow{display:inline-block;transition:transform .25s;font-size:12px}
+.answer-toggle.open .arrow{transform:rotate(90deg)}.answer-content{max-height:0;overflow:hidden;transition:max-height .35s ease-out,opacity .25s;opacity:0}
+.answer-content.open{max-height:600px;opacity:1}.answer-content .quote-box{margin-top:12px;margin-bottom:0}
+.vis{background:linear-gradient(135deg,#f0f4ff,#fff);border:1.5px dashed var(--primary);border-radius:12px;padding:16px;margin:16px 0;text-align:center}
+.vis svg{max-width:100%;height:auto}.vis-caption{font-size:13px;color:var(--text-tertiary);margin-top:8px}
+@media(max-width:900px){
+nav.sidebar{transform:translateX(-100%);transition:transform .3s}nav.sidebar.open{transform:translateX(0)}
+.menu-toggle{display:flex!important;position:fixed;top:14px;left:14px;z-index:300;width:40px;height:40px;border-radius:8px;background:var(--surface);border:1px solid var(--border);align-items:center;justify-content:center;font-size:20px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+main.main-content{margin-left:0;padding-top:10px}.content-wrapper{padding:24px 20px 60px}h1{font-size:1.7rem}}
+@media(min-width:901px){.menu-toggle{display:none}}
+nav.sidebar::-webkit-scrollbar{width:4px}nav.sidebar::-webkit-scrollbar-track{background:transparent}nav.sidebar::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}.content-wrapper>*{animation:fadeUp .4s ease-out}
+</style>
+<link rel="stylesheet" href="/vendor/highlight/atom-one-dark.min.css">
+<script src="/vendor/highlight/highlight.min.js"></script>
+</head><body>
+<button class="menu-toggle" id="menuToggle">☰</button>
+<nav class="sidebar" id="sidebar">
+<div class="sidebar-logo"><span class="icon">🕸️</span> GESP 七级 · 图与遍历</div>
+<div class="nav-section"><div class="nav-section-title">教学流程</div>
+<a class="nav-link active" href="#step1">第一步：生活引入</a>
+<a class="nav-link" href="#step2">第二步：核心概念</a>
+<a class="nav-link" href="#step3">第三步：算法/代码讲解</a>
+<a class="nav-link" href="#step4">第四步：手工模拟</a>
+<a class="nav-link" href="#step5">第五步：常见陷阱</a>
+<a class="nav-link" href="#step6">第六步：真题实战</a>
+<a class="nav-link" href="#cheatsheet">速查表</a>
+</div>
+<div class="nav-section"><div class="nav-section-title">课程导航</div>
+<a class="nav-link" href="01-数学库函数.html">01 · 数学库常用函数</a>
+<a class="nav-link" href="02-二维动态规划.html">02 · 二维动态规划</a>
+<a class="nav-link" href="03-动态规划最值优化.html">03 · DP 最值优化</a>
+<a class="nav-link active" href="04-图的定义与遍历.html">04 · 图的定义与遍历</a>
+<a class="nav-link" href="05-图论基本算法.html">05 · 图论基本算法</a>
+<a class="nav-link" href="06-哈希表.html">06 · 哈希表</a>
+</div>
+</nav>
+<main class="main-content"><div class="content-wrapper">
+
+<div class="hero-section" style="text-align:center;padding:40px 20px 28px;background:linear-gradient(135deg,#1a1d28 0%,#2a2d3a 60%,#1e293b 100%);border-radius:16px;margin-bottom:28px;border:1px solid #334155;position:relative;overflow:hidden">
+<div style="position:absolute;top:-40px;right:-40px;width:200px;height:200px;background:radial-gradient(circle,var(--primary) 0%,transparent 70%);opacity:.15;border-radius:50%"></div>
+<div style="position:absolute;bottom:-60px;left:-30px;width:180px;height:180px;background:radial-gradient(circle,var(--accent) 0%,transparent 70%);opacity:.1;border-radius:50%"></div>
+<h1 style="font-size:32px;font-weight:800;color:#fff;margin:0 0 6px;letter-spacing:-.5px;position:relative">🕸️ GESP C++ 七级 · 图的定义与遍历</h1>
+<p style="font-size:16px;color:#94a3b8;margin:0 0 20px;position:relative">顶点与边、度数公式、邻接矩阵与邻接表、DFS / BFS</p>
+<div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;position:relative">
+<span style="background:rgba(79,110,247,.2);color:#93a5ff;padding:5px 14px;border-radius:20px;font-size:13px;font-weight:600;border:1px solid rgba(79,110,247,.3)">⚡ 选择 18 题 + 判断 8 题</span>
+<span style="background:rgba(245,158,11,.15);color:#fbbf24;padding:5px 14px;border-radius:20px;font-size:13px;font-weight:600;border:1px solid rgba(245,158,11,.25)">📊 13 套试卷年均 2 题</span>
+<span style="background:rgba(16,185,129,.15);color:#34d399;padding:5px 14px;border-radius:20px;font-size:13px;font-weight:600;border:1px solid rgba(16,185,129,.25)">⭐ 分值占比 ≈ 18%</span>
+</div></div>
+
+<section id="step1">
+<h2 class="section-num"><span class="num-badge">1</span> 一、生活引入</h2>
+
+<p>图论听起来很抽象，其实它描述的是一件特别日常的事：<strong>谁和谁连在一起</strong>。地铁、微信、族谱、快递，只要你能画出"点 + 连线"，它就是一张图。</p>
+
+<div class="goal-box">
+<h3>🎯 学完这一讲，你应该能</h3>
+<ul>
+<li>看到一个场景，立刻说出它的"顶点"是什么、"边"是什么；</li>
+<li>用握手定理、完全图公式在 30 秒内算出边数或顶点数；</li>
+<li>默写邻接矩阵、邻接表、DFS、BFS、BFS 最短路五套模板；</li>
+<li>手工模拟一遍 BFS，写出每一轮的队列状态和 dist 值。</li>
+</ul>
+</div>
+
+<h3>1.1 地铁线路图——站点就是顶点</h3>
+<p><strong>问题</strong>：从 A 站出发去 E 站，最少要经过几条轨道？中途能不能在 C 站换乘到 F 站？</p>
+<p><strong>分析</strong>：把每座车站看成一个"点"，两座相邻车站之间的一段轨道看成一条"连线"。A 与 E 之间没有直达轨道，但只要沿着连线一段一段走过去，就能到达。C 站同时被两条线路使用，所以它有 3 条连线伸出去——这就是"换乘站"。</p>
+<p><strong>类比</strong>：地铁图上的连线没有箭头，从 A 坐到 B 和从 B 坐到 A 走的是同一段轨道，所以它是<strong>无向图</strong>。你要找的"最少经过几条轨道"，就是图上"从 A 到 E 的最短路径"；你要找的"能不能到"，就是"连通性"。</p>
+<p><strong>结论</strong>：<span class="key-point">站点 = 顶点（vertex）</span>，<span class="key-point">轨道 = 边（edge）</span>，<span class="key-point">换乘 = 路径上的中转顶点</span>。所谓"图的遍历"，就是从某一站出发，沿着轨道把所有能走到的站都走一遍，且每站只走一次。</p>
+
+<div class="vis">
+<svg viewBox="0 0 460 150" width="460" height="150" role="img" aria-label="地铁线路示意图">
+<line x1="50" y1="95" x2="410" y2="95" stroke="#4f6ef7" stroke-width="4" stroke-linecap="round"/>
+<line x1="230" y1="95" x2="230" y2="45" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"/>
+<circle cx="50" cy="95" r="13" fill="#eef2ff" stroke="#4f6ef7" stroke-width="3"/>
+<circle cx="140" cy="95" r="13" fill="#eef2ff" stroke="#4f6ef7" stroke-width="3"/>
+<circle cx="230" cy="95" r="15" fill="#fff7ed" stroke="#f59e0b" stroke-width="3"/>
+<circle cx="320" cy="95" r="13" fill="#eef2ff" stroke="#4f6ef7" stroke-width="3"/>
+<circle cx="410" cy="95" r="13" fill="#eef2ff" stroke="#4f6ef7" stroke-width="3"/>
+<circle cx="230" cy="45" r="13" fill="#fff7ed" stroke="#f59e0b" stroke-width="3"/>
+<text x="50" y="130" font-size="14" font-weight="700" fill="#3b54d4" text-anchor="middle">A</text>
+<text x="140" y="130" font-size="14" font-weight="700" fill="#3b54d4" text-anchor="middle">B</text>
+<text x="230" y="130" font-size="14" font-weight="700" fill="#d97706" text-anchor="middle">C</text>
+<text x="320" y="130" font-size="14" font-weight="700" fill="#3b54d4" text-anchor="middle">D</text>
+<text x="410" y="130" font-size="14" font-weight="700" fill="#3b54d4" text-anchor="middle">E</text>
+<text x="230" y="24" font-size="14" font-weight="700" fill="#d97706" text-anchor="middle">F</text>
+<text x="60" y="78" font-size="11" fill="#8b8fa3">1 号线</text>
+<text x="240" y="72" font-size="11" fill="#8b8fa3">2 号线</text>
+</svg>
+<div class="vis-caption">图 1：把地铁图抽象成图——6 个顶点（A~F）、5 条无向边，C 是换乘站，度为 3</div>
+</div>
+
+<hr class="divider">
+<h3>1.2 微信好友——认识是双向的</h3>
+<p><strong>问题</strong>：小明、小红、小刚三个人，小明和小红是好友，小红和小刚是好友。小明能不能通过小红"看到"小刚？小明一共有几个好友？</p>
+<p><strong>分析</strong>：小明—小红是一条连线，小红—小刚是另一条连线，两条线首尾相接，于是从"小明"出发沿连线走两步就能到"小刚"。小明伸出去的连线只有 1 条，所以他只有 1 个好友。</p>
+<p><strong>类比</strong>：加好友必须双方同意，A 的列表里有 B，B 的列表里一定有 A。这条连线<strong>没有方向</strong>，正是无向图。一个人伸出去的连线条数，就叫这个人的<strong>度</strong>。</p>
+<p><strong>结论</strong>：社交关系是典型的<strong>无向图</strong>。<span class="key-point">度 = 邻居个数</span>；"共同好友""几度人脉"本质上都是图上路径问题。</p>
+
+<hr class="divider">
+<h3>1.3 家族族谱——箭头指向下一代</h3>
+<p><strong>问题</strong>：族谱上"爷爷 → 爸爸 → 我"，能不能反过来写成"我 → 爸爸"？一个家族里会不会出现"某人是自己的祖先"这种怪事？</p>
+<p><strong>分析</strong>：血缘关系有明确方向，箭头只能从上一代指向下一代。而且顺着箭头一直走，永远回不到起点——不可能出现循环。</p>
+<p><strong>类比</strong>：这种"有方向、无环"的图叫<strong>有向无环图</strong>（DAG）。课程先修关系、任务依赖关系、编译器依赖关系都是 DAG，因为"先修我自己的课"是荒谬的。</p>
+<p><strong>结论</strong>：族谱是<strong>DAG</strong>。在有向图里，伸进来的箭头数叫<span class="key-point">入度</span>，伸出去的箭头数叫<span class="key-point">出度</span>。族谱中一个人的入度是父母数，出度是子女数。DAG 上可以做强制的"先后排序"，这就是拓扑排序。</p>
+
+<hr class="divider">
+<h3>1.4 快递路线——边上有公里数</h3>
+<p><strong>问题</strong>：仓库要往 5 个小区送货，每条路的路况不同、长度不同，怎样安排路线总里程最短？</p>
+<p><strong>分析</strong>：路是单向单行道（有方向），每条路还挂着一个数字表示公里数（有重量）。这时候光知道"通不通"不够，还得知道"走这条边要花多少代价"。</p>
+<p><strong>类比</strong>：边带数字的图叫<strong>带权图</strong>，数字叫<strong>权值</strong>，可以表示距离、时间、运费、花费。求"总花费最小"的路线，就是<strong>最短路问题</strong>；而本讲先用无权图打基础——无权图里每条边权值都当成 1，"最少边数"就是最短路。</p>
+<p><strong>结论</strong>：快递网络是<strong>有向带权图</strong>。存储时邻接矩阵的格子不再存 0/1，而存权值；"无边"用一个很大的数 <code class="inline-code">INF</code> 表示，防止被误当成 0 权边。</p>
+
+<div class="highlight-box yellow">
+<div class="hb-title">💡 四个场景，一张总结</div>
+<p>地铁 = 无向无权；微信 = 无向无权；族谱 = 有向无环；快递 = 有向带权。<strong>判断一张图是什么类型，只问两句话：边有没有箭头？边上有没有数字？</strong>这两问决定了后面用哪种存法、哪种算法。</p>
+</div>
+
+<hr class="divider">
+
+</section>
+
+<section id="step2">
+<h2 class="section-num"><span class="num-badge">2</span> 二、核心概念</h2>
+
+<h3>2.1 图的数学定义</h3>
+<p>图记作 <code class="inline-code">G = (V, E)</code>。其中 <code class="inline-code">V</code> 是<strong>顶点集合</strong>（Vertex），<code class="inline-code">E</code> 是<strong>边集合</strong>（Edge）。一张图只关心两件事：<strong>有哪些点</strong>、<strong>哪些点之间有线</strong>。至于点画在纸上的位置、线画得直不直，都不影响图的结构。</p>
+<div class="highlight-box">
+<div class="hb-title">📌 n 与 m</div>
+<p>竞赛里习惯用 <code class="inline-code">n</code> 表示顶点数（<code class="inline-code">|V|</code>），<code class="inline-code">m</code> 表示边数（<code class="inline-code">|E|</code>）。后面的复杂度 O(n+m)、O(n²) 都是围绕这两个量写的。<strong>读题第一件事：把 n 和 m 的范围圈出来。</strong></p>
+</div>
+
+<h3>2.2 图的分类与基本概念</h3>
+<div class="table-wrapper"><table>
+<thead><tr><th>概念</th><th>定义</th><th>备注 / 考点</th></tr></thead>
+<tbody>
+<tr><td><strong>无向图</strong></td><td>边 (u, v) 没有方向，u 与 v 互为邻居</td><td>边数最多 C(n,2) = n(n−1)/2</td></tr>
+<tr><td><strong>有向图</strong></td><td>边 &lt;u, v&gt; 从 u 指向 v，u 为弧尾、v 为弧头</td><td>边数最多 n(n−1)</td></tr>
+<tr><td><strong>简单图</strong></td><td>无自环、无重边</td><td>竞赛题默认都是简单图</td></tr>
+<tr><td><strong>度 deg(v)</strong></td><td>与 v 相关联的边数</td><td>有向图分入度、出度</td></tr>
+<tr><td><strong>路径</strong></td><td>顶点序列 v₀,v₁,…,vₖ，相邻两点有边</td><td>简单路径：顶点不重复</td></tr>
+<tr><td><strong>回路 / 环</strong></td><td>首尾相同的路径</td><td>有向图判环是高频考点</td></tr>
+<tr><td><strong>连通</strong></td><td>无向图中任意两点互相可达</td><td>连通分量 = 极大连通子图</td></tr>
+<tr><td><strong>强连通</strong></td><td>有向图中任意两点互相可达</td><td>强连通分量 SCC</td></tr>
+<tr><td><strong>连通图</strong></td><td>整个图只有一个连通分量</td><td>n 个点的连通图至少 n−1 条边</td></tr>
+<tr><td><strong>完全图</strong></td><td>任意两点之间都有边</td><td>无向 Kₙ 有 n(n−1)/2 条边</td></tr>
+<tr><td><strong>生成树</strong></td><td>连通图的极小连通子图，含全部 n 个点、n−1 条边</td><td>树 = 无环连通图</td></tr>
+<tr><td><strong>稀疏 / 稠密</strong></td><td>边数远小于 n² / 接近 n²</td><td>决定存储结构的选择</td></tr>
+<tr><td><strong>DAG</strong></td><td>有向无环图</td><td>拓扑排序的前提</td></tr>
+</tbody></table></div>
+
+<div class="highlight-box purple">
+<div class="hb-title">🌳 树与图的关系（判断题最爱考）</div>
+<p>树是"<strong>连通且无环</strong>"的无向图。把树的每条边定向为"父 → 子"，得到 DAG；定向为"子 → 父"，仍是 DAG，但<strong>不是强连通图</strong>（孩子回不到父亲）。所以"有生成树 ⇒ 强连通"是错的，这是真题 13 的陷阱。</p>
+</div>
+
+<h3>2.3 核心公式：度数与边数</h3>
+<p>这一组公式是七级选择题的"计算题主战场"，必须背到条件反射。所有公式都可以从<strong>"一条边贡献两个度"</strong>这一句话推出来。</p>
+<div class="table-wrapper"><table>
+<thead><tr><th>公式</th><th>内容</th><th>常见考法</th></tr></thead>
+<tbody>
+<tr><td><strong>握手定理</strong></td><td>无向图中 Σdeg(v) = 2E</td><td>已知边数求度数和</td></tr>
+<tr><td><strong>出度入度定理</strong></td><td>有向图中 Σ入度 = Σ出度 = E</td><td>判断选项正误</td></tr>
+<tr><td><strong>无向完全图</strong></td><td>E = n(n−1)/2</td><td>求"还差几条边成完全图"</td></tr>
+<tr><td><strong>有向完全图</strong></td><td>E = n(n−1)</td><td>同上，注意是两倍</td></tr>
+<tr><td><strong>连通图最少边</strong></td><td>E ≥ n−1</td><td>树恰好取等</td></tr>
+<tr><td><strong>生成树边数</strong></td><td>恒为 n−1</td><td>判断题常考</td></tr>
+<tr><td><strong>非连通图最多边</strong></td><td>把 n−1 个点做成完全图：C(n−1,2)</td><td>已知边数反推最少点数</td></tr>
+</tbody></table></div>
+
+<div class="think-box">
+<div class="tb-title">🧠 为什么完全图是 n(n−1)/2？</div>
+<p>n 个点，每个点都能和剩下 n−1 个点相连，于是有 n(n−1) 个"点对方向"。但无向边 (u,v) 与 (v,u) 是同一条，被数了两遍，所以要除以 2。有向图两个方向是两条不同的弧，不除以 2，结果就是 n(n−1)。<strong>除以 2 还是不除，就是无向与有向的唯一区别。</strong></p>
+</div>
+
+<div class="highlight-box yellow">
+<div class="hb-title">🔑 反推题型通用套路</div>
+<p>题目给"有 28 条边，至少几个顶点"，做法固定三步：① 把候选 n 代入 n(n−1)/2，看是否"恰好够"；② 找到最小的 n 使完全图边数 ≥ 题给边数；③ 如果是"非连通图"，还要<strong>再加 1 个孤立点</strong>。把 8 个点连满正好 28 条边，但那是连通图；要非连通必须留一个点孤立，所以答案是 9。</p>
+</div>
+
+<h3>2.4 两种存图方式：邻接矩阵 vs 邻接表</h3>
+<p>存图要回答的问题是：<strong>给定一个点 u，我怎么知道它和谁相连？</strong>两种结构给出两种回答方式。</p>
+<ul>
+<li><strong>邻接矩阵</strong>：开一个 n×n 的二维数组，<code class="inline-code">g[u][v]</code> 记录 u 到 v 有没有边。像一张"关系总表"，查得快，但占地方。</li>
+<li><strong>邻接表</strong>：给每个点配一个列表，只把真正的邻居写进去。像每个人的"通讯录"，只记认识的人，省地方。</li>
+</ul>
+<div class="table-wrapper"><table>
+<thead><tr><th>操作</th><th>邻接矩阵</th><th>邻接表</th></tr></thead>
+<tbody>
+<tr><td>空间</td><td>O(n²)</td><td>O(n + m)</td></tr>
+<tr><td>判断 u、v 是否相邻</td><td><strong>O(1)</strong></td><td>O(deg(u))</td></tr>
+<tr><td>枚举某点的所有邻居</td><td>O(n)（要扫整行）</td><td><strong>O(deg(u))</strong></td></tr>
+<tr><td>求某点的度</td><td>无向图扫一行 O(n)；有向图需扫行+列 O(n)</td><td>无向图 O(1)，有向图需出度表 + 入度表</td></tr>
+<tr><td>遍历整张图（DFS/BFS）</td><td>O(n²)</td><td><strong>O(n + m)</strong></td></tr>
+<tr><td>适用场景</td><td>稠密图、需频繁判边、n 较小</td><td>稀疏图、n 很大</td></tr>
+</tbody></table></div>
+
+<div class="highlight-box green">
+<div class="hb-title">✅ 一句话结论</div>
+<p><strong>"判断两点是否相邻"用矩阵快，"遍历某点的所有边"用邻接表快。</strong>遍历整张图时，邻接表是 O(n+m)，邻接矩阵是 O(n²)，所以大图必须用邻接表。n ≤ 1000 且边很密时，矩阵反而更省事。</p>
+</div>
+
+<h3>2.5 DFS 与 BFS</h3>
+<p>两种遍历都必须配一个 <code class="inline-code">vis</code> 数组，防止重复访问造成死循环。它们的区别只在"下一步先走哪个"。</p>
+<div class="table-wrapper"><table>
+<thead><tr><th>对比项</th><th>DFS</th><th>BFS</th></tr></thead>
+<tbody>
+<tr><td>数据结构</td><td>栈（递归调用栈 / 显式 stack）</td><td>队列 queue</td></tr>
+<tr><td>扩展方式</td><td>深度优先，走到底再回溯</td><td>按层扩展，先近后远</td></tr>
+<tr><td>能否求无权最短路</td><td>能，但需枚举所有路径，效率低</td><td><strong>能，第一次到达即最短</strong></td></tr>
+<tr><td>空间</td><td>O(深度)</td><td>O(宽度)</td></tr>
+<tr><td>典型应用</td><td>连通块、判环、拓扑排序、回溯</td><td>无权最短路、分层、连通块</td></tr>
+<tr><td>层次信息</td><td>无天然层次</td><td><code class="inline-code">dist[v] = dist[u] + 1</code> 天然记录层数</td></tr>
+</tbody></table></div>
+
+<div class="tip-box">
+<div class="tip-title">⚠️ DFS 与二叉树遍历的关系</div>
+<p>二叉树的先序、中序、后序遍历本质上都是 DFS（深度优先）；层序遍历才是 BFS。图中 DFS 与树先序遍历思想一致 —— 都是"先访问自己，再深入孩子"。</p>
+</div>
+
+<h3>2.6 遍历序列的唯一性</h3>
+<ul>
+<li><strong>序列不唯一</strong>：同一个图从同一个起点出发，邻居的枚举顺序不同，得到 DFS/BFS 序列可能不同。题目说"可能是下列哪个序列"就是这个原因。</li>
+<li><strong>判断技巧</strong>：DFS 序列要求"当前点与下一个点相邻，或存在回溯路径"；BFS 序列要求"按层出现，同层内可任意排列，且每个点必须与某个更早层的点相邻"。</li>
+</ul>
+
+<hr class="divider">
+
+</section>
+
+<section id="step3">
+<h2 class="section-num"><span class="num-badge">3</span> 三、算法/代码详解</h2>
+
+<p>下面五段代码是七级图论的全部"地基"：两种存图 + 三种遍历。每一段都能直接抄进考场。</p>
+
+<h3>3.1 邻接矩阵存图</h3>
+<p><strong>用途</strong>：n 较小（n ≤ 1000）、需要 O(1) 判边、或图很稠密时首选。核心是 <code class="inline-code">g[u][v] = 1</code>，无向图必须<strong>对称赋值两次</strong>。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+
+const int N = 1005;
+int g[N][N];        // g[u][v] = 1 表示 u 与 v 之间有边
+int n, m;           // n 个点，m 条边
+
+int main() {
+    cin &gt;&gt; n &gt;&gt; m;
+    for (int i = 1; i &lt;= m; i++) {
+        int u, v;
+        cin &gt;&gt; u &gt;&gt; v;
+        g[u][v] = 1;            // 有向图只写这一行
+        g[v][u] = 1;            // 无向图必须再反向写一次
+    }
+
+    // 判边：O(1)，这是矩阵最大的优势
+    if (g[1][2]) cout &lt;&lt; "1 和 2 相邻" &lt;&lt; endl;
+
+    // 求 1 号点的度：扫一整行，O(n)
+    int d = 0;
+    for (int v = 1; v &lt;= n; v++) d += g[1][v];
+    cout &lt;&lt; "deg(1) = " &lt;&lt; d &lt;&lt; endl;
+    return 0;
+}</code></pre></div>
+
+<p>如果是<strong>带权图</strong>，格子不存 0/1 而存权值，无边存一个足够大的 <code class="inline-code">INF</code>：</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">const int INF = 0x3f3f3f3f;      // 约 10 亿，两个相加也不会溢出 int
+int w[N][N];
+
+// 初始化：自己到自己为 0，其余为 INF
+for (int i = 1; i &lt;= n; i++)
+    for (int j = 1; j &lt;= n; j++)
+        w[i][j] = (i == j ? 0 : INF);
+
+cin &gt;&gt; u &gt;&gt; v &gt;&gt; c;
+w[u][v] = min(w[u][v], c);      // 有重边时取较小权值
+w[v][u] = min(w[v][u], c);      // 无向带权图同样要对称</code></pre></div>
+
+<h3>3.2 邻接表存图</h3>
+<p><strong>用途</strong>：n 很大（10⁵ 级别）、边数不多（稀疏图）时的标准写法。<code class="inline-code">g[u]</code> 是一个 <code class="inline-code">vector</code>，里面只装 u 的真实邻居。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;vector&gt;
+using namespace std;
+
+const int N = 100005;
+vector&lt;int&gt; g[N];       // g[u] 存 u 的所有邻居
+int n, m;
+
+int main() {
+    cin &gt;&gt; n &gt;&gt; m;
+    for (int i = 1; i &lt;= m; i++) {
+        int u, v;
+        cin &gt;&gt; u &gt;&gt; v;
+        g[u].push_back(v);      // 从 u 连到 v
+        g[v].push_back(u);      // 无向图：反向再插一次
+    }
+
+    // 枚举 1 号点的邻居：O(deg(1))，比矩阵的 O(n) 快
+    for (int i = 0; i &lt; (int)g[1].size(); i++)
+        cout &lt;&lt; g[1][i] &lt;&lt; " ";
+    cout &lt;&lt; endl;
+
+    // 无向图中，g[u].size() 恰好就是 u 的度，O(1)
+    cout &lt;&lt; "deg(1) = " &lt;&lt; g[1].size() &lt;&lt; endl;
+    return 0;
+}</code></pre></div>
+
+<p>带权时把 <code class="inline-code">int</code> 换成结构体，用 <code class="inline-code">.to</code> 和 <code class="inline-code">.w</code> 取目标点和权值：</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">struct Edge {
+    int to;     // 目标顶点
+    int w;      // 边权
+};
+vector&lt;Edge&gt; g[N];
+
+// 加一条 u → v、权值为 w 的边
+g[u].push_back({v, w});
+g[v].push_back({u, w});     // 无向图才写这一行</code></pre></div>
+
+<h3>3.3 DFS 递归模板</h3>
+<p><strong>用途</strong>：求连通块、判环、枚举所有路径、拓扑排序。<strong>思路</strong>：进入一个点就立刻标记并输出，然后按邻接表顺序逐个往没去过的邻居里钻，钻不动了自然回溯。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;vector&gt;
+using namespace std;
+
+const int N = 100005;
+vector&lt;int&gt; g[N];
+bool vis[N];            // 全局数组默认全为 false
+
+void dfs(int u) {
+    vis[u] = true;                  // 进点就标记，防止绕回来重复访问
+    cout &lt;&lt; u &lt;&lt; " ";               // 访问动作
+    for (int i = 0; i &lt; (int)g[u].size(); i++) {
+        int v = g[u][i];
+        if (!vis[v]) dfs(v);        // 只往没去过的点深入
+    }
+}
+
+int main() {
+    int n, m;
+    cin &gt;&gt; n &gt;&gt; m;
+    for (int i = 1; i &lt;= m; i++) {
+        int u, v;
+        cin &gt;&gt; u &gt;&gt; v;
+        g[u].push_back(v);
+        g[v].push_back(u);
+    }
+
+    // 起点任意；若图不连通，必须对每个未访问点再启动一次
+    for (int i = 1; i &lt;= n; i++)
+        if (!vis[i]) dfs(i);
+
+    return 0;
+}</code></pre></div>
+
+<div class="tip-box">
+<div class="tip-title">💡 递归深度</div>
+<p>链状图（1—2—3—…—n）会让 DFS 递归 n 层，n = 10⁵ 时可能爆栈。考场上 n 很大且图可能是链时，要么改写成显式 <code class="inline-code">stack</code>，要么改用 BFS。</p>
+</div>
+
+<h3>3.4 BFS 队列模板</h3>
+<p><strong>用途</strong>：按层遍历、求无权最短路、求连通块。<strong>思路</strong>：起点入队 → 每次取队头 → 把队头所有没访问过的邻居<strong>入队前就标记</strong> → 循环到队空。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;queue&gt;
+using namespace std;
+
+const int N = 100005;
+vector&lt;int&gt; g[N];
+bool vis[N];
+
+void bfs(int s) {               // s 为起点
+    queue&lt;int&gt; q;
+    q.push(s);
+    vis[s] = true;              // 起点入队时立刻标记
+
+    while (!q.empty()) {
+        int u = q.front();
+        q.pop();                // 取出队头
+        cout &lt;&lt; u &lt;&lt; " ";       // 访问动作
+
+        for (int i = 0; i &lt; (int)g[u].size(); i++) {
+            int v = g[u][i];
+            if (!vis[v]) {
+                vis[v] = true;  // 关键：入队前就标记，防止同一点被多次入队
+                q.push(v);
+            }
+        }
+    }
+}</code></pre></div>
+
+<h3>3.5 BFS 求无权图最短路</h3>
+<p><strong>用途</strong>：求起点到每个点的<strong>最少边数</strong>。把 <code class="inline-code">vis</code> 换成 <code class="inline-code">dist</code> 数组，用 <code class="inline-code">-1</code> 同时表示"未访问"和"不可达"，<code class="inline-code">dist[v] = dist[u] + 1</code> 就是层数递推。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;queue&gt;
+using namespace std;
+
+const int N = 100005;
+vector&lt;int&gt; g[N];
+int dist[N];                    // dist[v] = s 到 v 的最少边数
+int n;
+
+void bfs(int s) {
+    for (int i = 1; i &lt;= n; i++) dist[i] = -1;   // -1 表示还没到达
+    queue&lt;int&gt; q;
+    q.push(s);
+    dist[s] = 0;                // 起点到自己需要 0 条边
+
+    while (!q.empty()) {
+        int u = q.front();
+        q.pop();
+        for (int i = 0; i &lt; (int)g[u].size(); i++) {
+            int v = g[u][i];
+            if (dist[v] == -1) {        // 第一次到达，一定是最短的
+                dist[v] = dist[u] + 1;
+                q.push(v);
+            }
+        }
+    }
+}
+// 结束后：dist[v] 即最少边数；dist[v] == -1 表示 s 到 v 不可达</code></pre></div>
+
+<div class="highlight-box purple">
+<div class="hb-title">🧩 为什么第一次到达就是最短？</div>
+<p>BFS 按层推进：第 0 层是起点，第 1 层是起点的邻居，第 2 层是"再走一步"能到的点……队列保证了<strong>层数小的点一定先被处理</strong>。所以一个点第一次被访问时，必然是用最少边数到达的。这就是"无权图 BFS 求最短路"的全部原理，也是真题 25 的判断依据。</p>
+</div>
+
+<h3>3.6 易错写法对比：BFS 的标记时机</h3>
+<p>同样的 BFS，把 <code class="inline-code">vis[u] = true</code> 从"入队前"挪到"出队后"，程序仍能跑出正确顺序，但队列里会出现<strong>重复的点</strong>，复杂度退化。这是七级最容易写错的一行。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">// ❌ 错误：出队时才标记
+while (!q.empty()) {
+    int u = q.front(); q.pop();
+    vis[u] = true;              // 太晚了！u 入队时没标记，可能被多个邻居重复塞进队列
+    for (int v : g[u])
+        if (!vis[v]) q.push(v);
+}
+
+// ✅ 正确：入队前就标记
+while (!q.empty()) {
+    int u = q.front(); q.pop();
+    for (int v : g[u])
+        if (!vis[v]) {
+            vis[v] = true;      // 谁把 v 放进队列，谁负责立刻标记
+            q.push(v);
+        }
+}</code></pre></div>
+
+<p><strong>错在哪</strong>：假设 1 的邻居是 2 和 3，2 和 3 都连着 4。出队 2 时把 4 入队（此时 4 未标记），出队 3 时 4 还没被处理、仍是未标记状态，于是 4 又被入队一次。点少时看不出问题，点多时队列会膨胀到边数级别。</p>
+
+<hr class="divider">
+
+</section>
+
+<section id="step4">
+<h2 class="section-num"><span class="num-badge">4</span> 四、手工模拟——BFS 与 DFS 走同一张图</h2>
+
+<p>取一张 5 个点、5 条边的无向图，边集为 <code class="inline-code">(1,2) (1,3) (2,4) (3,4) (4,5)</code>，从 1 号点出发。下面一步步把队列和栈的变化写出来。</p>
+
+<div class="vis">
+<svg viewBox="0 0 420 400" width="420" height="400" role="img" aria-label="五个顶点五条边的无向图">
+<line x1="210" y1="50" x2="110" y2="145" stroke="#94a3b8" stroke-width="2.5"/>
+<line x1="210" y1="50" x2="310" y2="145" stroke="#94a3b8" stroke-width="2.5"/>
+<line x1="110" y1="145" x2="210" y2="245" stroke="#94a3b8" stroke-width="2.5"/>
+<line x1="310" y1="145" x2="210" y2="245" stroke="#94a3b8" stroke-width="2.5"/>
+<line x1="210" y1="245" x2="210" y2="350" stroke="#94a3b8" stroke-width="2.5"/>
+<circle cx="210" cy="50" r="24" fill="#eef2ff" stroke="#4f6ef7" stroke-width="3"/>
+<circle cx="110" cy="145" r="24" fill="#eef2ff" stroke="#4f6ef7" stroke-width="3"/>
+<circle cx="310" cy="145" r="24" fill="#eef2ff" stroke="#4f6ef7" stroke-width="3"/>
+<circle cx="210" cy="245" r="24" fill="#eef2ff" stroke="#4f6ef7" stroke-width="3"/>
+<circle cx="210" cy="350" r="24" fill="#eef2ff" stroke="#4f6ef7" stroke-width="3"/>
+<text x="210" y="50" font-size="19" font-weight="700" fill="#3b54d4" text-anchor="middle" dominant-baseline="central">1</text>
+<text x="110" y="145" font-size="19" font-weight="700" fill="#3b54d4" text-anchor="middle" dominant-baseline="central">2</text>
+<text x="310" y="145" font-size="19" font-weight="700" fill="#3b54d4" text-anchor="middle" dominant-baseline="central">3</text>
+<text x="210" y="245" font-size="19" font-weight="700" fill="#3b54d4" text-anchor="middle" dominant-baseline="central">4</text>
+<text x="210" y="350" font-size="19" font-weight="700" fill="#3b54d4" text-anchor="middle" dominant-baseline="central">5</text>
+<text x="262" y="34" font-size="12" fill="#047857">dist 0</text>
+<text x="62" y="122" font-size="12" fill="#047857">dist 1</text>
+<text x="348" y="122" font-size="12" fill="#047857">dist 1</text>
+<text x="262" y="252" font-size="12" fill="#047857">dist 2</text>
+<text x="262" y="357" font-size="12" fill="#047857">dist 3</text>
+</svg>
+<div class="vis-caption">图 2：五顶点梯形图。右侧绿色数字是从 1 号点出发的 BFS 层数（最少边数）</div>
+</div>
+
+<h3>4.1 先把邻接表写出来</h3>
+<p>按输入顺序 <code class="inline-code">(1,2) (1,3) (2,4) (3,4) (4,5)</code> 依次插入，无向图双向插，得到：</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">g[1] = {2, 3}       // 度 2
+g[2] = {1, 4}       // 度 2
+g[3] = {1, 4}       // 度 2
+g[4] = {2, 3, 5}    // 度 3
+g[5] = {4}          // 度 1
+
+// 握手定理验算：2+2+2+3+1 = 10 = 2 × 5 条边 ✓</code></pre></div>
+
+<h3>4.2 BFS 逐轮推演</h3>
+<p>初始：<code class="inline-code">q = [1]</code>，<code class="inline-code">dist[1] = 0</code>，其余为 −1。</p>
+<div class="table-wrapper"><table>
+<thead><tr><th>轮次</th><th>出队点</th><th>检查邻居</th><th>新入队点</th><th>队列状态（队头在左）</th><th>dist 变化</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>1</td><td>2、3 均未访问</td><td>2, 3</td><td>[2, 3]</td><td>dist[2]=1，dist[3]=1</td></tr>
+<tr><td>2</td><td>2</td><td>1 已访问；4 未访问</td><td>4</td><td>[3, 4]</td><td>dist[4]=2</td></tr>
+<tr><td>3</td><td>3</td><td>1、4 都已访问</td><td>无</td><td>[4]</td><td>不变</td></tr>
+<tr><td>4</td><td>4</td><td>2、3 已访问；5 未访问</td><td>5</td><td>[5]</td><td>dist[5]=3</td></tr>
+<tr><td>5</td><td>5</td><td>4 已访问</td><td>无</td><td>[] （空）</td><td>不变</td></tr>
+</tbody></table></div>
+
+<p>出队顺序（即 BFS 访问序列）：</p>
+<div class="highlight-box green">
+<div class="hb-title">📤 BFS 序列与 dist</div>
+<p>访问序列：<strong>1 → 2 → 3 → 4 → 5</strong><br>
+dist 数组：<code class="inline-code">dist[1]=0, dist[2]=1, dist[3]=1, dist[4]=2, dist[5]=3</code><br>
+含义：1 到 5 最少要走 3 条边，路径是 1 → 2 → 4 → 5（或 1 → 3 → 4 → 5，长度相同）。</p>
+</div>
+
+<p><strong>注意第 3 轮</strong>：3 号的邻居 4 已经在第 2 轮入队并标记过了，所以这里<strong>不会</strong>再入队一次。如果错误地把标记放在出队时，第 3 轮就会把 4 再塞进队列，队列变成 [4, 4]，这就是陷阱 2。</p>
+
+<h3>4.3 DFS 访问顺序推演</h3>
+<p>同样的图、同样的邻接表顺序，从 1 号点递归：进入一个点就打印，然后按 <code class="inline-code">g[u]</code> 的顺序找第一个没访问的邻居继续深入，走不通就返回上一层。</p>
+<div class="table-wrapper"><table>
+<thead><tr><th>步骤</th><th>当前点</th><th>邻接表</th><th>动作</th><th>已得序列</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>1</td><td>{2, 3}</td><td>标记 1，输出；2 未访问 → 深入 2</td><td>1</td></tr>
+<tr><td>2</td><td>2</td><td>{1, 4}</td><td>标记 2，输出；1 已访问，4 未访问 → 深入 4</td><td>1, 2</td></tr>
+<tr><td>3</td><td>4</td><td>{2, 3, 5}</td><td>标记 4，输出；2 已访问，3 未访问 → 深入 3</td><td>1, 2, 4</td></tr>
+<tr><td>4</td><td>3</td><td>{1, 4}</td><td>标记 3，输出；1、4 都已访问 → 回溯到 4</td><td>1, 2, 4, 3</td></tr>
+<tr><td>5</td><td>4</td><td>{2, 3, 5}</td><td>继续扫到 5，未访问 → 深入 5</td><td>1, 2, 4, 3</td></tr>
+<tr><td>6</td><td>5</td><td>{4}</td><td>标记 5，输出；4 已访问 → 回溯到 4 → 回溯到 2 → 回溯到 1</td><td>1, 2, 4, 3, 5</td></tr>
+<tr><td>7</td><td>1</td><td>{2, 3}</td><td>3 已访问，全部结束</td><td>1, 2, 4, 3, 5</td></tr>
+</tbody></table></div>
+
+<div class="highlight-box">
+<div class="hb-title">🔍 两种序列对比</div>
+<p>BFS：<strong>1 2 3 4 5</strong>（按层，同层按入队顺序）<br>
+DFS：<strong>1 2 4 3 5</strong>（一条路走到底，3 被"绕"到了第 4 位）<br>
+差异根源：BFS 用<strong>队列</strong>，先入先出，所以第 1 层的 2、3 必须都处理完才轮到第 2 层的 4；DFS 用<strong>栈</strong>（递归），谁最新进去谁先出来，所以 2 会先把 4 拖进深层，3 只能等回溯后再处理。</p>
+</div>
+
+<div class="think-box">
+<div class="tb-title">🧠 如果换一个枚举顺序会怎样？</div>
+<p>把邻接表改成 <code class="inline-code">g[1] = {3, 2}</code>，BFS 序列会变成 <strong>1 3 2 4 5</strong>，DFS 序列会变成 <strong>1 3 4 2 5</strong>。可见<strong>同一张图、同一个起点，遍历序列并不唯一</strong>——这正是真题 24 考的点。做题时看到"可能是什么序列"，不要去背某个固定答案，而要验证该序列是否满足遍历规则。</p>
+</div>
+
+<hr class="divider">
+
+</section>
+
+<section id="step5">
+<h2 class="section-num"><span class="num-badge">5</span> 五、常见陷阱</h2>
+
+<h3>陷阱 1：忘了 vis 数组，程序死循环</h3>
+<div class="warning-box">
+<div class="wb-title">🚨 无向图里 u 能到 v，v 也能回 u</div>
+<p>无向图每条边都是双向的。从 1 走到 2 后，2 的邻居里有 1，如果没有 <code class="inline-code">vis</code> 判断，就会从 2 回到 1，再从 1 到 2……无限递归直到栈溢出（Segmentation fault）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">// ❌ 错误：没有 vis，1→2→1→2 无限递归
+void dfs(int u) {
+    cout &lt;&lt; u &lt;&lt; " ";
+    for (int v : g[u]) dfs(v);
+}
+
+// ✅ 正确：进点即标记，只走未访问的邻居
+void dfs(int u) {
+    vis[u] = true;
+    cout &lt;&lt; u &lt;&lt; " ";
+    for (int v : g[u])
+        if (!vis[v]) dfs(v);
+}</code></pre></div>
+<p><strong>正确做法</strong>：<code class="inline-code">vis</code> 开成全局 <code class="inline-code">bool</code> 数组（自动为 false），进入函数<strong>第一行</strong>就标记。</p>
+</div>
+
+<h3>陷阱 2：BFS 出队时才标记，同一点被多次入队</h3>
+<div class="warning-box">
+<div class="wb-title">🚨 标记要放在 push 之前，不是 pop 之后</div>
+<p>若在出队后才 <code class="inline-code">vis[u] = true</code>，那么一个点在被处理之前一直是"未访问"状态，它的多个邻居会各自把它塞进队列一次。图越密，重复越多，队列长度可能从 O(n) 膨胀到 O(m)，甚至在特殊图上反复入队。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">// ❌ 错误：先 push 后（出队时）标记
+if (!vis[v]) q.push(v);
+// ... 出队时 ...
+vis[u] = true;
+
+// ✅ 正确：标记和 push 紧紧绑在一起
+if (!vis[v]) { vis[v] = true; q.push(v); }</code></pre></div>
+<p><strong>一句口诀</strong>：<span class="key-point danger">谁 push，谁标记</span>。BFS 的标记时机永远在入队前，这是与 DFS 最容易混淆的地方。</p>
+</div>
+
+<h3>陷阱 3：无向图邻接矩阵只赋值一边</h3>
+<div class="warning-box">
+<div class="wb-title">🚨 g[u][v] 写了，g[v][u] 忘了</div>
+<p>无向边 (u, v) 在矩阵中必须<strong>对称</strong>：<code class="inline-code">g[u][v] = g[v][u] = 1</code>。只写一边的话，从 v 出发就找不到 u，图被悄悄改成了有向图。这种错误不会报错，只会让遍历少访问一半的点，极难调试。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">// ❌ 错误：无向图只写了一个方向
+g[u][v] = 1;
+
+// ✅ 正确：两个方向都写
+g[u][v] = 1;
+g[v][u] = 1;
+
+// 邻接表同理
+g[u].push_back(v);
+g[v].push_back(u);     // 这一行不能少</code></pre></div>
+<p><strong>检查方法</strong>：无向图跑完 DFS 后，若从任一点出发都能访问到全部 n 个点（图连通时），说明对称赋值没写错。</p>
+</div>
+
+<h3>陷阱 4：混淆"度"与"出度"</h3>
+<div class="warning-box">
+<div class="wb-title">🚨 有向图求"度"要双向统计</div>
+<p>有向图中一个点的<strong>度 = 入度 + 出度</strong>。邻接表 <code class="inline-code">g[u].size()</code> 只能得到<strong>出度</strong>，直接拿它当"度"就错了。邻接矩阵也一样：扫第 u 行只得到出度，还要再扫第 u 列才能补上入度。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">// 有向图：邻接表求"度"，需要额外维护入度数组
+int outdeg[N], indeg[N];
+for (每条弧 u→v) {
+    outdeg[u]++;
+    indeg[v]++;
+    g[u].push_back(v);       // 有向图只插一个方向
+}
+int degree = outdeg[u] + indeg[u];   // 这才是 u 的度
+
+// 有向图：邻接矩阵求"度"，行 + 列
+int d = 0;
+for (int v = 1; v &lt;= n; v++) d += g[u][v];   // 出度
+for (int v = 1; v &lt;= n; v++) d += g[v][u];   // 入度</code></pre></div>
+<p><strong>联系真题 9</strong>：正因如此，用邻接表求有向图中某点的度，要么扫全表补入度，要么额外存入度数组，复杂度是 <code class="inline-code">O(n+e)</code>，不是 O(出度)。</p>
+</div>
+
+<h3>陷阱 5：完全图边数公式用错</h3>
+<div class="warning-box">
+<div class="wb-title">🚨 有向图是 n(n−1)，不要再除以 2</div>
+<p>无向完全图 <code class="inline-code">E = n(n−1)/2</code>，有向完全图 <code class="inline-code">E = n(n−1)</code>。有向图中 u→v 和 v→u 是<strong>两条不同的弧</strong>，都要算进去，所以是有向的两倍。考试中最常见的错法就是看到"完全图"就条件反射除以 2。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">// n = 10 时
+// 无向完全图：10 × 9 / 2 = 45 条边
+// 有向完全图：10 × 9     = 90 条边
+
+// 已给 30 条边，问还差多少
+// 无向：45 - 30 = 15 条   （真题 1，答案 B）
+// 有向：90 - 30 = 60 条   （真题 3，答案 A）</code></pre></div>
+<p><strong>记忆法</strong>：无向图"两个人握手只算一次"，所以除以 2；有向图"你关注我、我关注你是两件事"，不除。</p>
+</div>
+
+<h3>陷阱 6：以为 DFS 序列唯一</h3>
+<div class="warning-box">
+<div class="wb-title">🚨 枚举顺序不同，DFS 序列就不同</div>
+<p>DFS 只规定"优先深入"，没规定"先深入哪个邻居"。邻接表中邻居的存放顺序、输入边的顺序，都会改变结果。所以题目问"可能是哪个序列"时，必须<strong>逐个验证</strong>，不能凭记忆套答案。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">// 同一张图，只改动 1 号点邻居的存储顺序
+g[1] = {2, 3};   // DFS 序列：1 2 4 3 5
+g[1] = {3, 2};   // DFS 序列：1 3 4 2 5
+
+// 结论：DFS / BFS 序列都不是唯一的，只有"从哪个点开始"和"图的结构"是确定的</code></pre></div>
+<p><strong>正确理解</strong>：DFS 序列唯一的前提是"起点固定 + 邻接表顺序固定"。做题时用规则验证：DFS 的下一个点必须与当前点相邻，或者是从更深处回溯上来的点。</p>
+</div>
+
+<hr class="divider">
+
+</section>
+
+<section id="step6">
+<h2 class="section-num"><span class="num-badge">6</span> 六、真题实战</h2>
+
+<div class="card primary">
+<div class="card-title">📊 本讲真题概览</div>
+<p style="margin-bottom:4px">覆盖 2023年12月 ~ 2026年12月 共 11 场考试，含 <strong>18 道选择题</strong> + <strong>8 道判断题</strong>，按考点分四组。</p>
+<p style="margin:0;font-size:14px;color:var(--text-tertiary)">提示：点击「显示答案」按钮查看答案及详细解析。</p>
+</div>
+
+<div class="card flat" style="border-left:4px solid var(--purple);background:var(--purple-light);margin:24px 0 8px">
+<div class="card-title" style="color:var(--purple-dark)">🔹 考点一：度数与边数计算（真题 1~7，共 7 题）</div>
+<p>本组是纯计算题，全部围绕 <code class="inline-code">n(n−1)/2</code>、<code class="inline-code">n(n−1)</code>、握手定理和"非连通要加孤立点"三个套路。</p>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 1（2024年9月第8题）</div>
+<p>一个简单无向图有 10 个结点、30 条边。再增加多少条边可以成为完全图。</p>
+<p>A. 10</p>
+<p>B. 15</p>
+<p>C. 51</p>
+<p>D. 60</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：K₁₀ 共 10×9/2 = 45 条边，已有 30 条，还需 15 条。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 2（2024年3月第4题）</div>
+<p>一个连通的简单无向图，共有 28 条边，则该图至少有（　）个顶点。</p>
+<p>A. 6</p>
+<p>B. 7</p>
+<p>C. 8</p>
+<p>D. 9</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：C</strong><br>解析：n 个点的无向简单图最多 n(n−1)/2 条边。n=7 时最多 21 &lt; 28，n=8 时最多 28 = 28，恰好可以取到完全图 K₈，故至少 8 个顶点。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 3（2024年3月第9题）</div>
+<p>一个简单有向图有 10 个结点、30 条边。再增加多少条边可以成为完全图。</p>
+<p>A. 60</p>
+<p>B. 70</p>
+<p>C. 15</p>
+<p>D. 20</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：A</strong><br>解析：有向完全图边数为 n(n−1) = 90，还需 60 条。注意有向图是 n(n−1)，不是 n(n−1)/2。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 4（2023年12月第5题）</div>
+<p>G 是一个非连通无向图，共有 28 条边，则该图至少有（　）个顶点。</p>
+<p>A. 6</p>
+<p>B. 7</p>
+<p>C. 8</p>
+<p>D. 9</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：D</strong><br>解析：要让顶点尽可能少，就把边尽量集中：8 个点全部连满只有 28 条边，但那是连通图。要保证非连通，必须再加 1 个孤立点，共 9 个点（前 8 点构成 K₈，第 9 点孤立）。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 5（2024年12月第8题）</div>
+<p>一个简单无向图有 10 个结点、6 条边。在最差情况，至少增加多少条边可以使其连通？</p>
+<p>A. 3</p>
+<p>B. 4</p>
+<p>C. 6</p>
+<p>D. 9</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：C</strong><br>解析：关键是把 6 条边"堆得最集中"。6 条边恰好可以构成一个 4 个点的完全图 K₄（K₄ 的边数正是 6），此时其余 6 个点全部孤立，共 7 个连通块，要连通需再加 6 条边。若边分散一些（例如 6 条互不相邻的边），连通块数会减少，所需边数反而只有 3~4 条。故"最差情况"是 6 条。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 6（2025年12月第11题）</div>
+<p>一个简单无向图 G 有 36 条边，且每个顶点的度数都为 4，则图 G 的顶点个数为（　）。</p>
+<p>A. 9</p>
+<p>B. 12</p>
+<p>C. 18</p>
+<p>D. 36</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：C</strong><br>解析：握手定理 4n = 2×36 → n = 18。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 7（2026年3月第4题）</div>
+<p>对于一棵包含 n 个顶点（n ≥ 2）的树，其所有顶点的度数之和必定等于（　）。</p>
+<p>A. n−1</p>
+<p>B. 2n−2</p>
+<p>C. 2n</p>
+<p>D. 2n+2</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：树有 n−1 条边，握手定理给出度数和 = 2(n−1) = 2n−2。</div></div>
+</div>
+
+<div class="card flat" style="border-left:4px solid var(--teal);background:var(--teal-light);margin:32px 0 8px">
+<div class="card-title" style="color:var(--teal-dark)">🔹 考点二：存储结构与复杂度（真题 9~12，共 4 题）</div>
+<p>本组考"邻接矩阵 / 邻接表各自的代价"，以及 BFS、DFS 与树遍历的对应关系。</p>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 8（2023年12月第13题）</div>
+<p>用邻接表结构保存一个有向图 G，设 G 有 n 个顶点、e 条弧，则求图 G 中某个顶点 u（其顶点序号为 k）的度的算法复杂度是（　）。</p>
+<p>A. O(n)</p>
+<p>B. O(e)</p>
+<p>C. O(n+e)</p>
+<p>D. O(n+2*e)</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：本题的邻接表只存了"出弧"（ArcNode 记录该弧指向的顶点），所以出度只需扫 u 的链表，O(出度)；入度则必须遍历整张表的全部 e 条弧，看有多少条指向 u，O(e)。合计 O(出度 + e) = O(e)。注意不是 O(n+e)：这里不需要逐个顶点处理，n 不单独计入。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 9（2024年6月第5题）</div>
+<p>关于图的深度优先搜索和广度优先搜索，下列说法错误的是（　）。</p>
+<p>A. 二叉树也是一种图</p>
+<p>B. 二叉树的前序遍历和后序遍历都是深度优先搜索的一种</p>
+<p>C. 深度优先搜索可以从任意根节点开始</p>
+<p>D. 二叉树的后序遍历也是广度优先搜索的一种</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：D</strong><br>解析：二叉树的先序、中序、后序都是 DFS；只有层序遍历是 BFS。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 10（2024年6月第9题）</div>
+<p>下面关于图的说法正确的是（　）。</p>
+<p>A. 在无向图中，环是指至少包含三个不同顶点，并且第一个顶点和最后一个顶点是相同的路径</p>
+<p>B. 在有向图中，环是指一个顶点经过至少另一个顶点到自身的路径</p>
+<p>C. 在有向图中，如果任意两个顶点之间都存在一条边，则这个图一定是强连通图</p>
+<p>D. 在有向图中，所有顶点的入度和出度的总和就是图的边数的两倍</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：D</strong><br>解析：A 错，无向图中 (u,v) 往返不算环，需至少 3 个不同顶点才对，但"环"的严格定义不强制顶点数；B 错，自环也构成环，不必经过其他顶点；C 错，完全有向图才保证强连通，"任意两点有边"若指存在一条边而非双向，则不成立；D 正确，Σ入度 = Σ出度 = E，故总和为 2E。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 11（2024年6月第10题）</div>
+<p>图的存储和遍历算法，下面说法错误的是（　）。</p>
+<p>A. 图的深度优先搜索和广度优先搜索对有向图和无向图都适用</p>
+<p>B. 图的深度优先搜索和二叉树的先序遍历道理是不一样的</p>
+<p>C. 图的深度优先搜索需要借助栈来完成</p>
+<p>D. 邻接表中，顶点 v 对应链表中的边结点数目正好是顶点 v 的度</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：B 错，图的 DFS 与二叉树先序遍历本质相同（都是"访问自身 → 递归深入"）。D 在无向图中成立。</div></div>
+</div>
+
+<div class="card flat" style="border-left:4px solid var(--orange);background:var(--orange-light);margin:32px 0 8px">
+<div class="card-title" style="color:var(--orange-dark)">🔹 考点三：遍历性质与序列（真题 8、13~17、26，共 7 题）</div>
+<p>本组考"BFS 用什么结构、为什么能求最短路、序列为什么不唯一、树与图的关系"。</p>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 12（2023年12月第9题）</div>
+<p>图的广度优先搜索中既要维护一个标志数组标志已访问的图的结点，还需哪种结构存放结点以实现遍历？</p>
+<p>A. 双向栈</p>
+<p>B. 队列</p>
+<p>C. 哈希表</p>
+<p>D. 堆</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：BFS 按层扩展，先进先出，用队列。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 13（2025年9月第7题）</div>
+<p>下列关于树和图的说法，错误的是（　）。</p>
+<p>A. 保留树的所有节点，并把树的每个节点指向其父节点，则可以将树转换为一个有向弱连通图</p>
+<p>B. 保留树的所有节点，并把树的每个节点指向其子节点，则可以将树转换为一个有向无环图</p>
+<p>C. 每个连通图都存在生成树</p>
+<p>D. 每个存在生成树的有向图，都一定是强连通的</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：D</strong><br>解析：D 错，存在生成树（有向意义下要求从根可达所有点）只说明单方向可达，不保证强连通。例如"父 → 子"方向的有向树有生成树，但子无法回到父。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 14（2024年9月第10题）</div>
+<p>一个迷宫，已知从起点不经过重复结点到达终点的路径有且仅有一条，则下面说法错误的是（　）。</p>
+<p>A. 可以使用深度优先搜索找到这条路径</p>
+<p>B. 可以使用广度优先搜索找到这条路径</p>
+<p>C. 该迷宫内与起点连通的结点，一定也与终点连通</p>
+<p>D. 该迷宫内与起点连通的结点及它们之间的路径可以抽象为无向无环图</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：D</strong><br>解析：路径唯一 ≠ 整张图无环。可以在唯一通路的某个结点上额外挂一个"环"（绕一圈回到同一点），这样从起点到终点的简单路径依然唯一，但连通块里存在环，所以不能抽象成无环图，D 错误。C 是正确的：起点与终点本就连通，凡是与起点连通的点都能经起点到达终点。A、B 都能找到这条路径。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 15（2026年9月第7题）</div>
+<p>在无权图中，使用 BFS 从起点开始遍历，并在访问由结点 u 扩展的相邻结点 v 时记录 <code class="inline-code">dist[v] = dist[u] + 1</code>，且起点的 <code class="inline-code">dist</code> 为 0，则最终 <code class="inline-code">dist[v]</code> 表示的是（　）。</p>
+<p>A. 起点到结点 v 的最少边数</p>
+<p>B. 结点 v 的度数</p>
+<p>C. 从起点到结点 v 的路径上经过的最大边权</p>
+<p>D. 包含结点 v 的连通块大小</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：A</strong><br>解析：BFS 按层扩展，第 k 层就是"最少要走 k 条边"，故 <code class="inline-code">dist</code> 即最短距离（边数）。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 16（2023年12月第14题）</div>
+<p>给定一个简单有向图 G，判断其中是否存在环路的下列说法哪个最准确？</p>
+<p>A. BFS 更快</p>
+<p>B. DFS 更快</p>
+<p>C. BFS 和 DFS 一样快</p>
+<p>D. 不确定</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：D</strong><br>解析：两者都能判环，且都是 O(n+e)；实际快慢取决于图的形态与实现细节，无法一概而论。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 17（2023年12月第11题）</div>
+<p>学生在读期间所上的某些课程中需要先上其他的课程，所有课程和课程间的先修关系构成一个有向图 G，有向边 &lt;U, V&gt; 表示课程 U 是课程 V 的先修课，则要找到某门课程 C 的全部先修课下面哪种方法不可行？</p>
+<p>A. BFS 搜索</p>
+<p>B. DFS 搜索</p>
+<p>C. DFS + BFS</p>
+<p>D. 动态规划</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：D</strong><br>解析：本质是求"从所有点出发能否到达 C"，属于图上可达性问题，BFS/DFS 都能解决；动态规划不是图遍历方法，且本题无最优子结构可用。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 26（2026年12月第10题）</div>
+<p>某有向图包含 8 个顶点（编号 1 到 8），有向边用 (u, v) 表示从 u 指向 v，共有 10 条边：(1, 2)、(1, 3)、(2, 4)、(3, 2)、(3, 5)、(3, 6)、(4, 7)、(5, 4)、(6, 8)、(7, 1)。从顶点 1 出发对该图执行广度优先遍历（BFS），按首次访问到各顶点所需的最少有向边数分层（起点 1 在第 0 层，与起点有边直接相连的顶点在第 1 层，以此类推），则第 2 层与第 3 层的顶点个数依次为（　）。</p>
+<p>A. 4, 2</p>
+<p>B. 3, 2</p>
+<p>C. 3, 3</p>
+<p>D. 2, 3</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：逐层推：第 0 层 {1}；第 1 层是 1 的出边终点 {2, 3}；第 2 层从 2、3 的未访问出边 (2,4)、(3,5)、(3,6) 得到 {4, 5, 6}，共 3 个，而 (3,2) 指向已访问的 2；第 3 层从 4、5、6 的未访问出边 (4,7)、(6,8) 得到 {7, 8}，共 2 个，(5,4) 指向已访问的 4。故依次为 3、2。(7,1) 指回起点，不能再算进第 4 层；边是有向的，(4,7) 不能反推 7→4，否则分层会乱。</div></div>
+</div>
+
+<div class="card flat" style="border-left:4px solid var(--indigo);background:var(--indigo-light);margin:32px 0 8px">
+<div class="card-title" style="color:var(--indigo-dark)">🔹 考点四：判断题（真题 18~25，共 8 题）</div>
+<p>判断题只考"能不能"和"一定不一定"，看到"一定""必须""不能"这类绝对词先提高警惕。</p>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 18（2023年12月判断第9题）</div>
+<p>广度优先搜索（BFS）能够判断图是否连通。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：从任一顶点 BFS，若所有顶点都被访问则连通。DFS 同样可以。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 19（2024年6月判断第7题）</div>
+<p>非连通图不能使用广度优先搜索算法进行遍历。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：非连通图同样可以遍历，只是从单一起点只能遍历到它所在的连通块；要对全图遍历需对每个未访问点再启动一次 BFS。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 20（2024年3月判断第6题）</div>
+<p>要求出简单有向图中从顶点 A 到顶点 B 的最短路径，在深度优先搜索和广度优先搜索中选择，广度优先更适合。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：无权图中 BFS 第一次到达即为最短路，DFS 需要枚举大量路径。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 21（2026年3月判断第6题）</div>
+<p>在无向连通图中删除一条边，该图就一定变成非连通图。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：若该边属于某个环，删除后仍连通。只有删除"桥"才会断开。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 22（2025年12月判断第7题）</div>
+<p>使用邻接矩阵存储一个有 V 个顶点、E 条边的图，对该图进行一次完整的 BFS 遍历，时间复杂度为 O(V+E)。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：O(V+E) 是<strong>邻接表</strong>的遍历代价。邻接矩阵下每个顶点都要扫一整行（V 个元素）才能找到全部邻居，共 V 行，故为 O(V²)；这也是大图必须用邻接表的原因。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 23（2025年12月判断第10题）</div>
+<p>一个包含 V 个顶点的连通无向图，其任何一棵生成树都恰好包含 V−1 条边。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：生成树是含全部顶点、边数最少的连通子图，边数恒为 V−1。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 24（2026年6月判断第5题）</div>
+<p>同一个图从同一个起点进行深度优先搜索，访问序列一定与邻接点的枚举顺序无关。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：枚举顺序不同会先深入不同的分支，得到的 DFS 序列一般不同。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 25（2026年6月判断第9题）</div>
+<p>在无权图中从起点执行 BFS 时，某个顶点第一次被访问到的层数等于起点到该顶点经过的最少边数。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：这是 BFS 最重要的性质，也是"BFS 求最短路"的原理依据。</div></div>
+</div>
+
+</section>
+
+<section id="cheatsheet"><hr class="divider">
+<h2 class="section-num"><span class="num-badge">📋</span> 知识速查卡</h2>
+
+<div class="table-wrapper"><table>
+<thead><tr><th>概念 / 公式</th><th>内容</th><th>常考陷阱</th></tr></thead>
+<tbody>
+<tr><td>图</td><td>G = (V, E)，V 是顶点集，E 是边集</td><td>n 与 m 别混用</td></tr>
+<tr><td>度</td><td>无向图：与该点相连的边数；有向图：入度 + 出度</td><td>邻接表 size 只是出度</td></tr>
+<tr><td>握手定理</td><td>Σdeg(v) = 2E</td><td>忘了乘 2</td></tr>
+<tr><td>有向图度定理</td><td>Σ入度 = Σ出度 = E</td><td>总和是 2E 不是 E</td></tr>
+<tr><td>无向完全图</td><td>E = n(n−1)/2</td><td>—</td></tr>
+<tr><td>有向完全图</td><td>E = n(n−1)</td><td>多除了一个 2</td></tr>
+<tr><td>连通图最少边</td><td>n−1</td><td>与"生成树边数"混答</td></tr>
+<tr><td>生成树</td><td>含全部 n 点、恰好 n−1 条边、无环</td><td>与"存在生成树 ⇒ 强连通"</td></tr>
+<tr><td>非连通最多边</td><td>C(n−1, 2)</td><td>忘记再加一个孤立点</td></tr>
+<tr><td>遍历复杂度</td><td>邻接矩阵 O(n²)；邻接表 O(n+m)</td><td>把矩阵写成 O(n+m)</td></tr>
+<tr><td>BFS 最短路</td><td>dist[v] = dist[u] + 1，第一次到达即最短</td><td>标记放在出队后</td></tr>
+<tr><td>序列唯一性</td><td>不唯一，取决于邻居枚举顺序</td><td>以为 DFS/BFS 序列固定</td></tr>
+</tbody></table></div>
+
+<h3>邻接矩阵与邻接表怎么选</h3>
+<div class="table-wrapper"><table>
+<thead><tr><th>题目信号</th><th>选它</th><th>理由</th></tr></thead>
+<tbody>
+<tr><td>n ≤ 1000，边很多（接近 n²）</td><td>邻接矩阵</td><td>O(n²) 空间扛得住，判边 O(1)</td></tr>
+<tr><td>n ≤ 1000，需要反复问"u、v 是否相邻"</td><td>邻接矩阵</td><td>一次下标访问就出答案</td></tr>
+<tr><td>要存边权、跑 Floyd</td><td>邻接矩阵</td><td>w[u][v] 直接存权值</td></tr>
+<tr><td>n 达 10⁵，m 只有几倍 n</td><td>邻接表</td><td>O(n+m) 空间与遍历</td></tr>
+<tr><td>要枚举某点的所有邻居 / 跑 DFS、BFS</td><td>邻接表</td><td>O(deg(u))，不扫无用点</td></tr>
+<tr><td>要按边遍历（Kruskal 等）</td><td>边集数组 / 邻接表</td><td>只关心边的列表</td></tr>
+</tbody></table></div>
+
+<div class="highlight-box yellow">
+<div class="hb-title">🎯 口诀</div>
+<p><strong>点少边密用矩阵，点大边稀用表；判边用矩阵，遍历用表。</strong>写代码前先看 n 和 m 的范围，这一步比赛后调试省半小时。</p>
+</div>
+
+<hr class="divider dashed" style="margin-top:40px">
+<p style="text-align:center;color:var(--text-tertiary);font-size:14px">下一讲预告：图论基本算法 —— 泛洪、最短路与拓扑排序</p>
+</section>
+</div></main>
+<button class="back-to-top" id="backToTop">↑</button>
+<script>
+const navLinks=document.querySelectorAll('.nav-link');const secs=[];
+navLinks.forEach(l=>{const h=l.getAttribute('href');if(h&&h.startsWith('#')){const e=document.getElementById(h.slice(1));if(e)secs.push({el:e,link:l})}});
+function updateActive(){const sy=window.scrollY+80;let cur=secs[0];for(const s of secs){if(s.el.offsetTop<=sy)cur=s}for(const s of secs)s.link.classList.remove('active');if(cur)cur.link.classList.add('active')}
+window.addEventListener('scroll',updateActive);window.addEventListener('load',updateActive);
+const b=document.getElementById('backToTop');window.addEventListener('scroll',()=>b.classList.toggle('visible',window.scrollY>500));b.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+const mt=document.getElementById('menuToggle'),sb=document.getElementById('sidebar');mt.addEventListener('click',()=>{sb.classList.toggle('open');mt.textContent=sb.classList.contains('open')?'✕':'☰'});navLinks.forEach(l=>{l.addEventListener('click',()=>{if(window.innerWidth<=900){sb.classList.remove('open');mt.textContent='☰'}})});
+function toggleAnswer(b){const c=b.nextElementSibling;const o=c.classList.contains('open');if(o){c.classList.remove('open');b.classList.remove('open');b.innerHTML='<span class=\"arrow\">▶</span> 显示答案'}else{c.classList.add('open');b.classList.add('open');b.innerHTML='<span class=\"arrow\">▶</span> 隐藏答案'}}
+
+// Card Color Cycling
+document.addEventListener('DOMContentLoaded',function(){const colors=['purple','pink','teal','indigo','orange'];const cards=document.querySelectorAll('#step6>.card.success');cards.forEach((card,i)=>{card.classList.remove('success');card.classList.add(colors[i%colors.length])})});
+</script>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    document.querySelectorAll('pre code').forEach(function(block) {
+        hljs.highlightElement(block);
+    });
+});
+</script>
+
+</body></html>

@@ -1,873 +1,1232 @@
-<!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>GESP C++四级 · 指针</title>
-<link rel="stylesheet" href="/vendor/highlight/atom-one-dark.min.css">
-<script src="/vendor/highlight/highlight.min.js"></script>
-<script src="/vendor/highlight/cpp.min.js"></script>
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>GESP四级培训 · 指针</title>
 <style>
-:root {
-    --bg: #fafbfc; --surface: #ffffff; --surface-alt: #f8f9fb;
-    --text: #1a1d28; --text-secondary: #5a6072; --text-tertiary: #8b8fa3;
-    --border: #e4e7ed; --border-light: #eef0f4;
-    --primary: #4f6ef7; --primary-light: #eef2ff; --primary-dark: #3b54d4;
-    --accent: #f59e0b; --accent-light: #fffbeb; --accent-dark: #d97706;
-    --success: #10b981; --success-light: #ecfdf5;
-    --danger: #ef4444; --danger-light: #fef2f2;
-    --font-mono: 'SF Mono','Cascadia Code','Consolas','Monaco',monospace;
-    --font-sans: -apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;
-    --purple: #8b5cf6; --purple-light: #f5f3ff; --purple-dark: #6d28d9;
-    --pink: #ec4899; --pink-light: #fdf2f8; --pink-dark: #be185d;
-    --teal: #14b8a6; --teal-light: #f0fdfa; --teal-dark: #0d9488;
-    --orange: #f97316; --orange-light: #fff7ed; --orange-dark: #c2410c;
-    --indigo: #6366f1; --indigo-light: #eef2ff; --indigo-dark: #4338ca;
-    --gray-50: #f8fafc; --gray-100: #f1f5f9; --gray-200: #e2e8f0;
-    --gray-700: #334155; --gray-800: #1e293b;
-    --shadow-sm: 0 1px 2px rgba(0,0,0,.05); --shadow-md: 0 4px 12px rgba(0,0,0,.08); --shadow-lg: 0 8px 24px rgba(0,0,0,.12);
-}
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:var(--font-sans);background:var(--bg);color:var(--text);line-height:1.7;display:flex;flex-direction:row;min-height:100vh}
-
+:root{--bg:#fafbfc;--surface:#ffffff;--surface-alt:#f8f9fb;--text:#1a1d28;--text-secondary:#5a6072;--text-tertiary:#8b8fa3;--border:#e4e7ed;--border-light:#eef0f4;--primary:#4f6ef7;--primary-light:#eef2ff;--primary-dark:#3b54d4;--accent:#f59e0b;--accent-light:#fffbeb;--accent-dark:#d97706;--success:#10b981;--success-light:#ecfdf5;--danger:#ef4444;--danger-light:#fef2f2;--font-mono:'SF Mono','Cascadia Code','Consolas','Monaco',monospace;--font-sans:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;--purple:#8b5cf6;--purple-light:#f5f3ff;--purple-dark:#6d28d9;--pink:#ec4899;--pink-light:#fdf2f8;--pink-dark:#be185d;--teal:#14b8a6;--teal-light:#f0fdfa;--teal-dark:#0d9488;--orange:#f97316;--orange-light:#fff7ed;--orange-dark:#c2410c;--indigo:#6366f1;--indigo-light:#eef2ff;--indigo-dark:#4338ca;--gray-50:#f8fafc;--gray-100:#f1f5f9;--gray-800:#1e293b;--shadow-sm:0 1px 2px rgba(0,0,0,.05);--shadow-md:0 4px 12px rgba(0,0,0,.08);--shadow-lg:0 8px 24px rgba(0,0,0,.12)}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}body{font-family:var(--font-sans);background:var(--bg);color:var(--text);line-height:1.7;display:flex;flex-direction:row;min-height:100vh}
 nav.sidebar{position:fixed;top:0;left:0;width:236px;height:100vh;overflow-y:auto;background:var(--surface);border-right:1px solid var(--border);padding:20px 0;z-index:100;flex-shrink:0}
-.sidebar-logo{display:flex;align-items:center;gap:10px;padding:0 20px 16px;border-bottom:1px solid var(--border);margin-bottom:12px;font-weight:700;font-size:15px;color:var(--primary)}
-.sidebar-logo .icon{font-size:22px}
-.nav-section{margin-bottom:8px}
-.nav-section-title{padding:6px 20px;font-size:11px;text-transform:uppercase;letter-spacing:0.5px;color:var(--text-tertiary);font-weight:600}
+.sidebar-logo{display:flex;align-items:center;gap:10px;padding:0 20px 16px;border-bottom:1px solid var(--border);margin-bottom:12px;font-weight:700;font-size:15px;color:var(--primary)}.sidebar-logo .icon{font-size:22px}
+.nav-section{margin-bottom:8px}.nav-section-title{padding:6px 20px;font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--text-tertiary);font-weight:600}
 .nav-link{display:block;padding:7px 20px 7px 24px;font-size:13.5px;color:var(--text-secondary);text-decoration:none;border-left:3px solid transparent;transition:all .15s;cursor:pointer}
-.nav-link:hover{color:var(--primary);background:var(--surface-alt)}
-.nav-link.active{color:var(--primary);border-left-color:var(--primary);background:var(--primary-light);font-weight:600}
-
-main.main-content{margin-left:236px;flex:1;min-width:0}
-.content-wrapper{max-width:880px;margin:0 auto;padding:40px 48px 80px}
-
-h1{font-size:2.2rem;font-weight:800;line-height:1.3;margin-bottom:4px;color:var(--text)}
-h2.section-num{font-size:1.35rem;font-weight:700;margin:44px 0 16px;padding:12px 0 10px 16px;color:var(--text);display:flex;align-items:center;gap:10px;position:relative;background:linear-gradient(to right,var(--primary-light),transparent);border-left:4px solid var(--primary);border-bottom:none;border-radius:0 8px 8px 0}
+.nav-link:hover{color:var(--primary);background:var(--surface-alt)}.nav-link.active{color:var(--primary);border-left-color:var(--primary);background:var(--primary-light);font-weight:600}
+main.main-content{margin-left:236px;flex:1;min-width:0}.content-wrapper{max-width:880px;margin:0 auto;padding:40px 48px 80px}
+h1{font-size:2.2rem;font-weight:800;line-height:1.3;margin-bottom:4px;color:var(--text)}h1 .sub{display:block;font-size:1rem;font-weight:400;color:var(--text-secondary);margin-top:6px}
+.subtitle-main{color:var(--text-tertiary);font-size:15px;margin-bottom:32px;padding-bottom:20px;border-bottom:1px solid var(--border)}
+h2.section-num{font-size:1.35rem;font-weight:700;margin:44px 0 16px;color:var(--text);display:flex;align-items:center;gap:10px;background:linear-gradient(to right,var(--primary-light),transparent);padding-left:16px;border-left:4px solid var(--primary);border-bottom:none;padding-bottom:0}
 h2 .num-badge{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:8px;background:var(--primary);color:#fff;font-size:14px;font-weight:700;flex-shrink:0}
-h3{font-size:1.1rem;font-weight:600;margin:28px 0 10px;color:var(--text)}
-p{margin-bottom:14px;color:var(--text-secondary)}
-strong{color:var(--text);font-weight:600}
-
+h3{font-size:1.1rem;font-weight:600;margin:28px 0 10px;color:var(--text)}h4{font-size:1rem;font-weight:600;margin:20px 0 8px;color:var(--text-secondary)}
+p{margin-bottom:14px;color:var(--text-secondary)}strong{color:var(--text);font-weight:600}
+ul,ol{margin:8px 0 16px;padding-left:24px;color:var(--text-secondary)}li{margin-bottom:6px}
 .card{border-radius:12px;padding:18px 22px;margin:20px 0;border:1.5px solid}
-.card.accent{background:var(--accent-light);border-color:var(--accent)} .card.accent .card-title{color:var(--accent-dark)}
-.card.primary{background:var(--primary-light);border-color:var(--primary)} .card.primary .card-title{color:var(--primary-dark)}
-.card.success{background:var(--success-light);border-color:var(--success)} .card.success .card-title{color:#047857}
-.card.danger{background:var(--danger-light);border-color:var(--danger)} .card.danger .card-title{color:#b91c1c}
-.card.purple{background:var(--purple-light);border-color:var(--purple)} .card.purple .card-title{color:var(--purple-dark)}
-.card.pink{background:var(--pink-light);border-color:var(--pink)} .card.pink .card-title{color:var(--pink-dark)}
-.card.teal{background:var(--teal-light);border-color:var(--teal)} .card.teal .card-title{color:var(--teal-dark)}
-.card.indigo{background:var(--indigo-light);border-color:var(--indigo)} .card.indigo .card-title{color:var(--indigo-dark)}
-.card.orange{background:var(--orange-light);border-color:var(--orange)} .card.orange .card-title{color:var(--orange-dark)}
-.card.flat{background:var(--surface);border-color:var(--border);box-shadow:var(--shadow-sm)} .card.flat .card-title{color:var(--text-secondary)}
-.card-title{font-weight:700;font-size:14px;margin-bottom:8px;text-transform:uppercase;letter-spacing:0.3px}
-.card p:last-child{margin-bottom:0}
-
-.highlight-box{border-radius:10px;padding:16px 20px;margin:18px 0;border-left:4px solid;font-size:14.5px}
-.highlight-box.blue{background:linear-gradient(135deg,var(--primary-light),#fff);border-color:var(--primary)}
-.highlight-box.green{background:linear-gradient(135deg,var(--success-light),#fff);border-color:var(--success)}
-.highlight-box.yellow{background:linear-gradient(135deg,var(--accent-light),#fff);border-color:var(--accent)}
-.highlight-box.purple{background:linear-gradient(135deg,var(--purple-light),#fff);border-color:var(--purple)}
-
-.warning-box{background:var(--danger-light);border:1.5px solid var(--danger);border-radius:10px;padding:14px 18px;margin:18px 0;font-size:14px;color:#991b1b}
-.warning-box .wb-title{font-weight:700;font-size:14px;margin-bottom:4px;display:flex;align-items:center;gap:6px;color:#b91c1c}
-
-.tip-box{background:linear-gradient(135deg,var(--accent-light),#fff);border:1.5px solid var(--accent);border-radius:10px;padding:14px 18px;margin:18px 0;font-size:14px}
-.tip-box .tip-title{font-weight:700;font-size:14px;margin-bottom:4px;display:flex;align-items:center;gap:6px;color:var(--accent-dark)}
-
+.card.accent{background:var(--accent-light);border-color:var(--accent)}.card.accent .card-title{color:var(--accent-dark)}
+.card.primary{background:var(--primary-light);border-color:var(--primary)}.card.primary .card-title{color:var(--primary-dark)}
+.card.success{background:var(--success-light);border-color:var(--success)}.card.success .card-title{color:#047857}
+.card.danger{background:var(--danger-light);border-color:var(--danger)}.card.danger .card-title{color:#b91c1c}
+.card.purple{background:var(--purple-light);border-color:var(--purple)}.card.purple .card-title{color:var(--purple-dark)}
+.card.pink{background:var(--pink-light);border-color:var(--pink)}.card.pink .card-title{color:var(--pink-dark)}
+.card.teal{background:var(--teal-light);border-color:var(--teal)}.card.teal .card-title{color:var(--teal-dark)}
+.card.indigo{background:var(--indigo-light);border-color:var(--indigo)}.card.indigo .card-title{color:var(--indigo-dark)}
+.card.orange{background:var(--orange-light);border-color:var(--orange)}.card.orange .card-title{color:var(--orange-dark)}
+.card.flat{background:var(--surface);border-color:var(--border);box-shadow:var(--shadow-sm)}.card.flat .card-title{color:var(--text-secondary)}
+.highlight-box{border-radius:10px;padding:16px 20px;margin:18px 0;border-left:4px solid;background:linear-gradient(135deg,var(--primary-light),#fff);font-size:14.5px}.highlight-box.green{background:linear-gradient(135deg,var(--success-light),#fff);border-color:var(--success)}.highlight-box.yellow{background:linear-gradient(135deg,var(--accent-light),#fff);border-color:var(--accent)}.highlight-box.purple{background:linear-gradient(135deg,var(--purple-light),#fff);border-color:var(--purple)}.highlight-box.red{background:linear-gradient(135deg,var(--danger-light),#fff);border-color:var(--danger)}.highlight-box .hb-title{font-weight:700;font-size:14px;margin-bottom:6px;display:flex;align-items:center;gap:6px}.highlight-box p:last-child{margin-bottom:0}
+.think-box{background:linear-gradient(135deg,#f0f4ff,#fff);border:1.5px dashed var(--indigo);border-radius:12px;padding:16px 20px;margin:18px 0}.think-box .tb-title{font-weight:700;color:var(--indigo-dark);font-size:14px;margin-bottom:6px;display:flex;align-items:center;gap:6px}.think-box p:last-child{margin-bottom:0}
+.warning-box{background:var(--danger-light);border:1.5px solid var(--danger);border-radius:10px;padding:14px 18px;margin:18px 0;font-size:14px;color:#991b1b}.warning-box .wb-title{font-weight:700;font-size:14px;margin-bottom:4px;display:flex;align-items:center;gap:6px;color:#b91c1c}.warning-box p:last-child{margin-bottom:0}.warning-box .code-block{margin:10px 0}
+.tip-box{background:linear-gradient(135deg,var(--accent-light),#fff);border:1.5px solid var(--accent);border-radius:10px;padding:14px 18px;margin:18px 0;font-size:14px}.tip-box .tip-title{font-weight:700;font-size:14px;margin-bottom:4px;display:flex;align-items:center;gap:6px;color:var(--accent-dark)}.tip-box p:last-child{margin-bottom:0}
+.key-point{display:inline-block;background:linear-gradient(135deg,var(--primary-light),#e0e7ff);color:var(--primary-dark);font-weight:600;padding:1px 10px;border-radius:4px;font-size:inherit}.key-point.success{background:linear-gradient(135deg,var(--success-light),#d1fae5);color:#047857}.key-point.warn{background:linear-gradient(135deg,var(--accent-light),#fef3c7);color:var(--accent-dark)}.key-point.danger{background:linear-gradient(135deg,var(--danger-light),#fee2e2);color:#b91c1c}
+.card-title{font-weight:700;font-size:14px;margin-bottom:8px;text-transform:uppercase;letter-spacing:.3px}.card p:last-child{margin-bottom:0}
 .quote-box{background:var(--accent-light);border-left:4px solid var(--accent);padding:14px 18px;margin:18px 0;border-radius:0 8px 8px 0;font-size:14.5px;color:var(--text-secondary)}
-
-.key-point{display:inline-block;background:linear-gradient(135deg,var(--primary-light),#e0e7ff);color:var(--primary-dark);font-weight:600;padding:1px 10px;border-radius:4px;font-size:inherit}
-
+.table-wrapper{overflow-x:auto;margin:16px 0}table{width:100%;border-collapse:collapse;font-size:14px}
+thead th{background:var(--surface-alt);color:var(--text-secondary);font-weight:600;padding:10px 14px;text-align:left;border-bottom:2px solid var(--border);font-size:13px}
+tbody td{padding:10px 14px;border-bottom:1px solid var(--border-light);color:var(--text-secondary)}tbody tr:hover{background:var(--surface-alt)}
+.mono{font-family:var(--font-mono);color:var(--primary);font-size:13px}
 .code-block{background:#1e293b;border-radius:10px;margin:16px 0;overflow:hidden;position:relative}
 .code-block .lang-tag{position:absolute;top:8px;right:10px;font-size:11px;color:#94a3b8;background:#334155;padding:2px 8px;border-radius:4px;font-family:var(--font-mono)}
 .code-block pre{padding:18px 20px;overflow-x:auto;font-family:var(--font-mono);font-size:13.5px;line-height:1.6;color:#e2e8f0;margin:0}
 
-table{width:100%;border-collapse:collapse;font-size:14px}
-thead th{background:var(--surface-alt);color:var(--text-secondary);font-weight:600;padding:10px 14px;text-align:left;border-bottom:2px solid var(--border);font-size:13px}
-tbody td{padding:10px 14px;border-bottom:1px solid var(--border-light);color:var(--text-secondary)}
-tbody tr:hover{background:var(--surface-alt)}
-
-.answer-toggle{display:inline-flex;align-items:center;gap:6px;margin-top:12px;padding:7px 16px;border:1.5px solid var(--primary);border-radius:6px;background:var(--primary-light);color:var(--primary);font-size:13px;font-weight:600;cursor:pointer;transition:all .2s;font-family:var(--font-sans)}
-.answer-toggle:hover{background:var(--primary);color:#fff}
-.answer-toggle .arrow{display:inline-block;transition:transform .25s;font-size:12px}
-.answer-toggle.open .arrow{transform:rotate(90deg)}
-.answer-content{max-height:0;overflow:hidden;transition:max-height .35s ease-out,opacity .25s;opacity:0}
-.answer-content.open{max-height:800px;opacity:1}
-.answer-content .quote-box{margin-top:12px;margin-bottom:0}
-
+.inline-code{font-family:var(--font-mono);background:var(--surface-alt);padding:2px 6px;border-radius:4px;font-size:13px;color:var(--primary);border:1px solid var(--border-light)}
+hr.divider{border:none;border-top:1px solid var(--border);margin:32px 0}hr.divider.dashed{border-top-style:dashed}
 .back-to-top{position:fixed;bottom:28px;right:28px;width:44px;height:44px;border-radius:50%;background:var(--surface);border:1px solid var(--border);color:var(--text-secondary);font-size:20px;cursor:pointer;display:none;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.08);z-index:200;transition:all .2s}
-.back-to-top:hover{background:var(--primary);color:#fff;border-color:var(--primary)}
-.back-to-top.visible{display:flex}
-
-@media(max-width:900px){
-  nav.sidebar{transform:translateX(-100%);transition:transform .3s}
-  nav.sidebar.open{transform:translateX(0)}
-  .menu-toggle{display:flex!important;position:fixed;top:14px;left:14px;z-index:300;width:40px;height:40px;border-radius:8px;background:var(--surface);border:1px solid var(--border);align-items:center;justify-content:center;font-size:20px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.06)}
-  main.main-content{margin-left:0;padding-top:10px}
-  .content-wrapper{padding:24px 20px 60px}
-}
-@media(min-width:901px){.menu-toggle{display:none}}
-
-h4{font-size:1rem;font-weight:600;margin:20px 0 8px;color:var(--text-secondary)}
-ul,ol{margin:8px 0 16px;padding-left:24px;color:var(--text-secondary)}
-li{margin-bottom:6px}
-hr.divider{border:none;border-top:1px solid var(--border);margin:32px 0}
-.table-wrapper{overflow-x:auto;margin:16px 0}
-.mono{font-family:var(--font-mono);color:var(--primary);font-size:13px}
+.back-to-top:hover{background:var(--primary);color:#fff;border-color:var(--primary)}.back-to-top.visible{display:flex}
 .goal-box{background:linear-gradient(135deg,var(--primary-light),#fff);border:1.5px solid var(--primary);border-radius:12px;padding:18px 22px;margin:20px 0}
-.goal-box h3{color:var(--primary-dark);margin-top:0;font-size:15px}
-.think-box{background:linear-gradient(135deg,#f0f4ff,#fff);border:1.5px dashed var(--indigo);border-radius:12px;padding:16px 20px;margin:18px 0}
-.think-box .tb-title{font-weight:700;color:var(--indigo-dark);font-size:14px;margin-bottom:6px;display:flex;align-items:center;gap:6px}
-.formula-box{background:var(--gray-800);color:#e2e8f0;border-radius:8px;padding:14px 18px;margin:14px 0;font-family:var(--font-mono);font-size:14px;text-align:center;letter-spacing:0.5px}
-.key-point.success{background:linear-gradient(135deg,var(--success-light),#d1fae5);color:#047857}
-.key-point.warn{background:linear-gradient(135deg,var(--accent-light),#fef3c7);color:var(--accent-dark)}
-.key-point.danger{background:linear-gradient(135deg,var(--danger-light),#fee2e2);color:#b91c1c}
-.highlight-box.red{background:linear-gradient(135deg,var(--danger-light),#fff);border-color:var(--danger)}
-.highlight-box .hb-title{font-weight:700;font-size:14px;margin-bottom:6px;display:flex;align-items:center;gap:6px}
-.highlight-box p:last-child{margin-bottom:0}
-.card{transition:transform .15s,box-shadow .15s}
-.card:not(.flat):hover{transform:translateY(-1px);box-shadow:var(--shadow-md)}
-.warning-box p:last-child{margin-bottom:0}
-nav.sidebar::-webkit-scrollbar{width:4px}
-nav.sidebar::-webkit-scrollbar-track{background:transparent}
-nav.sidebar::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px}
-@media(max-width:900px){h1{font-size:1.7rem}}
+.goal-box h3{color:var(--primary-dark);margin-top:0;font-size:15px}.goal-box ul{margin-bottom:0}
+.tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:4px;font-weight:600;margin-right:4px}
+.tag-blue{background:var(--primary-light);color:var(--primary)}.tag-green{background:var(--success-light);color:var(--success)}.tag-red{background:var(--danger-light);color:var(--danger)}.tag-yellow{background:var(--accent-light);color:var(--accent-dark)}
+.answer-toggle{display:inline-flex;align-items:center;gap:6px;margin-top:12px;padding:7px 16px;border:1.5px solid var(--primary);border-radius:6px;background:var(--primary-light);color:var(--primary);font-size:13px;font-weight:600;cursor:pointer;transition:all .2s;font-family:var(--font-sans)}
+.answer-toggle:hover{background:var(--primary);color:#fff}.answer-toggle .arrow{display:inline-block;transition:transform .25s;font-size:12px}
+.answer-toggle.open .arrow{transform:rotate(90deg)}.answer-content{max-height:0;overflow:hidden;transition:max-height .35s ease-out,opacity .25s;opacity:0}
+.answer-content.open{max-height:600px;opacity:1}.answer-content .quote-box{margin-top:12px;margin-bottom:0}
+.vis{background:linear-gradient(135deg,#f0f4ff,#fff);border:1.5px dashed var(--primary);border-radius:12px;padding:16px;margin:16px 0;text-align:center}
+.vis svg{max-width:100%;height:auto}.vis-caption{font-size:13px;color:var(--text-tertiary);margin-top:8px}
+@media(max-width:900px){
+nav.sidebar{transform:translateX(-100%);transition:transform .3s}nav.sidebar.open{transform:translateX(0)}
+.menu-toggle{display:flex!important;position:fixed;top:14px;left:14px;z-index:300;width:40px;height:40px;border-radius:8px;background:var(--surface);border:1px solid var(--border);align-items:center;justify-content:center;font-size:20px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+main.main-content{margin-left:0;padding-top:10px}.content-wrapper{padding:24px 20px 60px}h1{font-size:1.7rem}}
+@media(min-width:901px){.menu-toggle{display:none}}
+nav.sidebar::-webkit-scrollbar{width:4px}nav.sidebar::-webkit-scrollbar-track{background:transparent}nav.sidebar::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}.content-wrapper>*{animation:fadeUp .4s ease-out}
 </style>
-</head>
-<body>
-
-<button class="menu-toggle">☰</button>
-
-<nav class="sidebar">
-  <div class="sidebar-logo">
-    <span class="icon">📘</span>
-    <span>GESP C++四级 · 第2章</span>
-  </div>
-  <div class="nav-section">
-    <div class="nav-section-title">教学内容</div>
-    <a class="nav-link active" href="#hero-section">章节概览</a>
-    <a class="nav-link" href="#step1">第一步：生活引入</a>
-    <a class="nav-link" href="#step2">第二步：核心概念</a>
-    <a class="nav-link" href="#step3">第三步：语法详解</a>
-    <a class="nav-link" href="#step4">第四步：手工模拟</a>
-    <a class="nav-link" href="#step5">第五步：常见陷阱</a>
-    <a class="nav-link" href="#step6">第六步：真题实战</a>
-    <a class="nav-link" href="#quick-ref">知识速查卡</a>
-  </div>
-</nav>
-
-<main class="main-content">
-<div class="content-wrapper">
-
-<!-- Hero -->
-<div id="hero-section" style="text-align:center;padding:52px 24px 36px;
-  background:linear-gradient(135deg,#1a1d28 0%,#22263a 60%,#1e293b 100%);
-  border-radius:16px;margin-bottom:32px;position:relative;overflow:hidden">
-<div style="position:absolute;top:-40px;right:-40px;width:200px;height:200px;
-  background:radial-gradient(circle,var(--primary) 0%,transparent 70%);
-  opacity:.15;border-radius:50%"></div>
-<div style="position:absolute;bottom:-60px;left:-30px;width:180px;height:180px;
-  background:radial-gradient(circle,var(--accent) 0%,transparent 70%);
-  opacity:.1;border-radius:50%"></div>
-<h1 style="font-size:2.2rem;font-weight:800;color:#fff;margin:0 0 6px;letter-spacing:-.5px">GESP C++ 四级 · 指针</h1>
-<p style="font-size:16px;color:#94a3b8;margin:0 0 24px">Pointers / C++最强大的武器</p>
-<div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center">
-<span style="background:rgba(79,110,247,.2);color:#93a5ff;padding:5px 14px;
-  border-radius:20px;font-size:13px;font-weight:600;
-  border:1px solid rgba(79,110,247,.3)">12道选择题 + 7道判断题</span>
-<span style="background:rgba(245,158,11,.15);color:#fbbf24;padding:5px 14px;
-  border-radius:20px;font-size:13px;font-weight:600;
-  border:1px solid rgba(245,158,11,.25)">年均出题 10~14道</span>
-<span style="background:rgba(16,185,129,.15);color:#34d399;padding:5px 14px;
-  border-radius:20px;font-size:13px;font-weight:600;
-  border:1px solid rgba(16,185,129,.25)">占总分约 30%</span>
+<link rel="stylesheet" href="/vendor/highlight/atom-one-dark.min.css">
+<script src="/vendor/highlight/highlight.min.js"></script>
+</head><body>
+<button class="menu-toggle" id="menuToggle">☰</button>
+<nav class="sidebar" id="sidebar">
+<div class="sidebar-logo"><span class="icon">📍</span> GESP 四级 · 指针</div>
+<div class="nav-section"><div class="nav-section-title">教学流程</div>
+<a class="nav-link active" href="#step1">第一步：生活引入</a>
+<a class="nav-link" href="#step2">第二步：核心概念</a>
+<a class="nav-link" href="#step3">第三步：语法详解</a>
+<a class="nav-link" href="#step4">第四步：手工模拟</a>
+<a class="nav-link" href="#step5">第五步：常见陷阱</a>
+<a class="nav-link" href="#step6">第六步：真题实战</a>
+<a class="nav-link" href="#cheatsheet">速查表</a>
+</div>
+<div class="nav-section"><div class="nav-section-title">课程导航</div>
+<a class="nav-link" href="01-函数与参数传递.html">01 · 函数与参数传递</a>
+<a class="nav-link" href="02-指针.html">02 · 指针</a>
+<a class="nav-link" href="03-结构体与数组.html">03 · 结构体、一维数组与字符串</a>
+<a class="nav-link" href="04-二维数组.html">04 · 二维数组与多维数组</a>
+<a class="nav-link" href="05-排序与稳定性.html">05 · 排序与稳定性</a>
+<a class="nav-link" href="06-递推与复杂度.html">06 · 递推与复杂度估算</a>
+<a class="nav-link" href="07-文件与异常.html">07 · 文件与异常</a>
+</div></nav>
+<main class="main-content"><div class="content-wrapper">
+<div class="hero-section" style="text-align:center;padding:40px 20px 28px;background:linear-gradient(135deg,#1a1d28 0%,#2a2d3a 60%,#1e293b 100%);border-radius:16px;margin-bottom:28px;border:1px solid #334155;position:relative;overflow:hidden">
+<div style="position:absolute;top:-40px;right:-40px;width:200px;height:200px;background:radial-gradient(circle,var(--primary) 0%,transparent 70%);opacity:.15;border-radius:50%"></div>
+<div style="position:absolute;bottom:-60px;left:-30px;width:180px;height:180px;background:radial-gradient(circle,var(--accent) 0%,transparent 70%);opacity:.1;border-radius:50%"></div>
+<h1 style="font-size:32px;font-weight:800;color:#fff;margin:0 0 6px;letter-spacing:-.5px;position:relative">📍 GESP C++ 四级 · 指针</h1>
+<p style="font-size:16px;color:#94a3b8;margin:0 0 20px;position:relative">取地址与解引用、指针运算、指针与数组、指针与结构体、空指针与 const</p>
+<div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;position:relative">
+<span style="background:rgba(79,110,247,.2);color:#93a5ff;padding:5px 14px;border-radius:20px;font-size:13px;font-weight:600;border:1px solid rgba(79,110,247,.3)">⚡ 选择 34 题 + 判断 21 题</span>
+<span style="background:rgba(245,158,11,.15);color:#fbbf24;padding:5px 14px;border-radius:20px;font-size:13px;font-weight:600;border:1px solid rgba(245,158,11,.25)">📊 15 场考试中 15 场出现</span>
+<span style="background:rgba(16,185,129,.15);color:#34d399;padding:5px 14px;border-radius:20px;font-size:13px;font-weight:600;border:1px solid rgba(16,185,129,.25)">⭐ 本讲占客观题 15.6%</span>
 </div></div>
-
-<!-- ===== 第一步：生活引入 ===== -->
-<h2 class="section-num" id="step1"><span class="num-badge">1</span> 第一步：生活引入 — 指针是什么？</h2>
-
+<section id="step1">
+<h2 class="section-num"><span class="num-badge">1</span> 一、生活引入</h2>
 <div class="card accent">
-<div class="card-title">快递柜与取件码</div>
-<p>你想把一份文件交给朋友，有两个办法：</p>
-<ul style="margin:8px 0 0 18px;line-height:2">
-  <li><strong>复印一份给他（值传递）</strong>—— 他改的是复印件，你的原件不受影响</li>
-  <li><strong>告诉他文件在哪个快递柜、取件码是多少（指针）</strong>—— 他可以直接去开柜、修改原件</li>
-</ul>
-<p style="margin-top:8px"><strong>指针就是「存放地址的变量」</strong>—— 它不存数据本身，而是存数据放在哪里。</p>
-</div>
-
-<div class="highlight-box yellow">
-<strong>核心直觉：</strong>指针 = 一个变量，存的是另一个变量的「门牌号」。<br>
-<span class="key-point">int* p = &amp;a;</span> → p 里面存的是 a 的地址，通过 *p 可以开门进去访问/修改 a。
-</div>
-
-<div class="card danger">
-<div class="card-title">指针是四级考试中出题量最大的章节</div>
-<p>选择题约<strong>12道</strong> + 判断题约<strong>7道</strong>，占总分约<strong>30%</strong>。</p>
-<p style="margin-top:6px">必须掌握：指针定义/初始化、&amp;取地址/*解引用、指针与数组、指针运算、nullptr/NULL、指针与二维数组地址、引用传递、指针接力。</p>
-</div>
-
-<div class="card primary">
-<div class="card-title">本课内容总览</div>
-<ul style="margin:8px 0 0 18px;line-height:2">
-  <li><strong>指针定义与初始化</strong>：int* p = &amp;a;</li>
-  <li><strong>取地址 &amp; 与解引用 *</strong>：一对互逆操作</li>
-  <li><strong>指针与数组</strong>：数组名 = 首地址，p = arr</li>
-  <li><strong>指针运算</strong>：p++ 不是+1而是+sizeof(类型)</li>
-  <li><strong>指针接力</strong>：p1 = p2，指向同一块内存</li>
-  <li><strong>指针与二维数组地址</strong>：行主序地址计算</li>
+<div class="card-title">🎯 本节学习目标</div>
+<ul>
+<li>说清变量名、地址、值三者的关系，能逐字解释 <code class="inline-code">int *p = &amp;a;</code> 里每个符号的含义</li>
+<li>按所指类型算出 <code class="inline-code">p + 1</code> 前进几个字节，区分「地址加一」与「加一个元素」</li>
+<li>把 <code class="inline-code">a[i]</code>、<code class="inline-code">*(a+i)</code>、<code class="inline-code">p[i]</code> 三种写法互换，判断数组名能不能自增</li>
+<li>用指针形参改写函数，分清 <code class="inline-code">p-&gt;x</code> 与 <code class="inline-code">(*p).x</code>、<code class="inline-code">nullptr</code> 与野指针、两种 const</li>
 </ul>
 </div>
-
-<!-- ===== 第二步：核心概念 ===== -->
-<h2 class="section-num" id="step2"><span class="num-badge">2</span> 第二步：核心概念</h2>
-
-<div class="card primary">
-<div class="card-title">指针的定义与初始化</div>
-<div class="code-block">
-<div class="lang-tag">cpp</div>
-<pre><code class="language-cpp">int a = 10;       // 普通变量 a，值为 10
-int* p = &amp;a;      // 指针 p，存的是 a 的地址
-
-cout &lt;&lt; a;       // 输出 10
-cout &lt;&lt; &amp;a;      // 输出 a 的地址（如 0x7ffee5820）
-cout &lt;&lt; p;       // 输出 p 中存的地址（同上）
-cout &lt;&lt; *p;      // 解引用：输出 a 的值 → 10</code></pre>
+<div class="highlight-box">
+<div class="hb-title">🔑 🎯 本节学习目标</div>
+<ul>
+<li>能在纸上画出「变量名、地址、值」三列，并把 <code class="inline-code">int a = 10; int *p = &amp;a;</code> 填进去</li>
+<li>看到 <code class="inline-code">int *</code>、<code class="inline-code">double *</code>、<code class="inline-code">char *</code> 就能说出 <code class="inline-code">p + 1</code> 走几个字节</li>
+<li>能把 <code class="inline-code">a[i]</code> 改写成 <code class="inline-code">*(a + i)</code>，也能判断一条 <code class="inline-code">a++</code> 能不能编译</li>
+<li>分得清 <code class="inline-code">nullptr</code> 与没初始化的野指针，看得懂两种位置的 const</li>
+</ul>
 </div>
-</div>
-
-<div class="card accent">
-<div class="card-title">&amp; 和 * 互逆关系</div>
-<table>
-<thead><tr><th>操作符</th><th>名称</th><th>作用</th><th>示例</th></tr></thead>
+<h3>1.1 快递单上写的不是东西，是门牌号</h3>
+<p>寄快递时，单子上填的不是物品本身，而是收件地址。快递员拿着单子找到门，才能把东西交到人手上。</p>
+<p>指针就是这个道理。<code class="inline-code">p</code> 是一张单子，上面写着「0x7ffc8a2c」；<code class="inline-code">*p</code> 是快递员按着地址真的走到那扇门，把里面的 10 取出来。<code class="inline-code">&amp;a</code> 则是反过来——问「a 住哪儿」，得到一个门牌号。</p>
+<h3>1.2 三个身份：名字、门牌、屋里的人</h3>
+<p>新手最容易把三个身份压成一个。题目问「p 的值是多少」，答 <code class="inline-code">10</code> 就错了，<code class="inline-code">10</code> 是屋里的数据，<code class="inline-code">p</code> 的值是门牌号；题目问「<code class="inline-code">*p</code> 是什么」，答「地址」也错了，<code class="inline-code">*p</code> 是屋里的数据。</p>
+<p>所以每道指针题都先问自己三句话：<strong>现在说的是名字、门牌，还是屋里的东西？</strong></p>
+<h3>1.3 指针题为什么总差一步</h3>
+<p>三种差法最常见。</p>
+<p>第一种，<code class="inline-code">p++</code> 按 1 加。实际是 4，题目给的地址加 1 的那个选项就是陷阱。</p>
+<p>第二种，数组名当指针变量用。<code class="inline-code">a</code> 确实能当 <code class="inline-code">a[0]</code> 的地址用，但它不能被赋值，<code class="inline-code">a++</code> 直接编译失败。</p>
+<p>第三种，以为「函数里的指针」等于「外面的指针」。形参是副本，改 p 不动外面的 p，只有改 <code class="inline-code">*p</code> 才动得了外面的变量。</p>
+</section>
+<section id="step2">
+<h2 class="section-num"><span class="num-badge">2</span> 二、核心概念</h2>
+<h3>2.1 三列对照：名字、地址、值</h3>
+<p>指针的一切都从这张表出发，先在草稿纸上把两行格子画出来，后面所有题都在这张图上做。</p>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>表达式</th>
+<th>类型</th>
+<th>值（a = 10，p = &amp;a）</th>
+<th>说明</th>
+</tr></thead>
 <tbody>
-<tr><td><strong>&amp;</strong></td><td>取地址</td><td>获取变量的内存地址</td><td><code>p = &amp;a;</code> → p 指向 a</td></tr>
-<tr><td><strong>*</strong></td><td>解引用</td><td>通过地址访问该处的值</td><td><code>*p = 20;</code> → 等同于 a = 20</td></tr>
-</tbody>
-</table>
+<tr><td><code class="inline-code">a</code></td><td><code class="inline-code">int</code></td><td>10</td><td>屋里的数据</td></tr>
+<tr><td><code class="inline-code">&amp;a</code></td><td><code class="inline-code">int *</code></td><td>0x7ffc8a2c</td><td>a 的门牌</td></tr>
+<tr><td><code class="inline-code">p</code></td><td><code class="inline-code">int *</code></td><td>0x7ffc8a2c</td><td>存的就是 a 的门牌</td></tr>
+<tr><td><code class="inline-code">*p</code></td><td><code class="inline-code">int</code></td><td>10</td><td>按门牌取到的数据</td></tr>
+<tr><td><code class="inline-code">&amp;p</code></td><td><code class="inline-code">int **</code></td><td>0x7ffc8a30</td><td>p 自己的门牌</td></tr>
+</tbody></table></div>
+<h3>2.2 声明与表达式的两种星号</h3>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>出现位置</th>
+<th>例子</th>
+<th>星号的作用</th>
+<th>读法</th>
+</tr></thead>
+<tbody>
+<tr><td>声明</td><td><code class="inline-code">int *p = &amp;a;</code></td><td>类型的一部分</td><td>p 是「指向 int 的指针」</td></tr>
+<tr><td>表达式</td><td><code class="inline-code">*p = 20;</code></td><td>解引用</td><td>把 20 写进 p 指的那一格</td></tr>
+<tr><td>声明（二级）</td><td><code class="inline-code">int **q = &amp;p;</code></td><td>两个星号，两层指针</td><td>q 指向「指向 int 的指针」</td></tr>
+</tbody></table></div>
+<p>一句话区分：星号左边有类型名，就是声明；星号单独出现在表达式里，就是解引用。</p>
+<h3>2.3 步长表：加一到底加多少</h3>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>所指类型</th>
+<th>一次 <code class="inline-code">+1</code></th>
+<th>常见考法</th>
+</tr></thead>
+<tbody>
+<tr><td><code class="inline-code">char</code></td><td>1 字节</td><td>字符串 <code class="inline-code">p + 5</code> 从第 6 个字符开始</td></tr>
+<tr><td><code class="inline-code">int</code></td><td>4 字节</td><td>0x6ffe14 加一得 0x6ffe18</td></tr>
+<tr><td><code class="inline-code">double</code></td><td>8 字节</td><td><code class="inline-code">double *</code> 数组每格 8 字节</td></tr>
+<tr><td>结构体 <code class="inline-code">Point{int x, int y;}</code></td><td>8 字节</td><td><code class="inline-code">p + 1</code> 跳过整个结构体</td></tr>
+</tbody></table></div>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>环境</th>
+<th>任意指针的 <code class="inline-code">sizeof</code></th>
+</tr></thead>
+<tbody>
+<tr><td>32 位</td><td>4</td></tr>
+<tr><td>64 位</td><td>8</td></tr>
+</tbody></table></div>
+<p>步长看「指向什么」，大小看「机器是多少位」，这两件事互不相干。</p>
+<div class="vis">
+<svg viewBox="0 0 680 340" width="680" height="340" role="img" aria-label="变量、地址与指针的三列指向关系">
+<defs>
+<marker id="pb1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4f6ef7"/></marker>
+<marker id="pb2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#f59e0b"/></marker>
+</defs>
+<text x="340" y="24" text-anchor="middle" font-size="14" fill="#1e293b">三列看懂：int a = 10; int *p = &amp;a;</text>
+<text x="130" y="54" text-anchor="middle" font-size="12" fill="#64748b">变量</text>
+<text x="320" y="54" text-anchor="middle" font-size="12" fill="#64748b">地址（门牌号）</text>
+<text x="520" y="54" text-anchor="middle" font-size="12" fill="#64748b">值（格子里存的）</text>
+<rect x="70" y="74" width="120" height="52" rx="8" fill="#eef2ff" stroke="#4f6ef7"/>
+<text x="130" y="98" text-anchor="middle" font-size="15" fill="#1e40af">a</text>
+<text x="130" y="114" text-anchor="middle" font-size="10" fill="#64748b">int</text>
+<rect x="240" y="74" width="160" height="52" rx="8" fill="#fef3c7" stroke="#f59e0b"/>
+<text x="320" y="106" text-anchor="middle" font-size="14" fill="#92400e">0x7ffc8a2c</text>
+<rect x="440" y="74" width="160" height="52" rx="8" fill="#ecfdf5" stroke="#10b981"/>
+<text x="520" y="108" text-anchor="middle" font-size="20" fill="#047857">10</text>
+<line x1="192" y1="100" x2="236" y2="100" stroke="#4f6ef7" stroke-width="1.5" marker-end="url(#pb1)"/>
+<line x1="402" y1="100" x2="436" y2="100" stroke="#4f6ef7" stroke-width="1.5" marker-end="url(#pb1)"/>
+<rect x="70" y="190" width="120" height="52" rx="8" fill="#eef2ff" stroke="#4f6ef7"/>
+<text x="130" y="214" text-anchor="middle" font-size="15" fill="#1e40af">p</text>
+<text x="130" y="230" text-anchor="middle" font-size="10" fill="#64748b">int *</text>
+<rect x="240" y="190" width="160" height="52" rx="8" fill="#fef3c7" stroke="#f59e0b"/>
+<text x="320" y="208" text-anchor="middle" font-size="9" fill="#b45309">p 的值 = a 的地址</text>
+<text x="320" y="228" text-anchor="middle" font-size="13" fill="#92400e">0x7ffc8a2c</text>
+<line x1="192" y1="216" x2="236" y2="216" stroke="#4f6ef7" stroke-width="1.5" marker-end="url(#pb1)"/>
+<line x1="320" y1="187" x2="320" y2="132" stroke="#f59e0b" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#pb2)"/>
+<text x="332" y="164" font-size="10" fill="#b45309">指向</text>
+<text x="520" y="212" text-anchor="middle" font-size="11" fill="#64748b">10 仍然留在 a 这一格</text>
+<text x="520" y="230" text-anchor="middle" font-size="11" fill="#64748b">p 自己不保存 10</text>
+<text x="340" y="278" text-anchor="middle" font-size="12" fill="#1e293b">p 的值就是 a 的门牌：顺着这条箭头走一步，读到的 10 才是 *p</text>
+<text x="340" y="302" text-anchor="middle" font-size="11" fill="#64748b">p 自己的门牌是 0x7ffc8a30，&amp;p 取到它；指针本身占 8 字节</text>
+</svg>
+<div class="vis-caption">上面一行是 a，下面一行是 p；p 的值就落在地址那一列，箭头指明它指向谁</div>
 </div>
-
-<div class="card success">
-<div class="card-title">指针与数组的特殊关系</div>
-<ul style="margin:8px 0 0 18px;line-height:2">
-  <li><strong>数组名</strong>在大多数情况下会被转换为<strong>首元素地址</strong></li>
-  <li><span class="key-point">int arr[3] = {1,2,3}; int* p = arr;</span> → p 指向 arr[0]</li>
-  <li><span class="key-point">*(p + i)</span> 等价于 <span class="key-point">p[i]</span>，也等价于 <span class="key-point">arr[i]</span></li>
-  <li><strong>但数组名不是真指针！</strong>它不能做 arr++ 操作（是常量）</li>
-</ul>
-</div>
-
-<div class="card indigo">
-<div class="card-title">指针运算规则</div>
-<ul style="margin:8px 0 0 18px;line-height:2">
-  <li><span class="key-point">p++</span> / <span class="key-point">p + 1</span>：地址<strong>不是加 1</strong>，而是加 <code>sizeof(类型)</code> 字节</li>
-  <li>int* p: p + 1 → 地址 + 4 字节</li>
-  <li>double* p: p + 1 → 地址 + 8 字节</li>
-  <li>char* p: p + 1 → 地址 + 1 字节</li>
-  <li><strong>指针差值</strong>：<span class="key-point">p2 - p1</span> 返回的是<strong>元素个数</strong>，不是字节数</li>
-</ul>
-</div>
-
-<div class="card purple">
-<div class="card-title">指针接力（指针赋值）</div>
-<div class="code-block">
-<div class="lang-tag">cpp</div>
-<pre><code class="language-cpp">int a = 5;
-int* p1 = &amp;a;    // p1 指向 a
-int* p2 = p1;     // p2 也指向 a（拷贝的是地址）
-*p2 = 10;         // 通过 p2 修改 a
-
-// 此时 a = 10, *p1 = 10, *p2 = 10</code></pre>
-</div>
-<p style="font-size:14px;color:var(--text-secondary);margin-top:6px">指针赋值 p2 = p1 不是创建新的指向关系，而是让 p2 指向 p1 所指向的<strong>同一块内存</strong>。</p>
-</div>
-
-<div class="card teal">
-<div class="card-title">二维数组的地址计算</div>
-<ul style="margin:8px 0 0 18px;line-height:2">
-  <li>二维数组<strong>按行优先</strong>连续存储</li>
-  <li><span class="key-point">int arr[2][3];</span>：6个int连续存储（24字节）</li>
-  <li><span class="key-point">arr</span> 指向第0行（首地址），<span class="key-point">arr+1</span> 指向第1行</li>
-  <li><span class="key-point">arr+1</span> 的地址增量 = 3 × sizeof(int) = 12 字节</li>
-  <li><span class="key-point">&amp;arr[1][1]</span> = 首地址 + (1×3 + 1)×4 = 首地址 + 16 字节</li>
-</ul>
-</div>
-
-<div class="card orange">
-<div class="card-title">nullptr 与 NULL</div>
-<ul style="margin:8px 0 0 18px;line-height:2">
-  <li><span class="key-point">NULL</span>：宏定义，通常为 0</li>
-  <li><span class="key-point">nullptr</span>：C++11 引入的空指针字面量</li>
-  <li><span class="key-point">cout &lt;&lt; (int*)NULL;</span> 通常输出 0</li>
-  <li><strong>未初始化的指针</strong>是野指针，解引用会导致未定义行为</li>
-  <li>指针变量本身也是变量，在内存中<strong>占用空间</strong>（通常8字节/64位系统）</li>
-</ul>
-</div>
-
-<!-- ===== 第三步：语法详解 ===== -->
-<h2 class="section-num" id="step3"><span class="num-badge">3</span> 第三步：语法详解</h2>
-
-<div class="card primary">
-<div class="card-title">通过指针修改变量</div>
-<div class="code-block">
-<div class="lang-tag">cpp</div>
+</section>
+<section id="step3">
+<h2 class="section-num"><span class="num-badge">3</span> 三、语法详解</h2>
+<h3>3.1 一段代码走完指针的六种写法</h3>
+<div class="code-block"><span class="lang-tag">CPP</span>
 <pre><code class="language-cpp">int a = 10;
-int* p = &amp;a;
-*p = 20;       // 等价于 a = 20
+int *p = &amp;a;          // p 里存 a 的地址，星号属于类型
+cout &lt;&lt; *p &lt;&lt; endl;   // 10，顺着地址取到 a 的内容
+*p = 20;              // 写回 a 这块内存，a 变成 20
+int *q = p;           // 两个指针指向同一格
 
-int x = 5;
-int* px = &amp;x;
-*px = *px + 3; // x 变成 8</code></pre>
+int arr[3] = {1, 2, 3};
+int *r = arr;         // 数组名退化为首元素地址
+r++;                  // 前进 4 字节，指向 arr[1]
+cout &lt;&lt; *r &lt;&lt; endl;   // 2
+
+struct Point { int x; int y; };
+Point pt = {3, 4};
+Point *s = &amp;pt;
+s-&gt;x = 30;            // 等价于 (*s).x = 30
+cout &lt;&lt; pt.x &lt;&lt; endl; // 30
+
+const int *cp = &amp;a;   // 不能通过 cp 改 a，但 cp 可以改指
+int * const pc = &amp;a;  // pc 不能改指，但能改 *pc</code></pre></div>
+<h3>3.2 报错对照表</h3>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>报错信息 / 现象</th>
+<th>原因</th>
+<th>改法</th>
+</tr></thead>
+<tbody>
+<tr><td><code class="inline-code">invalid conversion from 'int' to 'int*'</code></td><td><code class="inline-code">int *p = a;</code> 把值当地址</td><td>写成 <code class="inline-code">int *p = &amp;a;</code></td></tr>
+<tr><td><code class="inline-code">lvalue required as increment operand</code></td><td><code class="inline-code">arr++</code>，数组名是常量</td><td>另设指针：<code class="inline-code">int *p = arr; p++;</code></td></tr>
+<tr><td>运行时段错误（Segmentation fault）</td><td><code class="inline-code">int *p; *p = 10;</code> 野指针</td><td>先 <code class="inline-code">p = &amp;a;</code> 或用 <code class="inline-code">new</code></td></tr>
+<tr><td><code class="inline-code">request for member 'x' in 'p', which is of pointer type</code></td><td>对结构体指针用了点号</td><td>改成 <code class="inline-code">p-&gt;x</code> 或 <code class="inline-code">(*p).x</code></td></tr>
+<tr><td>输出 <code class="inline-code">0x7ffc...</code> 而不是 6</td><td><code class="inline-code">cout &lt;&lt; &amp;++a</code> 打印的是地址</td><td>要值就写 <code class="inline-code">cout &lt;&lt; ++a</code></td></tr>
+<tr><td><code class="inline-code">assignment of read-only location</code></td><td>通过 <code class="inline-code">const int *</code> 改值</td><td>改指向，或换非 const 指针</td></tr>
+</tbody></table></div>
+</section>
+<section id="step4">
+<h2 class="section-num"><span class="num-badge">4</span> 四、手工模拟</h2>
+<h3>4.1 逐地址走一遍数组</h3>
+<p>设 <code class="inline-code">int a[4] = {10, 20, 30, 40};</code>，首地址 0x7ffc1000，每格 4 字节，<code class="inline-code">int *p = a;</code>。</p>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>步骤</th>
+<th>语句</th>
+<th>p 的值</th>
+<th>指向</th>
+<th><code class="inline-code">*p</code></th>
+</tr></thead>
+<tbody>
+<tr><td>初值</td><td><code class="inline-code">int *p = a;</code></td><td>0x7ffc1000</td><td>a[0]</td><td>10</td></tr>
+<tr><td>1</td><td><code class="inline-code">p++</code></td><td>0x7ffc1004</td><td>a[1]</td><td>20</td></tr>
+<tr><td>2</td><td><code class="inline-code">p++</code></td><td>0x7ffc1008</td><td>a[2]</td><td>30</td></tr>
+<tr><td>3</td><td><code class="inline-code">*(p + 1)</code></td><td>0x7ffc1008（不变）</td><td>读 a[3]</td><td>40</td></tr>
+<tr><td>4</td><td><code class="inline-code">p--</code></td><td>0x7ffc1004</td><td>a[1]</td><td>20</td></tr>
+</tbody></table></div>
+<p>第 3 步是最容易错的一步：<code class="inline-code">*(p + 1)</code> 只算了一个新地址去读，p 自己没动。</p>
+<h3>4.2 结构体的成员偏移</h3>
+<p>设 <code class="inline-code">struct Point { int x; int y; }; Point pt = {3, 4}; Point *q = &amp;pt;</code>，pt 从 0x7ffc9100 开始。</p>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>步骤</th>
+<th>表达式</th>
+<th>地址</th>
+<th>值</th>
+</tr></thead>
+<tbody>
+<tr><td>初始</td><td><code class="inline-code">pt</code></td><td>0x7ffc9100</td><td>x = 3，y = 4</td></tr>
+<tr><td>1</td><td><code class="inline-code">&amp;pt.x</code></td><td>0x7ffc9100</td><td>3</td></tr>
+<tr><td>2</td><td><code class="inline-code">&amp;pt.y</code></td><td>0x7ffc9104</td><td>4</td></tr>
+<tr><td>3</td><td><code class="inline-code">q + 1</code></td><td>0x7ffc9108</td><td>越过整个结构体</td></tr>
+<tr><td>4</td><td><code class="inline-code">q-&gt;y = 40</code></td><td>0x7ffc9104</td><td>y 变成 40</td></tr>
+</tbody></table></div>
+<p>首成员与结构体同地址，第二个成员偏移 4，<code class="inline-code">q + 1</code> 直接跳到下一个结构体。</p>
+<p><strong>数组与结构体的内存排布</strong>：数组每格同宽、首尾相接；结构体内部成员按声明顺序排，指针 <code class="inline-code">+1</code> 跳过整块。</p>
+<div class="vis">
+<svg viewBox="0 0 680 412" width="680" height="412" role="img" aria-label="数组连续格子与结构体成员偏移">
+<defs>
+<marker id="pc1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#f59e0b"/></marker>
+<marker id="pc2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#10b981"/></marker>
+</defs>
+<text x="340" y="22" text-anchor="middle" font-size="13" fill="#1e293b">数组：四格连续，p + 1 只走一格（int 占 4 字节）</text>
+<text x="100" y="40" text-anchor="middle" font-size="10" fill="#64748b">a[0]</text>
+<text x="184" y="40" text-anchor="middle" font-size="10" fill="#64748b">a[1]</text>
+<text x="268" y="40" text-anchor="middle" font-size="10" fill="#64748b">a[2]</text>
+<text x="352" y="40" text-anchor="middle" font-size="10" fill="#64748b">a[3]</text>
+<rect x="60" y="46" width="80" height="60" rx="6" fill="#eef2ff" stroke="#4f6ef7"/>
+<rect x="144" y="46" width="80" height="60" rx="6" fill="#eef2ff" stroke="#4f6ef7"/>
+<rect x="228" y="46" width="80" height="60" rx="6" fill="#eef2ff" stroke="#4f6ef7"/>
+<rect x="312" y="46" width="80" height="60" rx="6" fill="#eef2ff" stroke="#4f6ef7"/>
+<text x="100" y="76" text-anchor="middle" font-size="17" fill="#1e293b">10</text>
+<text x="184" y="76" text-anchor="middle" font-size="17" fill="#1e293b">20</text>
+<text x="268" y="76" text-anchor="middle" font-size="17" fill="#1e293b">30</text>
+<text x="352" y="76" text-anchor="middle" font-size="17" fill="#1e293b">40</text>
+<text x="100" y="96" text-anchor="middle" font-size="9" fill="#64748b">0x7ffc1000</text>
+<text x="184" y="96" text-anchor="middle" font-size="9" fill="#64748b">0x7ffc1004</text>
+<text x="268" y="96" text-anchor="middle" font-size="9" fill="#64748b">0x7ffc1008</text>
+<text x="352" y="96" text-anchor="middle" font-size="9" fill="#64748b">0x7ffc100c</text>
+<path d="M76 150 L100 150 L100 110" fill="none" stroke="#f59e0b" stroke-width="1.6" marker-end="url(#pc1)"/>
+<text x="72" y="154" text-anchor="end" font-size="12" fill="#b45309">p</text>
+<path d="M76 182 L184 182 L184 110" fill="none" stroke="#10b981" stroke-width="1.6" marker-end="url(#pc2)"/>
+<text x="72" y="186" text-anchor="end" font-size="12" fill="#047857">p + 1</text>
+<text x="340" y="210" text-anchor="middle" font-size="11" fill="#1e293b">p + 1 的地址只加 4 字节：指针加一，加的是一个元素</text>
+<text x="340" y="240" text-anchor="middle" font-size="13" fill="#1e293b">结构体：成员按声明顺序挨着排，p-&gt;y 落在 +4 字节处</text>
+<rect x="56" y="262" width="268" height="64" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+<rect x="60" y="266" width="128" height="56" rx="4" fill="#eef2ff" stroke="#4f6ef7"/>
+<text x="124" y="292" text-anchor="middle" font-size="14" fill="#1e40af">x = 3</text>
+<text x="124" y="310" text-anchor="middle" font-size="10" fill="#64748b">偏移 +0</text>
+<rect x="192" y="266" width="128" height="56" rx="4" fill="#ecfdf5" stroke="#10b981"/>
+<text x="256" y="292" text-anchor="middle" font-size="14" fill="#047857">y = 4</text>
+<text x="256" y="310" text-anchor="middle" font-size="10" fill="#64748b">偏移 +4</text>
+<text x="124" y="342" text-anchor="middle" font-size="9" fill="#92400e">0x7ffc9100</text>
+<text x="256" y="342" text-anchor="middle" font-size="9" fill="#92400e">0x7ffc9104</text>
+<text x="30" y="298" text-anchor="middle" font-size="13" fill="#b45309">q</text>
+<line x1="38" y1="294" x2="54" y2="294" stroke="#f59e0b" stroke-width="1.6" marker-end="url(#pc1)"/>
+<text x="356" y="284" font-size="12" fill="#1e293b">Point pt = {3, 4};</text>
+<text x="356" y="306" font-size="12" fill="#1e293b">Point *q = &amp;pt;</text>
+<text x="356" y="328" font-size="12" fill="#1e293b">q-&gt;y  ==  (*q).y</text>
+<text x="356" y="350" font-size="12" fill="#1e293b">     ==  *( (int*)q + 1 )</text>
+<text x="356" y="374" font-size="11" fill="#64748b">q + 1 跳过整个结构体 8 字节</text>
+<text x="340" y="398" text-anchor="middle" font-size="11" fill="#64748b">成员地址随声明顺序递增；箭头只是把「先解引用再取成员」写成一行</text>
+</svg>
+<div class="vis-caption">上半张看数组的步长，下半张看结构体的成员偏移，两者都靠「地址 + 步长」推</div>
 </div>
+<h3>4.3 二级指针一层层剥</h3>
+<p>设 <code class="inline-code">int a = 5; int *p = &amp;a; int <strong>q = &amp;p;</code>，执行 <code class="inline-code"></strong>q += 7;</code>。</p>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>步骤</th>
+<th>表达式</th>
+<th>类型</th>
+<th>值</th>
+</tr></thead>
+<tbody>
+<tr><td>初始</td><td><code class="inline-code">a</code></td><td><code class="inline-code">int</code></td><td>5</td></tr>
+<tr><td>1</td><td><code class="inline-code">p = &amp;a</code></td><td><code class="inline-code">int *</code></td><td>0x7ffc9100</td></tr>
+<tr><td>2</td><td><code class="inline-code">q = &amp;p</code></td><td><code class="inline-code">int **</code></td><td>0x7ffc90f8</td></tr>
+<tr><td>3</td><td><code class="inline-code">*q</code></td><td><code class="inline-code">int *</code></td><td>0x7ffc9100</td></tr>
+<tr><td>4</td><td><code class="inline-code">**q</code></td><td><code class="inline-code">int</code></td><td>5</td></tr>
+<tr><td>5</td><td><code class="inline-code">**q += 7</code></td><td><code class="inline-code">int</code></td><td>12</td></tr>
+</tbody></table></div>
+<p><code class="inline-code">*</code> 的个数就是「剥几层」。两个星号剥到普通 int，于是 <code class="inline-code">**q += 7</code> 改的还是 a，最后 a 与 <code class="inline-code">*p</code> 都是 12。</p>
+</section>
+<section id="step5">
+<h2 class="section-num"><span class="num-badge">5</span> 五、常见陷阱</h2>
+<div class="warning-box">
+<div class="wb-title">🚨 数组名不是指针变量</div>
+<p><code class="inline-code">int a[5]; a++;</code> 一定编译失败。数组名是地址常量，能当 <code class="inline-code">*(a+i)</code> 用，但不能被赋值。要遍历就写 <code class="inline-code">int *p = a; p++;</code>，p 是变量，a 不是。</p>
 </div>
-
-<div class="card accent">
-<div class="card-title">指针与一维数组</div>
-<div class="code-block">
-<div class="lang-tag">cpp</div>
-<pre><code class="language-cpp">int arr[3] = {1, 2, 3};
-int* p = arr;    // p 指向 arr[0]
-p++;             // p 指向 arr[1]（地址+4字节）
-cout &lt;&lt; *p;     // 输出 2
-
-// 指针偏移访问
-int* p2 = &amp;arr[2];     // p2 指向 arr[2]
-*p2 = arr[1];          // arr[2] = arr[1] = 2
-// 数组变为 {1, 2, 2}</code></pre>
+<div class="warning-box">
+<div class="wb-title">🚨 <code class="inline-code">int *p = a;</code> 不是「p 指向 a」</div>
+<p>这是把 a 的值当地址塞进指针，类型不匹配，编译直接报错。指针要装地址，必须写 <code class="inline-code">&amp;a</code>。看到 <code class="inline-code">int *p = 10;</code> 一类写法，先想「10 是谁的门牌」。</p>
 </div>
+<div class="warning-box">
+<div class="wb-title">🚨 <code class="inline-code">p++</code> 走的是 <code class="inline-code">sizeof(*p)</code> 字节</div>
+<p><code class="inline-code">int *</code> 加一得加 4，<code class="inline-code">double *</code> 加一得加 8。题目给出的「地址加 1」选项永远错，正确答案一定是加 4、加 8 或加整个结构体大小。</p>
 </div>
-
-<div class="card indigo">
-<div class="card-title">指针作为函数参数（指针传递）</div>
-<div class="code-block">
-<div class="lang-tag">cpp</div>
-<pre><code class="language-cpp">// 值传递：不修改实参
-void increaseA(int x) { x++; }
-
-// 指针传递：修改实参
-void increaseB(int* p) { (*p)++; }
-
-int a = 5;
-increaseA(a);      // a 仍是 5
-increaseB(&amp;a);     // a 变成 6</code></pre>
+<div class="warning-box">
+<div class="wb-title">🚨 两个指针相减得元素个数</div>
+<p><code class="inline-code">p2 - p1</code> 不是字节差。<code class="inline-code">arr + 2</code> 与 <code class="inline-code">arr</code> 相差 8 字节，相减结果是 2。凡是题目说「相差 8 个字节所以输出 8」，一定错在单位。</p>
 </div>
+<div class="warning-box">
+<div class="wb-title">🚨 const 的位置决定它管谁</div>
+<p><code class="inline-code">const int *p</code> 管值，不能改 <code class="inline-code">*p</code>，但能 <code class="inline-code">p = &amp;b</code>；<code class="inline-code">int * const p</code> 管指针，不能改指向，但能改 <code class="inline-code">*p</code>。判断题常把两者说成一样，看到 const 先看它在星号哪一边。</p>
 </div>
-
-<div class="card purple">
-<div class="card-title">引用传递 vs 指针传递调用对比</div>
-<div class="code-block">
-<div class="lang-tag">cpp</div>
-<pre><code class="language-cpp">int f(int &amp;x) { x += 3; return x; }
-
-int a = 3;
-f(a);     // 正确：引用传递，a 变为 6
-// f(&amp;a);  错误：不能传地址给引用参数
-// f(*a);   错误：*a 对 int 类型无意义</code></pre>
-</div>
-</div>
-
-<div class="card teal">
-<div class="card-title">指针与二维数组地址计算</div>
-<div class="code-block">
-<div class="lang-tag">cpp</div>
-<pre><code class="language-cpp">// int 占4字节，int[2][3] 排列为：
-// [0][0] [0][1] [0][2] [1][0] [1][1] [1][2]
-// 地址递增：+0, +4, +8, +12, +16, +20
-
-int arr[2][3] = {{0,1,2}, {3,4,5}};
-// arr = 首地址 = &amp;arr[0][0]
-// arr + 1 = 首地址 + 12字节（一行）
-// &amp;arr[1][1] = 首地址 + (1×3+1)×4 = 首地址 + 16</code></pre>
-</div>
-</div>
-
-<!-- ===== 第四步：手工模拟 ===== -->
-<h2 class="section-num" id="step4"><span class="num-badge">4</span> 第四步：手工模拟</h2>
-
+</section>
+<section id="step6">
+<h2 class="section-num"><span class="num-badge">6</span> 六、真题实战</h2>
 <div class="card primary">
-<div class="card-title">模拟1：指针解引用修改变量</div>
-<div class="code-block">
-<div class="lang-tag">cpp</div>
+<div class="card-title">📊 本讲真题概览</div>
+<p style="margin-bottom:4px">覆盖 2023年6月 ~ 2026年12月 共 <strong>15 场</strong>考试，含 <strong>34 道选择题</strong> + <strong>21 道判断题</strong>，共 55 题。</p>
+<p style="margin:0;font-size:14px;color:var(--text-tertiary)">提示：点击「显示答案」按钮查看答案及解析。建议先自己做一遍再看。</p>
+</div>
+<div class="card flat" style="border-left:4px solid var(--purple);background:var(--purple-light)">
+<div class="card-title" style="color:var(--purple-dark)">🔹 指针与地址：变量、类型与值（11 题）</div>
+<p>先分清名字、地址、值三件事，再读声明：<code class="inline-code">int *p</code> 说的是 p 的类型，不是 <code class="inline-code">*p</code> 的类型。</p>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 1（2023年6月第3题）</div>
+<p>下列关于 C++语言中指针的叙述，不正确的是（　　）。</p>
+<p>A. 指针变量中存储的是内存地址。</p>
+<p>B. 定义指针变量时必须指定其指向的类型。</p>
+<p>C. 指针变量只能指向基本类型变量，不能指向指针变量。</p>
+<p>D. 指针变量指向的内存地址不一定能够合法访问。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：C</strong><br>解析：指针变量里存的就是地址，定义时必须写明所指类型，地址也可能指向已释放或无权访问的区域，所以 A、B、D 都成立。指针完全可以指向另一个指针，二级指针 <code class="inline-code">int **q</code> 正是这么来的，C 说「只能指向基本类型」把这条路封死了。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 2（2023年6月第8题）</div>
+<p>一个变量定义为 int *p = nullptr;,则下列说法正确的是（　　）。</p>
+<p>A. 该指针变量的类型为 int。</p>
+<p>B. 该指针变量指向的类型为 int。</p>
+<p>C. 该指针变量指向的内存地址是随机的。</p>
+<p>D. 访问该指针变量指向的内存会出现编译错误。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：<code class="inline-code">int *p</code> 读作「p 是指向 int 的指针」，所以 p 的类型是 <code class="inline-code">int *</code>，它指向的类型才是 int，B 正确。A 说的 int 是 <code class="inline-code">*p</code> 的类型。nullptr 是确定的空地址，并不随机；访问空指针是运行期崩溃，不是编译错误。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 3（2023年9月第4题）</div>
+<p>下列关于C++语言中指针的叙述，不正确的是（　　）。</p>
+<p>A. 可以定义指向 int 类型的指针。</p>
+<p>B. 可以定义指向自定义结构体类型的指针。</p>
+<p>C. 自定义结构体类型可以包含指针类型的元素。</p>
+<p>D. 不能定义指向void类型的指针，那没有意义。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：D</strong><br>解析：<code class="inline-code">void *</code> 是合法的通用指针，能接任意类型的地址，只是不能直接解引用，所以「不能定义 void 指针」说错了。指向 int、指向自定义结构体、结构体里放指针成员这三条都允许，错的只有 D。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 4（2023年9月第9题）</div>
+<p>如果 n 为 int 类型的变量，一个指针变量定义为 int *p = &amp;n; ,则下列说法正确的是（　　）。</p>
+<p>A. 指针变量 p 的值与变量 n 是相同的。</p>
+<p>B. 指针变量 p 的值与变量 n 的地址是相同的。</p>
+<p>C. 指针变量 p 指向的值为 'n' 。</p>
+<p>D. 指针变量 p 指向的值与变量 n 的地址是相同的。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：<code class="inline-code">p = &amp;n</code> 把 n 的门牌号存进 p，所以 p 的值与 <code class="inline-code">&amp;n</code> 相同，B 对。A 把 p 的值和 n 的值混为一谈；C 里的 <code class="inline-code">'n'</code> 是字符；D 把「指向的值」说成了 n 的地址，而 <code class="inline-code">*p</code> 取出来其实是 n 的内容。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 5（2023年9月判断第1题）</div>
+<p>在C++语言中，指针变量在逻辑上指向另一个变量在内存中的位置，指针变量本身不占用内存。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：错在「不占用内存」四个字。指针变量本身也是一块内存，64 位下占 8 字节，里面存的是别人的地址。它指向别处，不等于它自己不存在。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 6（2024年6月判断第1题）</div>
+<p>int&amp; a 和 &amp;a 是一样的，都是取 a 的地址。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：<code class="inline-code">int&amp; a</code> 是定义一个引用，而且必须同时绑定到某个对象；<code class="inline-code">&amp;a</code> 才是在表达式里取地址。一个出现在声明位置、一个出现在运算位置，含义完全不同，说「一样」是错的。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 7（2024年6月判断第3题）</div>
+<p>引用是一个指针常量。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：引用一旦绑定就不能改绑，行为上等同 <code class="inline-code">int * const</code>，所以说它是「指针常量」在「不能换目标」这一点上成立。差别在于引用不需要解引用、也不占独立对象，是编译器代管的常量指针。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 8（2024年9月判断第1题）</div>
+<p>代码 int a = 10; int* p = &amp;a; 可以正确定义指针和初始化指针。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：<code class="inline-code">int *p = &amp;a;</code> 左边声明指针、右边给出同类型变量的地址，类型匹配、指向明确，是最标准的定义加初始化写法，判断正确。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 9（2024年9月判断第3题）</div>
+<p>指针的大小与其所指向的变量的数据类型的大小相同。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：错在「与所指类型大小相同」。指针只存地址，64 位下无论指向 char、int 还是 double 都是 8 字节。所指类型只决定 <code class="inline-code">p + 1</code> 走多远，不影响指针自身的大小。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 10（2025年6月第1题）</div>
+<p>在C++中，声明一个指向整型变量的指针的正确语法是（　　）。</p>
+<p>A. int* ptr;</p>
+<p>B. *int ptr;</p>
+<p>C. int ptr*;</p>
+<p>D. ptr int;</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：A</strong><br>解析：把星号贴在类型后面写成 <code class="inline-code">int* ptr;</code> 即可。B 把星号写在类型前面、C 写在变量名后面、D 干脆没有星号，三者都不是声明指针的语法，编译器无法识别。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 11（2025年12月第1题）</div>
+<p>小杨想让指针 p 指向整数变量 x ,正确写法是（　　）。</p>
+<p>A. int p = &amp;x;</p>
+<p>B. int *p = x;</p>
+<p>C. int *p = &amp;x;</p>
+<p>D. p = *x;</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：C</strong><br>解析：让 p 指向 x 需要两件事：指针类型加取地址，写作 <code class="inline-code">int *p = &amp;x;</code>。A 漏了星号变成普通 int；B 把 x 的值当地址；D 里 x 不是指针，不能解引用。</div></div>
+</div>
+<div class="card flat" style="border-left:4px solid var(--purple);background:var(--purple-light)">
+<div class="card-title" style="color:var(--purple-dark)">🔹 空指针、野指针与 const（7 题）</div>
+<p>空指针能打印不能解引用；没初始化的指针连打印都不该做；const 管的是「谁不能改」。</p>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 12（2024年6月判断第7题）</div>
+<p>下面代码输出的值等于0。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">#include&lt;iostream&gt;
+using namespace std;
+int main()
+{
+    int *p=NULL;
+    cout&lt;&lt;p&lt;&lt;endl;
+}</code></pre></div>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：<code class="inline-code">NULL</code> 的值就是 0，<code class="inline-code">cout &lt;&lt; p</code> 打印的是指针里存的地址，因此输出 0，判断正确。要注意这只说明「能打印」，并不代表能解引用：<code class="inline-code">*p</code> 依然会崩溃。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 13（2024年12月判断第1题）</div>
+<p>在 C++ 中，下面代码可以正确定义指针和初始化指针。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int* ptr;
+*ptr = 10;</code></pre></div>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：<code class="inline-code">int* ptr;</code> 只声明没初始化，ptr 里是残留的随机地址，属于野指针。<code class="inline-code">*ptr = 10</code> 会往未知地址写数据，运行时崩溃或悄悄改坏别的变量，谈不上「正确定义和初始化」。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 14（2026年3月判断第6题）</div>
+<p>在 C++ 中，如果声明了一个指针变量但没有显式初始化，该指针会自动被初始化为 nullptr 。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：只有全局变量和静态变量才会自动零初始化。函数里的局部指针不初始化就是野指针，值是残留的随机数，不会被自动置成 nullptr，这句话把两种存储期混为一谈。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 15（2026年9月第2题）</div>
+<p>关于下面指针声明的说法，正确的是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int a = 10;
+int b = 20;
+const int *p = &amp;a;</code></pre></div>
+<p>A. 可以通过 p 修改 a 的值</p>
+<p>B. 可以令 p = &amp;b</p>
+<p>C. p 的指向和所指向的值都不能修改</p>
+<p>D. p 必须始终指向 a</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：<code class="inline-code">const int *p</code> 限制的是「不能通过 p 修改它指向的值」，p 自己的指向仍可改，所以 <code class="inline-code">p = &amp;b</code> 合法。A 与 const 冲突；C 把指向也说成不能改；D 说必须始终指向 a，同样不成立。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 16（2025年9月判断第1题）</div>
+<p>以下代码能正确初始化指针。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int a = 5;
+int *p = a;</code></pre></div>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：<code class="inline-code">int *p = a;</code> 右边是 int 值，左边要的是地址，类型不匹配，编译阶段就报错。正确写法是 <code class="inline-code">int *p = &amp;a;</code>，漏掉取地址符就初始化失败。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 17（2024年3月判断第3题）</div>
+<p>定义变量 int a=5 , 则 cout &lt;&lt; &amp;++a 会输出 6 。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：<code class="inline-code">++a</code> 的结果是 a 本身，取它的地址是合法的，但 <code class="inline-code">&amp;++a</code> 得到的是地址，输出的是十六进制门牌号，不可能是 6。要输出 6 得写 <code class="inline-code">cout &lt;&lt; ++a</code>，多一个 &amp; 就换了对象。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 53（2026年12月第5题）</div>
+<p>小杨使用动态数组保存传感器采集的数据。下面横线处应填写（　　），才能正确释放申请的内存。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int *p = new int[20];
+for (int i = 0; i &lt; 20; i++) {
+    p[i] = i;
+}
+__________;</code></pre></div>
+<p>A. delete p</p>
+<p>B. delete *p</p>
+<p>C. p = nullptr</p>
+<p>D. delete[] p</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：D</strong><br>解析：<code class="inline-code">new int[20]</code> 申请的是数组，必须用配对的 <code class="inline-code">delete[] p</code> 释放。<code class="inline-code">delete p</code> 只释放单个对象，<code class="inline-code">delete *p</code> 对 int 值解引用不合法，<code class="inline-code">p = nullptr</code> 只改指针不归还内存，都会造成泄漏或未定义行为。</div></div>
+</div>
+<div class="card flat" style="border-left:4px solid var(--purple);background:var(--purple-light)">
+<div class="card-title" style="color:var(--purple-dark)">🔹 解引用：`*p` 读写所指的那一格（9 题）</div>
+<p>只盯住 <code class="inline-code">*p</code> 落在哪一格，读写方向看等号两边，别被变量名带跑。</p>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 18（2023年6月第11题）</div>
+<p>一个数组定义为 int a[5] = {1, 2, 3, 4, 5};,一个指针定义为 int * p = &amp;a[2];,则执行 a[1] = *p;后，数组 a 中的值会变为（　　）。</p>
+<p>A. {1, 3, 3, 4, 5}</p>
+<p>B. {2, 2, 3, 4, 5}</p>
+<p>C. {1, 2, 2, 4, 5}</p>
+<p>D. {1, 2, 3, 4, 5}</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：A</strong><br>解析：p 指向 a[2]，<code class="inline-code">*p</code> 就是 3；<code class="inline-code">a[1] = *p</code> 把 3 写进第二格，其余不动，得到 {1, 3, 3, 4, 5}。B 改的是 a[0]，C 把 2 写回原处等于没改，D 则一格都没动。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 19（2023年9月第12题）</div>
+<p>一个数组定义为 int a[5] = {1, 2, 3, 4, 5}; ,一个指针定义为 int * p = &amp;a[2]; ,则执行 *p = a[1]; 后，数组a中的值会变为（　　）。</p>
+<p>A. {1, 2, 2, 4, 5}</p>
+<p>B. {1, 3, 3, 4, 5}</p>
+<p>C. {1, 2, 3, 3, 5}</p>
+<p>D. {1, 2, 4, 4, 5}</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：A</strong><br>解析：方向反过来：<code class="inline-code">*p = a[1]</code> 是把 a[1] 的 2 写进 p 指向的 a[2]，第三格变成 2，得到 {1, 2, 2, 4, 5}。B 是把赋值两边搞反的结果。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 20（2024年9月第5题）</div>
+<p>运行下面代码片段的结果是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int x = 20;
+int y = 24;
+int* p = &amp;x;
+int* q = &amp;y;
+
+p = q;</code></pre></div>
+<p>A. 将 x 赋值为 24</p>
+<p>B. 将 y 赋值为 20</p>
+<p>C. 将 q 指向 x 的地址</p>
+<p>D. 将 p 指向 y 的地址</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：D</strong><br>解析：<code class="inline-code">p = q</code> 改的是 p 里存的地址，p 从此指向 y，两个变量的值一个都没变。A、B 把「改指向」当成了「改值」，C 把方向说反了，只有 D 描述正确。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 21（2024年12月第5题）</div>
+<p>运行下面代码片段后，x 和 *p 的结果分别是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
 <pre><code class="language-cpp">int x = 20;
 int* p = &amp;x;
-*p = *p + 2;
+*p = *p + 2；</code></pre></div>
+<p>A. 20 20</p>
+<p>B. 20 22</p>
+<p>C. 22 20</p>
+<p>D. 22 22</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：D</strong><br>解析：<code class="inline-code">*p = *p + 2</code> 先读出 a 的值 20，加 2 得 22，再写回 a 这块内存，所以 x 和 <code class="inline-code">*p</code> 都是 22。两个表达式看的是同一格，不可能一个新一个旧。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 22（2025年3月第3题）</div>
+<p>执行下述代码后，变量 a 的值为（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int a = 10;
+int* p = &amp;a;
+*p = 20</code></pre></div>
+<p>A. 10</p>
+<p>B. 20</p>
+<p>C. 随机值</p>
+<p>D. 编译错误</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：<code class="inline-code">*p = 20</code> 写的是 p 所指的那块内存，也就是 a，赋值后 a 变成 20。整个过程没有换指向，也没有产生新变量，所以不会是随机值。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 23（2025年9月第1题）</div>
+<p>运行下面程序后变量 a 的值是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int a = 42;
+int* p = &amp;a;
+*p = *p + 1;</code></pre></div>
+<p>A. 42</p>
+<p>B. 43</p>
+<p>C. 编译错误</p>
+<p>D. 不确定</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：<code class="inline-code">*p = *p + 1</code> 把 a 的 42 加 1 再写回 a，a 变成 43。p 始终指向 a，读和写落在同一格，所以不存在「只改了指针副本」的问题；若直接改 p 本身，才会动不到 a。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 24（2025年12月判断第1题）</div>
+<p>小杨正在调试他的温度传感器程序，其中变量 x 保存当前温度。下面这段代码运行后，变量 x 的值变成了 8 。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int x = 5;
+int *p = &amp;x;
+*p = *p + 3;</code></pre></div>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：<code class="inline-code">*p = *p + 3</code> 先读 5、加 3 得 8、再写回 x，所以 x 变成 8，判断正确。指针始终指向 x，没有换指向，改的就是原变量本身，不是指针副本。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 25（2026年9月第1题）</div>
+<p>小杨使用指针修改计数器的值。执行下面程序后，输出结果是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int count = 8;
+int *p = &amp;count;
+*p += 4;
+cout &lt;&lt; count &lt;&lt; " " &lt;&lt; *p;
+return 0;</code></pre></div>
+<p>A. 8 8</p>
+<p>B. 8 12</p>
+<p>C. 12 12</p>
+<p>D. 12 8</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：C</strong><br>解析：<code class="inline-code">*p += 4</code> 等价于 <code class="inline-code">*p = *p + 4</code>，count 从 8 变成 12；p 一直指向 count，所以 <code class="inline-code">*p</code> 也是 12。A 是没改，B、D 把 count 和 <code class="inline-code">*p</code> 当成两个独立变量。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 26（2026年9月判断第1题）</div>
+<p>执行下面程序后，变量 a 的值为 15 。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int a = 10;
+int *p = &amp;a;
+*p += 5;</code></pre></div>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：<code class="inline-code">*p += 5</code> 把 10 加 5 再写回 a，a 变成 15，判断正确。复合赋值只是把「读、算、写」缩成一句，落点仍是 p 指向的 a，不会另建变量。</div></div>
+</div>
+<div class="card flat" style="border-left:4px solid var(--purple);background:var(--purple-light)">
+<div class="card-title" style="color:var(--purple-dark)">🔹 指针作函数参数（9 题）</div>
+<p>形参写成指针，函数内就能改到实参那一格；写成值，改的只是副本。</p>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 27（2023年6月第13题）</div>
+<p>在下列代码的横线处填写（　　）,可以使得输出是“20 10”。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+void xchg(__________) { // 在此处填入代码
+    int t = *x;
+    *x = *y;
+    *y = t;
+}
+int main() {
+    int a = 10, b = 20;
+    xchg(&amp;a, &amp;b);
+    cout &lt;&lt; a &lt;&lt; " " &lt;&lt; b &lt;&lt; endl;
+    return 0;
+}</code></pre></div>
+<p>A. int x, int y</p>
+<p>B. int * x, int * y</p>
+<p>C. int a, int b</p>
+<p>D. int &amp; a, int &amp; b</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：函数体里用的是 <code class="inline-code">*x</code>、<code class="inline-code">*y</code>，形参必须是指针，填 <code class="inline-code">int * x, int * y</code>。A 是值传递，改不到实参；C 形参名与实参重名也没用；D 是引用，对引用再写 <code class="inline-code">*x</code> 无法通过编译。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 28（2023年12月第3题）</div>
+<p>下面C++代码最后执行后输出是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int fun1(int *n)
+{
+    return *n**n;
+}
+int main()
+{
+    int arr[10]={2};
+    arr[1]=fun1(arr);
+    cout&lt;&lt;arr[1]&lt;&lt;endl;
+}</code></pre></div>
+<p>A. 1</p>
+<p>B. 2</p>
+<p>C. 3</p>
+<p>D. 4</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：D</strong><br>解析：<code class="inline-code">arr[10] = {2}</code> 只把 arr[0] 置为 2，其余元素为 0。<code class="inline-code">fun1(arr)</code> 传的是首元素地址，<code class="inline-code">*n**n</code> 即 2×2 = 4，写进 arr[1]，所以输出 4。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 29（2023年12月第7题）</div>
+<p>在C++中，执行下面代码后，输出的是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int point(int *p)
+{
+    return *p**p;
+}
+int main()
+{
+    int a=20;
+    int *p=&amp;a;
+    *p=point(p);
+    cout&lt;&lt;*p&lt;&lt;endl;
+}</code></pre></div>
+<p>A. 400</p>
+<p>B. 200</p>
+<p>C. 20</p>
+<p>D. 100</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：A</strong><br>解析：<code class="inline-code">point(p)</code> 里 <code class="inline-code">*p</code> 是 20，返回 400；再执行 <code class="inline-code">*p = 400</code> 写回 a，输出 400。B 只乘了一次，C 没赋值，D 把平方算成了 100。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 30（2024年3月第3题）</div>
+<p>下面C++代码执行后输出是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int foo(float *f)
+{
+    return int(*f*2);
+}
 
-// 推演：
-// 初始: x=20, p=&amp;x (p指向x)
-// *p = *p + 2 → 取x的值(20) + 2 = 22
-// x = 22, *p = 22
-// 结果：x = 22, *p = 22</code></pre>
-</div>
-</div>
+int main()
+{
+    float fnum[10]={1.1};
+    fnum[1]=foo(fnum);
+    cout &lt;&lt; fnum[0]+fnum[1] &lt;&lt; endl;
 
-<div class="card accent">
-<div class="card-title">模拟2：指针偏移与数组</div>
-<div class="code-block">
-<div class="lang-tag">cpp</div>
-<pre><code class="language-cpp">int arr[3] = {24, 9, 7};
-int* p = arr;    // p → arr[0] = 24
-p++;             // p → arr[1] = 9
-cout &lt;&lt; *p;     // 输出 9</code></pre>
+    cout &lt;&lt; endl;
+    return 0;
+}</code></pre></div>
+<p>A. 1</p>
+<p>B. 1.1</p>
+<p>C. 3</p>
+<p>D. 3.1</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：D</strong><br>解析：<code class="inline-code">fnum[10] = {1.1}</code> 只有 fnum[0] 是 1.1。<code class="inline-code">foo</code> 取 <code class="inline-code">*f*2</code> 得 2.2，被 <code class="inline-code">int</code> 截断成 2 存进 fnum[1]，最后输出 1.1 + 2 = 3.1。</div></div>
 </div>
+<div class="card success">
+<div class="card-title">📝 真题 31（2024年3月判断第6题）</div>
+<p>在C++语言中，函数的参数为指针时，可以在函数内部修改该参数的值。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：指针形参依然是值传递：函数里改 p 本身（比如 <code class="inline-code">p++</code>）只改副本，调用方看不到。能改的是 <code class="inline-code">*p</code> 指向的内容。这句话把「参数的值」和「所指的值」混在一起了。</div></div>
 </div>
+<div class="card success">
+<div class="card-title">📝 真题 32（2024年9月判断第10题）</div>
+<p>执行下面C++代码后，输出的是20。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int point(int* p){
+    return *p * 2;
+}
 
-<div class="card purple">
-<div class="card-title">模拟3：指针接力</div>
-<div class="code-block">
-<div class="lang-tag">cpp</div>
-<pre><code class="language-cpp">int a = 5;
-int* p1 = &amp;a;    // p1 → a (5)
-int* p2 = p1;     // p2 → a (5)（复制地址）
-*p2 = 10;         // a = 10
+int main() {
+    int a = 10;
+    int* p = &amp;a;
+    *p = point(p);
+    cout &lt;&lt; *p &lt;&lt; endl;
+}</code></pre></div>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：<code class="inline-code">point(p)</code> 返回 10×2 = 20，<code class="inline-code">*p = 20</code> 把它写回 a，最后输出 20，判断正确。函数改的是 a 那块内存，不是指针副本。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 33（2025年9月判断第4题）</div>
+<p>执行下面C++代码将输出 10 。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">void func(int* p) {
+    *p = 10;
+}
 
-// 结果：a = 10, *p1 = 10, *p2 = 10</code></pre>
+int main() {
+    int a = 5;
+    func(&amp;a);
+    cout &lt;&lt; a &lt;&lt; endl;
+    return 0;
+}</code></pre></div>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：<code class="inline-code">func(&amp;a)</code> 把 a 的地址传进去，函数里 <code class="inline-code">*p = 10</code> 直接写 a 这块内存，回到 main 输出 10，判断正确。改的是 a 本身，不是指针副本，所以能传出来。</div></div>
 </div>
+<div class="card success">
+<div class="card-title">📝 真题 34（2026年6月判断第1题）</div>
+<p>运行以下程序后，变量 a 的值最终会变为 20 。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">void modify(int *p) {
+    *p = *p + 10;
+}
+int main() {
+    int a = 10;
+    modify(&amp;a);
+    return 0;
+}</code></pre></div>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：<code class="inline-code">modify(&amp;a)</code> 传入地址，函数里 <code class="inline-code">*p = *p + 10</code> 把 10 加 10 写回 a，结束后 a 是 20，判断正确。形参是地址，落点仍是 a。</div></div>
 </div>
+<div class="card success">
+<div class="card-title">📝 真题 54（2026年12月判断第1题）</div>
+<p>运行以下程序后，变量 x 的值为 9 。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">void change(int *p) {
+    p = nullptr;
+}
+int x = 9;
+change(&amp;x);</code></pre></div>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：<code class="inline-code">change</code> 的形参是指针，<code class="inline-code">p = nullptr</code> 只把形参这个副本置空，不会改动 main 里 x 的值，x 仍为 9，说法正确。要改 x 必须写 <code class="inline-code">*p = ...</code> 解引用。</div></div>
+</div>
+<div class="card flat" style="border-left:4px solid var(--purple);background:var(--purple-light)">
+<div class="card-title" style="color:var(--purple-dark)">🔹 指针运算：步长、加减与相减（10 题）</div>
+<p>加一加的是一个元素，先问 <code class="inline-code">sizeof(*p)</code> 是几；相减得的是元素个数。</p>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 35（2023年12月第6题）</div>
+<p>如果变量x的地址是0x6ffe14,下面C++代码执行以后输出的是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int *p=NULL;
+int x=2;
+p=&amp;x;
+p++;
+cout&lt;&lt;p&lt;&lt;endl;</code></pre></div>
+<p>A. 0x6ffe11</p>
+<p>B. 0x6ffe14</p>
+<p>C. 0x6ffe18</p>
+<p>D. 0x6ffe15</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：C</strong><br>解析：<code class="inline-code">p = &amp;x</code> 后 p 指向 x，<code class="inline-code">p++</code> 前进一个 int 也就是 4 字节，0x6ffe14 + 4 = 0x6ffe18。选 0x6ffe15 是把指针当成 char 加了一字节。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 36（2024年3月第6题）</div>
+<p>下面C++代码执行后输出是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int main()
+{
+    char *p="I love GESP!";
+    cout &lt;&lt; p+5 &lt;&lt; endl;
 
-<div class="card teal">
-<div class="card-title">模拟4：二维数组地址推演</div>
-<table>
-<thead><tr><th>元素</th><th>偏移量</th><th>地址(假设base=0x1000)</th></tr></thead>
-<tbody>
-<tr><td>arr[0][0]</td><td>0 字节</td><td>0x1000</td></tr>
-<tr><td>arr[0][1]</td><td>4 字节</td><td>0x1004</td></tr>
-<tr><td>arr[0][2]</td><td>8 字节</td><td>0x1008</td></tr>
-<tr><td>arr[1][0]</td><td>12 字节</td><td>0x100C</td></tr>
-<tr><td>arr[1][1]</td><td>16 字节</td><td>0x1010</td></tr>
-<tr><td>arr[1][2]</td><td>20 字节</td><td>0x1014</td></tr>
-</tbody>
-</table>
-<p style="margin-top:8px;font-size:13px;color:var(--text-secondary)">int arr[2][3]：每行3个int(12字节)，arr+1 地址增量12字节。</p>
+    cout &lt;&lt; endl;
+    return 0;
+}</code></pre></div>
+<p>A. e</p>
+<p>B. I lov</p>
+<p>C. e GESP!</p>
+<p>D. GESP!</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：C</strong><br>解析：p 指向字符串首字符，<code class="inline-code">p + 5</code> 跳过前 5 个字符，从下标 5 的 'e' 开始输出，得到 <code class="inline-code">e GESP!</code>。A 只取一个字符，B 少跳了一位，D 跳多了。</div></div>
 </div>
+<div class="card success">
+<div class="card-title">📝 真题 37（2024年3月第12题）</div>
+<p>执行下列C++代码时输出中的第2行是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int main()
+{
+    char *s[]={(char*)"2024",(char*)"3.16",(char*)"GESP"};
 
-<div class="card orange">
-<div class="card-title">模拟5：三种传递方式效果对比</div>
-<div class="code-block">
-<div class="lang-tag">cpp</div>
-<pre><code class="language-cpp">void byValue(int x)     { x = 100; }     // 值传递
-void byRef(int&amp; x)      { x = 200; }     // 引用传递
-void byPointer(int* x)  { *x = 300; }    // 指针传递
-
-int a = 1, b = 2, c = 3;
-byValue(a);          // a 仍是 1（修改副本）
-byRef(b);            // b 变成 200（直接修改）
-byPointer(&amp;c);       // c 变成 300（通过地址修改）
-
-// 结果：a=1, b=200, c=300</code></pre>
-</div>
-</div>
-
-<div class="card indigo">
-<div class="card-title">模拟6：指针差值（不是字节差！）</div>
-<div class="code-block">
-<div class="lang-tag">cpp</div>
-<pre><code class="language-cpp">int arr[5] = {1, 2, 3, 4, 5};
-int* p1 = arr;        // p1 → arr[0]
-int* p2 = arr + 2;    // p2 → arr[2]
-cout &lt;&lt; p2 - p1;     // 输出 2（相差 2 个元素）
-
-// 注意：不是 8 字节！是指针差 = 元素个数
-// (p2地址 - p1地址) / sizeof(int) = 8/4 = 2</code></pre>
-</div>
-</div>
-
-<!-- ===== 第五步：常见陷阱 ===== -->
-<h2 class="section-num" id="step5"><span class="num-badge">5</span> 第五步：常见陷阱</h2>
-
-<div class="warning-box">
-<div class="wb-title">陷阱1：未初始化的指针不能解引用</div>
-<div class="code-block" style="margin:8px 0">
-<div class="lang-tag">cpp</div>
-<pre><code class="language-cpp">int* ptr;      // 野指针，指向随机地址
-*ptr = 10;     // 未定义行为！可能崩溃</code></pre>
-</div>
-必须先用 &amp; 获取合法地址再使用。
-</div>
-
-<div class="warning-box">
-<div class="wb-title">陷阱2：不能把整数直接赋给指针</div>
-<div class="code-block" style="margin:8px 0">
-<div class="lang-tag">cpp</div>
-<pre><code class="language-cpp">int a = 5;
-int* p = a;    // 错误！a 是整数不是地址
-int* p = &amp;a;   // 正确：&amp;a 才是地址</code></pre>
-</div>
-</div>
-
-<div class="warning-box">
-<div class="wb-title">陷阱3：指针运算的步长是 sizeof(类型)</div>
-<div class="code-block" style="margin:8px 0">
-<div class="lang-tag">cpp</div>
-<pre><code class="language-cpp">int x = 2;
-int* p = &amp;x;
-p++;  // 地址 + 4（int 占 4 字节），不是 +1！
-
-// 如果 &amp;x = 0x6ffe14，则 p++ 后 = 0x6ffe18</code></pre>
-</div>
-</div>
-
-<div class="warning-box">
-<div class="wb-title">陷阱4：数组名不是可修改的指针</div>
-数组名是一个<strong>指针常量</strong>，不能做自增操作。<br>
-<span class="key-point">int arr[5]; arr = arr + 1;</span> 编译错误！<br>
-但可以 <span class="key-point">int* p = arr; p++;</span> 正确。
-</div>
-
-<div class="warning-box">
-<div class="wb-title">陷阱5：指针变量本身也占内存</div>
-指针变量存储的是地址值，它本身是一个变量，<strong>占用内存空间</strong>（64位系统通常8字节）。<br>
-指针大小是<strong>固定的</strong>（取决于系统位数），与其指向的数据类型大小<strong>无关</strong>。
-</div>
-
-<!-- ===== 第六步：真题实战 ===== -->
-<h2 class="section-num" id="step6"><span class="num-badge">6</span> 第六步：真题实战</h2>
-
-<h3>选择题（共12题）</h3>
-
-<!-- Q1 -->
-<div class="card purple">
-<div class="card-title">第1题 · 指针声明语法（2023/06 第3题）</div>
-<p style="margin:0 0 8px;font-size:13px;color:var(--text-secondary)">声明一个指向整型变量的指针的正确语法是？</p>
-<p style="font-size:13px">
-A. <code>int* ptr;</code> &nbsp;&nbsp; B. <code>*int ptr;</code> &nbsp;&nbsp; C. <code>int ptr*;</code> &nbsp;&nbsp; D. <code>ptr int;</code>
-</p>
-<button class="answer-toggle">▶ 显示答案</button>
-<div class="answer-content"><div class="quote-box"><strong>答案：A</strong><br>
-<strong>解析：</strong>星号紧跟在类型名后：<code>int* ptr;</code> 声明 ptr 是指向 int 的指针。</div></div>
-</div>
-
-<!-- Q2 -->
-<div class="card pink">
-<div class="card-title">第2题 · 指针与地址（2023/09 第4题）</div>
-<p style="margin:0 0 8px;font-size:13px;color:var(--text-secondary)">如果 n 为 int 类型变量，<code>int *p = &amp;n;</code>，则下列说法正确的是？</p>
-<p style="font-size:13px">
-A. 指针变量 p 的值与变量 n 相同<br>
-B. 指针变量 p 的值与变量 n 的地址相同<br>
-C. 指针变量 p 指向的值为 'n'<br>
-D. 指针变量 p 指向的值与变量 n 的地址相同
-</p>
-<button class="answer-toggle">▶ 显示答案</button>
-<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>
-<strong>解析：</strong>p 存储的是 &amp;n（即 n 的地址），所以 p 的值和 n 的地址相同。</div></div>
-</div>
-
-<!-- Q3 -->
-<div class="card teal">
-<div class="card-title">第3题 · 指针修改数组（2023/09 第9题）</div>
-<p style="margin:0 0 8px;font-size:13px;color:var(--text-secondary)">数组 <code>int a[5] = {1,2,3,4,5};</code>，<code>int *p = &amp;a[2];</code>，执行 <code>*p = a[1];</code> 后数组变为？</p>
-<p style="font-size:13px">
-A. {1, 2, 2, 4, 5} &nbsp;&nbsp; B. {1, 3, 3, 4, 5} &nbsp;&nbsp; C. {1, 2, 3, 3, 5} &nbsp;&nbsp; D. {1, 2, 4, 4, 5}
-</p>
-<button class="answer-toggle">▶ 显示答案</button>
-<div class="answer-content"><div class="quote-box"><strong>答案：A</strong><br>
-<strong>解析：</strong>p 指向 a[2]=3，*p = a[1] 即 a[2]=2。数组变为 {1,2,2,4,5}。</div></div>
-</div>
-
-<!-- Q4 -->
-<div class="card indigo">
-<div class="card-title">第4题 · 指针偏移访问数组（2023/09 第12题）</div>
-<p style="margin:0 0 8px;font-size:13px;color:var(--text-secondary)">下面C++代码执行后输出是？</p>
-<div class="code-block">
-<div class="lang-tag">cpp</div>
-<pre><code class="language-cpp">int arr[3]={1,2,3}; int *p=NULL; p=arr; p++; cout&lt;&lt;*p&lt;&lt;endl;</code></pre>
-</div>
-<p style="font-size:13px">A. 1,2,3 &nbsp;&nbsp; B. 1 &nbsp;&nbsp; C. 2 &nbsp;&nbsp; D. 3</p>
-<button class="answer-toggle">▶ 显示答案</button>
-<div class="answer-content"><div class="quote-box"><strong>答案：C</strong><br>
-<strong>解析：</strong>p 指向 arr[0]，p++ 后指向 arr[1]=2。</div></div>
-</div>
-
-<!-- Q5 -->
-<div class="card orange">
-<div class="card-title">第5题 · 指针++后地址（2023/12 第6题）</div>
-<p style="margin:0 0 8px;font-size:13px;color:var(--text-secondary)">如果变量x的地址是0x6ffe14，下面代码输出的是？</p>
-<div class="code-block">
-<div class="lang-tag">cpp</div>
-<pre><code class="language-cpp">int *p=NULL; int x=2; p=&amp;x; p++; cout&lt;&lt;p&lt;&lt;endl;</code></pre>
-</div>
-<p style="font-size:13px">A. 0x6ffe11 &nbsp;&nbsp; B. 0x6ffe14 &nbsp;&nbsp; C. 0x6ffe18 &nbsp;&nbsp; D. 0x6ffe15</p>
-<button class="answer-toggle">▶ 显示答案</button>
-<div class="answer-content"><div class="quote-box"><strong>答案：C</strong><br>
-<strong>解析：</strong>int 占 4 字节，p++ 地址 +4。0x6ffe14 + 4 = 0x6ffe18。</div></div>
-</div>
-
-<!-- Q6 -->
-<div class="card purple">
-<div class="card-title">第6题 · 二维数组指针解引用（2024/03 第1题）</div>
-<p style="margin:0 0 8px;font-size:13px;color:var(--text-secondary)">下面代码中，<code>*(*(arr + 1) + 2)</code> 的值是？</p>
-<div class="code-block">
-<div class="lang-tag">cpp</div>
-<pre><code class="language-cpp">int arr[2][3] = {{1, 2, 3}, {4, 5, 6}};</code></pre>
-</div>
-<p style="font-size:13px">A. 2 &nbsp;&nbsp; B. 5 &nbsp;&nbsp; C. 4 &nbsp;&nbsp; D. 6</p>
-<button class="answer-toggle">▶ 显示答案</button>
-<div class="answer-content"><div class="quote-box"><strong>答案：D</strong><br>
-<strong>解析：</strong>arr+1 指向第二行，*(arr+1)+2 指向第二行第三个元素 = arr[1][2] = 6。</div></div>
-</div>
-
-<!-- Q7 -->
-<div class="card pink">
-<div class="card-title">第7题 · 混合传递方式（2024/03 第6题）</div>
-<p style="margin:0 0 8px;font-size:13px;color:var(--text-secondary)">执行下述代码，将输出？</p>
-<div class="code-block">
-<div class="lang-tag">cpp</div>
-<pre><code class="language-cpp">void swap(int a, int &amp;b) { int temp = a; a = b; b = temp; }
-int main() { int x = 1, y = 2; swap(x, y); cout &lt;&lt; x &lt;&lt; y; }</code></pre>
-</div>
-<p style="font-size:13px">A. 12 &nbsp;&nbsp; B. 21 &nbsp;&nbsp; C. 22 &nbsp;&nbsp; D. 11</p>
-<button class="answer-toggle">▶ 显示答案</button>
-<div class="answer-content"><div class="quote-box"><strong>答案：D</strong><br>
-<strong>解析：</strong>a 值传递（x不变），b 引用传递（y被修改为temp=1）。结果 x=1, y=1 → 输出11。</div></div>
-</div>
-
-<!-- Q8 -->
-<div class="card teal">
-<div class="card-title">第8题 · 值传递vs指针传递（2024/06 第4题）</div>
-<p style="margin:0 0 8px;font-size:13px;color:var(--text-secondary)">下面程序运行的结果是？</p>
-<div class="code-block">
-<div class="lang-tag">cpp</div>
-<pre><code class="language-cpp">void increaseA(int x) { x++; }
-void increaseB(int* p) { (*p)++; }
-int main() { int a = 5; increaseA(a); cout &lt;&lt; a &lt;&lt; " "; increaseB(&amp;a); cout &lt;&lt; a; }</code></pre>
-</div>
-<p style="font-size:13px">A. 6 7 &nbsp;&nbsp; B. 6 6 &nbsp;&nbsp; C. 5 6 &nbsp;&nbsp; D. 5 5</p>
-<button class="answer-toggle">▶ 显示答案</button>
-<div class="answer-content"><div class="quote-box"><strong>答案：C</strong><br>
-<strong>解析：</strong>increaseA值传递不修改a(5)，increaseB指针传递修改a→6。输出 5 6。</div></div>
-</div>
-
-<!-- Q9 -->
-<div class="card indigo">
-<div class="card-title">第9题 · 指针赋值（2024/06 第5题）</div>
-<p style="margin:0 0 8px;font-size:13px;color:var(--text-secondary)">运行下面代码片段的结果是？</p>
-<div class="code-block">
-<div class="lang-tag">cpp</div>
-<pre><code class="language-cpp">int x = 20; int y = 24; int* p = &amp;x; int* q = &amp;y; p = q;</code></pre>
-</div>
-<p style="font-size:13px">A. 将x赋值为24 &nbsp;&nbsp; B. 将y赋值为20 &nbsp;&nbsp; C. 将q指向x的地址 &nbsp;&nbsp; D. 将p指向y的地址</p>
-<button class="answer-toggle">▶ 显示答案</button>
-<div class="answer-content"><div class="quote-box"><strong>答案：D</strong><br>
-<strong>解析：</strong>p = q 是指针赋值，让 p 也指向 y。x 和 y 的值都不变。</div></div>
-</div>
-
-<!-- Q10 -->
-<div class="card orange">
-<div class="card-title">第10题 · 指针接力（2024/06 第15题）</div>
-<p style="margin:0 0 8px;font-size:13px;color:var(--text-secondary)">小杨的指针接力程序执行完后，a、*p1 和 *p2 的值分别是？</p>
-<div class="code-block">
-<div class="lang-tag">cpp</div>
-<pre><code class="language-cpp">int a = 5; int* p1 = &amp;a; int* p2 = p1; *p2 = 10;</code></pre>
-</div>
-<p style="font-size:13px">A. 5 10 10 &nbsp;&nbsp; B. 5 10 15 &nbsp;&nbsp; C. 10 10 10 &nbsp;&nbsp; D. 5 5 10</p>
-<button class="answer-toggle">▶ 显示答案</button>
-<div class="answer-content"><div class="quote-box"><strong>答案：C</strong><br>
-<strong>解析：</strong>p1和p2都指向a，*p2=10 即 a=10。a=10, *p1=10, *p2=10。</div></div>
-</div>
-
-<!-- Q11 -->
-<div class="card purple">
-<div class="card-title">第11题 · 指针差值（2024/09 第5题）</div>
-<p style="margin:0 0 8px;font-size:13px;color:var(--text-secondary)"><code>p2 - p1</code> 输出结果是？</p>
-<div class="code-block">
-<div class="lang-tag">cpp</div>
-<pre><code class="language-cpp">int arr[5]; int *p1 = arr; int *p2 = arr + 3;
-cout &lt;&lt; p2 - p1;</code></pre>
-</div>
-<p style="font-size:13px">A. 12 &nbsp;&nbsp; B. 3 &nbsp;&nbsp; C. 字节数 &nbsp;&nbsp; D. 随机值</p>
-<button class="answer-toggle">▶ 显示答案</button>
-<div class="answer-content"><div class="quote-box"><strong>答案：B（输出 3）</strong><br>
-<strong>解析：</strong>指针相减返回的是<strong>元素个数</strong>，不是字节数。p2=arr+3, p1=arr，p2-p1=3 个元素。</div></div>
-</div>
-
-<!-- Q12 -->
-<div class="card pink">
-<div class="card-title">第12题 · 二维数组元素地址（2024/12 第7题）</div>
-<p style="margin:0 0 8px;font-size:13px;color:var(--text-secondary)">给定 <code>int array[2][3]</code>，第一个元素地址为 0x7ffee4065820，则 <code>&amp;array[1][1]</code> 为？（int 32位）</p>
-<p style="font-size:13px">A. 0x7ffee4065824 &nbsp;&nbsp; B. 0x7ffee4065828 &nbsp;&nbsp; C. 0x7ffee406582c &nbsp;&nbsp; D. 0x7ffee4065830</p>
-<button class="answer-toggle">▶ 显示答案</button>
-<div class="answer-content"><div class="quote-box"><strong>答案：D</strong><br>
-<strong>解析：</strong>array[1][1] 是第 1×3+1 = 4 个元素（从0开始），偏移 = 4×4 = 16 字节 = 0x10。0x7ffee4065820+0x10=0x7ffee4065830。</div></div>
-</div>
-
-<!-- 判断题 -->
-<h3>判断题（共7题）</h3>
-
-<!-- T1 -->
-<div class="card purple">
-<div class="card-title">判断题第1题（2025/03 第3题）</div>
-<p style="font-size:14px">指针变量本身不占内存。</p>
-<button class="answer-toggle">▶ 显示答案</button>
-<div class="answer-content"><div class="quote-box"><strong>答案：错误（X）</strong><br>
-<strong>解析：</strong>指针变量本身也是变量，存储地址值，占用内存空间（64位系统通常8字节）。</div></div>
-</div>
-
-<!-- T2 -->
-<div class="card pink">
-<div class="card-title">判断题第2题（2025/06 第1题）</div>
-<p style="font-size:14px">指针的大小与其所指向的变量的数据类型的大小相同。</p>
-<button class="answer-toggle">▶ 显示答案</button>
-<div class="answer-content"><div class="quote-box"><strong>答案：错误（X）</strong><br>
-<strong>解析：</strong>所有指针在同一平台上大小相同，与指向类型无关（64位系统都是8字节）。</div></div>
-</div>
-
-<!-- T3 -->
-<div class="card teal">
-<div class="card-title">判断题第3题（2025/09 第1题）</div>
-<p style="font-size:14px">数组名是一个指针常量。</p>
-<button class="answer-toggle">▶ 显示答案</button>
-<div class="answer-content"><div class="quote-box"><strong>答案：正确（√）</strong><br>
-<strong>解析：</strong>数组名是常量指针，指向首元素地址，但不能做 arr++ 自增操作。</div></div>
-</div>
-
-<!-- T4 -->
-<div class="card indigo">
-<div class="card-title">判断题第4题（2025/09 第2题）</div>
-<p style="font-size:14px">数组可以像指针一样进行自增操作。</p>
-<button class="answer-toggle">▶ 显示答案</button>
-<div class="answer-content"><div class="quote-box"><strong>答案：错误（X）</strong><br>
-<strong>解析：</strong>数组名是指针常量，不能 arr++。只有指针变量可以 p++。</div></div>
-</div>
-
-<!-- T5 -->
-<div class="card orange">
-<div class="card-title">判断题第5题（2025/09 第3题）</div>
-<p style="font-size:14px"><code>int* ptr; *ptr = 10;</code> 可以正确定义和初始化指针。</p>
-<button class="answer-toggle">▶ 显示答案</button>
-<div class="answer-content"><div class="quote-box"><strong>答案：错误（X）</strong><br>
-<strong>解析：</strong>ptr 未初始化（野指针），*ptr=10 向随机地址写入，未定义行为。</div></div>
-</div>
-
-<!-- T6 -->
-<div class="card purple">
-<div class="card-title">判断题第6题（2025/09 第4题）</div>
-<p style="font-size:14px"><code>int a = 5; int *p = a;</code> 能正确初始化指针。</p>
-<button class="answer-toggle">▶ 显示答案</button>
-<div class="answer-content"><div class="quote-box"><strong>答案：错误（X）</strong><br>
-<strong>解析：</strong>类型不匹配，a 是 int 不是地址。正确写法：<code>int *p = &amp;a;</code></div></div>
-</div>
-
-<!-- T7 -->
-<div class="card pink">
-<div class="card-title">判断题第7题（2025/12 第1题）</div>
-<p style="font-size:14px"><code>p2 - p1</code> 输出结果是两个指针相差的字节数。</p>
-<button class="answer-toggle">▶ 显示答案</button>
-<div class="answer-content"><div class="quote-box"><strong>答案：错误（X）</strong><br>
-<strong>解析：</strong>指针相减返回的是<strong>元素个数</strong>，不是字节数。</div></div>
-</div>
-
-<!-- ===== 知识速查卡 ===== -->
-<h2 class="section-num" id="quick-ref"><span class="num-badge">★</span> 知识速查卡</h2>
-
-<div class="card indigo" style="margin-top:0">
-<div class="card-title">📋 指针知识速查卡</div>
-
-<div class="table-wrapper">
-<table>
-<thead><tr><th>知识点</th><th>核心结论</th><th>记忆口诀</th></tr></thead>
-<tbody>
-<tr>
-  <td>指针定义</td>
-  <td><code>int* p = &amp;a;</code> 指针存放地址，类型必须匹配</td>
-  <td>指针 = 门牌号</td>
-</tr>
-<tr>
-  <td>&amp; 和 *</td>
-  <td>&amp; = 取地址（看门牌号）<br>* = 解引用（开门取东西）</td>
-  <td>&amp;看地址，*开门</td>
-</tr>
-<tr>
-  <td>指针+1</td>
-  <td>地址不是+1，而是<strong>+sizeof(类型)</strong><br>int*: +4字节, double*: +8字节</td>
-  <td>+1 = 跳一个元素</td>
-</tr>
-<tr>
-  <td>指针-指针</td>
-  <td>p2-p1 = <strong>元素个数</strong>，不是字节差<br>= (地址差) / sizeof(类型)</td>
-  <td>差的是元素数</td>
-</tr>
-<tr>
-  <td>数组与指针</td>
-  <td>数组名→首地址；但数组名是<strong>常量</strong><br>arr 不能 arr++，但指针 p 可以 p++</td>
-  <td>数组名 = 固定门牌</td>
-</tr>
-<tr>
-  <td>指针接力</td>
-  <td>p2=p1 → 指向<strong>同一块内存</strong><br>*p2修改会同时影响 *p1 和原变量</td>
-  <td>复制地址，共享数据</td>
-</tr>
-<tr>
-  <td>二维数组地址</td>
-  <td>行优先存储；arr+1偏移=行大小<br>&amp;arr[i][j] = base + (i×cols+j)×sizeof</td>
-  <td>先算行再算列</td>
-</tr>
-<tr>
-  <td>空指针</td>
-  <td>NULL=0, nullptr(C++11)<br>cout&lt;&lt;NULL 输出 0<br>指针本身占内存</td>
-  <td>空指针值=0</td>
-</tr>
-<tr>
-  <td>野指针</td>
-  <td>未初始化的指针不能解引用<br><code>int* p; *p=10;</code> → 未定义行为</td>
-  <td>先指方向再用</td>
-</tr>
-<tr>
-  <td>指针传递</td>
-  <td><code>void f(int* p)</code> 传入 &amp;a，通过 *p 修改<br>区别于值传递和引用传递</td>
-  <td>传入地址，解引用改</td>
-</tr>
-</tbody>
-</table>
-</div>
-
-<div class="card danger" style="margin-top:24px">
-<div class="card-title">本章得分策略（占30%！）</div>
-</div>
-</div>
-<ul style="margin:8px 0 0 18px;line-height:2">
-  <li><strong>必得分点(60%)：</strong>指针定义/初始化语法、*p 解引用修改、p++ 步长(sizeof)、数组与指针关系</li>
-  <li><strong>拿分点(25%)：</strong>指针接力、三种传递方式对比、二维数组地址计算</li>
-  <li><strong>拔高点(15%)：</strong>指针差值含义、三维数组地址偏移、字符串指针操作</li>
-</ul>
-</div>
-
-</div>
-</main>
-
-<button class="back-to-top">↑</button>
-
-<script>
-// 答案折叠
-document.querySelectorAll('.answer-toggle').forEach(btn=>{
-  btn.addEventListener('click',function(){
-    const content=this.nextElementSibling;
-    if(content.classList.contains('open')){
-      content.classList.remove('open');this.classList.remove('open');
-      this.innerHTML='▶ 显示答案';
-    }else{
-      content.classList.add('open');this.classList.add('open');
-      this.innerHTML='▼ 隐藏答案';
+    for (int i=0; i&lt; 2; i++){
+        cout &lt;&lt; *s+i &lt;&lt; endl;
     }
-  });
-});
 
-// ScrollSpy
-const sections=document.querySelectorAll('h2.section-num');
-const links=document.querySelectorAll('.nav-link');
-window.addEventListener('scroll',()=>{
-  let current='';
-  sections.forEach(s=>{if(window.scrollY>=s.offsetTop-100)current=s.id});
-  links.forEach(l=>l.classList.toggle('active',l.getAttribute('href')==='#'+current));
-  document.querySelector('.back-to-top').classList.toggle('visible',window.scrollY>400);
-});
+cout &lt;&lt; endl;
+return 0;
+}</code></pre></div>
+<p>A. 2024</p>
+<p>B. 3.16</p>
+<p>C. 024</p>
+<p>D. 3</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：C</strong><br>解析：s 是字符指针数组，<code class="inline-code">*s</code> 就是 <code class="inline-code">s[0]</code>，即 "2024" 的首地址。<code class="inline-code">*s + i</code> 让这个地址往后挪 i 位：i 为 0 输出 2024，i 为 1 输出 024，所以第二行是 024。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 38（2024年6月第4题）</div>
+<p>假设变量 a 的地址是0x6ffe14,下面程序的输出是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">#include&lt;iostream&gt;
+using namespace std;
+int main()
+{
+    int *p;
+    int a=10;
+    p=&amp;a;
+    p++;
+    cout&lt;&lt;p&lt;&lt;endl;
+}</code></pre></div>
+<p>A. 10</p>
+<p>B. 0x6ffe14</p>
+<p>C. 0x6ffe15</p>
+<p>D. 0x6ffe18</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：D</strong><br>解析：<code class="inline-code">p = &amp;a</code> 后 <code class="inline-code">p++</code> 前进 4 字节，0x6ffe14 + 4 = 0x6ffe18。A 输出的是 a 的值，B 是没自增，C 是只加了一字节。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 39（2024年6月第15题）</div>
+<p>下面程序中，如果语句 cout&lt;&lt;p&lt;&lt;endl; 输出的是 0x6ffe00 ,则 cout&lt;&lt;++p&lt;&lt;endl; 输出的是（　　）</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int x[10][10][10]={{0}};
+int *p;
+p=&amp;x[0][0][0];
+cout&lt;&lt;p&lt;&lt;endl;
+cout&lt;&lt;++p&lt;&lt;endl;</code></pre></div>
+<p>A. 0x6ffe0c</p>
+<p>B. 0x6ffe09</p>
+<p>C. 0x6ffe06</p>
+<p>D. 0x6ffe04</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：D</strong><br>解析：p 是 <code class="inline-code">int *</code>，<code class="inline-code">++p</code> 前进 4 字节，0x6ffe00 + 4 = 0x6ffe04。三维数组只影响元素怎么排，不改变指针的步长，步长始终由所指类型决定。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 40（2024年12月第4题）</div>
+<p>运行下面代码，屏幕上输出是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">double* p_arr = new double [3];
+p_arr[0] = 0.2;
+p_arr[1] = 0.5;
+p_arr[2] = 0.8;
+p_arr += 1;
+cout &lt;&lt; p_arr[0] &lt;&lt; endl;
+p_arr -= 1;
+delete p_arr;</code></pre></div>
+<p>A. 0.2</p>
+<p>B. 0.5</p>
+<p>C. 1.2</p>
+<p>D. 1.5</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：<code class="inline-code">p_arr += 1</code> 让 p_arr 指向原来的第二个元素，此后 <code class="inline-code">p_arr[0]</code> 读到的就是 0.5。0.2 是移动前的第一格，1.2、1.5 是把地址当成了数值。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 41（2025年3月判断第4题）</div>
+<p>假设整数数组 arr[4]= {0, 1, 2, 3}; 的第一个元素在内存中的地址为 0x7ffee4065820 , 经过 int* p = arr; p += 1; 后，指针 p 的值是1。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：<code class="inline-code">p += 1</code> 加的是一个元素，p 的值变成 0x7ffee4065824，不是 1。1 是 arr[1] 的内容，被当成了指针的值，地址和值搞混了。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 42（2025年12月判断第5题）</div>
+<p>执行下面的C++代码，会输出 8 ,因为两个指针地址相差 8 个字节(假设 int 占 4 字节)。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int arr[5] = {1, 2, 3, 4, 5};
+int* p1 = arr;
+int* p2 = arr + 2;
 
-// 移动端菜单
-hljs.highlightAll();
-document.querySelector('.menu-toggle').addEventListener('click',()=>{
-  document.querySelector('.sidebar').classList.toggle('open');
+cout &lt;&lt; p2 - p1; // 输出结果</code></pre></div>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：指针相减按元素个数计，<code class="inline-code">p2 - p1</code> 得 2，不是 8。两个地址确实差 8 字节，但相减的结果已经除以了 <code class="inline-code">sizeof(int)</code>，所以「输出 8」不成立。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 43（2026年6月第7题）</div>
+<p>执行完下面代码后，变量 val 的值是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int data[] = {10, 20, 30, 40, 50};
+int *ptr = data + 2;
+int val = *(ptr - 1) + *(ptr + 1);</code></pre></div>
+<p>A. 50</p>
+<p>B. 60</p>
+<p>C. 70</p>
+<p>D. 80</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：<code class="inline-code">ptr = data + 2</code> 指向 30，<code class="inline-code">*(ptr - 1)</code> 是 20，<code class="inline-code">*(ptr + 1)</code> 是 40，相加得 60。50 只取了一个元素，70 和 80 都是偏移算错的结果。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 55（2026年12月判断第5题）</div>
+<p>下面代码中，变量 s 的值为 6 。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int a[] = {2, 4, 6, 8};
+int *p = a + 3;
+int s = *p - *(p - 2);</code></pre></div>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：<code class="inline-code">p = a + 3</code> 指向 a[3] 即 8，<code class="inline-code">p - 2</code> 指向 a[1] 即 4，<code class="inline-code">*p - *(p - 2)</code> = 8 - 4 = 4，不是 6。错在把 <code class="inline-code">p - 2</code> 的位置和元素值算错了。</div></div>
+</div>
+<div class="card flat" style="border-left:4px solid var(--purple);background:var(--purple-light)">
+<div class="card-title" style="color:var(--purple-dark)">🔹 数组名、多级指针与结构体指针（9 题）</div>
+<p>数组名是常量不能自增，多级指针一层层剥，结构体指针用箭头。</p>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 44（2023年12月第5题）</div>
+<p>下面C++代码执行后输出是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int arr[3]={1,2,3};
+int *p=NULL;
+p=arr;
+p++;
+cout&lt;&lt;*p&lt;&lt;endl;</code></pre></div>
+<p>A. 1,2,3</p>
+<p>B. 1</p>
+<p>C. 2</p>
+<p>D. 3</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：C</strong><br>解析：<code class="inline-code">p = arr</code> 指向首元素，<code class="inline-code">p++</code> 后指向第二个，<code class="inline-code">*p</code> 是 2。A 是整行输出，B 是没自增，D 是自增了两次走到了第三个元素。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 45（2024年9月第4题）</div>
+<p>运行下面代码，屏幕上输出是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int arr[3] = {24, 9, 7};
+int* p = arr;
+p++;
+cout &lt;&lt; *p &lt;&lt; endl;</code></pre></div>
+<p>A. 24</p>
+<p>B. 9</p>
+<p>C. 7</p>
+<p>D. 不确定</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：<code class="inline-code">p = arr</code> 后 <code class="inline-code">p++</code> 指向 arr[1]，解引用得 9。选「不确定」是多虑了，数组在作用域内有效；24 是没移动，7 是移动了两次。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 46（2025年9月第2题）</div>
+<p>以下关于数组的描述中，( )是错误的（　　）</p>
+<p>A. 数组名是一个指针常量</p>
+<p>B. 随机访问数组的元素方便快捷</p>
+<p>C. 数组可以像指针一样进行自增操作</p>
+<p>D. sizeof(arr) 返回的是整个数组 arr 占用的字节数</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：C</strong><br>解析：数组名是首元素地址的常量，不能被赋值也不能自增，所以「像指针一样自增」这句是错的。A、B、D 的描述都成立，其中 <code class="inline-code">sizeof(arr)</code> 得到的是整个数组的字节数。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 47（2026年6月判断第10题）</div>
+<p>下面代码可以通过编译。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int a[5];
+a++;</code></pre></div>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：数组名是常量，<code class="inline-code">a++</code> 相当于给常量赋值，编译阶段就报错，不可能通过编译。要移动必须另设指针：<code class="inline-code">int *p = a; p++;</code>。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 48（2025年12月第2题）</div>
+<p>小杨写了如下的指针接力程序，程序执行完后变量 a 、 *p1 和 *p2 的值分别是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int a = 5;
+int* p1 = &amp;a;
+int* p2 = p1;
+*p2 = 10;</code></pre></div>
+<p>A. 5 10 10</p>
+<p>B. 5 10 15</p>
+<p>C. 10 10 10</p>
+<p>D. 5 5 10</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：C</strong><br>解析：<code class="inline-code">p2 = p1</code> 让两个指针指向同一格，<code class="inline-code">*p2 = 10</code> 写的就是 a，所以 a、<code class="inline-code">*p1</code>、<code class="inline-code">*p2</code> 全是 10。A、B、D 都误以为三个变量各存了一份独立数据。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 49（2026年3月第2题）</div>
+<p>执行下面代码后，输出为（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int main() {
+    int a = 5;
+    int* p = &amp;a;
+    int** q = &amp;p;
+    **q += 7;
+    cout &lt;&lt; a &lt;&lt; " " &lt;&lt; *p;
+}</code></pre></div>
+<p>A. 5 5</p>
+<p>B. 12 12</p>
+<p>C. 12 5</p>
+<p>D. 5 12</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：q 是二级指针，<code class="inline-code">*q</code> 就是 p，<code class="inline-code"><strong>q</code> 就是 a。<code class="inline-code"></strong>q += 7</code> 让 a 从 5 变成 12，而 a 与 <code class="inline-code">*p</code> 是同一格，所以输出 12 12。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 50（2026年6月第5题）</div>
+<p>小杨在调试一个“等级提升”系统，代码逻辑如下，执行后 *p 的值是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int lv = 5, next_lv = 6;
+int *p = &amp;lv;
+*p = *p + 1;
+p = &amp;next_lv;</code></pre></div>
+<p>A. 5</p>
+<p>B. 6</p>
+<p>C. lv 的地址</p>
+<p>D. next_lv 的地址</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：<code class="inline-code">*p = *p + 1</code> 先把 lv 改成 6，随后 <code class="inline-code">p = &amp;next_lv</code> 让 p 改指 next_lv，此时 <code class="inline-code">*p</code> 是 6。A 是改指前的值，C、D 输出的是地址而不是值。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 51（2026年9月第7题）</div>
+<p>小杨定义了结构体数组，并使用指针访问其中的元素。执行下面代码后输出的是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">struct Book {
+    string name;
+    int pages;
+};
+
+int main() {
+    Book books[2] = {{"C++", 120}, {"Math", 150}};
+    Book *p = books + 1;
+    p-&gt;pages += 10;
+    cout &lt;&lt; books[1].name &lt;&lt; " " &lt;&lt; books[1].pages;
+    return 0;
+}</code></pre></div>
+<p>A. C++ 120</p>
+<p>B. Math 150</p>
+<p>C. Math 160</p>
+<p>D. C++ 160</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：C</strong><br>解析：<code class="inline-code">books + 1</code> 指向第二个元素 <code class="inline-code">{"Math", 150}</code>，<code class="inline-code">p-&gt;pages += 10</code> 把它改成 160，名字不变，输出 <code class="inline-code">Math 160</code>。A、B 是没改，D 把两个元素混在了一起。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 52（2026年12月第3题）</div>
+<p>执行下面代码后，变量 a 和 b 的值分别是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int a = 3, b = 8;
+int *p = &amp;a;
+int *q = p;
+p = &amp;b;
+*q += *p;</code></pre></div>
+<p>A. 3 11</p>
+<p>B. 11 11</p>
+<p>C. 3 8</p>
+<p>D. 11 8</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：D</strong><br>解析：<code class="inline-code">p</code> 初指 a，<code class="inline-code">q = p</code> 让 q 也指向 a；随后 <code class="inline-code">p = &amp;b</code> 只改 p 的指向，q 仍指向 a。<code class="inline-code">*q += *p</code> 即 <code class="inline-code">a += b</code>，a 由 3 变 11，b 保持 8，输出 11 8。A 把加法落到了 b 上，B 两个都加了，C 漏做加法。</div></div>
+</div>
+</section>
+<section id="cheatsheet"><hr class="divider">
+<h2 class="section-num"><span class="num-badge">📋</span> 知识速查卡</h2>
+<h3>表达式速查</h3>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>表达式</th>
+<th>类型</th>
+<th>值（a = 10，p = &amp;a）</th>
+</tr></thead>
+<tbody>
+<tr><td><code class="inline-code">a</code></td><td><code class="inline-code">int</code></td><td>10</td></tr>
+<tr><td><code class="inline-code">&amp;a</code></td><td><code class="inline-code">int *</code></td><td>a 的地址</td></tr>
+<tr><td><code class="inline-code">p</code></td><td><code class="inline-code">int *</code></td><td>a 的地址</td></tr>
+<tr><td><code class="inline-code">*p</code></td><td><code class="inline-code">int</code></td><td>10</td></tr>
+<tr><td><code class="inline-code">&amp;p</code></td><td><code class="inline-code">int **</code></td><td>p 自己的地址</td></tr>
+<tr><td><code class="inline-code">*&amp;a</code> / <code class="inline-code">&amp;*p</code></td><td><code class="inline-code">int</code> / <code class="inline-code">int *</code></td><td>分别是 a 和 p</td></tr>
+</tbody></table></div>
+<h3>运算速查</h3>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>运算</th>
+<th>规则</th>
+<th>例</th>
+</tr></thead>
+<tbody>
+<tr><td><code class="inline-code">p + 1</code></td><td>前进 <code class="inline-code">sizeof(*p)</code> 字节</td><td><code class="inline-code">int *</code>：+4</td></tr>
+<tr><td><code class="inline-code">p2 - p1</code></td><td>相隔的元素个数</td><td><code class="inline-code">arr+2</code> 减 <code class="inline-code">arr</code> 得 2</td></tr>
+<tr><td><code class="inline-code">a[i]</code></td><td><code class="inline-code">*(a + i)</code></td><td><code class="inline-code">a[2]</code> 即 <code class="inline-code">*(a+2)</code></td></tr>
+<tr><td><code class="inline-code">p-&gt;x</code></td><td><code class="inline-code">(*p).x</code></td><td>结构体指针取成员</td></tr>
+<tr><td><code class="inline-code">p++</code></td><td>先取值再移动</td><td><code class="inline-code">*p++</code> 取当前格</td></tr>
+</tbody></table></div>
+<h3>声明速查</h3>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>声明</th>
+<th>能改 <code class="inline-code">*p</code></th>
+<th>能改指向</th>
+</tr></thead>
+<tbody>
+<tr><td><code class="inline-code">int *p</code></td><td>能</td><td>能</td></tr>
+<tr><td><code class="inline-code">const int *p</code></td><td>不能</td><td>能</td></tr>
+<tr><td><code class="inline-code">int * const p</code></td><td>能</td><td>不能</td></tr>
+<tr><td><code class="inline-code">const int * const p</code></td><td>不能</td><td>不能</td></tr>
+</tbody></table></div>
+<div class="card danger">
+<div class="card-title">🦸 本章黄金法则</div>
+<ol>
+<li><code class="inline-code">&amp;a</code> 取地址，<code class="inline-code">*p</code> 取内容；<code class="inline-code">*&amp;a</code> 还是 a，<code class="inline-code">&amp;*p</code> 还是 p，两者互为逆运算。</li>
+<li>指针的类型决定步长：<code class="inline-code">p + 1</code> 前进 <code class="inline-code">sizeof(*p)</code> 个字节，char 走 1、int 走 4、double 走 8。</li>
+<li><code class="inline-code">a[i]</code> 就是 <code class="inline-code">*(a + i)</code>，<code class="inline-code">p[i]</code> 同样成立；数组名是首元素地址的常量，不能赋值、不能自增。</li>
+<li>指针作形参仍是值传递：能改 <code class="inline-code">*p</code> 指向的内容，改不了调用方那个指针本身。</li>
+<li>未初始化的指针是野指针；<code class="inline-code">nullptr</code> 能打印成 0 但不能解引用；const 在 <code class="inline-code">*</code> 左边管值、右边管指针。</li>
+</ol>
+</div>
+</section>
+</div></main>
+<button class="back-to-top" id="backToTop">↑</button>
+<script>
+const navLinks=document.querySelectorAll('.nav-link');const secs=[];
+navLinks.forEach(l=>{const h=l.getAttribute('href');if(h&&h.startsWith('#')){const e=document.getElementById(h.slice(1));if(e)secs.push({el:e,link:l})}});
+function updateActive(){const sy=window.scrollY+80;let cur=secs[0];for(const s of secs){if(s.el.offsetTop<=sy)cur=s}for(const s of secs)s.link.classList.remove('active');if(cur)cur.link.classList.add('active')}
+window.addEventListener('scroll',updateActive);window.addEventListener('load',updateActive);
+const b=document.getElementById('backToTop');window.addEventListener('scroll',()=>b.classList.toggle('visible',window.scrollY>500));b.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+const mt=document.getElementById('menuToggle'),sb=document.getElementById('sidebar');mt.addEventListener('click',()=>{sb.classList.toggle('open');mt.textContent=sb.classList.contains('open')?'✕':'☰'});navLinks.forEach(l=>{l.addEventListener('click',()=>{if(window.innerWidth<=900){sb.classList.remove('open');mt.textContent='☰'}})});
+function toggleAnswer(b){const c=b.nextElementSibling;const o=c.classList.contains('open');if(o){c.classList.remove('open');b.classList.remove('open');b.innerHTML='<span class=\"arrow\">▶</span> 显示答案'}else{c.classList.add('open');b.classList.add('open');b.innerHTML='<span class=\"arrow\">▶</span> 隐藏答案'}}
+
+// Card Color Cycling
+document.addEventListener('DOMContentLoaded',function(){const colors=['purple','pink','teal','indigo','orange'];const cards=document.querySelectorAll('#step6>.card.success');cards.forEach((card,i)=>{card.classList.remove('success');card.classList.add(colors[i%colors.length])})});
+</script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    document.querySelectorAll('pre code').forEach(function(block) {
+        hljs.highlightElement(block);
+    });
 });
 </script>
-
-</body>
-</html>
+</body></html>

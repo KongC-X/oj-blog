@@ -1,0 +1,1049 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>GESP六级培训 · 哈夫曼树与编码</title>
+<style>
+:root{--bg:#fafbfc;--surface:#ffffff;--surface-alt:#f8f9fb;--text:#1a1d28;--text-secondary:#5a6072;--text-tertiary:#8b8fa3;--border:#e4e7ed;--border-light:#eef0f4;--primary:#4f6ef7;--primary-light:#eef2ff;--primary-dark:#3b54d4;--accent:#f59e0b;--accent-light:#fffbeb;--accent-dark:#d97706;--success:#10b981;--success-light:#ecfdf5;--danger:#ef4444;--danger-light:#fef2f2;--font-mono:'SF Mono','Cascadia Code','Consolas','Monaco',monospace;--font-sans:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;--purple:#8b5cf6;--purple-light:#f5f3ff;--purple-dark:#6d28d9;--pink:#ec4899;--pink-light:#fdf2f8;--pink-dark:#be185d;--teal:#14b8a6;--teal-light:#f0fdfa;--teal-dark:#0d9488;--orange:#f97316;--orange-light:#fff7ed;--orange-dark:#c2410c;--indigo:#6366f1;--indigo-light:#eef2ff;--indigo-dark:#4338ca;--gray-50:#f8fafc;--gray-100:#f1f5f9;--gray-800:#1e293b;--shadow-sm:0 1px 2px rgba(0,0,0,.05);--shadow-md:0 4px 12px rgba(0,0,0,.08);--shadow-lg:0 8px 24px rgba(0,0,0,.12)}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}body{font-family:var(--font-sans);background:var(--bg);color:var(--text);line-height:1.7;display:flex;flex-direction:row;min-height:100vh}
+nav.sidebar{position:fixed;top:0;left:0;width:236px;height:100vh;overflow-y:auto;background:var(--surface);border-right:1px solid var(--border);padding:20px 0;z-index:100;flex-shrink:0}
+.sidebar-logo{display:flex;align-items:center;gap:10px;padding:0 20px 16px;border-bottom:1px solid var(--border);margin-bottom:12px;font-weight:700;font-size:15px;color:var(--primary)}.sidebar-logo .icon{font-size:22px}
+.nav-section{margin-bottom:8px}.nav-section-title{padding:6px 20px;font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--text-tertiary);font-weight:600}
+.nav-link{display:block;padding:7px 20px 7px 24px;font-size:13.5px;color:var(--text-secondary);text-decoration:none;border-left:3px solid transparent;transition:all .15s;cursor:pointer}
+.nav-link:hover{color:var(--primary);background:var(--surface-alt)}.nav-link.active{color:var(--primary);border-left-color:var(--primary);background:var(--primary-light);font-weight:600}
+main.main-content{margin-left:236px;flex:1;min-width:0}.content-wrapper{max-width:880px;margin:0 auto;padding:40px 48px 80px}
+h1{font-size:2.2rem;font-weight:800;line-height:1.3;margin-bottom:4px;color:var(--text)}h1 .sub{display:block;font-size:1rem;font-weight:400;color:var(--text-secondary);margin-top:6px}
+.subtitle-main{color:var(--text-tertiary);font-size:15px;margin-bottom:32px;padding-bottom:20px;border-bottom:1px solid var(--border)}
+h2.section-num{font-size:1.35rem;font-weight:700;margin:44px 0 16px;color:var(--text);display:flex;align-items:center;gap:10px;background:linear-gradient(to right,var(--primary-light),transparent);padding-left:16px;border-left:4px solid var(--primary);border-bottom:none;padding-bottom:0}
+h2 .num-badge{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:8px;background:var(--primary);color:#fff;font-size:14px;font-weight:700;flex-shrink:0}
+h3{font-size:1.1rem;font-weight:600;margin:28px 0 10px;color:var(--text)}h4{font-size:1rem;font-weight:600;margin:20px 0 8px;color:var(--text-secondary)}
+p{margin-bottom:14px;color:var(--text-secondary)}strong{color:var(--text);font-weight:600}
+ul,ol{margin:8px 0 16px;padding-left:24px;color:var(--text-secondary)}li{margin-bottom:6px}
+.card{border-radius:12px;padding:18px 22px;margin:20px 0;border:1.5px solid}
+.card.accent{background:var(--accent-light);border-color:var(--accent)}.card.accent .card-title{color:var(--accent-dark)}
+.card.primary{background:var(--primary-light);border-color:var(--primary)}.card.primary .card-title{color:var(--primary-dark)}
+.card.success{background:var(--success-light);border-color:var(--success)}.card.success .card-title{color:#047857}
+.card.danger{background:var(--danger-light);border-color:var(--danger)}.card.danger .card-title{color:#b91c1c}
+.card.purple{background:var(--purple-light);border-color:var(--purple)}.card.purple .card-title{color:var(--purple-dark)}
+.card.pink{background:var(--pink-light);border-color:var(--pink)}.card.pink .card-title{color:var(--pink-dark)}
+.card.teal{background:var(--teal-light);border-color:var(--teal)}.card.teal .card-title{color:var(--teal-dark)}
+.card.indigo{background:var(--indigo-light);border-color:var(--indigo)}.card.indigo .card-title{color:var(--indigo-dark)}
+.card.orange{background:var(--orange-light);border-color:var(--orange)}.card.orange .card-title{color:var(--orange-dark)}
+.card.flat{background:var(--surface);border-color:var(--border);box-shadow:var(--shadow-sm)}.card.flat .card-title{color:var(--text-secondary)}
+.highlight-box{border-radius:10px;padding:16px 20px;margin:18px 0;border-left:4px solid;background:linear-gradient(135deg,var(--primary-light),#fff);font-size:14.5px}.highlight-box.green{background:linear-gradient(135deg,var(--success-light),#fff);border-color:var(--success)}.highlight-box.yellow{background:linear-gradient(135deg,var(--accent-light),#fff);border-color:var(--accent)}.highlight-box.purple{background:linear-gradient(135deg,var(--purple-light),#fff);border-color:var(--purple)}.highlight-box.red{background:linear-gradient(135deg,var(--danger-light),#fff);border-color:var(--danger)}.highlight-box .hb-title{font-weight:700;font-size:14px;margin-bottom:6px;display:flex;align-items:center;gap:6px}.highlight-box p:last-child{margin-bottom:0}
+.think-box{background:linear-gradient(135deg,#f0f4ff,#fff);border:1.5px dashed var(--indigo);border-radius:12px;padding:16px 20px;margin:18px 0}.think-box .tb-title{font-weight:700;color:var(--indigo-dark);font-size:14px;margin-bottom:6px;display:flex;align-items:center;gap:6px}.think-box p:last-child{margin-bottom:0}
+.warning-box{background:var(--danger-light);border:1.5px solid var(--danger);border-radius:10px;padding:14px 18px;margin:18px 0;font-size:14px;color:#991b1b}.warning-box .wb-title{font-weight:700;font-size:14px;margin-bottom:4px;display:flex;align-items:center;gap:6px;color:#b91c1c}.warning-box p:last-child{margin-bottom:0}.warning-box .code-block{margin:10px 0}
+.tip-box{background:linear-gradient(135deg,var(--accent-light),#fff);border:1.5px solid var(--accent);border-radius:10px;padding:14px 18px;margin:18px 0;font-size:14px}.tip-box .tip-title{font-weight:700;font-size:14px;margin-bottom:4px;display:flex;align-items:center;gap:6px;color:var(--accent-dark)}.tip-box p:last-child{margin-bottom:0}
+.key-point{display:inline-block;background:linear-gradient(135deg,var(--primary-light),#e0e7ff);color:var(--primary-dark);font-weight:600;padding:1px 10px;border-radius:4px;font-size:inherit}.key-point.success{background:linear-gradient(135deg,var(--success-light),#d1fae5);color:#047857}.key-point.warn{background:linear-gradient(135deg,var(--accent-light),#fef3c7);color:var(--accent-dark)}.key-point.danger{background:linear-gradient(135deg,var(--danger-light),#fee2e2);color:#b91c1c}
+.card-title{font-weight:700;font-size:14px;margin-bottom:8px;text-transform:uppercase;letter-spacing:.3px}.card p:last-child{margin-bottom:0}
+.quote-box{background:var(--accent-light);border-left:4px solid var(--accent);padding:14px 18px;margin:18px 0;border-radius:0 8px 8px 0;font-size:14.5px;color:var(--text-secondary)}
+.table-wrapper{overflow-x:auto;margin:16px 0}table{width:100%;border-collapse:collapse;font-size:14px}
+thead th{background:var(--surface-alt);color:var(--text-secondary);font-weight:600;padding:10px 14px;text-align:left;border-bottom:2px solid var(--border);font-size:13px}
+tbody td{padding:10px 14px;border-bottom:1px solid var(--border-light);color:var(--text-secondary)}tbody tr:hover{background:var(--surface-alt)}
+.mono{font-family:var(--font-mono);color:var(--primary);font-size:13px}
+.code-block{background:#1e293b;border-radius:10px;margin:16px 0;overflow:hidden;position:relative}
+.code-block .lang-tag{position:absolute;top:8px;right:10px;font-size:11px;color:#94a3b8;background:#334155;padding:2px 8px;border-radius:4px;font-family:var(--font-mono)}
+.code-block pre{padding:18px 20px;overflow-x:auto;font-family:var(--font-mono);font-size:13.5px;line-height:1.6;color:#e2e8f0;margin:0}
+
+.inline-code{font-family:var(--font-mono);background:var(--surface-alt);padding:2px 6px;border-radius:4px;font-size:13px;color:var(--primary);border:1px solid var(--border-light)}
+hr.divider{border:none;border-top:1px solid var(--border);margin:32px 0}hr.divider.dashed{border-top-style:dashed}
+.back-to-top{position:fixed;bottom:28px;right:28px;width:44px;height:44px;border-radius:50%;background:var(--surface);border:1px solid var(--border);color:var(--text-secondary);font-size:20px;cursor:pointer;display:none;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.08);z-index:200;transition:all .2s}
+.back-to-top:hover{background:var(--primary);color:#fff;border-color:var(--primary)}.back-to-top.visible{display:flex}
+.goal-box{background:linear-gradient(135deg,var(--primary-light),#fff);border:1.5px solid var(--primary);border-radius:12px;padding:18px 22px;margin:20px 0}
+.goal-box h3{color:var(--primary-dark);margin-top:0;font-size:15px}.goal-box ul{margin-bottom:0}
+.tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:4px;font-weight:600;margin-right:4px}
+.tag-blue{background:var(--primary-light);color:var(--primary)}.tag-green{background:var(--success-light);color:var(--success)}.tag-red{background:var(--danger-light);color:var(--danger)}.tag-yellow{background:var(--accent-light);color:var(--accent-dark)}
+.answer-toggle{display:inline-flex;align-items:center;gap:6px;margin-top:12px;padding:7px 16px;border:1.5px solid var(--primary);border-radius:6px;background:var(--primary-light);color:var(--primary);font-size:13px;font-weight:600;cursor:pointer;transition:all .2s;font-family:var(--font-sans)}
+.answer-toggle:hover{background:var(--primary);color:#fff}.answer-toggle .arrow{display:inline-block;transition:transform .25s;font-size:12px}
+.answer-toggle.open .arrow{transform:rotate(90deg)}.answer-content{max-height:0;overflow:hidden;transition:max-height .35s ease-out,opacity .25s;opacity:0}
+.answer-content.open{max-height:600px;opacity:1}.answer-content .quote-box{margin-top:12px;margin-bottom:0}
+.vis{background:linear-gradient(135deg,#f0f4ff,#fff);border:1.5px dashed var(--primary);border-radius:12px;padding:16px;margin:16px 0;text-align:center}
+.vis svg{max-width:100%;height:auto}.vis-caption{font-size:13px;color:var(--text-tertiary);margin-top:8px}
+@media(max-width:900px){
+nav.sidebar{transform:translateX(-100%);transition:transform .3s}nav.sidebar.open{transform:translateX(0)}
+.menu-toggle{display:flex!important;position:fixed;top:14px;left:14px;z-index:300;width:40px;height:40px;border-radius:8px;background:var(--surface);border:1px solid var(--border);align-items:center;justify-content:center;font-size:20px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+main.main-content{margin-left:0;padding-top:10px}.content-wrapper{padding:24px 20px 60px}h1{font-size:1.7rem}}
+@media(min-width:901px){.menu-toggle{display:none}}
+nav.sidebar::-webkit-scrollbar{width:4px}nav.sidebar::-webkit-scrollbar-track{background:transparent}nav.sidebar::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}.content-wrapper>*{animation:fadeUp .4s ease-out}
+</style>
+<link rel="stylesheet" href="/vendor/highlight/atom-one-dark.min.css">
+<script src="/vendor/highlight/highlight.min.js"></script>
+</head><body>
+<button class="menu-toggle" id="menuToggle">☰</button>
+<nav class="sidebar" id="sidebar">
+<div class="sidebar-logo"><span class="icon">🗜️</span> GESP 六级 · 哈夫曼与编码</div>
+<div class="nav-section"><div class="nav-section-title">教学流程</div>
+<a class="nav-link active" href="#step1">第一步：生活引入</a>
+<a class="nav-link" href="#step2">第二步：核心概念</a>
+<a class="nav-link" href="#step3">第三步：语法详解</a>
+<a class="nav-link" href="#step4">第四步：手工模拟</a>
+<a class="nav-link" href="#step5">第五步：常见陷阱</a>
+<a class="nav-link" href="#step6">第六步：真题实战</a>
+<a class="nav-link" href="#cheatsheet">速查表</a>
+</div>
+<div class="nav-section"><div class="nav-section-title">课程导航</div>
+<a class="nav-link" href="01-树与二叉树.html">01 · 树与二叉树</a>
+<a class="nav-link" href="02-哈夫曼与编码.html">02 · 哈夫曼树与编码</a>
+<a class="nav-link" href="03-DFS与BFS.html">03 · 搜索算法：DFS 与 BFS</a>
+<a class="nav-link" href="04-动态规划与背包.html">04 · 动态规划与 0/1 背包</a>
+<a class="nav-link" href="05-面向对象与类.html">05 · 面向对象与类</a>
+<a class="nav-link" href="06-栈与队列.html">06 · 栈、队列与循环队列</a>
+</div></nav>
+<main class="main-content"><div class="content-wrapper">
+<div class="hero-section" style="text-align:center;padding:40px 20px 28px;background:linear-gradient(135deg,#1a1d28 0%,#2a2d3a 60%,#1e293b 100%);border-radius:16px;margin-bottom:28px;border:1px solid #334155;position:relative;overflow:hidden">
+<div style="position:absolute;top:-40px;right:-40px;width:200px;height:200px;background:radial-gradient(circle,var(--primary) 0%,transparent 70%);opacity:.15;border-radius:50%"></div>
+<div style="position:absolute;bottom:-60px;left:-30px;width:180px;height:180px;background:radial-gradient(circle,var(--accent) 0%,transparent 70%);opacity:.1;border-radius:50%"></div>
+<h1 style="font-size:32px;font-weight:800;color:#fff;margin:0 0 6px;letter-spacing:-.5px;position:relative">🗜️ GESP C++ 六级 · 哈夫曼树与编码</h1>
+<p style="font-size:16px;color:#94a3b8;margin:0 0 20px;position:relative">哈夫曼树构造、WPL、前缀编码、格雷编码</p>
+<div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;position:relative">
+<span style="background:rgba(79,110,247,.2);color:#93a5ff;padding:5px 14px;border-radius:20px;font-size:13px;font-weight:600;border:1px solid rgba(79,110,247,.3)">⚡ 选择 27 题 + 判断 17 题</span>
+<span style="background:rgba(245,158,11,.15);color:#fbbf24;padding:5px 14px;border-radius:20px;font-size:13px;font-weight:600;border:1px solid rgba(245,158,11,.25)">📊 12 场考试中 12 场出现</span>
+<span style="background:rgba(16,185,129,.15);color:#34d399;padding:5px 14px;border-radius:20px;font-size:13px;font-weight:600;border:1px solid rgba(16,185,129,.25)">⭐ 本讲占客观题 15.0%</span>
+</div></div>
+<section id="step1">
+<h2 class="section-num"><span class="num-badge">1</span> 一、生活引入</h2>
+<div class="card accent">
+<div class="card-title">🎯 本节学习目标</div>
+<ul>
+<li>按「取两个最小、合并放回」的规则手工建出哈夫曼树，说清为什么正好合并 n−1 次</li>
+<li>用两种方法算 WPL：叶子权值乘深度求和，或把每轮新结点的权值相加</li>
+<li>由结点总数 2n−1 反推叶子数，分清「总结点数」与「叶子数」</li>
+<li>由频率表推出每个字符的编码长度，并算出压缩后的总比特数</li>
+<li>用镜像法写出 n 位格雷码，用「异或后数 1」判断两个码字能否相邻</li>
+</ul>
+</div>
+<h3>1.1 从摩尔斯电码说起</h3>
+<div class="highlight-box">
+<div class="hb-title">🔑 🎯 本节学习目标</div>
+<ul>
+<li>会手工建哈夫曼树，说清为什么正好合并 n−1 次</li>
+<li>会用「新结点权值相加」这个快算法求 WPL</li>
+<li>会把频率表翻译成码长，再翻译成总比特数</li>
+<li>会用镜像法默写 3 位格雷码，并判断谁能挨着谁</li>
+</ul>
+</div>
+<p>摩尔斯电码里，最常出现的字母 E 只有一个点，很少出现的 Q 要按四下（三划一点）。这套安排不是随手定的：常用的编码短、罕见的编码长，整段电报就短。哈夫曼在 1952 年把这个直觉变成了算法——给定每个字符的出现次数，能算出一套最优的 0/1 编码，使得整段文本的总位数最少。</p>
+<p>代价是码长不再统一。定长编码给每个字符分同样多的位，比如统一的 3 位或 4 位，读起来整齐；变长编码有的 1 位、有的 4 位，读的时候就必须知道「读到哪儿算一个字符」。哈夫曼的解法是让所有字符都待在叶子上：从根往下走，落到叶子就是一个字符，绝不会走到一半就歧义。</p>
+<p>格雷编码是另一条线上的事。它不是压缩，而是换一种排列方式，让相邻的两个数只差一个二进制位，这样硬件切换状态时只有一个开关在动，不会出现多位同时翻转的毛刺。两者都叫「编码」，规则却毫无关系，考试也从不混着考，但在这一章里必须分清楚。</p>
+<h3>1.2 这一章只有四个数</h3>
+<p>41 道题里出现的计算，全部落在这四个量上：合并次数 n−1、总结点 2n−1、WPL、编码长度。前两个是数数，第三个是乘加，第四个是数深度。只要树画对，四个数都是机械劳动。</p>
+<p>判断题反复考的也只有四个「唯一/不唯一」：树形不唯一、码字不唯一、最小 WPL 唯一、格雷码只保证相邻差一位。把这四句话和「取两个最小」这条规则记住，本章大部分分数就到手了。</p>
+</section>
+<section id="step2">
+<h2 class="section-num"><span class="num-badge">2</span> 二、核心概念</h2>
+<h3>2.1 构造：一条规则重复 n−1 次</h3>
+<p>初始把 n 个权值各看成一棵单结点树，扔进森林。每轮挑根权值最小的两棵，接在一个新根下面，新根权值取两者之和，再放回森林。森林里的树每轮少一棵，所以 n−1 轮后只剩一棵。</p>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>轮次</th>
+<th>森林里的根权值（有序）</th>
+<th>取出的两个</th>
+<th>新结点</th>
+<th>合并后</th>
+</tr></thead>
+<tbody>
+<tr><td>初始</td><td>2, 3, 3, 4, 6, 8</td><td>—</td><td>—</td><td>6 棵树</td></tr>
+<tr><td>1</td><td>2, 3, 3, 4, 6, 8</td><td>2, 3</td><td>5</td><td>3, 4, 5, 6, 8</td></tr>
+<tr><td>2</td><td>3, 4, 5, 6, 8</td><td>3, 4</td><td>7</td><td>5, 6, 7, 8</td></tr>
+<tr><td>3</td><td>5, 6, 7, 8</td><td>5, 6</td><td>11</td><td>7, 8, 11</td></tr>
+<tr><td>4</td><td>7, 8, 11</td><td>7, 8</td><td>15</td><td>11, 15</td></tr>
+<tr><td>5</td><td>11, 15</td><td>11, 15</td><td>26</td><td>26</td></tr>
+</tbody></table></div>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>结构量</th>
+<th>公式</th>
+<th>本例</th>
+</tr></thead>
+<tbody>
+<tr><td>叶子数</td><td>n</td><td>6</td></tr>
+<tr><td>合并次数</td><td>n − 1</td><td>5</td></tr>
+<tr><td>内部结点</td><td>n − 1</td><td>5</td></tr>
+<tr><td>总结点</td><td>2n − 1</td><td>11</td></tr>
+</tbody></table></div>
+<h3>2.2 为什么取最小的两个</h3>
+<p>每次合并都在给参与合并的整棵子树「加一层」，也就是给子树里所有叶子的路径长度各加 1。先拿权值最小的两棵去加层，被加的总量最小，这就是贪心选择。</p>
+<p>反过来想：若某轮不取最小的两个，被合并的子树里就有一个较大权值多承担了一层，把这两个权值互换，总和只会变小，与「已是最优」矛盾。这个交换论证说明取最小是必要条件，哈夫曼的定理进一步证明它也是充分的。</p>
+<h3>2.3 两个必须分清的量</h3>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>问法</th>
+<th>用哪个公式</th>
+<th>常见错误</th>
+</tr></thead>
+<tbody>
+<tr><td>有 n 个字符，树共几个结点</td><td>2n − 1</td><td>写成 2n 或 n²</td></tr>
+<tr><td>树共 N 个结点，几个字符</td><td>(N + 1) / 2</td><td>直接把 N 当叶子数</td></tr>
+<tr><td>合并了几次</td><td>n − 1</td><td>写成 n，多算一次</td></tr>
+<tr><td>有几个内部结点</td><td>n − 1</td><td>与叶子数搞反</td></tr>
+</tbody></table></div>
+</section>
+<section id="step3">
+<h2 class="section-num"><span class="num-badge">3</span> 三、语法详解</h2>
+<h3>3.1 建树与读码</h3>
+<div class="code-block"><span class="lang-tag">CPP</span>
+<pre><code class="language-cpp">struct Node { long long w; int l, r; };   // l、r 为 −1 表示空
+
+int build(vector&lt;long long&gt;&amp; f) {          // 返回根的下标
+    int n = (int)f.size();
+    vector&lt;Node&gt; nodes;
+    // 小根堆：按权值升序，权值相同按下标，保证结果可复现
+    priority_queue&lt;pair&lt;long long,int&gt;, vector&lt;pair&lt;long long,int&gt;&gt;,
+                   greater&lt;pair&lt;long long,int&gt;&gt;&gt; pq;
+    for (int i = 0; i &lt; n; i++) {
+        nodes.push_back({f[i], -1, -1});
+        pq.push({f[i], i});
+    }
+    while (pq.size() &gt; 1) {                // 合并 n−1 次
+        int x = pq.top().second; pq.pop(); // 最小
+        int y = pq.top().second; pq.pop(); // 次小
+        nodes.push_back({nodes[x].w + nodes[y].w, x, y});
+        pq.push({nodes.back().w, (int)nodes.size() - 1});
+    }
+    return pq.top().second;
+}
+
+// 左 0 右 1，只在叶子上记编码
+void dfs(int u, const vector&lt;Node&gt;&amp; nodes, string&amp; path, vector&lt;string&gt;&amp; code) {
+    if (nodes[u].l == -1) { code[u] = path; return; }
+    path.push_back('0'); dfs(nodes[u].l, nodes, path, code); path.pop_back();
+    path.push_back('1'); dfs(nodes[u].r, nodes, path, code); path.pop_back();
+}</code></pre></div>
+<h3>3.2 六种写错的方式</h3>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>常见错误</th>
+<th>后果</th>
+<th>正确写法</th>
+</tr></thead>
+<tbody>
+<tr><td>每轮取最大的两个合并</td><td>WPL 变大，高频字符反而更深</td><td>取最小的两个</td></tr>
+<tr><td>合并 n 次</td><td>第 n 次森林已空，越界或死循环</td><td>合并 n−1 次</td></tr>
+<tr><td>新结点权值填 1 或填深度</td><td>后续比较全乱，WPL 不对</td><td>填两孩子权值之和</td></tr>
+<tr><td>把编码写到内部结点上</td><td>码字互为前缀，解码歧义</td><td>编码只给叶子</td></tr>
+<tr><td>总结点写 2n</td><td>比真实值多 1</td><td>2n − 1</td></tr>
+<tr><td>用 (N − 1) / 2 求叶子数</td><td>得到的是内部结点数</td><td>(N + 1) / 2</td></tr>
+</tbody></table></div>
+</section>
+<section id="step4">
+<h2 class="section-num"><span class="num-badge">4</span> 四、手工模拟</h2>
+<h3>4.1 逐轮推演 {2, 3, 3, 4, 6, 8}</h3>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>轮次</th>
+<th>取出的两个最小权值</th>
+<th>新结点</th>
+<th>合并后的有序集合</th>
+<th>累计 WPL</th>
+</tr></thead>
+<tbody>
+<tr><td>1</td><td>2, 3</td><td>5</td><td>3, 4, 5, 6, 8</td><td>5</td></tr>
+<tr><td>2</td><td>3, 4</td><td>7</td><td>5, 6, 7, 8</td><td>12</td></tr>
+<tr><td>3</td><td>5, 6</td><td>11</td><td>7, 8, 11</td><td>23</td></tr>
+<tr><td>4</td><td>7, 8</td><td>15</td><td>11, 15</td><td>38</td></tr>
+<tr><td>5</td><td>11, 15</td><td>26</td><td>26</td><td>64</td></tr>
+</tbody></table></div>
+<div class="vis">
+<svg viewBox="0 0 680 340" width="680" height="340" role="img" aria-label="六个频率构造的哈夫曼树，结点标注权值，右侧列出五轮合并">
+<rect x="0" y="0" width="680" height="340" fill="#f8fafc"/>
+<text x="200" y="24" text-anchor="middle" font-size="13" fill="#1e293b">6 个频率建成的哈夫曼树（结点内为权值）</text>
+<line x1="200" y1="72" x2="110" y2="114" stroke="#94a3b8" stroke-width="1.4"/>
+<line x1="200" y1="72" x2="300" y2="114" stroke="#94a3b8" stroke-width="1.4"/>
+<line x1="110" y1="142" x2="70" y2="184" stroke="#94a3b8" stroke-width="1.4"/>
+<line x1="110" y1="142" x2="160" y2="184" stroke="#94a3b8" stroke-width="1.4"/>
+<line x1="70" y1="212" x2="45" y2="254" stroke="#94a3b8" stroke-width="1.4"/>
+<line x1="70" y1="212" x2="105" y2="254" stroke="#94a3b8" stroke-width="1.4"/>
+<line x1="300" y1="142" x2="260" y2="184" stroke="#94a3b8" stroke-width="1.4"/>
+<line x1="300" y1="142" x2="350" y2="184" stroke="#94a3b8" stroke-width="1.4"/>
+<line x1="260" y1="212" x2="232" y2="254" stroke="#94a3b8" stroke-width="1.4"/>
+<line x1="260" y1="212" x2="292" y2="254" stroke="#94a3b8" stroke-width="1.4"/>
+<rect x="177" y="44" width="46" height="28" rx="6" fill="#eef2ff" stroke="#4f6ef7"/>
+<text x="200" y="63" text-anchor="middle" font-size="13" fill="#1e293b">26</text>
+<rect x="87" y="114" width="46" height="28" rx="6" fill="#eef2ff" stroke="#4f6ef7"/>
+<text x="110" y="133" text-anchor="middle" font-size="13" fill="#1e293b">11</text>
+<rect x="277" y="114" width="46" height="28" rx="6" fill="#eef2ff" stroke="#4f6ef7"/>
+<text x="300" y="133" text-anchor="middle" font-size="13" fill="#1e293b">15</text>
+<rect x="47" y="184" width="46" height="28" rx="6" fill="#eef2ff" stroke="#4f6ef7"/>
+<text x="70" y="203" text-anchor="middle" font-size="13" fill="#1e293b">5</text>
+<rect x="137" y="184" width="46" height="28" rx="6" fill="#ecfdf5" stroke="#10b981"/>
+<text x="160" y="203" text-anchor="middle" font-size="13" fill="#047857">6</text>
+<rect x="237" y="184" width="46" height="28" rx="6" fill="#eef2ff" stroke="#4f6ef7"/>
+<text x="260" y="203" text-anchor="middle" font-size="13" fill="#1e293b">7</text>
+<rect x="327" y="184" width="46" height="28" rx="6" fill="#ecfdf5" stroke="#10b981"/>
+<text x="350" y="203" text-anchor="middle" font-size="13" fill="#047857">8</text>
+<rect x="22" y="254" width="46" height="28" rx="6" fill="#ecfdf5" stroke="#10b981"/>
+<text x="45" y="273" text-anchor="middle" font-size="13" fill="#047857">2</text>
+<rect x="82" y="254" width="46" height="28" rx="6" fill="#ecfdf5" stroke="#10b981"/>
+<text x="105" y="273" text-anchor="middle" font-size="13" fill="#047857">3</text>
+<rect x="209" y="254" width="46" height="28" rx="6" fill="#ecfdf5" stroke="#10b981"/>
+<text x="232" y="273" text-anchor="middle" font-size="13" fill="#047857">3</text>
+<rect x="269" y="254" width="46" height="28" rx="6" fill="#ecfdf5" stroke="#10b981"/>
+<text x="292" y="273" text-anchor="middle" font-size="13" fill="#047857">4</text>
+<rect x="408" y="52" width="252" height="220" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+<text x="424" y="74" font-size="12" fill="#3730a3">每轮取两个最小权值合并</text>
+<text x="424" y="100" font-size="12" fill="#1e293b">第 1 轮　2 + 3 = 5</text>
+<text x="424" y="124" font-size="12" fill="#1e293b">第 2 轮　3 + 4 = 7</text>
+<text x="424" y="148" font-size="12" fill="#1e293b">第 3 轮　5 + 6 = 11</text>
+<text x="424" y="172" font-size="12" fill="#1e293b">第 4 轮　7 + 8 = 15</text>
+<text x="424" y="196" font-size="12" fill="#1e293b">第 5 轮　11 + 15 = 26</text>
+<line x1="424" y1="210" x2="644" y2="210" stroke="#e2e8f0"/>
+<text x="424" y="232" font-size="12" fill="#b91c1c">WPL = 5+7+11+15+26 = 64</text>
+<text x="424" y="254" font-size="11" fill="#64748b">绿色为叶子，蓝色为内部结点</text>
+<text x="200" y="310" text-anchor="middle" font-size="11" fill="#64748b">权值 2、3、4 的叶子最深，6 与 8 最浅</text>
+<text x="200" y="328" text-anchor="middle" font-size="11" fill="#64748b">权值越大离根越近，码越短</text>
+</svg>
+<div class="vis-caption">五个新结点 5、7、11、15、26 的权值之和就是 WPL，它等于 6 个叶子「权值×深度」之和</div>
+</div>
+<p>累计列可以直接回答 WPL：加到最后是 64。也可以按叶子算：2×3 + 3×3 + 3×3 + 4×3 + 6×2 + 8×2 = 6+9+9+12+12+16 = 64。</p>
+<h3>4.2 换一组数据再走一遍</h3>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>轮次</th>
+<th>取出的两个</th>
+<th>新结点</th>
+<th>合并后的集合</th>
+<th>累计</th>
+</tr></thead>
+<tbody>
+<tr><td>1</td><td>3, 4</td><td>7</td><td>7, 7, 8, 12, 15</td><td>7</td></tr>
+<tr><td>2</td><td>7, 7</td><td>14</td><td>8, 12, 14, 15</td><td>21</td></tr>
+<tr><td>3</td><td>8, 12</td><td>20</td><td>14, 15, 20</td><td>41</td></tr>
+<tr><td>4</td><td>14, 15</td><td>29</td><td>20, 29</td><td>70</td></tr>
+<tr><td>5</td><td>20, 29</td><td>49</td><td>49</td><td>119</td></tr>
+</tbody></table></div>
+<p>第 2 轮出现两个 7：一个是原来的叶子 7，一个是 3+4 合并出来的内部结点。权值相同时取谁都行，只要拿的是「两个最小」，WPL 就不会变，这也正说明树形不唯一。</p>
+<h3>4.3 格雷码的镜像表</h3>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>n</th>
+<th>由 n−1 位拼出的序列</th>
+</tr></thead>
+<tbody>
+<tr><td>1</td><td>0, 1</td></tr>
+<tr><td>2</td><td>00, 01, 11, 10</td></tr>
+<tr><td>3</td><td>000, 001, 011, 010, 110, 111, 101, 100</td></tr>
+</tbody></table></div>
+<div class="vis">
+<svg viewBox="0 0 680 340" width="680" height="340" role="img" aria-label="格雷码镜像构造：从一位到三位，前半加 0 保持原序，后半加 1 倒序">
+<rect x="0" y="0" width="680" height="340" fill="#f8fafc"/>
+<text x="340" y="22" text-anchor="middle" font-size="13" fill="#1e293b">n 位格雷码 = 前半「加 0 原序」+ 后半「加 1 倒序」</text>
+<text x="70" y="50" text-anchor="middle" font-size="12" fill="#3730a3">n = 1</text>
+<rect x="42" y="71" width="56" height="26" rx="5" fill="#eef2ff" stroke="#4f6ef7"/>
+<text x="70" y="89" text-anchor="middle" font-size="13" fill="#1e293b">0</text>
+<rect x="42" y="107" width="56" height="26" rx="5" fill="#eef2ff" stroke="#4f6ef7"/>
+<text x="70" y="125" text-anchor="middle" font-size="13" fill="#1e293b">1</text>
+<text x="240" y="50" text-anchor="middle" font-size="12" fill="#3730a3">n = 2</text>
+<rect x="212" y="61" width="56" height="26" rx="5" fill="#eef2ff" stroke="#4f6ef7"/>
+<text x="240" y="79" text-anchor="middle" font-size="13" fill="#1e293b">00</text>
+<rect x="212" y="95" width="56" height="26" rx="5" fill="#eef2ff" stroke="#4f6ef7"/>
+<text x="240" y="113" text-anchor="middle" font-size="13" fill="#1e293b">01</text>
+<rect x="212" y="129" width="56" height="26" rx="5" fill="#ecfdf5" stroke="#10b981"/>
+<text x="240" y="147" text-anchor="middle" font-size="13" fill="#047857">11</text>
+<rect x="212" y="163" width="56" height="26" rx="5" fill="#ecfdf5" stroke="#10b981"/>
+<text x="240" y="181" text-anchor="middle" font-size="13" fill="#047857">10</text>
+<text x="470" y="50" text-anchor="middle" font-size="12" fill="#3730a3">n = 3</text>
+<line x1="110" y1="100" x2="192" y2="100" stroke="#94a3b8" stroke-width="1.2"/>
+<polygon points="202,100 190,95 190,105" fill="#94a3b8"/>
+<text x="151" y="92" text-anchor="middle" font-size="10" fill="#64748b">镜像</text>
+<line x1="280" y1="128" x2="406" y2="128" stroke="#94a3b8" stroke-width="1.2"/>
+<polygon points="416,128 404,123 404,133" fill="#94a3b8"/>
+<text x="345" y="120" text-anchor="middle" font-size="10" fill="#64748b">镜像</text>
+<rect x="430" y="58" width="88" height="120" rx="6" fill="#eef2ff" stroke="none"/>
+<rect x="430" y="182" width="88" height="120" rx="6" fill="#ecfdf5" stroke="none"/>
+<rect x="440" y="63" width="64" height="26" rx="5" fill="#ffffff" stroke="#4f6ef7"/>
+<text x="472" y="81" text-anchor="middle" font-size="13" fill="#1e293b">000</text>
+<rect x="440" y="93" width="64" height="26" rx="5" fill="#ffffff" stroke="#4f6ef7"/>
+<text x="472" y="111" text-anchor="middle" font-size="13" fill="#1e293b">001</text>
+<rect x="440" y="123" width="64" height="26" rx="5" fill="#ffffff" stroke="#4f6ef7"/>
+<text x="472" y="141" text-anchor="middle" font-size="13" fill="#1e293b">011</text>
+<rect x="440" y="153" width="64" height="26" rx="5" fill="#ffffff" stroke="#4f6ef7"/>
+<text x="472" y="171" text-anchor="middle" font-size="13" fill="#1e293b">010</text>
+<rect x="440" y="186" width="64" height="26" rx="5" fill="#ffffff" stroke="#10b981"/>
+<text x="472" y="204" text-anchor="middle" font-size="13" fill="#047857">110</text>
+<rect x="440" y="216" width="64" height="26" rx="5" fill="#ffffff" stroke="#10b981"/>
+<text x="472" y="234" text-anchor="middle" font-size="13" fill="#047857">111</text>
+<rect x="440" y="246" width="64" height="26" rx="5" fill="#ffffff" stroke="#10b981"/>
+<text x="472" y="264" text-anchor="middle" font-size="13" fill="#047857">101</text>
+<rect x="440" y="276" width="64" height="26" rx="5" fill="#ffffff" stroke="#10b981"/>
+<text x="472" y="294" text-anchor="middle" font-size="13" fill="#047857">100</text>
+<text x="536" y="116" font-size="12" fill="#3730a3">① 加 0 前缀</text>
+<text x="536" y="134" font-size="11" fill="#64748b">顺序不变</text>
+<text x="536" y="240" font-size="12" fill="#047857">② 加 1 前缀</text>
+<text x="536" y="258" font-size="11" fill="#64748b">顺序倒过来</text>
+<text x="340" y="320" text-anchor="middle" font-size="11" fill="#b91c1c">接缝处 010 → 110 只差首位，首尾 100 → 000 也只差首位，每加一层码字翻倍</text>
+</svg>
+<div class="vis-caption">上半段是 n−1 位原样加 0，下半段是倒序加 1；两段在接缝和首尾都只差一位，闭环由此成立</div>
+</div>
+</section>
+<section id="step5">
+<h2 class="section-num"><span class="num-badge">5</span> 五、常见陷阱</h2>
+<div class="warning-box">
+<div class="wb-title">🚨 陷阱一：合并次数是 n−1，不是 n</div>
+<p>n 个叶子最后要合成一棵树，每合一次少一棵，所以正好 n−1 次。写成 n 次，第 n 次森林里只剩一棵树，取不出两个孩子，代码会越界或死循环，结点数也会多出 2n 个。</p>
+</div>
+<div class="warning-box">
+<div class="wb-title">🚨 陷阱二：WPL 不是权值之和</div>
+<p>把六个频率加起来得 26，那只是根结点的权值。WPL 是 64，每个叶子都被乘了深度。判断时看到「等于所有字符频率之和」的选项，一律排除。</p>
+</div>
+<div class="warning-box">
+<div class="wb-title">🚨 陷阱三：树不唯一，WPL 唯一</div>
+<p>左右子树互换、同权值字符谁先合并，都会得到不同的树和不同的 0/1 串，但 WPL 一定相同。题目说「哈夫曼树唯一」或「编码唯一」都是错的，说「WPL 唯一」才是对的。</p>
+</div>
+<div class="warning-box">
+<div class="wb-title">🚨 陷阱四：字符必须待在叶子上</div>
+<p>把某个字符的编码标在内部结点上，它就成了更深层字符编码的前缀，解码时读到它就停，后面的位无处安放。前缀性不是额外加的约束，而是「只在叶子上取码」的必然结果。</p>
+</div>
+<div class="warning-box">
+<div class="wb-title">🚨 陷阱五：格雷码只保证相邻差一位</div>
+<p>「任意两个码字差一位」是错的：3 位格雷码里 000 与 101 差两位。反过来「相邻必须差多位」也是错的，那是把定义说反了。判断相邻只需异或后数 1 的个数，等于 1 才行。</p>
+</div>
+</section>
+<section id="step6">
+<h2 class="section-num"><span class="num-badge">6</span> 六、真题实战</h2>
+<div class="card primary">
+<div class="card-title">📊 本讲真题概览</div>
+<p style="margin-bottom:4px">覆盖 2024年3月 ~ 2026年12月 共 <strong>12 场</strong>考试，含 <strong>27 道选择题</strong> + <strong>17 道判断题</strong>，共 44 题。</p>
+<p style="margin:0;font-size:14px;color:var(--text-tertiary)">提示：点击「显示答案」按钮查看答案及解析。建议先自己做一遍再看。</p>
+</div>
+<div class="card flat" style="border-left:4px solid var(--purple);background:var(--purple-light)">
+<div class="card-title" style="color:var(--purple-dark)">🔹 构造与合并顺序（10 题）</div>
+<p>哈夫曼树只有一条建法：每次取权值最小的两棵，合并后放回，重复 n−1 次。</p>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 1（2024年3月第1题）</div>
+<p>在构建哈夫曼树时，每次应该选择（　　）合并。</p>
+<p>A. 最小权值的节点</p>
+<p>B. 最大权值的节点</p>
+<p>C. 随机节点</p>
+<p>D. 深度最深的节点</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：A</strong><br>解析：每步从当前森林里挑根权值最小的两棵合并，新根权值为两者之和，再放回森林，共合并 n−1 次。取最大的会让大权值越压越深、WPL 变大；随机合并没有依据；深度是合并的结果而不是选择的依据，按深度挑等于用答案推答案。所以只认「最小」这一条。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 2（2024年3月判断第1题）</div>
+<p>哈夫曼树是一种二叉树。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：每次合并都给新结点接上左右两个孩子，所以内部结点恰有两个孩子、没有度为 1 的结点，是严格二叉树，自然属于二叉树。它不要求有序、不要求平衡，但「每个结点至多两个孩子」这一条足以归类，判断正确。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 3（2024年6月判断第1题）</div>
+<p>哈夫曼编码本质上是一种贪心策略。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：每一步都只取当前最小的两个权值，是眼前的局部最优，走完 n−1 步却得到全局 WPL 最小的树，这正是贪心法的标准形态。它不回溯、不枚举所有树形，也没有重叠子问题，所以不能归为动态规划，判断正确。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 4（2024年9月判断第6题）</div>
+<p>哈夫曼编码本质上是一种贪心策略。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：贪心的三个要件都齐：候选集是森林中的全部树，选择函数取权值最小者，选了就不再反悔。整个构造只做 n−1 次合并就结束，既没有子问题重复求解，也没有回溯搜索，判断正确。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 5（2024年12月第7题）</div>
+<p>已知字符集 {A, B, C, D} 的出现频率如下表所示：根据哈夫曼编码法，下面（　　）是正确的哈夫曼树。</p>
+<p>A. 根为 ABCD;ABCD 的左孩子 A、右孩子 BCD;BCD 的左孩子 D、右孩子 BC;BC 的左孩子 B、右孩子 C。</p>
+<p>B. 根为 ABCD;ABCD 的左孩子 A、右孩子 BCD;BCD 的左孩子 B、右孩子 CD;CD 的左孩子 C、右孩子 D。</p>
+<p>C. 根为 ABCD;ABCD 的左孩子 D、右孩子 ABC;ABC 的左孩子 A、右孩子 BC;BC 的左孩子 B、右孩子 C。</p>
+<p>D. 根为 ABCD;ABCD 的左孩子 C、右孩子 ABC;ABC 的左孩子 B、右孩子 AD;AD 的左孩子 A、右孩子 D。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：A</strong><br>解析：合法的哈夫曼树要满足两点：内部结点都恰有两个孩子；最深的两个叶子必须是权值最小的两个且互为兄弟，向上每层的和要能继续与剩余权值排队。A 的 B、C 同父在最深层，D 次深，A 最浅，与频率由小到大一致；B 把 B 单独提到第二层，C 把 D 顶到根的孩子上，D 让 A、D 并列在最深层，层次都与频率顺序冲突。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 6（2025年3月判断第1题）</div>
+<p>哈夫曼树在构造过程中，每次合并权值最小的两个节点，最终生成的树带权路径长度最小。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：每次合并两个最小权值，等价于让权值小的结点承担更长的路径，使总代价达到下界，这是哈夫曼树的最优性定理。构造规则与「带权路径长度最小」是同一条结论的两种说法，判断正确。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 7（2025年6月判断第2题）</div>
+<p>给定一组字符及其出现的频率，构造出的哈夫曼树是唯一的。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：错在「唯一」。左右子树互换会得到 0 与 1 对调的编码，权值相同的字符谁先合并也可以不同，两种改动都产生新的树形与新的码字。唯一确定的是最小 WPL，不是树形，也不是编码。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 8（2025年12月第8题）</div>
+<p>下面代码实现了哈夫曼编码，则横线处应填写的代码是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">struct Symbol {
+    char ch; //字符
+    long long freq; //频率
+    string code; //哈夫曼编码
+};
+
+struct Node {
+    long long w; //权值
+    int l, r; //左右孩子（节点下标），-1 表示空
+    int sym; // 叶子对应符号下标；内部节点为 -1
+    Node(long long _w=0, int _l=-1, int _r=-1, int _sym=-1)
+    : w(_w), l(_l), r(_r), sym(_sym) {}
+};
+
+// 从 A(leafIdx) 和 B(internalIdx) 的队首取最小的一个节点下标
+static int PopMinNode(const vector&lt;Node&gt;&amp; nodes,
+const vector&lt;int&gt;&amp; leafIdx, int n, int&amp; pA,
+const vector&lt;int&gt;&amp; internalIdx, int&amp; pB) {
+    if (pA &lt; n &amp;&amp; (pB &gt;= (int)internalIdx.size() ||
+    nodes[leafIdx[pA]].w &lt;= nodes[internalIdx[pB]].w)) {
+        return leafIdx[pA++];
+    }
+else {
+    return internalIdx[pB++];
+}
+}
+
+// DFS 生成编码（左 0，右 1）
+static void DFSBuildCodes(int u, const vector&lt;Node&gt;&amp; nodes, Symbol sym[], string&amp; path) {
+    if (u == -1) return;
+
+    if (nodes[u].sym != -1) { // 叶子
+        sym[nodes[u].sym].code = path;
+        return;
+    }
+
+path.push_back('0');
+DFSBuildCodes(nodes[u].l, nodes, sym, path);
+path.pop_back();
+
+path.push_back('1');
+DFSBuildCodes(nodes[u].r, nodes, sym, path);
+path.pop_back();
+}
+
+int BuildHuffmanCodes(Symbol sym[], int n) {
+    for (int i = 0; i &lt; n; i++) sym[i].code.clear();
+    if (n &lt;= 0) return -1;
+
+    // 只有一个字符：约定编码为 "0"
+    if (n == 1) {
+        sym[0].code = "0";
+        return 0;
+    }
+
+vector&lt;Node&gt; nodes;
+nodes.reserve(2 * n);
+
+// 1) 建立叶子节点
+vector&lt;int&gt; leafIdx(n);
+for (int i = 0; i &lt; n; i++) {
+    leafIdx[i] = (int)nodes.size();
+    nodes.push_back(Node(sym[i].freq, -1, -1, i));
+}
+
+// 2) 叶子按权值排序（A 队列）
+sort(leafIdx.begin(), leafIdx.end(),
+[&amp;](int a, int b) {
+    if (nodes[a].w != nodes[b].w) return nodes[a].w &lt; nodes[b].w;
+    return nodes[a].sym &lt; nodes[b].sym; // 稳定一下
+});
+
+// B 队列（内部节点下标队列）
+vector&lt;int&gt; internalIdx;
+internalIdx.reserve(n);
+
+int pA = 0, pB = 0;
+
+// 3) 合并 n-1 次
+for (int k = 1; k &lt; n; k++) {
+    int x = PopMinNode(nodes, leafIdx, n, pA, internalIdx, pB);
+    int y = PopMinNode(nodes, leafIdx, n, pA, internalIdx, pB);
+
+    int z = (int)nodes.size();
+    ________________________ // 在此处填写代码
+}
+
+int root = internalIdx.back();
+
+// 4) DFS 生成编码
+string path;
+DFSBuildCodes(root, nodes, sym, path);
+return root;
+}</code></pre></div>
+<p>A. nodes.push_back(Node(nodes[x].w + nodes[y].w, x, y, -1));<br>internalIdx.push_back(z);</p>
+<p>B. nodes.push_back(Node(nodes[x].w + nodes[y].w, x, y, -1));<br>leafIdx.push_back(z);</p>
+<p>C. internalIdx.push_back(z);<br>nodes.push_back(Node(nodes[x].w + nodes[y].w, x, y, x+y));</p>
+<p>D. nodes.push_back(Node(nodes[x].w + nodes[y].w, x, y, x+y));<br>leafIdx.push_back(z);</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：A</strong><br>解析：新内部结点要做三件事：权值填两孩子之和，左右孩子记为 x 与 y，sym 必须填 −1 表示它不是叶子，同时把下标 z 压进 internalIdx 供第二个队列取用。B 记进了 leafIdx，两个队列就乱了；C 的第四参写 x+y，内部结点被当成符号；D 既压错队列，sym 也填错。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 9（2026年3月判断第4题）</div>
+<p>若所有字符出现频率相同，则哈夫曼编码一定会得到完全二叉树。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：错在「一定」。三个等频字符合并两次：先两两合一，再与第三个合并，树里一个叶子在深度 1、两个在深度 2，最后一层没有靠左排满，不符合完全二叉树的定义。等频只让树更接近平衡，保证不了完全。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 44（2026年12月判断第6题）</div>
+<p>字符 A 、B 、C 、D 分别出现 19、9、5、2 次。构造二叉哈夫曼树时，每次把权值较小的子树放在左侧。左分支记为 0 ，右分支记为 1 。字符串 CAB 的编码是 001101 。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：合并 2 + 5 = 7（D 左、C 右），7 + 9 = 16（7 左、B 右），16 + 19 = 35（16 左、A 右）。自上而下读码：A = 1，B = 01，C = 001，D = 000，于是 CAB = 001 + 1 + 01 = 001101，与题目一致，判断正确。</div></div>
+</div>
+<div class="card flat" style="border-left:4px solid var(--purple);background:var(--purple-light)">
+<div class="card-title" style="color:var(--purple-dark)">🔹 WPL 与结点数（6 题）</div>
+<p>WPL 用「新结点权值相加」最快；结点数只认 2n−1，别把总数当叶子数。</p>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 10（2026年3月第9题）</div>
+<p>有 6 个字符，它们出现的次数分别为：{2, 3, 3, 4, 6, 8},现在用哈夫曼编码为这些字符编码，最小加权路径长度WPL(每个字符的出现次数×它的编码长度，再把每个字符结果加起来)的值为（　　）。</p>
+<p>A. 58</p>
+<p>B. 60</p>
+<p>C. 62</p>
+<p>D. 64</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：D</strong><br>解析：逐轮取最小的两个：2+3=5，3+4=7，5+6=11，7+8=15，11+15=26。WPL 等于每轮新结点权值之和，即 5+7+11+15+26 = 64。A 少 6、B 少 4、C 少 2，都是把某个新结点的权值记错或漏加一轮，只有 D 与合并序列吻合。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 11（2026年3月第10题）</div>
+<p>对 n 个不同符号的符号进行哈夫曼编码。若生成的哈夫曼树共有 115 个结点，则 n 的值是（　　）。</p>
+<p>A. 60</p>
+<p>B. 58</p>
+<p>C. 57</p>
+<p>D. 56</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：哈夫曼树是严格二叉树，n 个叶子对应 n−1 个内部结点，总结点 2n−1。令 2n−1 = 115，得 n = 58。A 的 60 对应 119 个结点，C 的 57 对应 113 个，D 的 56 对应 111 个，都与 115 差两个结点。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 12（2026年6月第9题）</div>
+<p>有 6 个字符，它们出现的次数分别为：{3, 4, 7, 8, 12, 15},现在用哈夫曼编码为这些字符编码，最小加权路径长度 WPL 的值为（　　）。</p>
+<p>A. 113</p>
+<p>B. 119</p>
+<p>C. 126</p>
+<p>D. 31</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：3+4=7，7+7=14，8+12=20，14+15=29，20+29=49，五轮新结点相加得 7+14+20+29+49 = 119。A 的 113 少 6、C 的 126 多 7，都是某轮的 7 或 14 记错；D 的 31 只是前几个权值的和，树都没建完。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 13（2026年6月第10题）</div>
+<p>对 n 个不同符号进行哈夫曼编码。若生成的哈夫曼树共有 63 个结点，则 n 的值是（　　）。</p>
+<p>A. 31</p>
+<p>B. 32</p>
+<p>C. 63</p>
+<p>D. 64</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：总结点 2n−1 = 63，解得 n = 32。A 的 31 对应 61 个结点，差两个；C 的 63 是把总结点数直接当成了叶子数，D 的 64 更大。记住叶子只占总结点的一半多一点，答案必然比总数小。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 14（2026年9月第11题）</div>
+<p>有 5 个字符，其出现频率分别为 2、4、5、9、12。按哈夫曼算法构造编码树，其最小带权路径长度 WPL 为（　　）。</p>
+<p>A. 68</p>
+<p>B. 69</p>
+<p>C. 71</p>
+<p>D. 73</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：2+4=6，5+6=11，9+11=20，12+20=32，四轮新结点之和为 6+11+20+32 = 69。A 的 68 少 1，C 的 71 多 2，D 的 73 多 4，都是某轮新结点漏加或深度记错造成的。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 42（2026年12月第6题）</div>
+<p>五个字符分别出现 3、5、6、11、16 次。以出现次数为叶子权值构造二叉哈夫曼树，路径长度按边数计算。该树的带权路径长度（WPL）为（　　）。</p>
+<p>A. 41</p>
+<p>B. 80</p>
+<p>C. 88</p>
+<p>D. 96</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：C</strong><br>解析：合并过程：3 + 5 = 8，6 + 8 = 14，11 + 14 = 25，16 + 25 = 41。WPL 等于每轮新结点权值之和，即 8 + 14 + 25 + 41 = 88；也可按叶子深度验算：16×1 + 11×2 + 6×3 + 5×4 + 3×4 = 88。A 的 41 是最后一次合并出的根权值（也是总频率），不是 WPL；B、D 把某层深度多算或多加了权值。</div></div>
+</div>
+<div class="card flat" style="border-left:4px solid var(--purple);background:var(--purple-light)">
+<div class="card-title" style="color:var(--purple-dark)">🔹 编码长度与压缩比特数（6 题）</div>
+<p>先数频次，再建树，深度就是码长，Σ 频次×深度 就是比特数。</p>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 15（2024年6月第8题）</div>
+<p>对“classmycls”使用哈夫曼(Huffman)编码，最少需要（　　）比特。</p>
+<p>A. 10</p>
+<p>B. 20</p>
+<p>C. 25</p>
+<p>D. 30</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：C</strong><br>解析：<code class="inline-code">classmycls</code> 共 10 个字符：s 出现 3 次，c、l 各 2 次，a、m、y 各 1 次。按 1,1,1,2,2,3 合并，深度依次为 s 2、l 2、c 3、a 3、m 3、y 3，比特数 = 3×2 + 2×2 + 2×3 + 1×3×3 = 6+4+6+9 = 25。A 的 10 按每字符 1 位估，B 的 20 按 2 位、D 的 30 按 3 位定长算。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 16（2024年9月第6题）</div>
+<p>假设字母表 {a,b,c,d,e} 在字符串出现的频率分别为 10%,15%,30%,16%,29%。若使用哈夫曼编码方式对字母进行二进制编码，则字符 abcdef 分别对应的一组哈夫曼编码的长度分别为（　　）。</p>
+<p>A. 4, 4, 1, 3, 2</p>
+<p>B. 3, 3, 2, 2, 2</p>
+<p>C. 3, 3, 1, 2, 1</p>
+<p>D. 4, 4, 1, 2, 2</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：四个新结点依次是 25、41、59、100。c（30）、d（16）、e（29）在深度 2，a（10）、b（15）在深度 3，故码长为 3, 3, 2, 2, 2。A、D 把 a 抬到 4 位、把最高频的 c 压到 1 位，长度与频率倒挂；C 让 c、e 都只占 1 位，而 5 个字符里最多只能有一个 1 位码。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 17（2024年12月第8题）</div>
+<p>上一题中各字符的哈夫曼编码是（　　）。</p>
+<p>A. A: 0, B: 10, C: 110, D: 111</p>
+<p>B. A: 0, B: 10, C: 11, D: 10</p>
+<p>C. A: 0, B: 101, C: 100, D: 11</p>
+<p>D. A: 11, B: 10, C: 01, D: 00</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：C</strong><br>解析：沿树读码，左 0 右 1：A 在根的直接左孩子上，得 0；BCD 走右，D 再走右，得 11；BC 走左后再分，B 取 1、C 取 0，得 B: 101、C: 100。A 的 0、10、110、111 是一条链，每层只摘一个叶子，不是哈夫曼树；B 里 C、D 都写 10，重复；D 是 2 位定长码，四字符同长，与频率不同矛盾。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 18（2025年3月第6题）</div>
+<p>给定字符集 {A, B, C, D} 的出现频率分别为 {5, 1, 6, 2} ,则正确的哈夫曼编码是（　　）。</p>
+<p>A. A: 0, B: 100, C: 11, D: 101</p>
+<p>B. A: 11, B: 100, C: 0, D: 101</p>
+<p>C. A: 0, B: 101, C: 11, D: 100</p>
+<p>D. A: 10, B: 101, C: 0, D: 100</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：1+2=3，3+5=8，6+8=14，三轮合并。C 权值 6 最大，放在 1 位；A 为 2 位；B（1）与 D（2）在 3 位。A、C 都把 A 放到 1 位，与 A 只有 5 次不符；D 的长度分布对，但 A 的 10 是 B 的 101 的前缀，解码会出现歧义，违反前缀性。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 19（2025年6月第9题）</div>
+<p>设有字符集 {a, b, c, d, e},其出现频率分别为 {5, 8, 12, 15, 20},得到的哈夫曼编码为（　　）。</p>
+<p>A. a: 010<br>b: 011<br>c: 00<br>d: 10<br>e: 11</p>
+<p>B. a: 00<br>b: 10<br>c: 011<br>d: 100<br>e: 111</p>
+<p>C. a: 10<br>b: 01<br>c: 011<br>d: 100<br>e: 111</p>
+<p>D. a: 100<br>b: 01<br>c: 011<br>d: 100<br>e: 00</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：A</strong><br>解析：5+8=13，12+13=25，15+20=35，25+35=60。c、d、e 在深度 2，a、b 在深度 3，与 A 的 010、011、00、10、11 一致。B 让频次最低的 a、b 只占 2 位，c、d、e 反而要 3 位，长度与频率倒挂；C 的 b=01 是 c=011 的前缀；D 里 a 与 d 都是 100，码字重复。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 20（2025年9月第9题）</div>
+<p>设有字符集 {a, b, c, d, e, f} ,其出现频率分别为 {5, 9, 12, 13, 16, 45} 。哈夫曼算法构造最优前缀编码，以下哪一组可能是对应的哈夫曼编码?(非叶子节点左边分支记作 0,右边分支记作 1,左右互换不影响正确性)（　　）</p>
+<p>A. a: 00;b: 01;c: 10;d: 110;e: 111;f: 0</p>
+<p>B. a: 1100;b: 1101;c: 100;d: 101;e: 111;f: 0</p>
+<p>C. a: 000;b: 001;c: 01;d: 10;e: 110;f: 111</p>
+<p>D. a: 10;b: 01;c: 100;d: 101;e: 111;f: 0</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：5+9=14，12+13=25，14+16=30，25+30=55，45+55=100。f 独占 1 位，c、d、e 三位，a、b 四位，与 B 的码长吻合。A 的 f=0 是 00、01 的前缀；C 让 45 次的 f 落到 3 位；D 的 0 是 01 的前缀，10 又是 100 的前缀，两处冲突。</div></div>
+</div>
+<div class="card flat" style="border-left:4px solid var(--purple);background:var(--purple-light)">
+<div class="card-title" style="color:var(--purple-dark)">🔹 前缀性与唯一性辨析（8 题）</div>
+<p>三句话记牢：变长、前缀无关、最优但树形不唯一。</p>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 21（2024年3月判断第7题）</div>
+<p>哈夫曼编码的主要应用领域是有损数据压缩。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：错在「有损」二字。哈夫曼编码把每个字符映射成一串 0/1，解码时沿树走回叶子，原数据可以一位不差地还原，属于无损压缩。有损压缩要主动丢掉感知上不重要的信息，例如 JPEG 丢高频分量、MP3 丢掩蔽阈值以下的声波，与哈夫曼无关。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 22（2024年3月判断第10题）</div>
+<p>使用哈夫曼编码对一些字符进行编码，如果两个字符的频率差异最大，则它们的编码可能出现相同的前缀。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：错在「相同的前缀」。前缀码的定义就是任一编码都不是另一编码的开头，两个字符频率差得再远也一样：若高频字符的短码成了低频字符长码的前缀，读到短码就该收尾，后面的位无法归属，解码立刻歧义。频率差只决定谁长谁短，不改变前缀性。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 23（2025年3月第2题）</div>
+<p>哈夫曼编码是一种数据压缩算法。以下关于哈夫曼编码的描述中，不正确的是（　　）。</p>
+<p>A. 哈夫曼编码是一种变长编码，频率高的字符使用较短的编码，频率低的字符使用较长的编码。</p>
+<p>B. 在构造哈夫曼树时，频率越低的字符离根节点越近，频率越高的字符离根节点越远。</p>
+<p>C. 哈夫曼编码的生成过程基于贪心算法，每次选择频率最低的两个节点进行合并。</p>
+<p>D. 哈夫曼编码是一种前缀编码，任何一个字符的编码都不会是另一个字符编码的前缀，因此可以实现唯一解码。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：B 把方向说反了：频率越低权值越小，越晚被合并，离根越远、编码越长。A 说变长、C 说贪心合并、D 说前缀无关且可唯一解码，三条都成立，正是哈夫曼编码的基本性质。问「不正确」时先怀疑方向被颠倒的那一项。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 24（2025年9月判断第2题）</div>
+<p>哈夫曼编码是最优前缀码，且编码结果唯一。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：错在「编码结果唯一」。WPL 最小是确定的，但左右分支互换、同权值结点谁先合并都能得到另一套码字，长度分布相同而 0/1 串不同。最优点是唯一的，码字不唯一，两个「唯一」不能混为一谈。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 25（2025年12月第9题）</div>
+<p>以下关于哈夫曼编码的说法，正确的是（　　）。</p>
+<p>A. 哈夫曼编码是定长编码</p>
+<p>B. 哈夫曼编码中，没有任何一个字符的编码是另一个字符编码的前缀</p>
+<p>C. 哈夫曼编码一定唯一</p>
+<p>D. 哈夫曼编码不能用于数据压缩</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：B 就是前缀码的定义，任何一位串都不会成为另一码字的开头，所以可以边走边停、无需分隔符。A 说定长，与高频短码的事实相反；C 说唯一，忽略了左右互换与同权值乱序；D 说不能压缩，而压缩正是它存在的理由。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 26（2026年3月判断第5题）</div>
+<p>哈夫曼编码是一种变长的前缀编码，在解码时不需要额外的分隔符就能唯一还原，这是因为在哈夫曼树中，任何一个字符的叶子结点都不会成为另一个字符结点的祖先。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：前缀性等价于「字符都放在叶子上，没有一个叶子是另一个叶子的祖先」。扫描位串时每落在一个叶子上就确定一个完整字符，不可能停在内部结点上，因此不必插入分隔符就能唯一还原，判断正确。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 27（2026年6月判断第6题）</div>
+<p>哈夫曼编码一定唯一，只要字符频率相同，得到的编码也一定完全相同。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：错在「一定唯一」。频率相同只保证权值序列相同，左右孩子谁取 0 谁取 1、同权值结点谁先出堆都没有规定死，得到的码字可以完全不同，而 WPL 依旧最小。唯一的是最小代价，不是编码本身。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 28（2026年9月判断第7题）</div>
+<p>哈夫曼编码的生成过程基于贪心算法，出现频率越高的字符，其编码长度一定不会比出现频率更低的字符更长。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：权值越大合并得越晚、深度不会更深，所以高频字符的码长不会超过低频字符；同频时两者可以互换，长度相同。这是「短码给高频」的直接推论，也是 WPL 最小的必要条件，判断正确。</div></div>
+</div>
+<div class="card flat" style="border-left:4px solid var(--purple);background:var(--purple-light)">
+<div class="card-title" style="color:var(--purple-dark)">🔹 格雷编码（14 题）</div>
+<p>相邻只差一位；n 位由 n−1 位「加 0 原序 + 加 1 倒序」拼成。</p>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 29（2024年3月第6题）</div>
+<p>3 位格雷编码的正确顺序是（　　）。</p>
+<p>A. 000, 001, 010, 011, 100, 101, 110, 111</p>
+<p>B. 000, 001, 011, 010, 110, 111, 101, 100</p>
+<p>C. 000, 010, 001, 011, 100, 110, 101, 111</p>
+<p>D. 000, 010, 110, 100, 111, 101, 011, 001</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：标准 3 位格雷码是 000, 001, 011, 010, 110, 111, 101, 100，每步只翻一位，末尾 100 回到 000 也只差首位。A 是 0 到 7 的自然二进制序，001 到 010、011 到 100 都要翻两位以上；C、D 在中段也有两位同时变化，例如 C 的 010 到 001、D 的 100 到 111。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 30（2024年6月判断第5题）</div>
+<p>000, 001, 011, 010, 110, 111, 101, 100是一组格雷码。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：逐对比较：000→001、001→011、011→010、010→110、110→111、111→101、101→100 各只变一位，首尾 100→000 也只差首位，构成闭环。这正是镜像法生成的 3 位格雷码，判断正确。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 31（2024年9月第7题）</div>
+<p>以下C++代码实现n位的格雷码，则横线上应填写（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;string&gt;
+using namespace std;
+// 生成 n 位的格雷码
+vector&lt;string&gt; generate_graycode(int n) {
+    vector&lt;string&gt; graycode_list;
+    if (n &lt;= 0) {
+        return graycode_list;
+    }
+
+// 初始1位格雷码
+graycode_list.push_back("0");
+graycode_list.push_back("1");
+
+// 迭代生成 n 位的格雷码
+for (int i = 2; i &lt;= n; i++) {
+    int current_size = graycode_list.size();
+
+    for (int j = current_size - 1; j &gt;= 0; j--) {
+        graycode_list.push_back("1" + graycode_list[j]);
+    }
+
+for (int j = 0; j &lt; current_size; j++) {
+    ———————————————————————— // 在此处填入代码
+}
+}
+
+return graycode_list;
+}</code></pre></div>
+<p>A. graycode_list.push_back("0" + graycode_list[j]);</p>
+<p>B. graycode_list[j] = "0" + graycode_list[j];</p>
+<p>C. graycode_list.push_back("1" + graycode_list[j]);</p>
+<p>D. graycode_list[j] = "1" + graycode_list[j];</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：镜像段要把已有编码倒序取出、前面加 1 再写回，而前半段是原地加 0 前缀，所以填赋值 <code class="inline-code">graycode_list[j] = "0" + graycode_list[j]</code>。A 是追加，每轮长度翻倍；C 的 1 前缀在上一个循环已经加过；D 同样写成了 push_back，元素个数会失控。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 32（2024年12月第9题）</div>
+<p>( )是3位格雷编码（　　）</p>
+<p>A. 000 001 011 010 110 111 101 100</p>
+<p>B. 000 001 010 011 100 101 110 111</p>
+<p>C. 000 001 100 101 011 010 111 110</p>
+<p>D. 000 010 001 011 100 110 101 111</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：A</strong><br>解析：按镜像法，3 位格雷码为 000, 001, 011, 010, 110, 111, 101, 100，相邻只差一位且首尾相接。B 是 0 到 7 的二进制序，001 到 010 就翻了两位；C 的 001 到 100 差三位；D 的 010 到 001 就差了两位，中段断开。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 33（2025年3月第12题）</div>
+<p>以下代码用于生成 n 位格雷编码。横线上应填写（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">vector&lt;string&gt; generateGrayCode(int n) {
+    if (n == 0) return {"0"};
+    if (n == 1) return {"0", "1"};
+
+    vector&lt;string&gt; prev = generateGrayCode(n - 1);
+    vector&lt;string&gt; result;
+
+    for (string s : prev) {
+        result.push_back("0" + s); // 在前缀添加 0
+    }
+for (int i = prev.size() - 1; i &gt;= 0; i--) {
+    ———————————————————————— // 在此处填入代码
+}
+return result;
+}</code></pre></div>
+<p>A. result.push_back("1" + prev[i]);</p>
+<p>B. result.push_back("0" + prev[i]);</p>
+<p>C. result.push_back(prev[i] + "1");</p>
+<p>D. result.push_back(prev[i] + "0");</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：A</strong><br>解析：前半段给每个 n−1 位码加 0 前缀，后半段要镜像：从 prev 末尾往前取，前面加 1，再 push_back 到 result，故填 A。B 加 0 会与前半段产生重复码字；C、D 把 1、0 加在后缀，翻转的是最低位而不是最高位，拼接处会差出两位，不再满足相邻一位。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 34（2025年3月判断第2题）</div>
+<p>格雷编码的相邻两个编码之间必须有多位不同，以避免数据传输错误。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：错在「多位」。格雷码的定义是相邻两码恰好一位不同，正是这一位之差让状态切换只动一个开关，避免多位同时翻转产生的中间态与毛刺。说成「必须有多位不同」，把定义说反了，多位不同恰恰是它要消除的。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 35（2025年6月第10题）</div>
+<p>3位格雷编码中，编码 101 之后的下一个编码不可能是（　　）。</p>
+<p>A. 100</p>
+<p>B. 111</p>
+<p>C. 110</p>
+<p>D. 001</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：C</strong><br>解析：101 只翻一位可得到 001、111、100 三个，它们都可能紧邻；110 要同时改动后两位，与 101 差两位，不可能是下一个。判断方法是逐位异或、数结果里 1 的个数，等于 1 才合法，等于 2 就已出局。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 36（2025年9月第10题）</div>
+<p>下面代码生成格雷编码，则横线上应填写（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">vector&lt;string&gt; grayCode(int n) {
+    if (n == 0) return {"0"};
+    if (n == 1) return {"0", "1"};
+
+    vector&lt;string&gt; prev = grayCode(n-1);
+    vector&lt;string&gt; result;
+    for (string s : prev) {
+        result.push_back("0" + s);
+    }
+for (_______________) { // 在此处填写代码
+    result.push_back("1" + prev[i]);
+}
+return result;
+}</code></pre></div>
+<p>A. int i = 0; i &lt; prev.size(); i++</p>
+<p>B. int i = prev.size()-1; i &gt;= 0; i--</p>
+<p>C. auto s : prev</p>
+<p>D. int i = prev.size()/2; i &lt; prev.size(); i++</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：循环体里用的是 prev[i]，且镜像要求倒序，所以循环头必须从 prev.size()-1 递减到 0，填 B。A、D 用了递增或半段起点，生成的序列在拼接处会跳两位；C 是范围 for，拿不到下标 i，写不出 prev[i]。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 37（2025年12月判断第8题）</div>
+<p>格雷编码相邻两个编码之间必须有多位不同，以避免数据传输错误。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：错在「多位」。相邻只差一位才是格雷码，多位不同正是它要避免的。二进制码从 011 到 100 要翻三位，格雷码把这种跳变摊成每次一位，判断把定义写反了，也因此与「避免数据传输错误」的理由南辕北辙。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 38（2026年3月第11题）</div>
+<p>关于格雷编码(Gray Code),下列说法正确的是（　　）。</p>
+<p>A. 格雷编码中，编码位数越多，相邻编码之间变化的位数也越多</p>
+<p>B. 格雷编码中，相邻两个编码的二进制位恰好有一位不同</p>
+<p>C. 格雷编码就是把普通二进制编码按位取反后得到的结果</p>
+<p>D. 格雷编码不能用于数字电路和状态转换的设计中</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：B 就是定义本身。A 与定义相反，位数增加不会让相邻差异变多，反而始终只有一位；C 说按位取反，那只是求反码，与格雷码的异或移位生成法不同；D 否定了它在数字电路、旋转编码器和状态机编码中的典型用途。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 39（2026年6月第11题）</div>
+<p>在格雷码中，相邻两个编码只能有一位不同。若当前编码为 110 ,则它的下一个编码不可能是（　　）。</p>
+<p>A. 010</p>
+<p>B. 111</p>
+<p>C. 100</p>
+<p>D. 001</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：D</strong><br>解析：110 只翻一位的邻居是 010、100、111，三者都可能相邻；001 与 110 三位全不同，差三位，绝不可能是下一个。逐个异或数 1 即可，只有 D 的差异位数大于 1，A、B、C 都恰好差一位。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 40（2026年9月第12题）</div>
+<p>下面代码用反射法生成 n 位格雷编码，横线处应填写（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">vector&lt;string&gt; gray(int n) {
+    vector&lt;string&gt; ans = {"0", "1"};
+    for (int bit = 2; bit &lt;= n; ++bit) {
+        int oldSize = ans.size();
+        for (int i = oldSize - 1; i &gt;= 0; --i)
+            ans.push_back(__________________________);
+        for (int i = 0; i &lt; oldSize; ++i)
+            ans[i] = "0" + ans[i];
+    }
+return ans;
+}</code></pre></div>
+<p>A. ans[i] + "1"</p>
+<p>B. "0" + ans[i]</p>
+<p>C. "1" + ans[i]</p>
+<p>D. ans[oldSize - i - 1]</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：C</strong><br>解析：反射法分两步：先把原序列倒序取出、前面加 1 追加到尾部，再统一给前 oldSize 个加 0 前缀。横线处只负责前半句，故填 <code class="inline-code">"1" + ans[i]</code>。A 没加前缀位，长度不增；B 加 0 与前半段重复；D 取的是原串，补不出 1 前缀。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 41（2026年9月判断第8题）</div>
+<p>在 n 位格雷码中，任意两个编码之间都只相差一个二进制位。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：错在「任意两个」。格雷码只保证相邻两码差一位，隔开若干位的两码可以差很多位，例如 3 位格雷码里 000 与 101 就差两位。把「相邻」扩成「任意」，命题立刻被反例推翻。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 43（2026年12月第12题）</div>
+<p>一个 3 位格雷码序列包含全部 8 个不同的三位二进制串，相邻两项恰好有一位不同。下列哪一组可以按给出的顺序，作为某个这样的序列的前四项？（　　）</p>
+<p>A. 000, 001, 111, 110</p>
+<p>B. 000, 010, 011, 101</p>
+<p>C. 000, 011, 010, 110</p>
+<p>D. 000, 100, 110, 010</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：D</strong><br>解析：逐对看相邻两项，异或结果只能含一个 1。A 的 001 → 111 有两位不同；B 的 011 → 101 有两位不同；C 的 000 → 011 有两位不同；D 的 000 → 100 → 110 → 010 每一步恰变一位且四个码互不相同，可以接成完整序列（如 000, 100, 110, 010, 011, 111, 101, 001）。</div></div>
+</div>
+</section>
+<section id="cheatsheet"><hr class="divider">
+<h2 class="section-num"><span class="num-badge">📋</span> 知识速查卡</h2>
+<h3>建树与 WPL</h3>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>要算的量</th>
+<th>公式</th>
+<th>例子</th>
+</tr></thead>
+<tbody>
+<tr><td>合并次数</td><td>n − 1</td><td>6 个字符合 5 次</td></tr>
+<tr><td>总结点</td><td>2n − 1</td><td>6 个字符共 11 个结点</td></tr>
+<tr><td>叶子数（已知总数 N）</td><td>(N + 1) / 2</td><td>N = 115 得 58</td></tr>
+<tr><td>WPL（按叶子）</td><td>Σ 权值 × 深度</td><td>2×3+3×3+3×3+4×3+6×2+8×2 = 64</td></tr>
+<tr><td>WPL（按轮次）</td><td>各轮新结点权值之和</td><td>5+7+11+15+26 = 64</td></tr>
+<tr><td>复杂度</td><td>O(n log n)</td><td>n 次入堆，n−1 轮堆操作</td></tr>
+</tbody></table></div>
+<h3>编码与压缩</h3>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>概念</th>
+<th>结论</th>
+<th>常错点</th>
+</tr></thead>
+<tbody>
+<tr><td>编码方式</td><td>变长，高频短码</td><td>说成定长</td></tr>
+<tr><td>前缀性</td><td>任一码不是另一码的前缀</td><td>说成「可能出现相同前缀」</td></tr>
+<tr><td>解码</td><td>无需分隔符，边走边停</td><td>以为要插入分隔符</td></tr>
+<tr><td>唯一性</td><td>码字不唯一，最小 WPL 唯一</td><td>说成编码唯一</td></tr>
+<tr><td>压缩类型</td><td>无损</td><td>说成有损</td></tr>
+<tr><td>总比特数</td><td>Σ 频次 × 深度，等于 WPL</td><td>用种数 × 位数</td></tr>
+<tr><td>定长对照</td><td>⌈log₂k⌉ 位，k 为字符种数</td><td>6 种字符要 3 位</td></tr>
+</tbody></table></div>
+<h3>格雷码</h3>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>操作</th>
+<th>做法</th>
+<th>检查</th>
+</tr></thead>
+<tbody>
+<tr><td>生成 n 位</td><td>前半加 0 原序，后半加 1 倒序</td><td>码字总数 2ⁿ</td></tr>
+<tr><td>代码循环</td><td><code class="inline-code">for (int i = oldSize - 1; i &gt;= 0; i--)</code></td><td>必须倒序</td></tr>
+<tr><td>位运算生成</td><td>g = i ^ (i &gt;&gt; 1)</td><td>第 i 个码字</td></tr>
+<tr><td>判断相邻</td><td>(a ^ b) 中 1 的个数 == 1</td><td>大于 1 则不相邻</td></tr>
+<tr><td>性质</td><td>相邻（含首尾）差一位</td><td>不是「任意两个」</td></tr>
+<tr><td>常见错误说法</td><td>「相邻差多位」「任意两码差一位」</td><td>两句都反了</td></tr>
+</tbody></table></div>
+<div class="card danger">
+<div class="card-title">🦸 本章黄金法则</div>
+<ol>
+<li>哈夫曼树每次取权值最小的两棵树合并，新根权值为二者之和，共合并 n−1 次，得到 2n−1 个结点的严格二叉树。</li>
+<li>WPL = Σ 叶子权值 × 叶子深度 = 每轮新建结点的权值之和，两种算法必须给出同一个数。</li>
+<li>n 个叶子的哈夫曼树有 n−1 个内部结点，总结点 2n−1；已知总结点 N 求叶子数用 (N + 1) / 2。</li>
+<li>哈夫曼编码是变长前缀码：字符全在叶子上，任一编码都不是另一编码的前缀，解码不需分隔符；WPL 最小唯一，码字不唯一。</li>
+<li>n 位格雷码相邻（含首尾）只差一位，由 n−1 位镜像拼成：前半加 0 前缀保持原序，后半加 1 前缀倒序。</li>
+</ol>
+</div>
+</section>
+</div></main>
+<button class="back-to-top" id="backToTop">↑</button>
+<script>
+const navLinks=document.querySelectorAll('.nav-link');const secs=[];
+navLinks.forEach(l=>{const h=l.getAttribute('href');if(h&&h.startsWith('#')){const e=document.getElementById(h.slice(1));if(e)secs.push({el:e,link:l})}});
+function updateActive(){const sy=window.scrollY+80;let cur=secs[0];for(const s of secs){if(s.el.offsetTop<=sy)cur=s}for(const s of secs)s.link.classList.remove('active');if(cur)cur.link.classList.add('active')}
+window.addEventListener('scroll',updateActive);window.addEventListener('load',updateActive);
+const b=document.getElementById('backToTop');window.addEventListener('scroll',()=>b.classList.toggle('visible',window.scrollY>500));b.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+const mt=document.getElementById('menuToggle'),sb=document.getElementById('sidebar');mt.addEventListener('click',()=>{sb.classList.toggle('open');mt.textContent=sb.classList.contains('open')?'✕':'☰'});navLinks.forEach(l=>{l.addEventListener('click',()=>{if(window.innerWidth<=900){sb.classList.remove('open');mt.textContent='☰'}})});
+function toggleAnswer(b){const c=b.nextElementSibling;const o=c.classList.contains('open');if(o){c.classList.remove('open');b.classList.remove('open');b.innerHTML='<span class=\"arrow\">▶</span> 显示答案'}else{c.classList.add('open');b.classList.add('open');b.innerHTML='<span class=\"arrow\">▶</span> 隐藏答案'}}
+
+// Card Color Cycling
+document.addEventListener('DOMContentLoaded',function(){const colors=['purple','pink','teal','indigo','orange'];const cards=document.querySelectorAll('#step6>.card.success');cards.forEach((card,i)=>{card.classList.remove('success');card.classList.add(colors[i%colors.length])})});
+</script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    document.querySelectorAll('pre code').forEach(function(block) {
+        hljs.highlightElement(block);
+    });
+});
+</script>
+</body></html>

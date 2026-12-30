@@ -1,0 +1,1134 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>GESP二级培训 · 循环累加与求和</title>
+<style>
+:root{--bg:#fafbfc;--surface:#ffffff;--surface-alt:#f8f9fb;--text:#1a1d28;--text-secondary:#5a6072;--text-tertiary:#8b8fa3;--border:#e4e7ed;--border-light:#eef0f4;--primary:#4f6ef7;--primary-light:#eef2ff;--primary-dark:#3b54d4;--accent:#f59e0b;--accent-light:#fffbeb;--accent-dark:#d97706;--success:#10b981;--success-light:#ecfdf5;--danger:#ef4444;--danger-light:#fef2f2;--font-mono:'SF Mono','Cascadia Code','Consolas','Monaco',monospace;--font-sans:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;--purple:#8b5cf6;--purple-light:#f5f3ff;--purple-dark:#6d28d9;--pink:#ec4899;--pink-light:#fdf2f8;--pink-dark:#be185d;--teal:#14b8a6;--teal-light:#f0fdfa;--teal-dark:#0d9488;--orange:#f97316;--orange-light:#fff7ed;--orange-dark:#c2410c;--indigo:#6366f1;--indigo-light:#eef2ff;--indigo-dark:#4338ca;--gray-50:#f8fafc;--gray-100:#f1f5f9;--gray-800:#1e293b;--shadow-sm:0 1px 2px rgba(0,0,0,.05);--shadow-md:0 4px 12px rgba(0,0,0,.08);--shadow-lg:0 8px 24px rgba(0,0,0,.12)}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}body{font-family:var(--font-sans);background:var(--bg);color:var(--text);line-height:1.7;display:flex;flex-direction:row;min-height:100vh}
+nav.sidebar{position:fixed;top:0;left:0;width:236px;height:100vh;overflow-y:auto;background:var(--surface);border-right:1px solid var(--border);padding:20px 0;z-index:100;flex-shrink:0}
+.sidebar-logo{display:flex;align-items:center;gap:10px;padding:0 20px 16px;border-bottom:1px solid var(--border);margin-bottom:12px;font-weight:700;font-size:15px;color:var(--primary)}.sidebar-logo .icon{font-size:22px}
+.nav-section{margin-bottom:8px}.nav-section-title{padding:6px 20px;font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--text-tertiary);font-weight:600}
+.nav-link{display:block;padding:7px 20px 7px 24px;font-size:13.5px;color:var(--text-secondary);text-decoration:none;border-left:3px solid transparent;transition:all .15s;cursor:pointer}
+.nav-link:hover{color:var(--primary);background:var(--surface-alt)}.nav-link.active{color:var(--primary);border-left-color:var(--primary);background:var(--primary-light);font-weight:600}
+main.main-content{margin-left:236px;flex:1;min-width:0}.content-wrapper{max-width:880px;margin:0 auto;padding:40px 48px 80px}
+h1{font-size:2.2rem;font-weight:800;line-height:1.3;margin-bottom:4px;color:var(--text)}h1 .sub{display:block;font-size:1rem;font-weight:400;color:var(--text-secondary);margin-top:6px}
+.subtitle-main{color:var(--text-tertiary);font-size:15px;margin-bottom:32px;padding-bottom:20px;border-bottom:1px solid var(--border)}
+h2.section-num{font-size:1.35rem;font-weight:700;margin:44px 0 16px;color:var(--text);display:flex;align-items:center;gap:10px;background:linear-gradient(to right,var(--primary-light),transparent);padding-left:16px;border-left:4px solid var(--primary);border-bottom:none;padding-bottom:0}
+h2 .num-badge{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:8px;background:var(--primary);color:#fff;font-size:14px;font-weight:700;flex-shrink:0}
+h3{font-size:1.1rem;font-weight:600;margin:28px 0 10px;color:var(--text)}h4{font-size:1rem;font-weight:600;margin:20px 0 8px;color:var(--text-secondary)}
+p{margin-bottom:14px;color:var(--text-secondary)}strong{color:var(--text);font-weight:600}
+ul,ol{margin:8px 0 16px;padding-left:24px;color:var(--text-secondary)}li{margin-bottom:6px}
+.card{border-radius:12px;padding:18px 22px;margin:20px 0;border:1.5px solid}
+.card.accent{background:var(--accent-light);border-color:var(--accent)}.card.accent .card-title{color:var(--accent-dark)}
+.card.primary{background:var(--primary-light);border-color:var(--primary)}.card.primary .card-title{color:var(--primary-dark)}
+.card.success{background:var(--success-light);border-color:var(--success)}.card.success .card-title{color:#047857}
+.card.danger{background:var(--danger-light);border-color:var(--danger)}.card.danger .card-title{color:#b91c1c}
+.card.purple{background:var(--purple-light);border-color:var(--purple)}.card.purple .card-title{color:var(--purple-dark)}
+.card.pink{background:var(--pink-light);border-color:var(--pink)}.card.pink .card-title{color:var(--pink-dark)}
+.card.teal{background:var(--teal-light);border-color:var(--teal)}.card.teal .card-title{color:var(--teal-dark)}
+.card.indigo{background:var(--indigo-light);border-color:var(--indigo)}.card.indigo .card-title{color:var(--indigo-dark)}
+.card.orange{background:var(--orange-light);border-color:var(--orange)}.card.orange .card-title{color:var(--orange-dark)}
+.card.flat{background:var(--surface);border-color:var(--border);box-shadow:var(--shadow-sm)}.card.flat .card-title{color:var(--text-secondary)}
+.highlight-box{border-radius:10px;padding:16px 20px;margin:18px 0;border-left:4px solid;background:linear-gradient(135deg,var(--primary-light),#fff);font-size:14.5px}.highlight-box.green{background:linear-gradient(135deg,var(--success-light),#fff);border-color:var(--success)}.highlight-box.yellow{background:linear-gradient(135deg,var(--accent-light),#fff);border-color:var(--accent)}.highlight-box.purple{background:linear-gradient(135deg,var(--purple-light),#fff);border-color:var(--purple)}.highlight-box.red{background:linear-gradient(135deg,var(--danger-light),#fff);border-color:var(--danger)}.highlight-box .hb-title{font-weight:700;font-size:14px;margin-bottom:6px;display:flex;align-items:center;gap:6px}.highlight-box p:last-child{margin-bottom:0}
+.think-box{background:linear-gradient(135deg,#f0f4ff,#fff);border:1.5px dashed var(--indigo);border-radius:12px;padding:16px 20px;margin:18px 0}.think-box .tb-title{font-weight:700;color:var(--indigo-dark);font-size:14px;margin-bottom:6px;display:flex;align-items:center;gap:6px}.think-box p:last-child{margin-bottom:0}
+.warning-box{background:var(--danger-light);border:1.5px solid var(--danger);border-radius:10px;padding:14px 18px;margin:18px 0;font-size:14px;color:#991b1b}.warning-box .wb-title{font-weight:700;font-size:14px;margin-bottom:4px;display:flex;align-items:center;gap:6px;color:#b91c1c}.warning-box p:last-child{margin-bottom:0}.warning-box .code-block{margin:10px 0}
+.tip-box{background:linear-gradient(135deg,var(--accent-light),#fff);border:1.5px solid var(--accent);border-radius:10px;padding:14px 18px;margin:18px 0;font-size:14px}.tip-box .tip-title{font-weight:700;font-size:14px;margin-bottom:4px;display:flex;align-items:center;gap:6px;color:var(--accent-dark)}.tip-box p:last-child{margin-bottom:0}
+.key-point{display:inline-block;background:linear-gradient(135deg,var(--primary-light),#e0e7ff);color:var(--primary-dark);font-weight:600;padding:1px 10px;border-radius:4px;font-size:inherit}.key-point.success{background:linear-gradient(135deg,var(--success-light),#d1fae5);color:#047857}.key-point.warn{background:linear-gradient(135deg,var(--accent-light),#fef3c7);color:var(--accent-dark)}.key-point.danger{background:linear-gradient(135deg,var(--danger-light),#fee2e2);color:#b91c1c}
+.card-title{font-weight:700;font-size:14px;margin-bottom:8px;text-transform:uppercase;letter-spacing:.3px}.card p:last-child{margin-bottom:0}
+.quote-box{background:var(--accent-light);border-left:4px solid var(--accent);padding:14px 18px;margin:18px 0;border-radius:0 8px 8px 0;font-size:14.5px;color:var(--text-secondary)}
+.table-wrapper{overflow-x:auto;margin:16px 0}table{width:100%;border-collapse:collapse;font-size:14px}
+thead th{background:var(--surface-alt);color:var(--text-secondary);font-weight:600;padding:10px 14px;text-align:left;border-bottom:2px solid var(--border);font-size:13px}
+tbody td{padding:10px 14px;border-bottom:1px solid var(--border-light);color:var(--text-secondary)}tbody tr:hover{background:var(--surface-alt)}
+.mono{font-family:var(--font-mono);color:var(--primary);font-size:13px}
+.code-block{background:#1e293b;border-radius:10px;margin:16px 0;overflow:hidden;position:relative}
+.code-block .lang-tag{position:absolute;top:8px;right:10px;font-size:11px;color:#94a3b8;background:#334155;padding:2px 8px;border-radius:4px;font-family:var(--font-mono)}
+.code-block pre{padding:18px 20px;overflow-x:auto;font-family:var(--font-mono);font-size:13.5px;line-height:1.6;color:#e2e8f0;margin:0}
+
+.inline-code{font-family:var(--font-mono);background:var(--surface-alt);padding:2px 6px;border-radius:4px;font-size:13px;color:var(--primary);border:1px solid var(--border-light)}
+hr.divider{border:none;border-top:1px solid var(--border);margin:32px 0}hr.divider.dashed{border-top-style:dashed}
+.back-to-top{position:fixed;bottom:28px;right:28px;width:44px;height:44px;border-radius:50%;background:var(--surface);border:1px solid var(--border);color:var(--text-secondary);font-size:20px;cursor:pointer;display:none;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.08);z-index:200;transition:all .2s}
+.back-to-top:hover{background:var(--primary);color:#fff;border-color:var(--primary)}.back-to-top.visible{display:flex}
+.goal-box{background:linear-gradient(135deg,var(--primary-light),#fff);border:1.5px solid var(--primary);border-radius:12px;padding:18px 22px;margin:20px 0}
+.goal-box h3{color:var(--primary-dark);margin-top:0;font-size:15px}.goal-box ul{margin-bottom:0}
+.tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:4px;font-weight:600;margin-right:4px}
+.tag-blue{background:var(--primary-light);color:var(--primary)}.tag-green{background:var(--success-light);color:var(--success)}.tag-red{background:var(--danger-light);color:var(--danger)}.tag-yellow{background:var(--accent-light);color:var(--accent-dark)}
+.answer-toggle{display:inline-flex;align-items:center;gap:6px;margin-top:12px;padding:7px 16px;border:1.5px solid var(--primary);border-radius:6px;background:var(--primary-light);color:var(--primary);font-size:13px;font-weight:600;cursor:pointer;transition:all .2s;font-family:var(--font-sans)}
+.answer-toggle:hover{background:var(--primary);color:#fff}.answer-toggle .arrow{display:inline-block;transition:transform .25s;font-size:12px}
+.answer-toggle.open .arrow{transform:rotate(90deg)}.answer-content{max-height:0;overflow:hidden;transition:max-height .35s ease-out,opacity .25s;opacity:0}
+.answer-content.open{max-height:600px;opacity:1}.answer-content .quote-box{margin-top:12px;margin-bottom:0}
+.vis{background:linear-gradient(135deg,#f0f4ff,#fff);border:1.5px dashed var(--primary);border-radius:12px;padding:16px;margin:16px 0;text-align:center}
+.vis svg{max-width:100%;height:auto}.vis-caption{font-size:13px;color:var(--text-tertiary);margin-top:8px}
+@media(max-width:900px){
+nav.sidebar{transform:translateX(-100%);transition:transform .3s}nav.sidebar.open{transform:translateX(0)}
+.menu-toggle{display:flex!important;position:fixed;top:14px;left:14px;z-index:300;width:40px;height:40px;border-radius:8px;background:var(--surface);border:1px solid var(--border);align-items:center;justify-content:center;font-size:20px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+main.main-content{margin-left:0;padding-top:10px}.content-wrapper{padding:24px 20px 60px}h1{font-size:1.7rem}}
+@media(min-width:901px){.menu-toggle{display:none}}
+nav.sidebar::-webkit-scrollbar{width:4px}nav.sidebar::-webkit-scrollbar-track{background:transparent}nav.sidebar::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}.content-wrapper>*{animation:fadeUp .4s ease-out}
+</style>
+<link rel="stylesheet" href="/vendor/highlight/atom-one-dark.min.css">
+<script src="/vendor/highlight/highlight.min.js"></script>
+</head><body>
+<button class="menu-toggle" id="menuToggle">☰</button>
+<nav class="sidebar" id="sidebar">
+<div class="sidebar-logo"><span class="icon">➕</span> GESP 二级 · 循环累加与求和</div>
+<div class="nav-section"><div class="nav-section-title">教学流程</div>
+<a class="nav-link active" href="#step1">第一步：生活引入</a>
+<a class="nav-link" href="#step2">第二步：核心概念</a>
+<a class="nav-link" href="#step3">第三步：语法详解</a>
+<a class="nav-link" href="#step4">第四步：手工模拟</a>
+<a class="nav-link" href="#step5">第五步：常见陷阱</a>
+<a class="nav-link" href="#step6">第六步：真题实战</a>
+<a class="nav-link" href="#cheatsheet">速查表</a>
+</div>
+<div class="nav-section"><div class="nav-section-title">课程导航</div>
+<a class="nav-link" href="01-计算机的存储与网络.html">01 · 计算机的存储与网络</a>
+<a class="nav-link" href="02-程序设计语言的特点.html">02 · 程序设计语言的特点</a>
+<a class="nav-link" href="03-数据类型转换与ASCII编码.html">03 · 数据类型、类型转换与 ASCII 编码</a>
+<a class="nav-link" href="04-算术运算与数学函数.html">04 · 算术运算、表达式求值与常用数学函数</a>
+<a class="nav-link" href="05-关系逻辑与赋值自增.html">05 · 关系逻辑、赋值自增与运算符常识</a>
+<a class="nav-link" href="06-分支结构与循环语法.html">06 · 分支结构与循环语法</a>
+<a class="nav-link" href="07-循环控制.html">07 · 循环控制：break 与 continue</a>
+<a class="nav-link" href="08-循环累加与求和.html">08 · 循环累加与求和</a>
+<a class="nav-link" href="09-循环进阶嵌套数位枚举.html">09 · 循环进阶：嵌套、数位与枚举</a>
+</div></nav>
+<main class="main-content"><div class="content-wrapper">
+<div class="hero-section" style="text-align:center;padding:40px 20px 28px;background:linear-gradient(135deg,#1a1d28 0%,#2a2d3a 60%,#1e293b 100%);border-radius:16px;margin-bottom:28px;border:1px solid #334155;position:relative;overflow:hidden">
+<div style="position:absolute;top:-40px;right:-40px;width:200px;height:200px;background:radial-gradient(circle,var(--primary) 0%,transparent 70%);opacity:.15;border-radius:50%"></div>
+<div style="position:absolute;bottom:-60px;left:-30px;width:180px;height:180px;background:radial-gradient(circle,var(--accent) 0%,transparent 70%);opacity:.1;border-radius:50%"></div>
+<h1 style="font-size:32px;font-weight:800;color:#fff;margin:0 0 6px;letter-spacing:-.5px;position:relative">➕ GESP C++ 二级 · 循环累加与求和</h1>
+<p style="font-size:16px;color:#94a3b8;margin:0 0 20px;position:relative">累加器三步、数次数、递推与等价改写</p>
+<div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;position:relative">
+<span style="background:rgba(79,110,247,.2);color:#93a5ff;padding:5px 14px;border-radius:20px;font-size:13px;font-weight:600;border:1px solid rgba(79,110,247,.3)">⚡ 选择 29 题 + 判断 17 题</span>
+<span style="background:rgba(245,158,11,.15);color:#fbbf24;padding:5px 14px;border-radius:20px;font-size:13px;font-weight:600;border:1px solid rgba(245,158,11,.25)">📊 16 场考试中 14 场出现</span>
+<span style="background:rgba(16,185,129,.15);color:#34d399;padding:5px 14px;border-radius:20px;font-size:13px;font-weight:600;border:1px solid rgba(16,185,129,.25)">⭐ 本讲占客观题 11.5%</span>
+</div></div>
+<section id="step1">
+<h2 class="section-num"><span class="num-badge">1</span> 一、生活引入</h2>
+<div class="card accent">
+<div class="card-title">🎯 本节学习目标</div>
+<ul>
+<li>写出标准的累加三步：初值 0、循环内累加、循环后输出</li>
+<li>用「各行之和」快速算双层循环的总次数</li>
+<li>用前一项推后一项（阶乘、斐波那契），而不是每次从头算</li>
+<li>判断「起点从 1 改成 0」「for 改成 while」后结果是否改变</li>
+</ul>
+</div>
+<h3>1.1 累加像往存钱罐投币</h3>
+<p>求和就是往存钱罐里投币：</p>
+<ul>
+<li><strong>先要有罐子，而且一开始是空的</strong>——<code class="inline-code">int sum = 0;</code>；</li>
+<li><strong>每轮投一枚</strong>——<code class="inline-code">sum += i;</code> 放在循环里；</li>
+<li><strong>最后打开数一数</strong>——<code class="inline-code">cout &lt;&lt; sum;</code> 放在循环外。</li>
+</ul>
+<p>三件事少一件都不行：罐子没清空（没写 = 0），数出来就是上一题的残留；投币写在外面，只投了一次。</p>
+<div class="highlight-box">
+<div class="hb-title">🔑 一句话记住</div>
+<p><strong>初值 0、循环内累加、循环外输出；计数加 1，求积初值 1。</strong></p>
+</div>
+<h3>1.2 为什么「起点改 0」常常不影响</h3>
+<p><code class="inline-code">for (i = 1; i &lt; 5; i++)</code> 改成 <code class="inline-code">i = 0</code>，多出来的一轮里 i = 0，加的是 0，所以和不变。</p>
+<p>但如果条件是 <code class="inline-code">i % 2</code>（判断奇偶），多出来的 0 是偶数，也不会被计数——<strong>只有「多出来的这一轮贡献为 0」时，结果才不变</strong>。</p>
+</section>
+<section id="step2">
+<h2 class="section-num"><span class="num-badge">2</span> 二、核心概念</h2>
+<h3>2.1 累加三步</h3>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>步骤</th>
+<th>代码</th>
+<th>位置</th>
+</tr></thead>
+<tbody>
+<tr><td>置初值</td><td><code class="inline-code">int sum = 0;</code></td><td>循环之前</td></tr>
+<tr><td>累加</td><td><code class="inline-code">sum += i;</code></td><td>循环体内</td></tr>
+<tr><td>输出</td><td><code class="inline-code">cout &lt;&lt; sum;</code></td><td>循环之后</td></tr>
+</tbody></table></div>
+<h3>2.2 次数的算法</h3>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>结构</th>
+<th>次数</th>
+</tr></thead>
+<tbody>
+<tr><td><code class="inline-code">for (i=a; i&lt;b; i+=d)</code></td><td>(b−a)/d 向上取整</td></tr>
+<tr><td><code class="inline-code">for i&lt;5</code> 套 <code class="inline-code">for j&lt;i</code></td><td>0+1+2+3+4 = 10</td></tr>
+<tr><td><code class="inline-code">for i&lt;5</code> 套 <code class="inline-code">for j=1;j&lt;i</code></td><td>0+0+1+2+3 = 6</td></tr>
+<tr><td><code class="inline-code">for i&lt;5</code> 套 <code class="inline-code">for j=i;j&lt;4</code></td><td>4+3+2+1+0 = 10</td></tr>
+<tr><td><code class="inline-code">for i&lt;5</code> 套 <code class="inline-code">for j=-i;j&lt;i</code></td><td>0+2+4+6+8 = 20</td></tr>
+</tbody></table></div>
+<h3>2.3 两种求阶乘和</h3>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>写法</th>
+<th>核心语句</th>
+<th>复杂度</th>
+</tr></thead>
+<tbody>
+<tr><td>双层</td><td>每个 i 从 1 乘到 i</td><td>O(N²)</td></tr>
+<tr><td>递推</td><td><code class="inline-code">last *= i; tnt += last;</code></td><td>O(N)</td></tr>
+</tbody></table></div>
+<h3>2.4 等价改写判断</h3>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>改动</th>
+<th>是否等价</th>
+</tr></thead>
+<tbody>
+<tr><td>起点 1 改 0，累加 i</td><td>等价</td></tr>
+<tr><td>起点 1 改 0，判断 <code class="inline-code">i%2</code></td><td>等价</td></tr>
+<tr><td>起点 1 改 0，内层 <code class="inline-code">j&lt;i</code></td><td>等价（0 次）</td></tr>
+<tr><td>5→1 改 1→5 求和</td><td>不等价</td></tr>
+<tr><td><code class="inline-code">while(N)</code> 改 <code class="inline-code">while(N==0)</code></td><td>不等价</td></tr>
+</tbody></table></div>
+</section>
+<section id="step3">
+<h2 class="section-num"><span class="num-badge">3</span> 三、语法详解</h2>
+<h3>3.1 标准求和与计数</h3>
+<div class="code-block"><span class="lang-tag">CPP</span>
+<pre><code class="language-cpp">int sum = 0, cnt = 0;
+for (int i = 1; i &lt;= 100; i++) {
+    sum += i;                 // 求和
+    if (i % 3 == 0) cnt += 1; // 计数：3 的倍数
+}
+cout &lt;&lt; sum &lt;&lt; " " &lt;&lt; cnt;    // 5050 33</code></pre></div>
+<h3>3.2 递推求阶乘和</h3>
+<div class="code-block"><span class="lang-tag">CPP</span>
+<pre><code class="language-cpp">int N, tnt = 0, last = 1;
+cin &gt;&gt; N;
+for (int i = 1; i &lt;= N; i++) {
+    last *= i;      // 复用上一项的阶乘
+    tnt += last;    // 累加进总和
+}
+cout &lt;&lt; tnt;</code></pre></div>
+<h3>3.3 常见错误对照</h3>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>现象</th>
+<th>原因</th>
+<th>改法</th>
+</tr></thead>
+<tbody>
+<tr><td>结果是随机大数</td><td>sum 没置初值</td><td>写 <code class="inline-code">int sum = 0;</code></td></tr>
+<tr><td>只加了最后一个数</td><td>累加写在循环外</td><td>移进循环体</td></tr>
+<tr><td>输出一串中间值</td><td>输出写在循环内</td><td>移到循环之后</td></tr>
+<tr><td>求积总是 0</td><td>初值写成 0</td><td>求积初值写 1</td></tr>
+<tr><td>次数比预期多 1</td><td>边界混用 <code class="inline-code">&lt;</code> 与 <code class="inline-code">&lt;=</code></td><td>先列出取值序列</td></tr>
+</tbody></table></div>
+</section>
+<section id="step4">
+<h2 class="section-num"><span class="num-badge">4</span> 四、手工模拟</h2>
+<h3>4.1 推演：<code class="inline-code">for i&lt;5</code> 套 <code class="inline-code">for j&lt;i</code></h3>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>i</th>
+<th>j 取值</th>
+<th>次数</th>
+<th>累计</th>
+</tr></thead>
+<tbody>
+<tr><td>0</td><td>无</td><td>0</td><td>0</td></tr>
+<tr><td>1</td><td>0</td><td>1</td><td>1</td></tr>
+<tr><td>2</td><td>0,1</td><td>2</td><td>3</td></tr>
+<tr><td>3</td><td>0,1,2</td><td>3</td><td>6</td></tr>
+<tr><td>4</td><td>0,1,2,3</td><td>4</td><td>10</td></tr>
+</tbody></table></div>
+<h3>4.2 推演：i 每轮取反的计数</h3>
+<div class="code-block"><span class="lang-tag">CPP</span>
+<pre><code class="language-cpp">for (i = 0; i &lt; 5; i++) {
+    i = -i;
+    for (j = i; j &lt; -i; j++) cnt += 1;
+    i = -i;
+}</code></pre></div>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>轮次</th>
+<th>取反后 i</th>
+<th>j 的范围</th>
+<th>次数</th>
+</tr></thead>
+<tbody>
+<tr><td>1</td><td>0</td><td>0 到 0</td><td>0</td></tr>
+<tr><td>2</td><td>-1</td><td>-1 到 1</td><td>2</td></tr>
+<tr><td>3</td><td>-2</td><td>-2 到 2</td><td>4</td></tr>
+<tr><td>4</td><td>-3</td><td>-3 到 3</td><td>6</td></tr>
+<tr><td>5</td><td>-4</td><td>-4 到 4</td><td>8</td></tr>
+<tr><td>合计</td><td>—</td><td>—</td><td>20</td></tr>
+</tbody></table></div>
+</section>
+<section id="step5">
+<h2 class="section-num"><span class="num-badge">5</span> 五、常见陷阱</h2>
+<div class="warning-box">
+<div class="wb-title">🚨 初值不是 0 就全错</div>
+<p><code class="inline-code">int sum;</code> 不赋初值，sum 是随机值，累加结果不确定。求和初值 0，求积初值 1，这是硬规定。</p>
+</div>
+<div class="warning-box">
+<div class="wb-title">🚨 起点改 0 不一定等价</div>
+<p>只有「多出来的那一轮贡献为 0」时结果才不变。如果那一轮会被计数或参与乘法，结果立刻不同。</p>
+</div>
+<div class="warning-box">
+<div class="wb-title">🚨 内层起点差 1，结果差很多</div>
+<p><code class="inline-code">j=0</code> 与 <code class="inline-code">j=1</code> 在小 i 时差别最大：<code class="inline-code">for i&lt;5</code> 套 <code class="inline-code">j&lt;i</code> 是 10 次，套 <code class="inline-code">j=1;j&lt;i</code> 是 6 次。必须逐行算。</p>
+</div>
+<div class="warning-box">
+<div class="wb-title">🚨 5 到 1 求和 ≠ 1 到 5</div>
+<p><code class="inline-code">for (i=5;i&gt;1;i--)</code> 取 5、4、3、2 共 14；<code class="inline-code">for (i=1;i&lt;5;i++)</code> 取 1、2、3、4 共 10。求和的顺序无关，但取到的数不一样。</p>
+</div>
+<div class="warning-box">
+<div class="wb-title">🚨 while 的条件别写反</div>
+<p><code class="inline-code">while (N)</code> 是「N 非 0 就继续」，<code class="inline-code">while (N == 0)</code> 是「N 为 0 才继续」。改条件等于改逻辑，结果必然不同。</p>
+</div>
+</section>
+<section id="step6">
+<h2 class="section-num"><span class="num-badge">6</span> 六、真题实战</h2>
+<div class="card primary">
+<div class="card-title">📊 本讲真题概览</div>
+<p style="margin-bottom:4px">覆盖 2023年9月 ~ 2026年12月 共 <strong>14 场</strong>考试，含 <strong>29 道选择题</strong> + <strong>17 道判断题</strong>，共 46 题。</p>
+<p style="margin:0;font-size:14px;color:var(--text-tertiary)">提示：点击「显示答案」按钮查看答案及解析。建议先自己做一遍再看。</p>
+</div>
+<div class="card flat" style="border-left:4px solid var(--purple);background:var(--purple-light)">
+<div class="card-title" style="color:var(--purple-dark)">🔹 单层循环的求和与计数（16 题）</div>
+<p>初值、累加、输出三步；起点改 0 常常不影响结果。</p>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 1（2023年9月判断第7题）</div>
+<p>下面C++代码执行后的输出为 10 。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int cnt = 0;
+for (int i = 1; i &lt; 10; i++) {
+    cnt += 1;
+    i += 1;
+}
+cout &lt;&lt; cnt;</code></pre></div>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：循环体先 <code class="inline-code">cnt += 1</code>，再 <code class="inline-code">i += 1</code>，for 又加 1，i 每轮实际加 2：1、3、5、7、9 共 5 轮，cnt = 5，不是 10。说法错误。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 2（2023年9月判断第8题）</div>
+<p>执行以下C++代码后的输出为 0 。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int rst = 0;
+for (int i = -100; i &lt; 100; i += 2)
+    rst += i;
+cout &lt;&lt; rst;</code></pre></div>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：i 从 -100 到 98、步长 2，正负成对抵消后只剩 -100，结果 -100 不是 0。说法错误。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 3（2023年9月判断第9题）</div>
+<p>执行以下C++代码后的输出为 30 。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int rst = 0;
+for (int i = 0; i &lt; 10; i += 2)
+    rst += i;
+cout &lt;&lt; rst;</code></pre></div>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：i 取 0、2、4、6、8，和为 20，不是 30。说法错误。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 4（2023年12月判断第6题）</div>
+<p>执行以下C++代码后将输出0。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">Sum = 0;
+for (i = -500; i &lt; 500; i++)
+    Sum += i;
+cout &lt;&lt; Sum;</code></pre></div>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：-500 到 499 共 1000 个数，成对抵消后剩 -500，不是 0。说法错误。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 5（2024年3月第7题）</div>
+<p>下面C++代码执行后的输出是?()（　　）</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int n,i,result;
+
+n = 81;
+i = 1, result = 1;
+while (i * i &lt;= n){
+    if (n % (i * i) == 0)
+        result = i * i;
+    i += 1;
+}
+
+cout &lt;&lt; result;</code></pre></div>
+<p>A. 16</p>
+<p>B. 36</p>
+<p>C. 49</p>
+<p>D. 81</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：D</strong><br>解析：循环在 <code class="inline-code">i*i &lt;= 81</code> 时继续，i 最大到 9；<code class="inline-code">81 % (i*i) == 0</code> 时更新 result，最后一次是 i=9 时 result = 81。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 6（2024年3月第8题）</div>
+<p>下面C++代码执行后的输出是?()（　　）</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int s,t,ans;
+s = 2, t = 10;
+ans = 0;
+while (s != t){
+    if (t % 2 == 0 &amp;&amp; t / 2 &gt;= s)
+        t /= 2;
+    else
+        t -= 1;
+    ans += 1;
+}
+cout &lt;&lt; ans;</code></pre></div>
+<p>A. 2</p>
+<p>B. 3</p>
+<p>C. 4</p>
+<p>D. 5</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：t=10 是偶数且 5 &gt;= 2，折半得 5（ans=1）；5 是奇数，减 1 得 4（ans=2）；4 折半得 2（ans=3），与 s 相等结束。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 7（2024年3月第9题）</div>
+<p>下面C++代码执行后的输出是?()（　　）</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int n, masks, days,cur;
+n = 17, masks = 10, days = 0;
+cur = 2;
+while (masks != n){
+    if (cur == 0 || cur == 1)
+        masks += 7;
+    masks -= 1;
+    days += 1;
+    cur = (cur + 1) % 7;
+}
+
+cout &lt;&lt; days;</code></pre></div>
+<p>A. 5</p>
+<p>B. 6</p>
+<p>C. 7</p>
+<p>D. 8</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：C</strong><br>解析：masks 每轮先减 1，cur 每到 0 或 1 就额外加 7。依次是 9、8、7、6、5、11、17，共 7 轮，days = 7。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 8（2024年9月第10题）</div>
+<p>下面C++代码执行后的输出是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int loopCount = 0;
+for (int i = 1; i &lt; 5; i += 2)
+    loopCount += 1;
+cout &lt;&lt; (loopCount);</code></pre></div>
+<p>A. 1</p>
+<p>B. 2</p>
+<p>C. 3</p>
+<p>D. 5</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：i = 1、3 两轮满足 <code class="inline-code">i &lt; 5</code>，i = 5 时退出，loopCount = 2。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 9（2025年3月第5题）</div>
+<p>下面C++代码执行后其输出是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int tnt = 0;
+for (int i = 0; i &lt; 10;i ++)
+    if (i % 3)
+    tnt += 1;
+else
+    tnt += 2;
+cout &lt;&lt; tnt;</code></pre></div>
+<p>A. 18</p>
+<p>B. 17</p>
+<p>C. 16</p>
+<p>D. 14</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：D</strong><br>解析：i 能被 3 整除时（0、3、6、9）加 2，共 4 轮加 8；其余 6 轮各加 1，共 6。合计 14。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 10（2025年6月第9题）</div>
+<p>下面C++代码执行后输出是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int i, cnt = 0;
+for(i = -99; i &lt; 100; i += 2)
+    cnt = 1 + cnt;
+cout &lt;&lt; cnt;</code></pre></div>
+<p>A. 101</p>
+<p>B. 100</p>
+<p>C. 99</p>
+<p>D. 98</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：i 从 -99 到 99、步长 2，共 (99 − (−99))/2 + 1 = 100 个数，cnt = 100。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 11（2025年6月判断第8题）</div>
+<p>下面的C++代码执行后将输出15。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int Sum = 0;
+for (int i = 0; i &lt; 5; i++)
+    Sum += i;
+cout &lt;&lt; Sum;</code></pre></div>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：i 取 0~4，和是 0+1+2+3+4 = 10，不是 15。说法错误。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 12（2026年9月第6题）</div>
+<p>执行如下 C++ 代码，其输出是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int tot, i;
+tot = 0;
+for (i = 0; i &lt; 10; i++)
+    if (i)
+    tot += 1;
+cout &lt;&lt; tot;</code></pre></div>
+<p>A. 0</p>
+<p>B. 8</p>
+<p>C. 9</p>
+<p>D. 10</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：C</strong><br>解析：<code class="inline-code">if (i)</code> 在 i 非 0 时成立，i 取 1~9 共 9 次，tot = 9。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 13（2026年9月第8题）</div>
+<p>下面的 C++ 代码执行后其输出是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int tnt, i;
+tnt = 0;
+for (i = 0; i &lt; 10; i++)
+    if (i % 3)
+    tnt += i;
+cout &lt;&lt; tnt;</code></pre></div>
+<p>A. 12</p>
+<p>B. 18</p>
+<p>C. 22</p>
+<p>D. 27</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：D</strong><br>解析：<code class="inline-code">i % 3</code> 非 0 时累加 i，即 1、2、4、5、7、8，和为 27。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 14（2026年9月第9题）</div>
+<p>下面的 C++ 代码之后的输出是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int tot = 0, i;
+for (i = -5; i &lt; 5; i++)
+    if (not(i % 3 != 0))
+    tot += 1;
+cout &lt;&lt; tot;</code></pre></div>
+<p>A. 2</p>
+<p>B. 3</p>
+<p>C. 7</p>
+<p>D. 9</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：<code class="inline-code">not(i % 3 != 0)</code> 等价于 <code class="inline-code">i % 3 == 0</code>，-5 到 4 中满足的是 -3、0、3，共 3 个。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 15（2024年6月第11题）</div>
+<p>假设下面C++代码执行过程中仅输入正负整数或0,有关说法错误的是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int N,Sum = 0;
+cin &gt;&gt; N;
+while (N){
+    Sum += N;
+    cin &gt;&gt; N;
+}
+cout &lt;&lt; Sum;</code></pre></div>
+<p>A. 执行上面代码如果输入0,将终止循环</p>
+<p>B. 执行上面代码能实现所有非0整数的求和</p>
+<p>C. 执行上面代码第一次输入0,最后将输出0</p>
+<p>D. 执行上面代码将陷入死循环，可将 while (N) 改为 while (N==0)</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：D</strong><br>解析：<code class="inline-code">while (N)</code> 在 N 非 0 时循环，输入 0 就退出，能完成非 0 整数求和，不会死循环。D 说会死循环并建议改成 <code class="inline-code">while (N==0)</code>，正好说反了。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 16（2026年9月判断第7题）</div>
+<p>N 是整数，执行如下 C++ 代码，将能输出 0 到 N 之间(包含 N )所有数之和。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int N, tot, i;
+cin &gt;&gt; N;
+tot = 0;
+for (i = 0; i &lt; N + 1; i++)
+    tot += i;
+cout &lt;&lt; tot;</code></pre></div>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：N 为正时循环把 0 到 N 都加起来，结论成立；但 N 为负时 <code class="inline-code">i &lt; N+1</code> 一开始就为假，一次都不加，输出 0，与「0 到 N 之间所有数之和」不符。说法错误。</div></div>
+</div>
+<div class="card flat" style="border-left:4px solid var(--purple);background:var(--purple-light)">
+<div class="card-title" style="color:var(--purple-dark)">🔹 双层循环的计数（22 题）</div>
+<p>外层跑几轮、内层每轮几次，逐行相加；起点不同结果不同。</p>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 17（2023年9月第10题）</div>
+<p>下面C++代码执行后的输出是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int cnt = 0;
+for (int i = 1; i &lt; 9; i++)
+    for (int j = 1; j &lt; i; j += 2)
+    cnt += 1;
+cout &lt;&lt; cnt;</code></pre></div>
+<p>A. 16</p>
+<p>B. 28</p>
+<p>C. 35</p>
+<p>D. 36</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：A</strong><br>解析：i=1 时无内层；i 为 2~8 时，j 取 1、3、5…的个数分别是 0、1、1、2、2、3、3，合计 16。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 18（2023年12月第10题）</div>
+<p>下面C++代码执行后的输出是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">cnt = 0;
+for (i=0; i&lt;5; i++)
+    for (j=0; j&lt;i; j++)
+    cnt += 1;
+cout &lt;&lt; cnt;</code></pre></div>
+<p>A. 5</p>
+<p>B. 10</p>
+<p>C. 20</p>
+<p>D. 30</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：i=0 时内层 0 次，之后各 1、2、3、4 次，合计 10。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 19（2024年6月第9题）</div>
+<p>下面C++代码执行后的输出是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int loopCount = 0;
+for (int i=0; i &lt; 10; i++)
+    for (int j=1; j &lt; i; j++)
+    loopCount += 1;
+cout &lt;&lt; loopCount;</code></pre></div>
+<p>A. 55</p>
+<p>B. 45</p>
+<p>C. 36</p>
+<p>D. 28</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：C</strong><br>解析：内层 j 从 1 到 i−1，共 i−1 次；i 取 1~9，合计 0+1+…+8 = 36。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 20（2024年6月判断第8题）</div>
+<p>下面C++代码执行后，将输出5。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int cnt = 0;
+for (int i = 1; i &lt; 5; i++)
+    for (int j = i; j &lt; 5; j +=i)
+    if (i * j % 2 == 0)
+    cnt += 1;
+cout &lt;&lt; cnt;</code></pre></div>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：i=1 时 j=1、2、3、4，偶数积 2 个；i=2 时 j=2、4，2 个；i=3 时 j=3，0 个；i=4 时 j=4，1 个。合计 5。说法正确。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 21（2024年12月判断第8题）</div>
+<p>下面的C++代码执行后将输出18行“OK”。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int i,j;
+for (i = 8; i &gt; 2; i-=2)
+    for (j =0; j &lt; i; j++)
+    printf("OK\n");</code></pre></div>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：外层 i 取 8、6、4，内层分别跑 8、6、4 次，共 18 行 OK。说法正确。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 22（2025年3月第8题）</div>
+<p>下面C++代码执行后的输出是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int i,j;
+for (i = 0; i &lt; 5; i++)
+    for (j = i; j &gt; 0; j -= 1)
+    printf("%d-",j);</code></pre></div>
+<p>A. 1-2-1-3-2-1-4-3-2-1-</p>
+<p>B. 1-2-1-3-2-1-4-3-2-1</p>
+<p>C. 0-0-1-0-1-2-0-1-2-3-</p>
+<p>D. 0-0-1-0-1-2-0-1-2-3</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：A</strong><br>解析：i=0 时内层不跑；i=1 输出 <code class="inline-code">1-</code>；i=2 输出 <code class="inline-code">2-1-</code>；i=3 输出 <code class="inline-code">3-2-1-</code>；i=4 输出 <code class="inline-code">4-3-2-1-</code>。连起来与 A 一致。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 23（2025年9月第7题）</div>
+<p>下面的C++代码执行后其输出是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">cnt = 0;
+for (int i = -10; i &lt; 10; i++)
+    for (int j =0; j &lt; i; j++)
+    cnt += 1;
+cout &lt;&lt; cnt;</code></pre></div>
+<p>A. 145</p>
+<p>B. 125</p>
+<p>C. 55</p>
+<p>D. 45</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：D</strong><br>解析：i 为负数时内层 <code class="inline-code">j &lt; i</code> 一次都不执行，只有 i=1~9 有效，合计 1+2+…+9 = 45。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 24（2025年12月第8题）</div>
+<p>下面的C++代码执行后其输出是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int cnt = 0, N;
+for (int i =1; i &lt; 10; i += 2)
+    for (int j =0; j &lt; i; j++)
+    cnt += 1;
+cout &lt;&lt; cnt;</code></pre></div>
+<p>A. 100</p>
+<p>B. 55</p>
+<p>C. 45</p>
+<p>D. 25</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：D</strong><br>解析：i 取 1、3、5、7、9，内层次数与之相同，合计 25。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 25（2025年12月第12题）</div>
+<p>下面C++代码执行后，其输出是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int cnt = 0;
+for (int i = 0; i &lt;5; i++)
+    for (int j =i; j &lt; 4; j++)
+    cnt += 1;
+cout &lt;&lt; cnt;</code></pre></div>
+<p>A. 9</p>
+<p>B. 10</p>
+<p>C. 14</p>
+<p>D. 20</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：i=0~4，内层次数分别是 4、3、2、1、0，合计 10。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 26（2025年12月判断第9题）</div>
+<p>下列C++代码段执行后将输出 55 。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int cnt = 0;
+for (i = 0; i &lt; 10; i++)
+    for (j = i; j &lt; 10; j++)
+    cnt += 1;
+cout &lt;&lt; cnt;</code></pre></div>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：i=0 时 10 次，i=1 时 9 次……i=9 时 1 次，合计 10+9+…+1 = 55。说法正确。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 27（2026年3月第6题）</div>
+<p>下面的 C++ 代码段执行后其输出是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">tnt = 0;
+for (int i = 0; i &lt; 5; i++){
+    for (int j = 0; j &lt; i; j++)
+        tnt += 1;
+    cout &lt;&lt; tnt &lt;&lt; "#";
+}
+cout &lt;&lt; tnt;</code></pre></div>
+<p>A. 0#1#3#6#10#10</p>
+<p>B. 1#2#3#4#5#6#7#8#9#10#10</p>
+<p>C. 10#10</p>
+<p>D. 10</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：A</strong><br>解析：每轮外层结束后输出 tnt：i=0 时 0，i=1 时 1，i=2 时 3，i=3 时 6，i=4 时 10，最后再输出 10，合计 <code class="inline-code">0#1#3#6#10#10</code>。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 28（2026年3月第12题）</div>
+<p>下面 C++ 代码段执行后，其输出是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int i, j, cnt;
+cnt = 0;
+for (i = 0; i &lt; 5; i++){
+    i = -i;
+    for (j = i; j &lt; -i; j++)
+        cnt += 1;
+    i = -i;
+}
+cout &lt;&lt; cnt;</code></pre></div>
+<p>A. 5</p>
+<p>B. 15</p>
+<p>C. 20</p>
+<p>D. 30</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：C</strong><br>解析：i 每次取反：i=1 时内层 -1 到 0 共 2 次，i=2 时 4 次，i=3 时 6 次，i=4 时 8 次，合计 20。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 29（2026年6月第7题）</div>
+<p>下面的 C++ 代码执行后其输出是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int tnt = 0;
+for (int i = 1; i &lt; 5; i += 3) {
+    for (int j = 0; j &lt; i; j++)
+        tnt += 1;
+    cout &lt;&lt; tnt &lt;&lt; "#";
+}
+cout &lt;&lt; tnt;</code></pre></div>
+<p>A. 1#5#5</p>
+<p>B. 1#5#5#</p>
+<p>C. 1#5#12#12</p>
+<p>D. 0</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：A</strong><br>解析：i 取 1 和 4：i=1 时 tnt=1 输出 <code class="inline-code">1#</code>；i=4 时 tnt=5 输出 <code class="inline-code">5#</code>；循环结束 i=7，再输出 5，合计 <code class="inline-code">1#5#5</code>。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 30（2026年6月第9题）</div>
+<p>下面的 C++ 代码执行后其输出是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int cnt = 0, i, j;
+for (i = 0; i &lt; 3; i++) {
+    j = i;
+    while (j) {
+        cnt += 1;
+        j -= 1;
+    }
+}
+cout &lt;&lt; i &lt;&lt; ' ' &lt;&lt; j &lt;&lt; ' ' &lt;&lt; cnt;</code></pre></div>
+<p>A. 3 0 3</p>
+<p>B. 2 0 4</p>
+<p>C. 2 0 5</p>
+<p>D. 3 0 5</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：A</strong><br>解析：i=0 时 while 不执行；i=1 时 cnt=1；i=2 时 cnt=3；循环结束 i=3、j=0，输出 <code class="inline-code">3 0 3</code>。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 31（2026年6月第15题）</div>
+<p>某学校举办“校园演讲比赛”,每位选手由 8 位评委打分(分数为 0~10 的整数),且每位评委必须打分。计分规则：去掉一个最高分，去掉一个最低分。如下程序通过键盘先输入选手编号，然后依次输入 8 个分数，并计算最终得分。下列说法正确的是（　　）</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">for (int i = 0; i &lt; 10; i++) {
+    int id, score;
+    printf("输入选手编号: ");
+    scanf("%d", &amp;id);
+
+    int max_score = 0, min_score = 100; // 最高分和最低分
+    int total_score = 0; // 总分
+
+    for (int j = 1; j &lt; 9; j++) {
+        printf("输入选手第%d个成绩:", j);
+        scanf("%d", &amp;score);
+
+        if (max_score &lt; score)
+            max_score = score;
+
+        if (min_score &gt; score)
+            min_score = score;
+
+        total_score += score;
+    }
+
+total_score = total_score - max_score - min_score;
+printf("%d号选手的成绩:\
+去掉一个最高分%d,\
+去掉一个最低分%d,\
+最后成绩是：%d", id, max_score, min_score, total_score);
+}</code></pre></div>
+<p>A. 上述代码能完成题目要求</p>
+<p>B. max_score = 0, min_score = 100 应修改为 max_score = 0, min_score = 0</p>
+<p>C. max_score &lt; score 和 min_score &gt; score 必须相应修改为 &lt;= 和 &gt;=</p>
+<p>D. total_score = total_score - max_score - min_score 不能达到预期，可修改如下：int total = total_score - max_score - min_score;<br>total_score = total;</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：A</strong><br>解析：外层按选手循环，内层读 8 个分数并同步更新最高分、最低分、总分，最后总分减掉一个最高一个最低，正是题目规则，代码能完成要求。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 32（2026年6月判断第7题）</div>
+<p>如下 C++ 代码执行时如输入 10 ,输出将是 100 。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int cnt = 0, N;
+cout &lt;&lt; "请输入正整数：";
+cin &gt;&gt; N;
+for (int i = 0; i &lt; N; i++)
+    for (int j = -i; j &lt; i; j++)
+    cnt += 1;
+cout &lt;&lt; cnt;</code></pre></div>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：内层次数 2i，N=10 时合计 2×(0+1+…+9) = 90，不是 100。说法错误。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 33（2026年6月判断第8题）</div>
+<p>如下 C++ 代码执行其输出是 3 。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int count = 0;
+int i = 0;
+while (i &lt; 3) {
+    int j = 0;
+    while (j &lt; 3) {
+        if (i + j &gt;= 3)
+            count += 1;
+        j += 1;
+    }
+i += 1;
+}
+cout &lt;&lt; count;</code></pre></div>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：i=0 时 i+j 最大为 2，不计数；i=1 时只有 j=2 满足；i=2 时 j=1、2 满足，共 3。说法正确。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 34（2026年9月第7题）</div>
+<p>执行如下 C++ 代码，当输入 4 时，其输出是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int n, tot, i, j;
+cin &gt;&gt; n;
+tot = 0;
+for (i = 1; i &lt; n; i++)
+    for (j = 1; j &lt; i; j++)
+    tot += 1;
+cout &lt;&lt; tot;</code></pre></div>
+<p>A. 1</p>
+<p>B. 3</p>
+<p>C. 6</p>
+<p>D. 10</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：n=4：i=1 无内层；i=2 时 1 次；i=3 时 2 次，合计 3。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 35（2026年9月第11题）</div>
+<p>执行以下 C++ 代码后，最终的输出结果是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int total, i, j;
+total = 0;
+i = 1;
+while (i &lt;= 3) {
+    for (j = 1; j &lt; i + 1; j++)
+        total += i * j;
+    i += 1;
+}
+cout &lt;&lt; total;</code></pre></div>
+<p>A. 9</p>
+<p>B. 11</p>
+<p>C. 23</p>
+<p>D. 25</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：D</strong><br>解析：i=1 时累加 1×1=1；i=2 时累加 2×1+2×2=6；i=3 时累加 3+6+9=18，合计 25。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 44（2026年12月第8题）</div>
+<p>执行如下 C++ 代码，其输出是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int i, j, count = 0;
+for (i = 1; i &lt; 6; i++) {
+    j = i * 2;
+    while (j &lt; 10) {
+        count += 1;
+        j += 1;
+    }
+}
+cout &lt;&lt; count;</code></pre></div>
+<p>A. 15</p>
+<p>B. 20</p>
+<p>C. 25</p>
+<p>D. 30</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：i 取 1~5 时内层 j 从 2i 数到 9（条件是 <code class="inline-code">j &lt; 10</code>），次数依次为 8、6、4、2、0，合计 20。把 <code class="inline-code">j &lt; 10</code> 误当成「能取到 10」就会多算出 25。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 45（2026年12月第9题）</div>
+<p>下面的 C++ 代码执行后其输出是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int tnt = 0, i, j;
+for (i = 0; i &lt; 5; i++) {
+    j = i % 2;
+    while (j) {
+        tnt += i;
+        j -= 1;
+    }
+}
+cout &lt;&lt; tnt;</code></pre></div>
+<p>A. 0</p>
+<p>B. 2</p>
+<p>C. 4</p>
+<p>D. 5</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：C</strong><br>解析：<code class="inline-code">j = i % 2</code> 只有 i 为奇数时才是 1，能进 while 累加一次并把 j 减到 0；i 为偶数时 j=0，while 一次也不执行。所以 tnt = 1 + 3 = 4。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 46（2026年12月第12题）</div>
+<p>执行以下 C++ 代码后，最终的输出结果是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int total = 0, i, j;
+i = 1;
+while (i &lt;= 3) {
+    for (j = 1; j &lt; i + 1; j++)
+        total += i * j;
+    i += 1;
+}
+cout &lt;&lt; total;</code></pre></div>
+<p>A. 9</p>
+<p>B. 11</p>
+<p>C. 23</p>
+<p>D. 25</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：D</strong><br>解析：i=1 时累加 1×1=1；i=2 时累加 2×1+2×2=6；i=3 时累加 3×1+3×2+3×3=18，合计 1+6+18 = 25。</div></div>
+</div>
+<div class="card flat" style="border-left:4px solid var(--purple);background:var(--purple-light)">
+<div class="card-title" style="color:var(--purple-dark)">🔹 递推与等价改写（8 题）</div>
+<p>复用前一项、改起点看是否加了 0、改循环形式看取值集合。</p>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 36（2024年9月判断第8题）</div>
+<p>将下面C++代码中的 L3 标记的代码行调整为 for (int i = 0; i &lt; 5; i++) 后输出结果相同。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int loopCount = 0;
+for (int i = 1; i &lt; 5; i++) // L3
+for (int j = 0; j &lt; i; j++)
+    loopCount += 1;
+cout &lt;&lt; loopCount;</code></pre></div>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：i=1 改成 i=0 后多跑一轮，但 i=0 时内层 <code class="inline-code">j &lt; 0</code> 一次都不执行，总数仍是 6。说法正确。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 37（2024年9月判断第9题）</div>
+<p>某一系列数据的规律是从第3个数值开始是前两个数之和。下面的代码求第N个数的值，N限定为大于2。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int start1; // 第1个数
+int start2; // 第2个数
+int N; //求N个数的值
+int tmp;
+cin &gt;&gt; start1 &gt;&gt; start2 &gt;&gt; N;
+
+for (int i = 2; i &lt; N; i++){
+    tmp = start1 + start2;
+    start1 = start2;
+    start2 = tmp;
+}
+cout &lt;&lt; start2;</code></pre></div>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：每次用 tmp 保存前两项之和，再把 start1 后移、start2 前移，循环结束时 start2 正是第 N 项。说法正确。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 38（2024年12月判断第9题）</div>
+<p>将下面C++代码中的 i = 1 调整为 i = 0 的输出结果相同。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int i;
+int cnt = 0;
+for (i = 1; i &lt; 5; i++)
+    if(i%2) cnt += 1;
+cout &lt;&lt; cnt;</code></pre></div>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：<code class="inline-code">i % 2</code> 为真的只有 1、3，改从 0 开始后 0 是偶数不计入，cnt 仍为 2。说法正确。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 39（2025年3月第11题）</div>
+<p>在数学中 N! 表示 N 的阶乘，即 1 到 N 的乘积，如 3! = 1*2*3,且 0! = 1。下面两段 C++ 代码都用于求 1 到 N 的阶乘之和(如 N = 3 时结果为 1!+2!+3! = 9):实现 1 见下方代码；实现 2 用双层循环，外层 i 从 1 到 N,内层把 tmp 从 1 乘到 i,再 tnt += tmp。选项中的说法正确的是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">// 实现1
+int i, N;
+cin &gt;&gt; N;
+int tnt = 0, last = 1;
+for (i = 1; i &lt; N + 1; i++){
+    last *= i;
+    tnt += last;
+}
+cout &lt;&lt; tnt &lt;&lt; endl;</code></pre></div>
+<p>A. 虽然实现1的代码短小，但效率并不高</p>
+<p>B. 实现2的代码效率更高，且更易于理解</p>
+<p>C. 实现1因为应用了前项计算结果，计算量更小，因此效率高</p>
+<p>D. 两种实现，效率几乎一致</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：C</strong><br>解析：实现 1 每轮只做一次乘法，直接复用上一项的阶乘；实现 2 每个 i 都从头乘一遍，是 O(N²)。所以实现 1 计算量更小、效率更高，C 正确。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 40（2025年3月判断第9题）</div>
+<p>将下面C++代码中的for循环中的 i = 1 调整为 i = 0 的输出结果相同。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int tnt = 0;
+for (int i = 1; i &lt; 5; i++) // i=1
+tnt += i;
+cout &lt;&lt; tnt;</code></pre></div>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：i 从 1 到 4 求和为 10，从 0 到 4 求和也是 10（多加的 0 不影响）。说法正确。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 41（2025年6月判断第9题）</div>
+<p>将下面C++代码中的 (int i = 5; i &gt; 1; i--) 调整为 (int i = 1; i &lt; 5; i++) 输出结果相同，因为5到1 与1到5的求和相同。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int tnt;
+tnt = 0;
+for (int i = 5; i &gt; 1; i--)
+    tnt += i;
+cout &lt;&lt; tnt;
+cout &lt;&lt; endl;</code></pre></div>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：<code class="inline-code">i = 5; i &gt; 1</code> 取 5、4、3、2，和为 14；<code class="inline-code">i = 1; i &lt; 5</code> 取 1、2、3、4，和为 10。两者不同，说法错误。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 42（2025年9月判断第8题）</div>
+<p>下列 C++ 代码用于求斐波那契数列，即第 1 个数 0,第 2 个数 1,从第三个数开始，是前两个数之和。如果输入 n 的值大于 1 的正整数，该代码能实现。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">cin &gt;&gt; n;
+a = 0, b = 1;
+for (int j = 0; j &lt; n; j++){
+    cout &lt;&lt; a &lt;&lt; " ";
+    b = b + a;
+    a = b - a;
+}</code></pre></div>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：循环里先输出 a，再用 <code class="inline-code">b = b + a; a = b - a;</code> 把 a 前移一位，依次得到 0、1、1、2、3……正是斐波那契数列。说法正确。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 43（2026年3月第10题）</div>
+<p>下面4个选项中，与下面 C++ 代码段具有相同效果的是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">i = 0;
+while (i &lt; 5){
+    cout &lt;&lt; i;
+    i += 1;
+}</code></pre></div>
+<p>A. for (i = 0; i &lt; 5; i++)<br>cout &lt;&lt; i;</p>
+<p>B. for (i = 1; i &lt; 5; i++)<br>cout &lt;&lt; i;</p>
+<p>C. for (i = 0; i &lt; 6; i++)<br>cout &lt;&lt; i;</p>
+<p>D. for (i = 1; i &lt; 6; i++)<br>cout &lt;&lt; i;</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：A</strong><br>解析：while 版输出 0 到 4，步进与边界都与 <code class="inline-code">for (i = 0; i &lt; 5; i++)</code> 一致，A 正确。B、C、D 的范围都偏了。</div></div>
+</div>
+</section>
+<section id="cheatsheet"><hr class="divider">
+<h2 class="section-num"><span class="num-badge">📋</span> 知识速查卡</h2>
+<h3>累加三步</h3>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>步骤</th>
+<th>写法</th>
+</tr></thead>
+<tbody>
+<tr><td>初值</td><td><code class="inline-code">int sum = 0;</code>（求积用 1）</td></tr>
+<tr><td>累加</td><td><code class="inline-code">sum += i;</code></td></tr>
+<tr><td>输出</td><td><code class="inline-code">cout &lt;&lt; sum;</code>（循环外）</td></tr>
+</tbody></table></div>
+<h3>次数速查</h3>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>结构</th>
+<th>次数</th>
+</tr></thead>
+<tbody>
+<tr><td><code class="inline-code">i=0;i&lt;10;i++</code></td><td>10</td></tr>
+<tr><td><code class="inline-code">i=1;i&lt;9;i++</code></td><td>8</td></tr>
+<tr><td><code class="inline-code">i=-99;i&lt;100;i+=2</code></td><td>100</td></tr>
+<tr><td><code class="inline-code">for i&lt;5</code> 套 <code class="inline-code">j&lt;i</code></td><td>10</td></tr>
+<tr><td><code class="inline-code">for i&lt;5</code> 套 <code class="inline-code">j=1;j&lt;i</code></td><td>6</td></tr>
+<tr><td><code class="inline-code">for i&lt;5</code> 套 <code class="inline-code">j=i;j&lt;4</code></td><td>10</td></tr>
+</tbody></table></div>
+<h3>改写判断</h3>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>改动</th>
+<th>结果</th>
+</tr></thead>
+<tbody>
+<tr><td>起点 1 → 0（加的是 0）</td><td>不变</td></tr>
+<tr><td>起点 1 → 0（判断奇偶）</td><td>不变</td></tr>
+<tr><td>5→1 改成 1→5</td><td>改变</td></tr>
+<tr><td>for → while（三段对应）</td><td>不变</td></tr>
+<tr><td><code class="inline-code">while(N)</code> → <code class="inline-code">while(N==0)</code></td><td>改变</td></tr>
+</tbody></table></div>
+<div class="card danger">
+<div class="card-title">🦸 本章黄金法则</div>
+<ol>
+<li>求和初值 0、求积初值 1，累加写在循环内，输出写在循环外。</li>
+<li>双层循环的总次数是各行次数之和，内层起点差 1 结果就差很多。</li>
+<li>递推复用前一项（<code class="inline-code">last *= i</code>）比每次从头算快得多，这是效率题的答案。</li>
+<li>起点从 1 改 0，只有当多出来那一轮贡献为 0 时结果才不变。</li>
+<li>for 与 while 的等价改写要求初始化、条件、更新三段一一对应，条件写反必然不同。</li>
+</ol>
+</div>
+</section>
+</div></main>
+<button class="back-to-top" id="backToTop">↑</button>
+<script>
+const navLinks=document.querySelectorAll('.nav-link');const secs=[];
+navLinks.forEach(l=>{const h=l.getAttribute('href');if(h&&h.startsWith('#')){const e=document.getElementById(h.slice(1));if(e)secs.push({el:e,link:l})}});
+function updateActive(){const sy=window.scrollY+80;let cur=secs[0];for(const s of secs){if(s.el.offsetTop<=sy)cur=s}for(const s of secs)s.link.classList.remove('active');if(cur)cur.link.classList.add('active')}
+window.addEventListener('scroll',updateActive);window.addEventListener('load',updateActive);
+const b=document.getElementById('backToTop');window.addEventListener('scroll',()=>b.classList.toggle('visible',window.scrollY>500));b.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+const mt=document.getElementById('menuToggle'),sb=document.getElementById('sidebar');mt.addEventListener('click',()=>{sb.classList.toggle('open');mt.textContent=sb.classList.contains('open')?'✕':'☰'});navLinks.forEach(l=>{l.addEventListener('click',()=>{if(window.innerWidth<=900){sb.classList.remove('open');mt.textContent='☰'}})});
+function toggleAnswer(b){const c=b.nextElementSibling;const o=c.classList.contains('open');if(o){c.classList.remove('open');b.classList.remove('open');b.innerHTML='<span class=\"arrow\">▶</span> 显示答案'}else{c.classList.add('open');b.classList.add('open');b.innerHTML='<span class=\"arrow\">▶</span> 隐藏答案'}}
+
+// Card Color Cycling
+document.addEventListener('DOMContentLoaded',function(){const colors=['purple','pink','teal','indigo','orange'];const cards=document.querySelectorAll('#step6>.card.success');cards.forEach((card,i)=>{card.classList.remove('success');card.classList.add(colors[i%colors.length])})});
+</script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    document.querySelectorAll('pre code').forEach(function(block) {
+        hljs.highlightElement(block);
+    });
+});
+</script>
+</body></html>

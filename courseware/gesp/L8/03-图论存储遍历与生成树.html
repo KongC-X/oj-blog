@@ -1,0 +1,1167 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>GESP八级培训 · 图论：存储、遍历与生成树</title>
+<style>
+:root{--bg:#fafbfc;--surface:#ffffff;--surface-alt:#f8f9fb;--text:#1a1d28;--text-secondary:#5a6072;--text-tertiary:#8b8fa3;--border:#e4e7ed;--border-light:#eef0f4;--primary:#4f6ef7;--primary-light:#eef2ff;--primary-dark:#3b54d4;--accent:#f59e0b;--accent-light:#fffbeb;--accent-dark:#d97706;--success:#10b981;--success-light:#ecfdf5;--danger:#ef4444;--danger-light:#fef2f2;--font-mono:'SF Mono','Cascadia Code','Consolas','Monaco',monospace;--font-sans:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;--purple:#8b5cf6;--purple-light:#f5f3ff;--purple-dark:#6d28d9;--pink:#ec4899;--pink-light:#fdf2f8;--pink-dark:#be185d;--teal:#14b8a6;--teal-light:#f0fdfa;--teal-dark:#0d9488;--orange:#f97316;--orange-light:#fff7ed;--orange-dark:#c2410c;--indigo:#6366f1;--indigo-light:#eef2ff;--indigo-dark:#4338ca;--gray-50:#f8fafc;--gray-100:#f1f5f9;--gray-800:#1e293b;--shadow-sm:0 1px 2px rgba(0,0,0,.05);--shadow-md:0 4px 12px rgba(0,0,0,.08);--shadow-lg:0 8px 24px rgba(0,0,0,.12)}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}body{font-family:var(--font-sans);background:var(--bg);color:var(--text);line-height:1.7;display:flex;flex-direction:row;min-height:100vh}
+nav.sidebar{position:fixed;top:0;left:0;width:236px;height:100vh;overflow-y:auto;background:var(--surface);border-right:1px solid var(--border);padding:20px 0;z-index:100;flex-shrink:0}
+.sidebar-logo{display:flex;align-items:center;gap:10px;padding:0 20px 16px;border-bottom:1px solid var(--border);margin-bottom:12px;font-weight:700;font-size:15px;color:var(--primary)}.sidebar-logo .icon{font-size:22px}
+.nav-section{margin-bottom:8px}.nav-section-title{padding:6px 20px;font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--text-tertiary);font-weight:600}
+.nav-link{display:block;padding:7px 20px 7px 24px;font-size:13.5px;color:var(--text-secondary);text-decoration:none;border-left:3px solid transparent;transition:all .15s;cursor:pointer}
+.nav-link:hover{color:var(--primary);background:var(--surface-alt)}.nav-link.active{color:var(--primary);border-left-color:var(--primary);background:var(--primary-light);font-weight:600}
+main.main-content{margin-left:236px;flex:1;min-width:0}.content-wrapper{max-width:880px;margin:0 auto;padding:40px 48px 80px}
+h1{font-size:2.2rem;font-weight:800;line-height:1.3;margin-bottom:4px;color:var(--text)}h1 .sub{display:block;font-size:1rem;font-weight:400;color:var(--text-secondary);margin-top:6px}
+.subtitle-main{color:var(--text-tertiary);font-size:15px;margin-bottom:32px;padding-bottom:20px;border-bottom:1px solid var(--border)}
+h2.section-num{font-size:1.35rem;font-weight:700;margin:44px 0 16px;color:var(--text);display:flex;align-items:center;gap:10px;background:linear-gradient(to right,var(--primary-light),transparent);padding-left:16px;border-left:4px solid var(--primary);border-bottom:none;padding-bottom:0}
+h2 .num-badge{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:8px;background:var(--primary);color:#fff;font-size:14px;font-weight:700;flex-shrink:0}
+h3{font-size:1.1rem;font-weight:600;margin:28px 0 10px;color:var(--text)}h4{font-size:1rem;font-weight:600;margin:20px 0 8px;color:var(--text-secondary)}
+p{margin-bottom:14px;color:var(--text-secondary)}strong{color:var(--text);font-weight:600}
+ul,ol{margin:8px 0 16px;padding-left:24px;color:var(--text-secondary)}li{margin-bottom:6px}
+.card{border-radius:12px;padding:18px 22px;margin:20px 0;border:1.5px solid}
+.card.accent{background:var(--accent-light);border-color:var(--accent)}.card.accent .card-title{color:var(--accent-dark)}
+.card.primary{background:var(--primary-light);border-color:var(--primary)}.card.primary .card-title{color:var(--primary-dark)}
+.card.success{background:var(--success-light);border-color:var(--success)}.card.success .card-title{color:#047857}
+.card.danger{background:var(--danger-light);border-color:var(--danger)}.card.danger .card-title{color:#b91c1c}
+.card.purple{background:var(--purple-light);border-color:var(--purple)}.card.purple .card-title{color:var(--purple-dark)}
+.card.pink{background:var(--pink-light);border-color:var(--pink)}.card.pink .card-title{color:var(--pink-dark)}
+.card.teal{background:var(--teal-light);border-color:var(--teal)}.card.teal .card-title{color:var(--teal-dark)}
+.card.indigo{background:var(--indigo-light);border-color:var(--indigo)}.card.indigo .card-title{color:var(--indigo-dark)}
+.card.orange{background:var(--orange-light);border-color:var(--orange)}.card.orange .card-title{color:var(--orange-dark)}
+.card.flat{background:var(--surface);border-color:var(--border);box-shadow:var(--shadow-sm)}.card.flat .card-title{color:var(--text-secondary)}
+.highlight-box{border-radius:10px;padding:16px 20px;margin:18px 0;border-left:4px solid;background:linear-gradient(135deg,var(--primary-light),#fff);font-size:14.5px}.highlight-box.green{background:linear-gradient(135deg,var(--success-light),#fff);border-color:var(--success)}.highlight-box.yellow{background:linear-gradient(135deg,var(--accent-light),#fff);border-color:var(--accent)}.highlight-box.purple{background:linear-gradient(135deg,var(--purple-light),#fff);border-color:var(--purple)}.highlight-box.red{background:linear-gradient(135deg,var(--danger-light),#fff);border-color:var(--danger)}.highlight-box .hb-title{font-weight:700;font-size:14px;margin-bottom:6px;display:flex;align-items:center;gap:6px}.highlight-box p:last-child{margin-bottom:0}
+.think-box{background:linear-gradient(135deg,#f0f4ff,#fff);border:1.5px dashed var(--indigo);border-radius:12px;padding:16px 20px;margin:18px 0}.think-box .tb-title{font-weight:700;color:var(--indigo-dark);font-size:14px;margin-bottom:6px;display:flex;align-items:center;gap:6px}.think-box p:last-child{margin-bottom:0}
+.warning-box{background:var(--danger-light);border:1.5px solid var(--danger);border-radius:10px;padding:14px 18px;margin:18px 0;font-size:14px;color:#991b1b}.warning-box .wb-title{font-weight:700;font-size:14px;margin-bottom:4px;display:flex;align-items:center;gap:6px;color:#b91c1c}.warning-box p:last-child{margin-bottom:0}.warning-box .code-block{margin:10px 0}
+.tip-box{background:linear-gradient(135deg,var(--accent-light),#fff);border:1.5px solid var(--accent);border-radius:10px;padding:14px 18px;margin:18px 0;font-size:14px}.tip-box .tip-title{font-weight:700;font-size:14px;margin-bottom:4px;display:flex;align-items:center;gap:6px;color:var(--accent-dark)}.tip-box p:last-child{margin-bottom:0}
+.key-point{display:inline-block;background:linear-gradient(135deg,var(--primary-light),#e0e7ff);color:var(--primary-dark);font-weight:600;padding:1px 10px;border-radius:4px;font-size:inherit}.key-point.success{background:linear-gradient(135deg,var(--success-light),#d1fae5);color:#047857}.key-point.warn{background:linear-gradient(135deg,var(--accent-light),#fef3c7);color:var(--accent-dark)}.key-point.danger{background:linear-gradient(135deg,var(--danger-light),#fee2e2);color:#b91c1c}
+.card-title{font-weight:700;font-size:14px;margin-bottom:8px;text-transform:uppercase;letter-spacing:.3px}.card p:last-child{margin-bottom:0}
+.quote-box{background:var(--accent-light);border-left:4px solid var(--accent);padding:14px 18px;margin:18px 0;border-radius:0 8px 8px 0;font-size:14.5px;color:var(--text-secondary)}
+.table-wrapper{overflow-x:auto;margin:16px 0}table{width:100%;border-collapse:collapse;font-size:14px}
+thead th{background:var(--surface-alt);color:var(--text-secondary);font-weight:600;padding:10px 14px;text-align:left;border-bottom:2px solid var(--border);font-size:13px}
+tbody td{padding:10px 14px;border-bottom:1px solid var(--border-light);color:var(--text-secondary)}tbody tr:hover{background:var(--surface-alt)}
+.mono{font-family:var(--font-mono);color:var(--primary);font-size:13px}
+.code-block{background:#1e293b;border-radius:10px;margin:16px 0;overflow:hidden;position:relative}
+.code-block .lang-tag{position:absolute;top:8px;right:10px;font-size:11px;color:#94a3b8;background:#334155;padding:2px 8px;border-radius:4px;font-family:var(--font-mono)}
+.code-block pre{padding:18px 20px;overflow-x:auto;font-family:var(--font-mono);font-size:13.5px;line-height:1.6;color:#e2e8f0;margin:0}
+
+.inline-code{font-family:var(--font-mono);background:var(--surface-alt);padding:2px 6px;border-radius:4px;font-size:13px;color:var(--primary);border:1px solid var(--border-light)}
+hr.divider{border:none;border-top:1px solid var(--border);margin:32px 0}hr.divider.dashed{border-top-style:dashed}
+.back-to-top{position:fixed;bottom:28px;right:28px;width:44px;height:44px;border-radius:50%;background:var(--surface);border:1px solid var(--border);color:var(--text-secondary);font-size:20px;cursor:pointer;display:none;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.08);z-index:200;transition:all .2s}
+.back-to-top:hover{background:var(--primary);color:#fff;border-color:var(--primary)}.back-to-top.visible{display:flex}
+.goal-box{background:linear-gradient(135deg,var(--primary-light),#fff);border:1.5px solid var(--primary);border-radius:12px;padding:18px 22px;margin:20px 0}
+.goal-box h3{color:var(--primary-dark);margin-top:0;font-size:15px}.goal-box ul{margin-bottom:0}
+.tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:4px;font-weight:600;margin-right:4px}
+.tag-blue{background:var(--primary-light);color:var(--primary)}.tag-green{background:var(--success-light);color:var(--success)}.tag-red{background:var(--danger-light);color:var(--danger)}.tag-yellow{background:var(--accent-light);color:var(--accent-dark)}
+.answer-toggle{display:inline-flex;align-items:center;gap:6px;margin-top:12px;padding:7px 16px;border:1.5px solid var(--primary);border-radius:6px;background:var(--primary-light);color:var(--primary);font-size:13px;font-weight:600;cursor:pointer;transition:all .2s;font-family:var(--font-sans)}
+.answer-toggle:hover{background:var(--primary);color:#fff}.answer-toggle .arrow{display:inline-block;transition:transform .25s;font-size:12px}
+.answer-toggle.open .arrow{transform:rotate(90deg)}.answer-content{max-height:0;overflow:hidden;transition:max-height .35s ease-out,opacity .25s;opacity:0}
+.answer-content.open{max-height:600px;opacity:1}.answer-content .quote-box{margin-top:12px;margin-bottom:0}
+.vis{background:linear-gradient(135deg,#f0f4ff,#fff);border:1.5px dashed var(--primary);border-radius:12px;padding:16px;margin:16px 0;text-align:center}
+.vis svg{max-width:100%;height:auto}.vis-caption{font-size:13px;color:var(--text-tertiary);margin-top:8px}
+@media(max-width:900px){
+nav.sidebar{transform:translateX(-100%);transition:transform .3s}nav.sidebar.open{transform:translateX(0)}
+.menu-toggle{display:flex!important;position:fixed;top:14px;left:14px;z-index:300;width:40px;height:40px;border-radius:8px;background:var(--surface);border:1px solid var(--border);align-items:center;justify-content:center;font-size:20px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+main.main-content{margin-left:0;padding-top:10px}.content-wrapper{padding:24px 20px 60px}h1{font-size:1.7rem}}
+@media(min-width:901px){.menu-toggle{display:none}}
+nav.sidebar::-webkit-scrollbar{width:4px}nav.sidebar::-webkit-scrollbar-track{background:transparent}nav.sidebar::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}.content-wrapper>*{animation:fadeUp .4s ease-out}
+</style>
+<link rel="stylesheet" href="/vendor/highlight/atom-one-dark.min.css">
+<script src="/vendor/highlight/highlight.min.js"></script>
+</head><body>
+<button class="menu-toggle" id="menuToggle">☰</button>
+<nav class="sidebar" id="sidebar">
+<div class="sidebar-logo"><span class="icon">💎</span> GESP 八级 · 图论</div>
+<div class="nav-section"><div class="nav-section-title">教学流程</div>
+<a class="nav-link active" href="#step1">第一步：生活引入</a>
+<a class="nav-link" href="#step2">第二步：核心概念</a>
+<a class="nav-link" href="#step3">第三步：算法与代码详解</a>
+<a class="nav-link" href="#step4">第四步：手工模拟</a>
+<a class="nav-link" href="#step5">第五步：常见陷阱</a>
+<a class="nav-link" href="#step6">第六步：真题实战</a>
+<a class="nav-link" href="#cheatsheet">知识速查卡</a>
+</div>
+<div class="nav-section"><div class="nav-section-title">章节</div>
+<a class="nav-link" href="#">第三章 · 图论：存储、遍历与生成树</a>
+</div>
+</nav>
+<main class="main-content"><div class="content-wrapper">
+
+<div class="hero-section" style="text-align:center;padding:40px 20px 28px;background:linear-gradient(135deg,#1a1d28 0%,#2a2d3a 60%,#1e293b 100%);border-radius:16px;margin-bottom:28px;border:1px solid #334155;position:relative;overflow:hidden">
+<div style="position:absolute;top:-40px;right:-40px;width:200px;height:200px;background:radial-gradient(circle,var(--primary) 0%,transparent 70%);opacity:.15;border-radius:50%"></div>
+<div style="position:absolute;bottom:-60px;left:-30px;width:180px;height:180px;background:radial-gradient(circle,var(--accent) 0%,transparent 70%);opacity:.1;border-radius:50%"></div>
+<h1 style="font-size:32px;font-weight:800;color:#fff;margin:0 0 6px;letter-spacing:-.5px;position:relative">💎 GESP C++ 八级 · 图论：存储、遍历与生成树</h1>
+<p style="font-size:16px;color:#94a3b8;margin:0 0 20px;position:relative">Store it, walk it, span it — the three questions every graph problem asks.</p>
+<div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;position:relative">
+<span style="background:rgba(79,110,247,.2);color:#93a5ff;padding:5px 14px;border-radius:20px;font-size:13px;font-weight:600;border:1px solid rgba(79,110,247,.3)">⚡ 20 道选择题 + 18 道判断题</span>
+<span style="background:rgba(245,158,11,.15);color:#fbbf24;padding:5px 14px;border-radius:20px;font-size:13px;font-weight:600;border:1px solid rgba(245,158,11,.25)">📊 覆盖 13 场考试</span>
+<span style="background:rgba(16,185,129,.15);color:#34d399;padding:5px 14px;border-radius:20px;font-size:13px;font-weight:600;border:1px solid rgba(16,185,129,.25)">⭐ 占客观题 11.7%</span>
+</div></div>
+
+<section id="step1">
+<h2 class="section-num"><span class="num-badge">1</span> 一、生活引入</h2>
+
+<p>图论听起来抽象，其实你每天都在用它。这一节先把三个日常场景摆出来，让你在见到「顶点」「边」「生成树」这些词之前，先有一幅画面。</p>
+
+<h3>1.1 地铁线路图：站点与线路</h3>
+<p><strong>场景</strong>：打开一张城市地铁图，你会看到一个个圆圈写着站名，圆圈之间有彩色的线连着。想从「人民广场」去「火车站」，你顺着线找一条路就行。</p>
+<p><strong>抽象</strong>：把<strong>车站</strong>画成一个点，把<strong>两站之间的一段线路</strong>画成一条连线，整张地铁图就变成了数学里的「图」。点叫<strong>顶点</strong>，连线叫<strong>边</strong>。换乘站（比如三条线交汇的地方）连出去的线特别多，这个「连了几条线」的数量，后面就叫<strong>度数</strong>。</p>
+<p><strong>再细一层</strong>：大部分线路是双向的，从 A 能到 B、从 B 也能到 A，这叫<strong>无向</strong>；但有些公交专用道、单行道只能朝一个方向走，画成带箭头的线，这就叫<strong>有向</strong>。图的「方向」，就是从生活里的「能不能掉头」来的。</p>
+
+<div class="highlight-box">
+<div class="hb-title">🔑 一句话记住</div>
+<p>地铁图就是一张图：<strong>站 = 顶点，段 = 边，换乘条数 = 度</strong>。双向通行是无向图，单行线是有向图。</p>
+</div>
+
+<hr class="divider">
+
+<h3>1.2 快递网点选址：怎么铺路最省钱</h3>
+<p><strong>场景</strong>：某快递公司要在 5 个小区之间修送货通道，让任意两个小区都能互相送到货。工程队给出了若干条「可修路段」和每段的造价，问：最少花多少钱，能让 5 个小区全部连通？</p>
+<p><strong>分析</strong>：5 个小区如果要全部连通，直觉上至少要修 4 段路——因为每修一段最多只能让「已连通的小区数」加 1，从 1 个小区扩到 5 个，正好要 4 次。修第 5 段会怎样？会绕出一个圈，圈上任何一段拆掉，连通性都不受影响，纯属浪费钱。</p>
+<p><strong>结论</strong>：所以最优方案一定是「<strong>恰好 4 段路、没有圈、全部连通</strong>」。这样的 4 段路构成的结构，就是本章要学的<strong>生成树</strong>；而造价最小的那一棵，叫<strong>最小生成树</strong>。工程队真正要做的，是把所有可修路段按造价从低到高排个队，从最便宜的开始修，只要这段路不会绕出圈就修它——这就是 Kruskal 算法的全部思想。</p>
+
+<div class="highlight-box yellow">
+<div class="hb-title">📐 为什么是 4 段而不是 5 段</div>
+<p>n 个点要连通，最少需要 n − 1 条边；一旦达到 n − 1 条还保持连通，就必然没有圈。多修的任何一条边都只会制造圈，不会让「连通」这件事变得更好。</p>
+</div>
+
+<hr class="divider">
+
+<h3>1.3 导航 App 的「最少换乘」：一圈一圈往外找</h3>
+<p><strong>场景</strong>：你在陌生城市问路，最自然的问法是「离我最近的一批站点有哪些？」然后「从这些站点再往外一站，能到哪些？」——先看完一圈，再看下一圈。</p>
+<p><strong>分析</strong>：这种「先近后远、一层一层扩散」的找法，保证你第一次到达某个站点时，走的就是最少换乘次数。另一种找法是「认准一个方向一直坐，坐不通了再退回来换一条线」，这种「一条路走到黑」的找法也能把整个网络走遍，只是到达顺序完全不同。</p>
+<p><strong>结论</strong>：前者就是<strong>广度优先搜索（BFS）</strong>，后者就是<strong>深度优先搜索（DFS）</strong>。两者都能回答「这个网络连不连通」「一共分成几个片区」，但只有 BFS 能顺手回答「最少几站」。这一点是本章判断题的核心。</p>
+
+<div class="goal-box">
+<h3>🎯 本讲学完你要能做到</h3>
+<ul>
+<li>看到「n 个顶点的完全图」立刻分清：无向是 n(n−1)/2，有向是 n(n−1)</li>
+<li>看到「无向图邻接表边结点个数」立刻答 2e，有向图答 e</li>
+<li>默写握手定理，并用它判断一个度数序列是否可能</li>
+<li>说清邻接矩阵与邻接表各自的时间、空间代价，以及各自适合什么图</li>
+<li>手写 DFS 递归、BFS 队列、Kruskal（并查集）、Prim（邻接矩阵）四份模板</li>
+<li>在不连通的无向图上，识破「最小生成树有 n−1 条边」这类少了前提的说法</li>
+</ul>
+</div>
+
+</section>
+
+<section id="step2">
+<h2 class="section-num"><span class="num-badge">2</span> 二、核心概念</h2>
+
+<h3>2.1 六个必须背下来的概念</h3>
+<p>下表把本章选择题、判断题反复出现的六个概念一次列全。第三列是「考试时它会长成什么样子」，比定义本身更有用。</p>
+<div class="table-wrapper"><table>
+<thead><tr><th>概念</th><th>定义</th><th>常考结论</th></tr></thead>
+<tbody>
+<tr><td>无向完全图</td><td>任意两个顶点之间都有一条边</td><td>n 个顶点有 <strong>n(n−1)/2</strong> 条边</td></tr>
+<tr><td>有向完全图</td><td>任意两个顶点之间两个方向都有弧（不带自环）</td><td>n 个顶点有 <strong>n(n−1)</strong> 条弧</td></tr>
+<tr><td>度数</td><td>与该顶点相连的边数；有向图分入度、出度</td><td>所有顶点度数之和 = <strong>2 × 边数</strong>（握手定理）</td></tr>
+<tr><td>连通图</td><td>任意两个顶点之间都存在路径</td><td>连通是「存在生成树」的<strong>前提</strong></td></tr>
+<tr><td>强连通</td><td>有向图中任意两点互相可达</td><td>有生成树 <strong>≠</strong> 强连通</td></tr>
+<tr><td>欧拉回路</td><td>经过每条边恰好一次并回到起点</td><td>存在条件：<strong>连通</strong> 且所有顶点度数为偶数</td></tr>
+</tbody></table></div>
+
+<h3>2.2 握手定理：一条公式管两类题</h3>
+<p>握手定理只有一句话：<strong>所有顶点的度数之和 = 2 × 边数</strong>。它的直觉是「每条边有两个端点，给两端的度数各贡献 1」。</p>
+<div class="highlight-box purple">
+<div class="hb-title">握手定理</div>
+<p style="font-size:17px;text-align:center;margin:6px 0">Σ deg(v) = 2e　　⟹　　边数 e = Σ deg(v) / 2</p>
+<p style="margin-top:10px;font-size:14px">推论：任意图中度数为奇数的顶点个数一定是<strong>偶数</strong>（因为总和是偶数）。</p>
+</div>
+<p>它的两种用法：</p>
+<ul>
+<li><strong>验证型</strong>：题目给出一串度数，先求和。和是奇数 → 这个图一定不存在，直接判错。</li>
+<li><strong>计算型</strong>：给出所有度数，求边数，直接除以 2。</li>
+</ul>
+<p>例如 6 个顶点度数为 3, 3, 3, 3, 2, 2，和为 16，等于 2 × 8，说明如果这个图存在，边数必然是 8。注意握手定理只回答「必要条件」，和是偶数并不保证图一定画得出来，还要再检查「最大度不超过 n−1」「可图化」等条件。</p>
+
+<h3>2.3 两种存图方式：邻接矩阵 vs 邻接表</h3>
+<p>存图只有两条路。一条是「开一张大表格，把任意两点的关系都记下来」，另一条是「每个点挂一张小名单，只记它真正的邻居」。两条路的取舍是本章第一个高频考点。</p>
+<div class="table-wrapper"><table>
+<thead><tr><th>对比项</th><th>邻接矩阵</th><th>邻接表</th></tr></thead>
+<tbody>
+<tr><td>数据结构</td><td>二维数组 <code class="inline-code">g[n][n]</code></td><td>每个顶点一条链表 / <code class="inline-code">vector</code></td></tr>
+<tr><td>空间复杂度</td><td><strong>O(n²)</strong>，与边数无关</td><td>无向图 <strong>O(n + 2e)</strong>，有向图 <strong>O(n + e)</strong></td></tr>
+<tr><td>边结点个数</td><td>不适用（存的是 n² 个单元）</td><td>无向图 <strong>2e</strong>，有向图 <strong>e</strong></td></tr>
+<tr><td>判断 u、v 是否相邻</td><td><strong>O(1)</strong>，直接查表</td><td>O(deg(u))，要扫 u 的名单</td></tr>
+<tr><td>取边权</td><td><strong>O(1)</strong></td><td>O(deg(u))</td></tr>
+<tr><td>遍历某点的所有邻居</td><td>O(n)，要扫一整行（含不存在的边）</td><td><strong>O(deg(u))</strong>，只扫真邻居</td></tr>
+<tr><td>整图遍历复杂度</td><td>O(n²)</td><td><strong>O(n + e)</strong></td></tr>
+<tr><td>适合的图</td><td><strong>稠密图</strong>（e 接近 n²）</td><td><strong>稀疏图</strong>（e 远小于 n²）</td></tr>
+<tr><td>典型搭配算法</td><td>Floyd、朴素 Prim</td><td>DFS、BFS、Dijkstra 堆优化、Kruskal（只需边表）</td></tr>
+</tbody></table></div>
+<p>一句话取舍：<strong>点少边多选矩阵，点多边少选表</strong>。考试里凡是问「n 个顶点的邻接矩阵多大」，答案永远是 n × n——无向图虽然有一半是重复的，但空间照占。</p>
+
+<h3>2.4 DFS 与 BFS：两种走法，一样的代价</h3>
+<div class="table-wrapper"><table>
+<thead><tr><th>对比项</th><th>DFS（深度优先）</th><th>BFS（广度优先）</th></tr></thead>
+<tbody>
+<tr><td>辅助结构</td><td>递归（系统栈）</td><td>队列 <code class="inline-code">queue</code></td></tr>
+<tr><td>访问顺序</td><td>一条路走到黑，走不动再回溯</td><td>一层一层向外扩散</td></tr>
+<tr><td>邻接表复杂度</td><td>O(V + E)</td><td>O(V + E)</td></tr>
+<tr><td>邻接矩阵复杂度</td><td>O(V²)</td><td>O(V²)</td></tr>
+<tr><td>判连通 / 求连通块</td><td>✅ 可以</td><td>✅ 可以</td></tr>
+<tr><td>判环（无向图）</td><td>✅ 遇到已访问且非父亲的点</td><td>✅ 同左</td></tr>
+<tr><td>无权图最短路</td><td>❌ 不行</td><td>✅ 第一次到达即最短</td></tr>
+<tr><td>判二分图</td><td>✅ 可以</td><td>✅ 可以（按层染色更自然）</td></tr>
+<tr><td>空间开销</td><td>O(V)（递归深度，深链可能爆栈）</td><td>O(V)（队列宽度）</td></tr>
+</tbody></table></div>
+<p>请把「<strong>两者时间复杂度完全相同</strong>」这句话刻进脑子。DFS 与 BFS 的区别只在访问顺序、能不能求最短路、栈/队列的开销，<strong>不在复杂度</strong>。真题里「DFS 平均复杂度更低」一律判错。</p>
+
+<h3>2.5 生成树与最小生成树</h3>
+<p><strong>生成树</strong>：连通无向图的一个子图，包含全部 n 个顶点、恰好 n−1 条边、且无环。三个条件缺一不可，而「n−1 条边 + 连通」自动保证无环。</p>
+<div class="highlight-box purple">
+<div class="hb-title">Cayley 公式</div>
+<p style="font-size:17px;text-align:center;margin:6px 0">n 个顶点的无向完全图，生成树棵数 = n<sup>n−2</sup></p>
+<p style="margin-top:10px;font-size:14px">n = 3 → 3 棵；n = 4 → 16 棵；n = 5 → 125 棵。</p>
+</div>
+<p>两个必须分清的前提：</p>
+<ul>
+<li><strong>连通</strong>的无向图至少有一棵生成树；<strong>不连通</strong>的无向图<strong>一棵也没有</strong>。</li>
+<li>n 个顶点、n−1 条边的无向图<strong>不一定</strong>是树：它可能不连通（此时含环），此时它连生成树都不存在。</li>
+</ul>
+
+<p><strong>最小生成树（MST）</strong>：所有生成树中边权之和最小的那一棵。求它只有两种主流算法。</p>
+<div class="table-wrapper"><table>
+<thead><tr><th>算法</th><th>核心思路</th><th>适合</th><th>朴素复杂度</th><th>优化后</th></tr></thead>
+<tbody>
+<tr><td>Kruskal</td><td>把所有边按权值升序排，依次尝试加入，用<strong>并查集</strong>判环</td><td>稀疏图</td><td>O(e log e)</td><td>同左（瓶颈在排序）</td></tr>
+<tr><td>Prim</td><td>从一个点出发，每次把「离当前树最近」的点拉进来</td><td>稠密图</td><td>O(v²)</td><td>O(e log v)（堆优化）</td></tr>
+</tbody></table></div>
+
+<p><strong>MST 的四条结论</strong>（判断题几乎每年一条）：</p>
+<div class="table-wrapper"><table>
+<thead><tr><th>编号</th><th>命题</th><th>判定</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td>①</td><td>边权两两不同 → MST 唯一</td><td style="white-space:nowrap">✅ 正确</td><td>充分条件，可用「第一条不同的边」反证</td></tr>
+<tr><td>②</td><td>MST 唯一 → 边权两两不同</td><td style="white-space:nowrap">❌ 错误</td><td>反例：三角形边权 1、1、2，MST 唯一但有等权边</td></tr>
+<tr><td>③</td><td>存在等权边 → MST 一定不唯一</td><td style="white-space:nowrap">❌ 错误</td><td>是「不一定唯一」，等权边得能互相替换才会不唯一</td></tr>
+<tr><td>④</td><td>所有边权同时加同一个常数 C → MST 边集不变</td><td style="white-space:nowrap">✅ 正确</td><td>每棵生成树都是 n−1 条边，同时加 (n−1)C，大小关系不变</td></tr>
+<tr><td>⑤</td><td>Kruskal 与 Prim 求出的 MST 边权和一定相同</td><td style="white-space:nowrap">✅ 正确</td><td>边权和是图的性质；但<strong>边集可能不同</strong></td></tr>
+</tbody></table></div>
+
+</section>
+
+<section id="step3">
+<h2 class="section-num"><span class="num-badge">3</span> 三、算法与代码详解</h2>
+
+<p>下面六段代码都可以直接编译运行。每段前面一句话说明它解决什么问题，关键行有注释。</p>
+
+<h3>3.1 邻接矩阵建图</h3>
+<p>解决「点少边多、需要 O(1) 查边权」的存图问题。约定 <code class="inline-code">0</code> 表示无边。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+const int N = 1005;
+int g[N][N];                 // g[u][v] = 边权，0 表示无边
+int n, m;
+int main() {
+    cin &gt;&gt; n &gt;&gt; m;
+    for (int i = 0; i &lt; m; i++) {
+        int u, v, w;
+        cin &gt;&gt; u &gt;&gt; v &gt;&gt; w;
+        g[u][v] = w;
+        g[v][u] = w;         // 无向图：对称位置再写一次
+    }
+    for (int i = 0; i &lt; n; i++) {
+        for (int j = 0; j &lt; n; j++)
+            cout &lt;&lt; g[i][j] &lt;&lt; " ";
+        cout &lt;&lt; endl;
+    }
+    return 0;
+}</code></pre></div>
+<p>要点：空间是 <strong>n × n</strong>，与边数无关；无向图必须对称赋值，漏写 <code class="inline-code">g[v][u]</code> 会让「从 v 出发」的遍历全部失效。</p>
+
+<h3>3.2 邻接表建图</h3>
+<p>解决「点多边少、需要快速枚举某点所有邻居」的存图问题。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;vector&gt;
+using namespace std;
+const int N = 1005;
+vector&lt;int&gt; adj[N];          // adj[u] 存放 u 的所有邻居
+int main() {
+    int n, m;
+    cin &gt;&gt; n &gt;&gt; m;
+    for (int i = 0; i &lt; m; i++) {
+        int u, v;
+        cin &gt;&gt; u &gt;&gt; v;
+        adj[u].push_back(v);
+        adj[v].push_back(u); // 有向图只保留上一行
+    }
+    for (int u = 0; u &lt; n; u++) {
+        cout &lt;&lt; u &lt;&lt; ":";
+        for (int v : adj[u]) cout &lt;&lt; " " &lt;&lt; v;
+        cout &lt;&lt; endl;
+    }
+    return 0;
+}</code></pre></div>
+<p>要点：无向图每条边被 <code class="inline-code">push_back</code> 两次，所以<strong>边结点总数是 2e</strong>；有向图只写一次，边结点是 e。这正是真题 4 与真题 7 的差别。</p>
+
+<h3>3.3 DFS 递归：数连通块</h3>
+<p>解决「这个图分成几个互不相通的片区」的问题，同时检验「DFS 能否判连通」。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;vector&gt;
+using namespace std;
+const int N = 1005;
+vector&lt;int&gt; adj[N];
+bool vis[N];
+void dfs(int u) {
+    vis[u] = true;                   // 先标记，防止绕圈死循环
+    for (int v : adj[u])
+        if (!vis[v]) dfs(v);         // 只往没走过的点走
+}
+int main() {
+    int n, m;
+    cin &gt;&gt; n &gt;&gt; m;
+    for (int i = 0; i &lt; m; i++) {
+        int u, v;
+        cin &gt;&gt; u &gt;&gt; v;
+        adj[u].push_back(v);
+        adj[v].push_back(u);
+    }
+    int cnt = 0;
+    for (int u = 0; u &lt; n; u++)
+        if (!vis[u]) { cnt++; dfs(u); }   // 每启动一次 dfs，就是一个新连通块
+    cout &lt;&lt; cnt &lt;&lt; endl;
+    return 0;
+}</code></pre></div>
+<p>要点：<code class="inline-code">vis[u] = true</code> 必须写在进入函数的第一行。若写在 for 循环里、或忘了写，遇到环就会无限递归。若 <code class="inline-code">cnt == 1</code>，说明图连通。</p>
+
+<h3>3.4 BFS 队列：无权图最短路</h3>
+<p>解决「从起点出发，到每个点最少走几步」的问题，<code class="inline-code">dist</code> 数组同时兼作访问标记。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;queue&gt;
+using namespace std;
+const int N = 1005;
+vector&lt;int&gt; adj[N];
+int dist[N];
+int main() {
+    int n, m, s;
+    cin &gt;&gt; n &gt;&gt; m &gt;&gt; s;
+    for (int i = 0; i &lt; m; i++) {
+        int u, v;
+        cin &gt;&gt; u &gt;&gt; v;
+        adj[u].push_back(v);
+        adj[v].push_back(u);
+    }
+    for (int i = 0; i &lt; n; i++) dist[i] = -1;   // -1 表示还没访问
+    queue&lt;int&gt; q;
+    q.push(s);
+    dist[s] = 0;
+    while (!q.empty()) {
+        int u = q.front();
+        q.pop();
+        for (int v : adj[u])
+            if (dist[v] == -1) {            // 第一次到达，就是最短路
+                dist[v] = dist[u] + 1;
+                q.push(v);
+            }
+    }
+    for (int i = 0; i &lt; n; i++) cout &lt;&lt; dist[i] &lt;&lt; " ";
+    cout &lt;&lt; endl;
+    return 0;
+}</code></pre></div>
+<p>要点：入队时就置 <code class="inline-code">dist</code>，不能等出队再置，否则同一个点会被重复入队。判连通只需数 <code class="inline-code">dist[i] != -1</code> 的个数是否等于 n。</p>
+
+<h3>3.5 Kruskal + 并查集路径压缩</h3>
+<p>解决「稀疏图求最小生成树」的问题：按边权升序贪心，用并查集判断加入后是否成环。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;algorithm&gt;
+using namespace std;
+struct Edge {
+    int u, v, w;
+    bool operator&lt;(const Edge &amp;o) const { return w &lt; o.w; }   // 按边权升序
+};
+int findRoot(int x, vector&lt;int&gt; &amp;parent) {
+    if (parent[x] == x) return x;
+    return parent[x] = findRoot(parent[x], parent);           // 路径压缩
+}
+int main() {
+    int n, m;
+    cin &gt;&gt; n &gt;&gt; m;
+    vector&lt;Edge&gt; edges(m);
+    for (int i = 0; i &lt; m; i++)
+        cin &gt;&gt; edges[i].u &gt;&gt; edges[i].v &gt;&gt; edges[i].w;
+    sort(edges.begin(), edges.end());
+    vector&lt;int&gt; parent(n);
+    for (int i = 0; i &lt; n; i++) parent[i] = i;   // 初始各自成一个集合
+    int total = 0, chosen = 0;
+    for (const Edge &amp;e : edges) {
+        int ru = findRoot(e.u, parent);
+        int rv = findRoot(e.v, parent);
+        if (ru != rv) {                 // 不在同一集合 → 加入不会成环
+            parent[ru] = rv;            // 合并两个集合
+            total += e.w;
+            chosen++;
+            if (chosen == n - 1) break; // 已够 n-1 条，提前结束
+        }
+    }
+    if (chosen == n - 1) cout &lt;&lt; total &lt;&lt; endl;
+    else cout &lt;&lt; "No MST" &lt;&lt; endl;      // 图不连通，没有生成树
+    return 0;
+}</code></pre></div>
+<p>要点：判环条件<strong>只能是 <code class="inline-code">ru != rv</code></strong>。这里的集合用「根指向自己」表示，与真题代码里用 <code class="inline-code">-1</code> 表示根是同一件事，两种写法等价。最后必须检查 <code class="inline-code">chosen == n - 1</code>，否则不连通图会被误报成一个数。</p>
+
+<h3>3.6 Prim（邻接矩阵版）</h3>
+<p>解决「稠密图求最小生成树」的问题：每次从「还没进树」的点里挑一个 <code class="inline-code">key</code> 最小的拉进来，再用它去松弛邻居。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;climits&gt;
+using namespace std;
+int prim(vector&lt;vector&lt;int&gt;&gt; &amp;g, int n) {
+    vector&lt;int&gt; key(n, INT_MAX);      // key[v]：v 到当前树的最小边权
+    vector&lt;bool&gt; inTree(n, false);
+    key[0] = 0;                      // 从 0 号点出发
+    int total = 0;
+    for (int i = 0; i &lt; n; i++) {
+        int u = -1;
+        for (int j = 0; j &lt; n; j++)              // 找离树最近的点
+            if (!inTree[j] &amp;&amp; (u == -1 || key[j] &lt; key[u])) u = j;
+        if (u == -1 || key[u] == INT_MAX) return -1;   // 图不连通
+        inTree[u] = true;
+        total += key[u];
+        for (int v = 0; v &lt; n; v++)
+            if (g[u][v] != 0 &amp;&amp; !inTree[v] &amp;&amp; g[u][v] &lt; key[v])
+                key[v] = g[u][v];    // 有边 + 更短，才更新
+    }
+    return total;
+}
+int main() {
+    int n, m;
+    cin &gt;&gt; n &gt;&gt; m;
+    vector&lt;vector&lt;int&gt;&gt; g(n, vector&lt;int&gt;(n, 0));
+    for (int i = 0; i &lt; m; i++) {
+        int u, v, w;
+        cin &gt;&gt; u &gt;&gt; v &gt;&gt; w;
+        g[u][v] = w;
+        g[v][u] = w;
+    }
+    cout &lt;&lt; prim(g, n) &lt;&lt; endl;
+    return 0;
+}</code></pre></div>
+<p>要点：松弛条件三个部分缺一不可——<code class="inline-code">g[u][v] != 0</code> 判<strong>有边</strong>（0 表示无边）、<code class="inline-code">!inTree[v]</code> 判<strong>没进树</strong>、<code class="inline-code">g[u][v] &lt; key[v]</code> 判<strong>更短</strong>。真题里凡是选项缺一项的，都是错的。</p>
+
+</section>
+<section id="step4">
+<h2 class="section-num"><span class="num-badge">4</span> 四、手工模拟</h2>
+
+<p>下面这张图有 5 个顶点、7 条带权边，本章后面的两种算法都拿它当靶子。请把它抄在草稿纸上，边看边画。</p>
+
+<div style="margin:18px 0;text-align:center">
+<svg viewBox="0 0 500 350" width="100%" style="max-width:500px;height:auto" role="img" aria-label="5 顶点 7 边带权无向图">
+<line x1="95" y1="65" x2="305" y2="65" stroke="#cbd5e1" stroke-width="2.5"></line>
+<line x1="95" y1="65" x2="185" y2="185" stroke="#cbd5e1" stroke-width="2.5"></line>
+<line x1="305" y1="65" x2="185" y2="185" stroke="#cbd5e1" stroke-width="2.5"></line>
+<line x1="305" y1="65" x2="395" y2="185" stroke="#cbd5e1" stroke-width="2.5"></line>
+<line x1="185" y1="185" x2="395" y2="185" stroke="#cbd5e1" stroke-width="2.5"></line>
+<line x1="185" y1="185" x2="290" y2="305" stroke="#cbd5e1" stroke-width="2.5"></line>
+<line x1="395" y1="185" x2="290" y2="305" stroke="#cbd5e1" stroke-width="2.5"></line>
+<text x="200" y="55" text-anchor="middle" font-size="15" font-weight="700" fill="#1a1d28" paint-order="stroke" stroke="#fff" stroke-width="6">4</text>
+<text x="128" y="132" text-anchor="middle" font-size="15" font-weight="700" fill="#1a1d28" paint-order="stroke" stroke="#fff" stroke-width="6">3</text>
+<text x="238" y="128" text-anchor="middle" font-size="15" font-weight="700" fill="#1a1d28" paint-order="stroke" stroke="#fff" stroke-width="6">1</text>
+<text x="362" y="118" text-anchor="middle" font-size="15" font-weight="700" fill="#1a1d28" paint-order="stroke" stroke="#fff" stroke-width="6">2</text>
+<text x="290" y="178" text-anchor="middle" font-size="15" font-weight="700" fill="#1a1d28" paint-order="stroke" stroke="#fff" stroke-width="6">5</text>
+<text x="222" y="258" text-anchor="middle" font-size="15" font-weight="700" fill="#1a1d28" paint-order="stroke" stroke="#fff" stroke-width="6">6</text>
+<text x="356" y="258" text-anchor="middle" font-size="15" font-weight="700" fill="#1a1d28" paint-order="stroke" stroke="#fff" stroke-width="6">7</text>
+<circle cx="95" cy="65" r="21" fill="#eef2ff" stroke="#4f6ef7" stroke-width="2.5"></circle>
+<circle cx="305" cy="65" r="21" fill="#eef2ff" stroke="#4f6ef7" stroke-width="2.5"></circle>
+<circle cx="185" cy="185" r="21" fill="#eef2ff" stroke="#4f6ef7" stroke-width="2.5"></circle>
+<circle cx="395" cy="185" r="21" fill="#eef2ff" stroke="#4f6ef7" stroke-width="2.5"></circle>
+<circle cx="290" cy="305" r="21" fill="#eef2ff" stroke="#4f6ef7" stroke-width="2.5"></circle>
+<text x="95" y="71" text-anchor="middle" font-size="16" font-weight="800" fill="#3b54d4">0</text>
+<text x="305" y="71" text-anchor="middle" font-size="16" font-weight="800" fill="#3b54d4">1</text>
+<text x="185" y="191" text-anchor="middle" font-size="16" font-weight="800" fill="#3b54d4">2</text>
+<text x="395" y="191" text-anchor="middle" font-size="16" font-weight="800" fill="#3b54d4">3</text>
+<text x="290" y="311" text-anchor="middle" font-size="16" font-weight="800" fill="#3b54d4">4</text>
+</svg>
+<p style="font-size:13px;color:var(--text-tertiary);margin-top:-6px">图 4-1　5 顶点 7 边：0-1(4)、0-2(3)、1-2(1)、1-3(2)、2-3(5)、2-4(6)、3-4(7)</p>
+</div>
+
+<h3>4.1 Kruskal：按边权排队，能加就加</h3>
+<p>第一步永远是<strong>排序</strong>。把 7 条边按权值从小到大排好：</p>
+<div class="highlight-box">
+<p style="margin:0">(1,2,1) → (1,3,2) → (0,2,3) → (0,1,4) → (2,3,5) → (2,4,6) → (3,4,7)</p>
+</div>
+<p>第二步逐个扫描。每扫到一条边，先问：它的两个端点现在在不在同一个连通块里？不在 → 选它并合并；在 → 跳过。5 个顶点只需要 4 条边，选满就停。</p>
+<div class="table-wrapper"><table>
+<thead><tr><th>步</th><th>扫描到的边</th><th>权值</th><th>两端所在集合</th><th>判定</th><th>选后各连通块</th><th>累计权值和</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>(1, 2)</td><td>1</td><td>{1} / {2}</td><td>✅ 选入</td><td>{0} {1,2} {3} {4}</td><td>1</td></tr>
+<tr><td>2</td><td>(1, 3)</td><td>2</td><td>{1,2} / {3}</td><td>✅ 选入</td><td>{0} {1,2,3} {4}</td><td>3</td></tr>
+<tr><td>3</td><td>(0, 2)</td><td>3</td><td>{0} / {1,2,3}</td><td>✅ 选入</td><td>{0,1,2,3} {4}</td><td>6</td></tr>
+<tr><td>4</td><td>(0, 1)</td><td>4</td><td>同在 {0,1,2,3}</td><td>❌ 跳过（会成环 0-2-1-0）</td><td>{0,1,2,3} {4}</td><td>6</td></tr>
+<tr><td>5</td><td>(2, 3)</td><td>5</td><td>同在 {0,1,2,3}</td><td>❌ 跳过（会成环 2-1-3-2）</td><td>{0,1,2,3} {4}</td><td>6</td></tr>
+<tr><td>6</td><td>(2, 4)</td><td>6</td><td>{0,1,2,3} / {4}</td><td>✅ 选入，已满 4 条</td><td>{0,1,2,3,4}</td><td>12</td></tr>
+<tr><td>—</td><td>(3, 4)</td><td>7</td><td>—</td><td>⏹ 提前结束，不再扫描</td><td>—</td><td>12</td></tr>
+</tbody></table></div>
+<p>结论：MST 边集为 <strong>{(1,2,1), (1,3,2), (0,2,3), (2,4,6)}</strong>，总权值 <strong>12</strong>。</p>
+
+<div style="margin:18px 0;text-align:center">
+<svg viewBox="0 0 500 350" width="100%" style="max-width:500px;height:auto" role="img" aria-label="该图的最小生成树：绿色为选中边，红色虚线为被跳过的边">
+<line x1="95" y1="65" x2="305" y2="65" stroke="#ef4444" stroke-width="2" stroke-dasharray="7 6" opacity="0.5"></line>
+<line x1="395" y1="185" x2="290" y2="305" stroke="#ef4444" stroke-width="2" stroke-dasharray="7 6" opacity="0.5"></line>
+<line x1="185" y1="185" x2="395" y2="185" stroke="#ef4444" stroke-width="2" stroke-dasharray="7 6" opacity="0.5"></line>
+<line x1="95" y1="65" x2="185" y2="185" stroke="#10b981" stroke-width="4.5"></line>
+<line x1="305" y1="65" x2="185" y2="185" stroke="#10b981" stroke-width="4.5"></line>
+<line x1="305" y1="65" x2="395" y2="185" stroke="#10b981" stroke-width="4.5"></line>
+<line x1="185" y1="185" x2="290" y2="305" stroke="#10b981" stroke-width="4.5"></line>
+<text x="200" y="55" text-anchor="middle" font-size="15" font-weight="700" fill="#b91c1c" paint-order="stroke" stroke="#fff" stroke-width="6">4</text>
+<text x="128" y="132" text-anchor="middle" font-size="15" font-weight="700" fill="#047857" paint-order="stroke" stroke="#fff" stroke-width="6">3</text>
+<text x="238" y="128" text-anchor="middle" font-size="15" font-weight="700" fill="#047857" paint-order="stroke" stroke="#fff" stroke-width="6">1</text>
+<text x="362" y="118" text-anchor="middle" font-size="15" font-weight="700" fill="#047857" paint-order="stroke" stroke="#fff" stroke-width="6">2</text>
+<text x="290" y="178" text-anchor="middle" font-size="15" font-weight="700" fill="#b91c1c" paint-order="stroke" stroke="#fff" stroke-width="6">5</text>
+<text x="222" y="258" text-anchor="middle" font-size="15" font-weight="700" fill="#047857" paint-order="stroke" stroke="#fff" stroke-width="6">6</text>
+<text x="356" y="258" text-anchor="middle" font-size="15" font-weight="700" fill="#b91c1c" paint-order="stroke" stroke="#fff" stroke-width="6">7</text>
+<circle cx="95" cy="65" r="21" fill="#eef2ff" stroke="#4f6ef7" stroke-width="2.5"></circle>
+<circle cx="305" cy="65" r="21" fill="#eef2ff" stroke="#4f6ef7" stroke-width="2.5"></circle>
+<circle cx="185" cy="185" r="21" fill="#eef2ff" stroke="#4f6ef7" stroke-width="2.5"></circle>
+<circle cx="395" cy="185" r="21" fill="#eef2ff" stroke="#4f6ef7" stroke-width="2.5"></circle>
+<circle cx="290" cy="305" r="21" fill="#eef2ff" stroke="#4f6ef7" stroke-width="2.5"></circle>
+<text x="95" y="71" text-anchor="middle" font-size="16" font-weight="800" fill="#3b54d4">0</text>
+<text x="305" y="71" text-anchor="middle" font-size="16" font-weight="800" fill="#3b54d4">1</text>
+<text x="185" y="191" text-anchor="middle" font-size="16" font-weight="800" fill="#3b54d4">2</text>
+<text x="395" y="191" text-anchor="middle" font-size="16" font-weight="800" fill="#3b54d4">3</text>
+<text x="290" y="311" text-anchor="middle" font-size="16" font-weight="800" fill="#3b54d4">4</text>
+</svg>
+<p style="font-size:13px;color:var(--text-tertiary);margin-top:-6px">图 4-2　实线绿边 = 选入 MST 的 4 条边，红色虚线 = 被跳过的 3 条边</p>
+</div>
+
+<h3>4.2 Prim：从 0 号点出发，每次拉最近的进来</h3>
+<p>初始时树里只有 {0}。<code class="inline-code">key[v]</code> 记录「v 到树的最近距离」，一开始只有 0 号是 0，其余全是无穷大。每轮做两件事：挑出树外 <code class="inline-code">key</code> 最小的点拉进来，再用它更新邻居的 <code class="inline-code">key</code>。</p>
+<div class="table-wrapper"><table>
+<thead><tr><th>轮次</th><th>当前树</th><th>树外各点的 key（1 / 2 / 3 / 4）</th><th>选中点</th><th>加入边及权值</th><th>累计</th></tr></thead>
+<tbody>
+<tr><td>初始</td><td>{0}</td><td>4 / 3 / ∞ / ∞</td><td>—</td><td>—</td><td>0</td></tr>
+<tr><td>1</td><td>{0}</td><td>4 / <strong>3</strong> / ∞ / ∞</td><td>2</td><td>(0, 2) 权 3</td><td>3</td></tr>
+<tr><td>2</td><td>{0, 2}</td><td><strong>min(4,1)=1</strong> / — / 5 / 6</td><td>1</td><td>(2, 1) 权 1</td><td>4</td></tr>
+<tr><td>3</td><td>{0, 2, 1}</td><td>— / — / <strong>min(5,2)=2</strong> / 6</td><td>3</td><td>(1, 3) 权 2</td><td>6</td></tr>
+<tr><td>4</td><td>{0, 2, 1, 3}</td><td>— / — / — / <strong>min(6,7)=6</strong></td><td>4</td><td>(2, 4) 权 6</td><td>12</td></tr>
+</tbody></table></div>
+<p>选点顺序：<strong>0 → 2 → 1 → 3 → 4</strong>。第 2 轮里，2 号点把 1 号点的候选值从 4 压到 1，这就是「松弛」；第 4 轮里 3 号点看到 (3,4) 权 7，比 4 号点已有的 6 大，因此<strong>不更新</strong>——这条判断正是真题 24、27、29 反复考的那个空。</p>
+
+<div class="highlight-box green">
+<div class="hb-title">✅ 两种算法互相印证</div>
+<p>Kruskal 选出 {(1,2,1), (1,3,2), (0,2,3), (2,4,6)}，Prim 选出 {(2,1,1), (1,3,2), (0,2,3), (2,4,6)}，是<strong>同一组边</strong>，总权值都是 12。本题没有等权边，所以 MST 唯一，两个算法不可能选出不同结果。若图里出现等权边，两者边集可能不同，但权值和一定相同。</p>
+</div>
+
+<h3>4.3 顺手验一遍 Cayley 公式</h3>
+<p>把这 5 个点补成完全图，共 5×4/2 = 10 条边，它的生成树棵数是 5<sup>3</sup> = 125 棵。而我们这张图只有 7 条边，能选的生成树远少于 125 棵，所以「求最小」这件事才有意义——边越少，选择越受限。</p>
+
+</section>
+
+<section id="step5">
+<h2 class="section-num"><span class="num-badge">5</span> 五、常见陷阱</h2>
+
+<div class="warning-box">
+<div class="wb-title">🚨 陷阱一：无向图邻接表的边结点是 2e，不是 e</div>
+<p>无向图的每条边 (u, v) 在邻接表里要存<strong>两次</strong>：一次挂在 u 的名单上（记录 v），一次挂在 v 的名单上（记录 u）。所以边结点总数是 <strong>2e</strong>。只有<strong>有向图</strong>每条弧只存一次，才是 e。</p>
+<p>答题口诀：<strong>先看有没有「有向」两个字</strong>。题目说「无向简单图，v 个顶点 e 条边」，边结点就是 2e；说「有向图」，才是 e。另外注意题目问的是「边结点（边表结点）」而不是「顶点表结点」——顶点表的个数永远是 v。</p>
+</div>
+
+<div class="warning-box">
+<div class="wb-title">🚨 陷阱二：有向完全图是 n(n−1)，不是 n(n−1)/2</div>
+<p>无向完全图任意两点之间一条边，共 C(n,2) = n(n−1)/2 条。有向完全图任意两点之间<strong>两个方向各一条弧</strong>，正好是无向的两倍，即 <strong>n(n−1)</strong> 条。</p>
+<p>用 n = 3 记住这一对：三个点的无向完全图是三角形，3 条边；有向完全图每边变两条箭头，6 条弧。考场上凡是看到「N 个顶点的有向完全图有 N(N−1)/2 条边」，直接判错。</p>
+</div>
+
+<div class="warning-box">
+<div class="wb-title">🚨 陷阱三：不连通的无向图根本没有生成树</div>
+<p>「生成树包含 n−1 条边」这句话有一个隐形前提：<strong>图是连通的</strong>。若题目只说「n 个顶点的无向图」，那么图可能不连通，此时生成树<strong>不存在</strong>，谈「几条边」毫无意义。</p>
+<p>同理，「n 个顶点、n−1 条边的无向图」也不一定是树：它可能是一个三角形加一个孤立点（3 个点 3 条边）这种「有环且不连通」的结构。凡是把「可能」说成「一定」的选项，都是错的。</p>
+</div>
+
+<div class="warning-box">
+<div class="wb-title">🚨 陷阱四：Kruskal 判环条件写成 ==</div>
+<p>Kruskal 里两个端点<strong>不在同一集合</strong>才能加边，所以条件是 <code class="inline-code">findRoot(u) != findRoot(v)</code>。写成 <code class="inline-code">==</code> 意思完全反过来：只挑「已经连通」的边加入，正好把每一条会成环的边都选上，求出来的是一堆环而不是生成树。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">if (ru != rv) {          // ✅ 不同集合 → 加边不成环
+    parent[ru] = rv;
+    total += e.w;
+}
+// if (ru == rv) { ... }  ❌ 只加会成环的边，结果全错</code></pre></div>
+<p>另外 <code class="inline-code">&gt;=</code>、<code class="inline-code">&lt;=</code> 这两个选项是拿「根结点的编号」比大小，与是否成环毫无关系，纯属干扰项。</p>
+</div>
+
+<div class="warning-box">
+<div class="wb-title">🚨 陷阱五：Prim 松弛时漏掉「有边」判断</div>
+<p>题目约定「无边用 0 表示」时，<code class="inline-code">graph[u][v] == 0</code> 意味着<strong>没有这条边</strong>。此时 if 里必须同时有三件事：</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">if (graph[u][v] != 0 &amp;&amp; !inTree[v] &amp;&amp; graph[u][v] &lt; key[v]) {
+    key[v] = graph[u][v];
+}</code></pre></div>
+<p>漏掉 <code class="inline-code">!= 0</code> 的后果：当 u、v 之间没有边时，<code class="inline-code">graph[u][v]</code> 是 0，而 0 一定小于 <code class="inline-code">key[v]</code>（初始为无穷大），于是 <code class="inline-code">key[v]</code> 被错误地改成 0，最后求出的总权值偏小。写成 <code class="inline-code">== 0</code> 或 <code class="inline-code">&lt;= 0</code> 更糟，等于专门去处理「无边」的情况。</p>
+<p>还有一种常见的漏项是漏掉 <code class="inline-code">graph[u][v] &lt; key[v]</code>：这会导致无条件覆盖，把已经找到的更短候选边冲掉。</p>
+</div>
+
+</section>
+
+<section id="step6">
+<h2 class="section-num"><span class="num-badge">6</span> 六、真题实战</h2>
+
+<div class="card primary">
+<div class="card-title">📊 本章真题概览</div>
+<p style="margin-bottom:4px">覆盖 2023年12月 ~ 2026年12月 共 <strong>13 场考试</strong>，含 <strong>20 道选择题</strong> + <strong>18 道判断题</strong>，共 38 题。</p>
+<p style="margin:0;font-size:14px;color:var(--text-tertiary)">按考点分三组：概念与存储 11 题、遍历 8 题、生成树与 MST 19 题。点击「显示答案」看解析，建议先自己判断再看。</p>
+</div>
+
+<div class="card flat" style="border-left:4px solid var(--purple);background:var(--purple-light)">
+<div class="card-title" style="color:var(--purple-dark)">🔹 考点一：图的基本概念与存储（真题 1~11）</div>
+<p>本组共 11 题，考查邻接矩阵的尺寸、邻接表的边结点个数、完全图的边数、握手定理与欧拉回路的前提。做题要点：先分清「无向 / 有向」，再看问的是「存储空间」还是「边数」。</p>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 1（2023年12月第4题）</div>
+<p>使用邻接矩阵表达 n 个顶点的有向图，则该矩阵的大小为（　　）。</p>
+<p>A. n × (n + 1)</p>
+<p>B. n × n</p>
+<p>C. n × (n − 1)</p>
+<p>D. n × (n − 1) / 2</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：邻接矩阵是一个 n 行 n 列的二维数组，<code class="inline-code">g[i][j]</code> 表示「从 i 到 j 是否有边」。有向图、无向图、有没有自环，都不改变矩阵尺寸——尺寸只由顶点数决定。D 的 n(n−1)/2 是「无向完全图的边数」，把「存储空间」和「边数」搞混了。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 2（2023年12月第12题）</div>
+<p>下面的程序使用出边的邻接表表达有向图，则下列选项中哪个是它表达的图？（　　）</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">#include &lt;iostream&gt;
+struct Edge {
+    int e;
+    Edge * next;
+};
+struct Node {
+    Edge * first;
+};
+int main() {
+    Edge e[5] = {{1, nullptr}, {2, &amp;e[2]},
+                 {3, nullptr}, {3, nullptr}, {0, nullptr}};
+    Node n[4] = {&amp;e[0], &amp;e[1], &amp;e[3], &amp;e[4]};
+    // 其他处理
+    return 0;
+}</code></pre></div>
+<p>A. 图 A</p>
+<p>B. 图 B</p>
+<p>C. 图 C</p>
+<p>D. 图 D</p>
+<p style="font-size:13px;color:var(--text-tertiary)">（原卷四个选项为 0、1、2、3 四个顶点的有向图，此处以「图 A」～「图 D」代指，各选项的边集见解析。）</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：先把邻接表翻译成边集。<code class="inline-code">n[0] → e[0]</code> 得 0→1；<code class="inline-code">n[1] → e[1] → e[2]</code> 得 1→2、1→3；<code class="inline-code">n[2] → e[3]</code> 得 2→3；<code class="inline-code">n[3] → e[4]</code> 得 3→0。于是边集为 {0→1, 1→2, 1→3, 2→3, 3→0}，共 5 条弧，且存在 3→0 这条「回到起点」的弧。逐一比对四个选项的箭头，只有 B 完全吻合。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 3（2023年12月判断第4题）</div>
+<p>N 个顶点的有向完全图（不带自环）有 N × (N − 1) / 2 条边。（　　）</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：×</strong><br>解析：有向完全图中任意两个顶点之间都有<strong>两条方向相反</strong>的弧，边数为 N(N−1)。N(N−1)/2 是无向完全图的边数。以 N = 3 检验：无向完全图 3 条边，有向完全图 6 条弧。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 4（2024年3月第5题）</div>
+<p>使用邻接表表达一个无向简单图，图中包含 v 个顶点、e 条边，则该表中边节点的个数为（　　）。</p>
+<p>A. v × (v − 1)</p>
+<p>B. v × v</p>
+<p>C. 2 × e</p>
+<p>D. e</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：C</strong><br>解析：无向图的每条边 (u, v) 在邻接表里要存两次——一次挂在 u 的出边表上（记录 v），一次挂在 v 的出边表上（记录 u）。所以边结点共 2e 个。对比真题 7：有向图的每条弧只存一次，边结点就是 e 个。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 5（2024年3月判断第4题）</div>
+<p>N 个顶点的无向完全图有 N × (N − 1) 条边。（　　）</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：×</strong><br>解析：无向完全图任意两点之间有一条边，边数为 C(N,2) = N(N−1)/2。N(N−1) 是有向完全图的弧数。以 N = 4 检验：无向完全图 6 条边，有向完全图 12 条。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 6（2024年9月第2题）</div>
+<p>对于一个具有 n 个顶点的无向图，若采用邻接矩阵表示，则该矩阵的大小为（　　）。</p>
+<p>A. n × n / 2</p>
+<p>B. n × n</p>
+<p>C. (n − 1) × (n − 1)</p>
+<p>D. (n + 1) × (n + 1)</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：同真题 1。邻接矩阵永远是 n × n，无向图的矩阵沿主对角线对称、有一半是冗余的，但占用空间仍是 n² 个单元。选项 A 把「有效信息量」当成了「存储空间」。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 7（2024年12月第4题）</div>
+<p>使用邻接表表达一个简单有向图，图中包含 v 个顶点、e 条边，则该出边表中边节点的个数为（　　）。</p>
+<p>A. v × (v − 1)</p>
+<p>B. v × v</p>
+<p>C. 2 × e</p>
+<p>D. e</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：D</strong><br>解析：有向图的每条弧 u→v 只在 u 的出边表里存一次。共有 e 条弧，故边结点 e 个。与真题 4 对照记忆：「无向 2e、有向 e」。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 8（2025年3月第4题）</div>
+<p>下列关于树和图的说法，错误的是（　　）。</p>
+<p>A. 树是一种有向无环图，有向无环图都是一棵树。</p>
+<p>B. 如果把树看做有向图，每个节点指向其子节点，则该图是弱连通图。</p>
+<p>C. N 个顶点且连通的无向图，其最小生成树一定包含 N−1 个条边。</p>
+<p>D. N+1 个顶点、N 条边的有向图，一定不是强连通的。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：A</strong><br>解析：A 后半句错。树确实是特殊的 DAG，但 DAG 不一定是树：一个 DAG 可以有多个入度为 0 的顶点（森林），也可以有「菱形」结构（两个顶点共同指向第三个）。B 正确（父→子的定向图忽略方向后仍连通，故弱连通）。C 正确（生成树定义）。D 正确（强连通至少需要构成经过所有顶点的有向环，N 条弧不够）。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 9（2025年9月第4题）</div>
+<p>下列关于树和图的说法，错误的是（　　）。</p>
+<p>A. 每个连通图都存在生成树。</p>
+<p>B. 每个存在生成树的有向图，都一定是强连通的。</p>
+<p>C. 保留树的所有节点，并把树的每个节点指向其父节点，则可以将树转换为一个有向弱连通图。</p>
+<p>D. 保留树的所有节点，并把树的每个节点指向其子节点，则可以将树转换为一个有向无环图。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：B 错。「有生成树」只要求忽略方向后连通（弱连通），与强连通无关。反例：一条 1→2→3 的有向链，它有生成树，但从 3 无法到达 1，不是强连通。A、C、D 均正确。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 10（2025年9月判断第7题）</div>
+<p>存在一个简单无向图满足：顶点数为 6，边数为 8，6 个顶点的度数分别为 3、3、3、3、2、2。（　　）</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：√</strong><br>解析：先用握手定理验证：度数之和 3+3+3+3+2+2 = 16，恰好等于 2 × 8 = 16，自洽。再验证可图化：6 个顶点、最大度 3，用 Havel-Hakimi 依次剥离可构造出该图（例如 K₄ 的 4 个顶点各度 3，再让 K₄ 中两个顶点各连一个新顶点，两个新顶点度均为 2）。故命题成立。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 11（2026年3月判断第6题）</div>
+<p>若一个图中所有顶点的度数为偶数，则一定存在欧拉回路。（　　）</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：×</strong><br>解析：漏了「连通」这个前提。欧拉回路存在的充要条件是：<strong>图连通</strong>且所有顶点度数为偶数。反例：两个互不相连的三角形，每个顶点度数都是 2（全偶），但无法一笔画遍历所有边。</div></div>
+</div>
+
+<div class="card flat" style="border-left:4px solid var(--teal);background:var(--teal-light)">
+<div class="card-title" style="color:var(--teal-dark)">🔹 考点二：图的遍历（真题 12~19）</div>
+<p>本组共 8 题，考查 DFS / BFS 能否判连通、能否判环，以及两者的时间复杂度。做题要点：两者的复杂度<strong>完全相同</strong>，能力也基本等价，唯一不对称的是「BFS 能求无权最短路」。</p>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 12（2023年12月判断第8题）</div>
+<p>判断图是否连通只能用广度优先搜索算法实现。（　　）</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：×</strong><br>解析：DFS 与 BFS 都能判连通——从任一顶点出发遍历，若最终访问到的顶点数等于 n 则连通，否则不连通。两者只是访问顺序不同，能力等价。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 13（2024年3月判断第8题）</div>
+<p>可以使用深度优先搜索算法判断图的连通性。（　　）</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：√</strong><br>解析：从任一顶点 DFS，统计可达顶点数，等于 n 即连通。这是 DFS 最基本的应用之一。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 14（2024年6月第4题）</div>
+<p>有 V 个顶点、E 条边的图的深度优先搜索遍历时间复杂度为（　　）。</p>
+<p>A. O(V)</p>
+<p>B. O(E)</p>
+<p>C. O(V + E)</p>
+<p>D. O(log(V + E))</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：C</strong><br>解析：用邻接表存储时，每个顶点被访问一次（O(V)），每条边被检查两次（有向图一次，O(E)），合计 O(V + E)。若用邻接矩阵存储则是 O(V²)。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 15（2024年6月判断第10题）</div>
+<p>要判断无向图的连通性，在深度优先搜索和广度优先搜索中选择，深度优先的平均时间复杂度更低。（　　）</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：×</strong><br>解析：两者复杂度完全相同，都是邻接表 O(V+E)、邻接矩阵 O(V²)。差别只在访问顺序、是否需要求最短路（BFS 能求无权最短路，DFS 不能）以及栈空间开销，不在时间复杂度上。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 16（2024年12月判断第9题）</div>
+<p>判断图是否连通，可以通过广度优先搜索实现。（　　）</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：√</strong><br>解析：与真题 12 互为反面。BFS 从起点出发，能到达的顶点集合就是起点所在的连通块；若该集合大小等于 n，则图连通。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 17（2025年3月判断第9题）</div>
+<p>判断无向图中是否有环，可以通过广度优先搜索实现。（　　）</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：√</strong><br>解析：BFS 过程中，若遇到一个「已访问且不是当前顶点父亲」的邻居，说明存在环。DFS 同理（遇到已访问且非父亲的祖先即回边）。两种遍历都能判环。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 18（2025年6月判断第9题）</div>
+<p>有 V 个顶点、E 条边的图的深度优先搜索遍历时间复杂度为 O(V + E)。（　　）</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：√</strong><br>解析：邻接表存储下的标准结论，与真题 14 一致。（若题目明确说「邻接矩阵存储」，则应答 O(V²)。）</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 19（2025年9月第7题）</div>
+<p>对一个包含 V 个顶点、E 条边的图，执行广度优先搜索，其最优时间复杂度是（　　）。</p>
+<p>A. O(V)</p>
+<p>B. O(V + E)</p>
+<p>C. O(V²)</p>
+<p>D. O(E)</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：用邻接表存储时达到最优 O(V + E)。选项 C 的 O(V²) 是邻接矩阵存储的复杂度，不是「最优」。</div></div>
+</div>
+
+<div class="card flat" style="border-left:4px solid var(--orange);background:var(--orange-light)">
+<div class="card-title" style="color:var(--orange-dark)">🔹 考点三：生成树与最小生成树（真题 20~38）</div>
+<p>本组共 19 题，是本章分量最重的一块：生成树的定义与前提、Cayley 公式、Kruskal 与 Prim 的代码填空、MST 唯一性与总权值。做题要点：先检查「连通」二字，再看填空缺的是「有边 / 没进树 / 更短」中的哪一项。</p>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 20（2023年12月第6题）</div>
+<p>一个无向图包含 n 个顶点，则其最小生成树包含多少条边？（　　）</p>
+<p>A. n − 1</p>
+<p>B. n</p>
+<p>C. n + 1</p>
+<p>D. 最小生成树可能不存在。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：D</strong><br>解析：题目只说「无向图」，没说连通。不连通的无向图根本没有生成树，因此「必定包含 n−1 条边」的前提不成立，只能选 D。若题目改为「连通无向图」，答案才是 n−1。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 21（2024年3月第6题）</div>
+<p>关于生成树的说法，错误的是（　　）。</p>
+<p>A. 一个无向连通图可以有多个生成树。</p>
+<p>B. 一个无向图，只要连通，就一定有生成树。</p>
+<p>C. n 个顶点的无向完全图，有 n^(n−2) 棵生成树。</p>
+<p>D. n 个顶点的无向图，生成树包含 n−1 条边。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：D</strong><br>解析：D 的表述缺少「连通」这个前提，与真题 20 是同一个陷阱的两面：不连通的无向图没有生成树，「生成树包含 n−1 条边」这句话对它无从谈起。A、B 是生成树的基本性质，C 是 Cayley 公式，都正确。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 22（2024年3月判断第6题）</div>
+<p>求一个包含 v 个顶点、e 条边的带权连通无向图的最小生成树，Prim 算法的时间复杂度为 O(v × e)。（　　）</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：×</strong><br>解析：朴素 Prim（邻接矩阵 + 线性找最小）是 O(v²)；用二叉堆优化后是 O(e log v)。O(v·e) 是把两种实现混淆后拼出来的量级，不是 Prim 的任何一种标准复杂度。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 23（2024年9月第10题）</div>
+<p>下面最小生成树的 Kruskal 算法程序中，横线处应该填入的是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">struct Edge {
+    int u, v, weight;
+    bool operator &lt;(const Edge &amp; other) const {
+        return weight &lt; other.weight;
+    }
+};
+int findParent(int vertex, vector&lt;int&gt; &amp; parent) {
+    if (parent[vertex] == -1)
+        return vertex;
+    return parent[vertex] = findParent(parent[vertex], parent);
+}
+int main() {
+    int n, m;
+    cin &gt;&gt; n &gt;&gt; m;
+    vector&lt;Edge&gt; edges(m);
+    vector&lt;int&gt; parent(n, -1);
+    int totalWeight = 0;
+    for (int i = 0; i &lt; m; i++)
+        cin &gt;&gt; edges[i].u &gt;&gt; edges[i].v &gt;&gt; edges[i].weight;
+    sort(edges.begin(), edges.end());
+    for (const auto &amp; edge : edges) {
+        int uParent = findParent(edge.u, parent);
+        int vParent = findParent(edge.v, parent);
+        if (__________) {
+            parent[uParent] = vParent;
+            totalWeight += edge.weight;
+        }
+    }
+}</code></pre></div>
+<p>A. uParent == vParent</p>
+<p>B. uParent &gt;= vParent</p>
+<p>C. uParent != vParent</p>
+<p>D. uParent &lt;= vParent</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：C</strong><br>解析：Kruskal 的判断标准是「这条边的两个端点是否已在同一连通块」。不在同一块才能加入，否则会成环。两个端点分别属于不同集合 ⇔ 它们并查集的根不同 ⇔ <code class="inline-code">uParent != vParent</code>。写成 A 就变成「只加会成环的边」，得到的是错误结果；B、D 拿根编号比大小，与是否成环毫无关系。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 24（2024年9月第11题）</div>
+<p>下面 Prim 算法程序中，横线处应该填入的是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int prim(vector&lt;vector&lt;int&gt;&gt; &amp; graph, int n) {
+    vector&lt;int&gt; key(n, INT_MAX);
+    vector&lt;int&gt; parent(n, -1);
+    key[0] = 0;
+    for (int i = 0; i &lt; n; i++) {
+        int u = min_element(key.begin(), key.end()) - key.begin();
+        if (key[u] == INT_MAX)
+            break;
+        for (int v = 0; v &lt; n; v++) {
+            if (__________) {
+                key[v] = graph[u][v];
+                parent[v] = u;
+            }
+        }
+    }
+    int sum = 0;
+    for (int i = 0; i &lt; n; i++) {
+        if (parent[i] != -1) {
+            cout &lt;&lt; "Edge: " &lt;&lt; parent[i] &lt;&lt; " - " &lt;&lt; i &lt;&lt; " Weight: " &lt;&lt; key[i] &lt;&lt; endl;
+            sum += key[i];
+        }
+    }
+    return sum;
+}</code></pre></div>
+<p>A. <code class="inline-code">graph[u][v] &gt;= 0 &amp;&amp; key[v] &gt; graph[u][v]</code></p>
+<p>B. <code class="inline-code">graph[u][v] &lt;= 0 &amp;&amp; key[v] &gt; graph[u][v]</code></p>
+<p>C. <code class="inline-code">graph[u][v] == 0 &amp;&amp; key[v] &gt; graph[u][v]</code></p>
+<p>D. <code class="inline-code">graph[u][v] != 0 &amp;&amp; key[v] &gt; graph[u][v]</code></p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：D</strong><br>解析：本题约定「无边用 0 表示」，所以「有边」= <code class="inline-code">graph[u][v] != 0</code>；「能松弛」= <code class="inline-code">key[v] &gt; graph[u][v]</code>。两条同时成立才更新。A 把 0 也算满足 <code class="inline-code">&gt;= 0</code>，等于承认「无边也可更新」；B、C 恰好反过来，只处理无边的情况。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 25（2025年6月第4题）</div>
+<p>关于生成树的说法，错误的是（　　）。</p>
+<p>A. 一个无向连通图，一定有生成树。</p>
+<p>B. n 个顶点的无向图，其生成树要么不存在，要么一定包含 n−1 条边。</p>
+<p>C. n 个顶点、n−1 条边的无向图，不可能有多颗生成树。</p>
+<p>D. n 个顶点、n−1 条边的无向图，它本身就是自己的生成树。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：D</strong><br>解析：D 错。n 个顶点、n−1 条边的无向图有两种可能：连通（此时是树，确实是自己的生成树）和<strong>不连通</strong>（此时含环且不连通，根本没有生成树）。D 把「可能」说成了「一定」。B 的表述是严谨的（「要么不存在，要么 n−1 条」）；C 也正确，因为 n−1 条边若连通只能是一棵树，生成树唯一。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 26（2025年6月判断第7题）</div>
+<p>n 个顶点的无向完全图，有 n^(n−2) 棵生成树。（　　）</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：√</strong><br>解析：这是 Cayley 公式。验算：n = 3 时 3¹ = 3 棵，n = 4 时 4² = 16 棵。K₄ 的 16 棵生成树与公式一致。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 27（2025年9月第14题）</div>
+<p>下面 Prim 算法程序中，横线处应该填入的是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int prim(vector&lt;vector&lt;int&gt;&gt; &amp; graph, int n) {
+    vector&lt;int&gt; key(n, INT_MAX);
+    vector&lt;int&gt; parent(n, -1);
+    key[0] = 0;
+    for (int i = 0; i &lt; n; i++) {
+        int u = min_element(key.begin(), key.end()) - key.begin();
+        if (key[u] == INT_MAX)
+            break;
+        for (int v = 0; v &lt; n; v++) {
+            if (__________) {
+                key[v] = graph[u][v];
+                parent[v] = u;
+            }
+        }
+    }
+    int sum = 0;
+    for (int i = 0; i &lt; n; i++) {
+        if (parent[i] != -1) {
+            cout &lt;&lt; "Edge: " &lt;&lt; parent[i] &lt;&lt; " - " &lt;&lt; i &lt;&lt; " Weight: " &lt;&lt; key[i] &lt;&lt; endl;
+            sum += key[i];
+        }
+    }
+    return sum;
+}</code></pre></div>
+<p>A. <code class="inline-code">graph[u][v] &gt;= 0 &amp;&amp; key[v] &gt; graph[u][v]</code></p>
+<p>B. <code class="inline-code">graph[u][v] &lt;= 0 &amp;&amp; key[v] &gt; graph[u][v]</code></p>
+<p>C. <code class="inline-code">graph[u][v] == 0 &amp;&amp; key[v] &gt; graph[u][v]</code></p>
+<p>D. <code class="inline-code">graph[u][v] != 0 &amp;&amp; key[v] &gt; graph[u][v]</code></p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：D</strong><br>解析：与 2024年9月第 11 题是同一份代码、同一组选项，考点也相同：<code class="inline-code">!= 0</code> 判有边、<code class="inline-code">&gt;</code> 判可松弛，选 D。八级连续两年用完全相同的代码考同一个空，说明这是必拿分项。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 28（2025年12月第15题）</div>
+<p>对连通无向图执行 Kruskal 算法。已按边权从小到大依次扫描到某条边 e = (u, v)。此时在已经构建的部分 MST 结构中，(u, v) 已在同一连通块内。关于边 e 的处理，下列说法正确的是（　　）。</p>
+<p>A. 必须选入 MST，否则可能不连通。</p>
+<p>B. 一定不能选入 MST（在此扫描顺序下）。</p>
+<p>C. 若后续出现更大的边权，可以回溯改选 e。</p>
+<p>D. 只有当 e 是当前最小边时才能舍弃。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：两个端点已在同一连通块，加入 e 必然形成环，而生成树不允许环，故直接跳过。Kruskal 是<strong>一次性贪心、不回溯</strong>的算法，跳过就不会再回头（C 错）；跳过它也不影响连通性，因为两端已经通过块内其他边连通（A 错）；判断依据只有「是否成环」，与「是不是当前最小边」无关（D 错）。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 29（2026年3月第13题）</div>
+<p>在一个无向带权图中，若使用 Prim 算法从顶点 0 开始构造最小生成树（边权均为正整数，且 graph[u][v] == 0 表示无边），下列代码中横线处应填入（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int prim(vector&lt;vector&lt;int&gt;&gt;&amp; graph, int n) {
+    vector&lt;bool&gt; inMST(n, false);
+    vector&lt;int&gt; minEdge(n, INT_MAX);
+    minEdge[0] = 0;
+    int result = 0;
+    for (int i = 0; i &lt; n; i++) {
+        int u = -1;
+        for (int j = 0; j &lt; n; j++)
+            if (!inMST[j] &amp;&amp; (u == -1 || minEdge[j] &lt; minEdge[u]))
+                u = j;
+        inMST[u] = true;
+        result += minEdge[u];
+        for (int v = 0; v &lt; n; v++)
+            if (__________)
+                minEdge[v] = graph[u][v];
+    }
+    return result;
+}</code></pre></div>
+<p>A. <code class="inline-code">graph[u][v] &amp;&amp; !inMST[v] &amp;&amp; graph[u][v] &lt; minEdge[v]</code></p>
+<p>B. <code class="inline-code">!inMST[v] &amp;&amp; graph[u][v] &lt; minEdge[v]</code></p>
+<p>C. <code class="inline-code">graph[u][v] &gt; 0 &amp;&amp; !inMST[v]</code></p>
+<p>D. <code class="inline-code">!inMST[v] &amp;&amp; minEdge[v] &gt; 0</code></p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：A</strong><br>解析：三个条件缺一不可：① 有边（<code class="inline-code">graph[u][v]</code> 非 0）；② v 还没进树（<code class="inline-code">!inMST[v]</code>）；③ 这条边比 v 当前的候选边更短（<code class="inline-code">graph[u][v] &lt; minEdge[v]</code>）。只有 A 三条齐全。B 漏了「有边」，无边（0）时会把 minEdge[v] 更新为 0；C 漏了「更短」，会无条件覆盖；D 的比较对象写错（拿 minEdge[v] 与 0 比）。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 30（2026年3月判断第4题）</div>
+<p>若一个无向图的最小生成树唯一，则图中所有边权必定各不相同。（　　）</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：×</strong><br>解析：方向搞反了。「边权两两不同」是 MST 唯一的<strong>充分条件</strong>，不是必要条件。反例：三角形三条边权 1、1、2，MST 只能选两条权 1 的边，唯一，但边权有重复。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 31（2026年3月判断第8题）</div>
+<p>如果将连通无向图 G₁ 中所有边的权值都统一增加同一个正整数常数 C，形成图 G₂。则 G₁ 的最小生成树中每条边在 G₂ 中对应的边组成的树，一定是 G₂ 的最小生成树。（　　）</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：√</strong><br>解析：G₂ 中任一生成树的权值 = 对应 G₁ 生成树的权值 + (n−1)·C。所有生成树都加同一个常数，大小关系不变，故最优解不变。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 32（2026年3月判断第9题）</div>
+<p>在图论算法中，Kruskal 算法和 Prim 算法都可以用来求解最小生成树，且这两者的贪心策略无论在任何连通无向图上求得的最小生成树总边权和必定相同。（　　）</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：√</strong><br>解析：MST 的边权和是图的性质，与算法无关。两个算法都正确求出了 MST，所以总权值必然相同。注意：<strong>边集可能不同</strong>（当存在等权边时），但总权值一定相同。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 33（2026年6月第9题）</div>
+<p>某无向带权图有边 (1,2,4)、(1,3,2)、(2,3,1)、(2,4,5)、(3,4,8)、(3,5,10)、(4,5,2)。该图最小生成树的总权值为（　　）。</p>
+<p>A. 7</p>
+<p>B. 8</p>
+<p>C. 9</p>
+<p>D. 10</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：D</strong><br>解析：按边权升序：(2,3,1)、(1,3,2)、(4,5,2)、(1,2,4)、(2,4,5)、(3,4,8)、(3,5,10)。① 选 (2,3,1)；② 选 (1,3,2)，此时 {1,2,3} 连通；③ 选 (4,5,2)，{4,5} 连通；④ (1,2,4)：1、2 已在同一块，跳过；⑤ 选 (2,4,5)，两块合并，5 个顶点全部连通，结束。权值和 1 + 2 + 2 + 5 = 10。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 34（2026年6月判断第7题）</div>
+<p>若一张连通无向图所有边权两两不同，则它的最小生成树一定唯一。（　　）</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：√</strong><br>解析：这是 MST 唯一性的经典充分条件。证明思路：若存在两棵不同的 MST，取它们第一条不同的边 e、f，可推出两条边权相等，与「两两不同」矛盾。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 35（2026年9月第9题）</div>
+<p>关于最小生成树（MST）算法，下列说法正确的是（　　）。</p>
+<p>A. Prim 算法适用于稠密图，Kruskal 算法适用于稀疏图</p>
+<p>B. Prim 算法和 Kruskal 算法得到的最小生成树边集一定完全相同</p>
+<p>C. Kruskal 算法必须使用邻接矩阵存储图</p>
+<p>D. Prim 算法只能处理有向图</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：A</strong><br>解析：A 正确——Prim 的 O(v²) 与边数无关，稠密图划算；Kruskal 的 O(e log e) 随边数增长，稀疏图划算。B 错在「边集」，等权边存在时两者可能选出不同的边集（权值和相同）；C 错，Kruskal 只需要边表 + 并查集，与图的存储形式无关；D 错，Prim 用于无向图（有向图求的是最小树形图，算法不同）。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 36（2026年9月第10题）</div>
+<p>某连通带权无向简单图的边集合为 {(1,2,5), (1,3,1), (2,3,3), (2,4,4), (3,4,2), (3,5,6), (4,5,7)}，其中，每条边的三元组 (u, v, w) 表示结点 u 和结点 v 之间有一条权值为 w 的无向边。使用 Kruskal 算法按边权从小到大扫描，第 3 条被选入最小生成树的边是（　　）。</p>
+<p>A. (1, 2, 5)</p>
+<p>B. (2, 3, 3)</p>
+<p>C. (3, 4, 2)</p>
+<p>D. (4, 5, 7)</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：按边权升序排列：(1,3,1)、(3,4,2)、(2,3,3)、(2,4,4)、(1,2,5)、(3,5,6)、(4,5,7)。第 1 条选 (1,3,1)，第 2 条选 (3,4,2)，第 3 条选 (2,3,3)——此时 2 与 {1,3,4} 尚未连通，3 与 2 也不在同一块，可以加入。故第 3 条是 (2,3,3)。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 37（2026年9月判断第3题）</div>
+<p>若一个连通无向图的最小生成树中存在权值相同的边，则最小生成树一定不唯一。（　　）</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：×</strong><br>解析：「不一定唯一」才是正确表述。反例：三个顶点的三角形，边权 1、1、2。MST 必须选两条，只能选权 1 的两条，唯一，但树中存在权值相同的边。只有当等权边可以互相替换且都能连通时，才会出现多棵 MST。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 38（2026年12月判断第6题）</div>
+<p>在带权连通无向图中，若某条边 e 在其所在的某个环上是权值严格最大的边，则 e 不属于该图的任何一棵最小生成树。（　　）</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：√</strong><br>解析：MST 的环性质：e 在其所在环上严格最大，Kruskal 按边权从小到大扫描时，环上其余边都先于 e 被处理并把 e 的两端连通，e 必然被跳过，故任何一棵 MST 都不含 e。若去掉「严格」二字（环上有等权边）结论就不成立，2026年9月判断第3题考的正是这一点。</div></div>
+</div>
+
+</section>
+
+<section id="cheatsheet"><hr class="divider">
+<h2 class="section-num"><span class="num-badge">📋</span> 知识速查卡</h2>
+
+<h3>本章核心结论汇总表</h3>
+<div class="table-wrapper"><table>
+<thead><tr><th style="width:14%">模块</th><th style="width:46%">结论</th><th style="width:40%">公式 / 数量</th></tr></thead>
+<tbody>
+<tr><td rowspan="4" style="white-space:nowrap;vertical-align:middle">计数</td><td>无向完全图边数</td><td>n(n−1)/2</td></tr>
+<tr><td>有向完全图弧数</td><td>n(n−1)</td></tr>
+<tr><td>度数之和</td><td>Σdeg(v) = 2e（握手定理）</td></tr>
+<tr><td>完全图生成树棵数</td><td>n<sup>n−2</sup>（Cayley）</td></tr>
+<tr><td rowspan="4" style="white-space:nowrap;vertical-align:middle">存储</td><td>邻接矩阵空间</td><td>n × n，O(n²)</td></tr>
+<tr><td>邻接表边结点（无向）</td><td>2e</td></tr>
+<tr><td>邻接表边结点（有向）</td><td>e</td></tr>
+<tr><td>邻接表遍历复杂度</td><td>O(V + E)</td></tr>
+<tr><td rowspan="3">遍历</td><td>DFS 辅助结构</td><td>递归 / 栈</td></tr>
+<tr><td>BFS 辅助结构</td><td>队列</td></tr>
+<tr><td>两者的复杂度</td><td>完全相同：表 O(V+E)，矩阵 O(V²)</td></tr>
+<tr><td rowspan="5" style="white-space:nowrap;vertical-align:middle">生成树</td><td>存在前提</td><td>图<strong>连通</strong>；不连通则没有</td></tr>
+<tr><td>边数</td><td>恰好 n−1 条</td></tr>
+<tr><td>Kruskal 复杂度</td><td>O(e log e)，适合稀疏图</td></tr>
+<tr><td>Prim 复杂度</td><td>O(v²) 朴素，O(e log v) 堆优化，适合稠密图</td></tr>
+<tr><td>MST 唯一性</td><td>边权两两不同 → 唯一（充分不必要）</td></tr>
+</tbody></table></div>
+
+<h3>看到什么关键词 → 用什么结论</h3>
+<div class="table-wrapper"><table>
+<thead><tr><th style="width:40%">题干关键词</th><th style="width:60%">立刻反应</th></tr></thead>
+<tbody>
+<tr><td>「n 个顶点的有向图，邻接矩阵大小」</td><td>n × n，与有无方向、有无边无关</td></tr>
+<tr><td>「无向图 + 邻接表 + 边结点个数」</td><td>2e</td></tr>
+<tr><td>「有向图 + 出边表 + 边结点个数」</td><td>e</td></tr>
+<tr><td>「N 个顶点的有向完全图」</td><td>N(N−1) 条弧</td></tr>
+<tr><td>「N 个顶点的无向完全图」</td><td>N(N−1)/2 条边</td></tr>
+<tr><td>「给出度数序列，问是否存在」</td><td>先求和：和为奇数必不存在；为偶数再除以 2 得边数</td></tr>
+<tr><td>「所有顶点度数为偶数」</td><td>还缺「连通」，否则不是欧拉回路</td></tr>
+<tr><td>「DFS / BFS 的复杂度」</td><td>都是 O(V+E)（邻接表）或 O(V²)（矩阵），不存在谁更低</td></tr>
+<tr><td>「只能用什么搜索判连通」</td><td>错，DFS 与 BFS 都可以</td></tr>
+<tr><td>「n 个顶点的无向图，MST 有几条边」</td><td>先看有没有「连通」，没连通则 MST 不存在</td></tr>
+<tr><td>「n 个顶点的无向完全图，几棵生成树」</td><td>n<sup>n−2</sup></td></tr>
+<tr><td>「Kruskal 的 if 填什么」</td><td>findRoot(u) != findRoot(v)</td></tr>
+<tr><td>「Prim 的 if 填什么」</td><td>有边（!= 0）+ 没进树（!inTree[v]）+ 更短（&lt; key[v]）</td></tr>
+<tr><td>「Prim 的复杂度是 O(v·e)」</td><td>错，是 O(v²) 或 O(e log v)</td></tr>
+<tr><td>「边权两两不同 / MST 唯一」</td><td>前者是后者的充分条件，方向不能反</td></tr>
+<tr><td>「所有边权同时加 C」</td><td>MST 边集不变，权值和增加 (n−1)C</td></tr>
+<tr><td>「Kruskal 与 Prim 的总权值」</td><td>一定相同；边集可能不同</td></tr>
+<tr><td>「第 k 条被选入的边」</td><td>先排序，再逐条判「两端是否已连通」，边扫描边数已选条数</td></tr>
+</tbody></table></div>
+
+</section>
+
+</div></main>
+<button class="back-to-top" id="backToTop">↑</button>
+
+<script>
+const navLinks=document.querySelectorAll('.nav-link');const secs=[];
+navLinks.forEach(l=>{const h=l.getAttribute('href');if(h&&h.startsWith('#')){const e=document.getElementById(h.slice(1));if(e)secs.push({el:e,link:l})}});
+function updateActive(){const sy=window.scrollY+80;let cur=secs[0];for(const s of secs){if(s.el.offsetTop<=sy)cur=s}for(const s of secs)s.link.classList.remove('active');if(cur)cur.link.classList.add('active')}
+window.addEventListener('scroll',updateActive);window.addEventListener('load',updateActive);
+const b=document.getElementById('backToTop');window.addEventListener('scroll',()=>b.classList.toggle('visible',window.scrollY>500));b.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+const mt=document.getElementById('menuToggle'),sb=document.getElementById('sidebar');mt.addEventListener('click',()=>{sb.classList.toggle('open');mt.textContent=sb.classList.contains('open')?'✕':'☰'});navLinks.forEach(l=>{l.addEventListener('click',()=>{if(window.innerWidth<=900){sb.classList.remove('open');mt.textContent='☰'}})});
+function toggleAnswer(b){const c=b.nextElementSibling;const o=c.classList.contains('open');if(o){c.classList.remove('open');b.classList.remove('open');b.innerHTML='<span class=\"arrow\">▶</span> 显示答案'}else{c.classList.add('open');b.classList.add('open');b.innerHTML='<span class=\"arrow\">▶</span> 隐藏答案'}}
+
+// Card Color Cycling
+document.addEventListener('DOMContentLoaded',function(){const colors=['purple','pink','teal','indigo','orange'];const cards=document.querySelectorAll('#step6>.card.success');cards.forEach((card,i)=>{card.classList.remove('success');card.classList.add(colors[i%colors.length])})});
+</script>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    document.querySelectorAll('pre code').forEach(function(block) {
+        hljs.highlightElement(block);
+    });
+});
+</script>
+
+</body></html>

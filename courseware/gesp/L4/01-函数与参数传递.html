@@ -1,0 +1,1561 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>GESP四级培训 · 函数与参数传递</title>
+<style>
+:root{--bg:#fafbfc;--surface:#ffffff;--surface-alt:#f8f9fb;--text:#1a1d28;--text-secondary:#5a6072;--text-tertiary:#8b8fa3;--border:#e4e7ed;--border-light:#eef0f4;--primary:#4f6ef7;--primary-light:#eef2ff;--primary-dark:#3b54d4;--accent:#f59e0b;--accent-light:#fffbeb;--accent-dark:#d97706;--success:#10b981;--success-light:#ecfdf5;--danger:#ef4444;--danger-light:#fef2f2;--font-mono:'SF Mono','Cascadia Code','Consolas','Monaco',monospace;--font-sans:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;--purple:#8b5cf6;--purple-light:#f5f3ff;--purple-dark:#6d28d9;--pink:#ec4899;--pink-light:#fdf2f8;--pink-dark:#be185d;--teal:#14b8a6;--teal-light:#f0fdfa;--teal-dark:#0d9488;--orange:#f97316;--orange-light:#fff7ed;--orange-dark:#c2410c;--indigo:#6366f1;--indigo-light:#eef2ff;--indigo-dark:#4338ca;--gray-50:#f8fafc;--gray-100:#f1f5f9;--gray-800:#1e293b;--shadow-sm:0 1px 2px rgba(0,0,0,.05);--shadow-md:0 4px 12px rgba(0,0,0,.08);--shadow-lg:0 8px 24px rgba(0,0,0,.12)}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}body{font-family:var(--font-sans);background:var(--bg);color:var(--text);line-height:1.7;display:flex;flex-direction:row;min-height:100vh}
+nav.sidebar{position:fixed;top:0;left:0;width:236px;height:100vh;overflow-y:auto;background:var(--surface);border-right:1px solid var(--border);padding:20px 0;z-index:100;flex-shrink:0}
+.sidebar-logo{display:flex;align-items:center;gap:10px;padding:0 20px 16px;border-bottom:1px solid var(--border);margin-bottom:12px;font-weight:700;font-size:15px;color:var(--primary)}.sidebar-logo .icon{font-size:22px}
+.nav-section{margin-bottom:8px}.nav-section-title{padding:6px 20px;font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--text-tertiary);font-weight:600}
+.nav-link{display:block;padding:7px 20px 7px 24px;font-size:13.5px;color:var(--text-secondary);text-decoration:none;border-left:3px solid transparent;transition:all .15s;cursor:pointer}
+.nav-link:hover{color:var(--primary);background:var(--surface-alt)}.nav-link.active{color:var(--primary);border-left-color:var(--primary);background:var(--primary-light);font-weight:600}
+main.main-content{margin-left:236px;flex:1;min-width:0}.content-wrapper{max-width:880px;margin:0 auto;padding:40px 48px 80px}
+h1{font-size:2.2rem;font-weight:800;line-height:1.3;margin-bottom:4px;color:var(--text)}h1 .sub{display:block;font-size:1rem;font-weight:400;color:var(--text-secondary);margin-top:6px}
+.subtitle-main{color:var(--text-tertiary);font-size:15px;margin-bottom:32px;padding-bottom:20px;border-bottom:1px solid var(--border)}
+h2.section-num{font-size:1.35rem;font-weight:700;margin:44px 0 16px;color:var(--text);display:flex;align-items:center;gap:10px;background:linear-gradient(to right,var(--primary-light),transparent);padding-left:16px;border-left:4px solid var(--primary);border-bottom:none;padding-bottom:0}
+h2 .num-badge{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:8px;background:var(--primary);color:#fff;font-size:14px;font-weight:700;flex-shrink:0}
+h3{font-size:1.1rem;font-weight:600;margin:28px 0 10px;color:var(--text)}h4{font-size:1rem;font-weight:600;margin:20px 0 8px;color:var(--text-secondary)}
+p{margin-bottom:14px;color:var(--text-secondary)}strong{color:var(--text);font-weight:600}
+ul,ol{margin:8px 0 16px;padding-left:24px;color:var(--text-secondary)}li{margin-bottom:6px}
+.card{border-radius:12px;padding:18px 22px;margin:20px 0;border:1.5px solid}
+.card.accent{background:var(--accent-light);border-color:var(--accent)}.card.accent .card-title{color:var(--accent-dark)}
+.card.primary{background:var(--primary-light);border-color:var(--primary)}.card.primary .card-title{color:var(--primary-dark)}
+.card.success{background:var(--success-light);border-color:var(--success)}.card.success .card-title{color:#047857}
+.card.danger{background:var(--danger-light);border-color:var(--danger)}.card.danger .card-title{color:#b91c1c}
+.card.purple{background:var(--purple-light);border-color:var(--purple)}.card.purple .card-title{color:var(--purple-dark)}
+.card.pink{background:var(--pink-light);border-color:var(--pink)}.card.pink .card-title{color:var(--pink-dark)}
+.card.teal{background:var(--teal-light);border-color:var(--teal)}.card.teal .card-title{color:var(--teal-dark)}
+.card.indigo{background:var(--indigo-light);border-color:var(--indigo)}.card.indigo .card-title{color:var(--indigo-dark)}
+.card.orange{background:var(--orange-light);border-color:var(--orange)}.card.orange .card-title{color:var(--orange-dark)}
+.card.flat{background:var(--surface);border-color:var(--border);box-shadow:var(--shadow-sm)}.card.flat .card-title{color:var(--text-secondary)}
+.highlight-box{border-radius:10px;padding:16px 20px;margin:18px 0;border-left:4px solid;background:linear-gradient(135deg,var(--primary-light),#fff);font-size:14.5px}.highlight-box.green{background:linear-gradient(135deg,var(--success-light),#fff);border-color:var(--success)}.highlight-box.yellow{background:linear-gradient(135deg,var(--accent-light),#fff);border-color:var(--accent)}.highlight-box.purple{background:linear-gradient(135deg,var(--purple-light),#fff);border-color:var(--purple)}.highlight-box.red{background:linear-gradient(135deg,var(--danger-light),#fff);border-color:var(--danger)}.highlight-box .hb-title{font-weight:700;font-size:14px;margin-bottom:6px;display:flex;align-items:center;gap:6px}.highlight-box p:last-child{margin-bottom:0}
+.think-box{background:linear-gradient(135deg,#f0f4ff,#fff);border:1.5px dashed var(--indigo);border-radius:12px;padding:16px 20px;margin:18px 0}.think-box .tb-title{font-weight:700;color:var(--indigo-dark);font-size:14px;margin-bottom:6px;display:flex;align-items:center;gap:6px}.think-box p:last-child{margin-bottom:0}
+.warning-box{background:var(--danger-light);border:1.5px solid var(--danger);border-radius:10px;padding:14px 18px;margin:18px 0;font-size:14px;color:#991b1b}.warning-box .wb-title{font-weight:700;font-size:14px;margin-bottom:4px;display:flex;align-items:center;gap:6px;color:#b91c1c}.warning-box p:last-child{margin-bottom:0}.warning-box .code-block{margin:10px 0}
+.tip-box{background:linear-gradient(135deg,var(--accent-light),#fff);border:1.5px solid var(--accent);border-radius:10px;padding:14px 18px;margin:18px 0;font-size:14px}.tip-box .tip-title{font-weight:700;font-size:14px;margin-bottom:4px;display:flex;align-items:center;gap:6px;color:var(--accent-dark)}.tip-box p:last-child{margin-bottom:0}
+.key-point{display:inline-block;background:linear-gradient(135deg,var(--primary-light),#e0e7ff);color:var(--primary-dark);font-weight:600;padding:1px 10px;border-radius:4px;font-size:inherit}.key-point.success{background:linear-gradient(135deg,var(--success-light),#d1fae5);color:#047857}.key-point.warn{background:linear-gradient(135deg,var(--accent-light),#fef3c7);color:var(--accent-dark)}.key-point.danger{background:linear-gradient(135deg,var(--danger-light),#fee2e2);color:#b91c1c}
+.card-title{font-weight:700;font-size:14px;margin-bottom:8px;text-transform:uppercase;letter-spacing:.3px}.card p:last-child{margin-bottom:0}
+.quote-box{background:var(--accent-light);border-left:4px solid var(--accent);padding:14px 18px;margin:18px 0;border-radius:0 8px 8px 0;font-size:14.5px;color:var(--text-secondary)}
+.table-wrapper{overflow-x:auto;margin:16px 0}table{width:100%;border-collapse:collapse;font-size:14px}
+thead th{background:var(--surface-alt);color:var(--text-secondary);font-weight:600;padding:10px 14px;text-align:left;border-bottom:2px solid var(--border);font-size:13px}
+tbody td{padding:10px 14px;border-bottom:1px solid var(--border-light);color:var(--text-secondary)}tbody tr:hover{background:var(--surface-alt)}
+.mono{font-family:var(--font-mono);color:var(--primary);font-size:13px}
+.code-block{background:#1e293b;border-radius:10px;margin:16px 0;overflow:hidden;position:relative}
+.code-block .lang-tag{position:absolute;top:8px;right:10px;font-size:11px;color:#94a3b8;background:#334155;padding:2px 8px;border-radius:4px;font-family:var(--font-mono)}
+.code-block pre{padding:18px 20px;overflow-x:auto;font-family:var(--font-mono);font-size:13.5px;line-height:1.6;color:#e2e8f0;margin:0}
+
+.inline-code{font-family:var(--font-mono);background:var(--surface-alt);padding:2px 6px;border-radius:4px;font-size:13px;color:var(--primary);border:1px solid var(--border-light)}
+hr.divider{border:none;border-top:1px solid var(--border);margin:32px 0}hr.divider.dashed{border-top-style:dashed}
+.back-to-top{position:fixed;bottom:28px;right:28px;width:44px;height:44px;border-radius:50%;background:var(--surface);border:1px solid var(--border);color:var(--text-secondary);font-size:20px;cursor:pointer;display:none;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.08);z-index:200;transition:all .2s}
+.back-to-top:hover{background:var(--primary);color:#fff;border-color:var(--primary)}.back-to-top.visible{display:flex}
+.goal-box{background:linear-gradient(135deg,var(--primary-light),#fff);border:1.5px solid var(--primary);border-radius:12px;padding:18px 22px;margin:20px 0}
+.goal-box h3{color:var(--primary-dark);margin-top:0;font-size:15px}.goal-box ul{margin-bottom:0}
+.tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:4px;font-weight:600;margin-right:4px}
+.tag-blue{background:var(--primary-light);color:var(--primary)}.tag-green{background:var(--success-light);color:var(--success)}.tag-red{background:var(--danger-light);color:var(--danger)}.tag-yellow{background:var(--accent-light);color:var(--accent-dark)}
+.answer-toggle{display:inline-flex;align-items:center;gap:6px;margin-top:12px;padding:7px 16px;border:1.5px solid var(--primary);border-radius:6px;background:var(--primary-light);color:var(--primary);font-size:13px;font-weight:600;cursor:pointer;transition:all .2s;font-family:var(--font-sans)}
+.answer-toggle:hover{background:var(--primary);color:#fff}.answer-toggle .arrow{display:inline-block;transition:transform .25s;font-size:12px}
+.answer-toggle.open .arrow{transform:rotate(90deg)}.answer-content{max-height:0;overflow:hidden;transition:max-height .35s ease-out,opacity .25s;opacity:0}
+.answer-content.open{max-height:600px;opacity:1}.answer-content .quote-box{margin-top:12px;margin-bottom:0}
+.vis{background:linear-gradient(135deg,#f0f4ff,#fff);border:1.5px dashed var(--primary);border-radius:12px;padding:16px;margin:16px 0;text-align:center}
+.vis svg{max-width:100%;height:auto}.vis-caption{font-size:13px;color:var(--text-tertiary);margin-top:8px}
+@media(max-width:900px){
+nav.sidebar{transform:translateX(-100%);transition:transform .3s}nav.sidebar.open{transform:translateX(0)}
+.menu-toggle{display:flex!important;position:fixed;top:14px;left:14px;z-index:300;width:40px;height:40px;border-radius:8px;background:var(--surface);border:1px solid var(--border);align-items:center;justify-content:center;font-size:20px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+main.main-content{margin-left:0;padding-top:10px}.content-wrapper{padding:24px 20px 60px}h1{font-size:1.7rem}}
+@media(min-width:901px){.menu-toggle{display:none}}
+nav.sidebar::-webkit-scrollbar{width:4px}nav.sidebar::-webkit-scrollbar-track{background:transparent}nav.sidebar::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}.content-wrapper>*{animation:fadeUp .4s ease-out}
+</style>
+<link rel="stylesheet" href="/vendor/highlight/atom-one-dark.min.css">
+<script src="/vendor/highlight/highlight.min.js"></script>
+</head><body>
+<button class="menu-toggle" id="menuToggle">☰</button>
+<nav class="sidebar" id="sidebar">
+<div class="sidebar-logo"><span class="icon">🧩</span> GESP 四级 · 函数与参数传递</div>
+<div class="nav-section"><div class="nav-section-title">教学流程</div>
+<a class="nav-link active" href="#step1">第一步：生活引入</a>
+<a class="nav-link" href="#step2">第二步：核心概念</a>
+<a class="nav-link" href="#step3">第三步：语法详解</a>
+<a class="nav-link" href="#step4">第四步：手工模拟</a>
+<a class="nav-link" href="#step5">第五步：常见陷阱</a>
+<a class="nav-link" href="#step6">第六步：真题实战</a>
+<a class="nav-link" href="#cheatsheet">速查表</a>
+</div>
+<div class="nav-section"><div class="nav-section-title">课程导航</div>
+<a class="nav-link" href="01-函数与参数传递.html">01 · 函数与参数传递</a>
+<a class="nav-link" href="02-指针.html">02 · 指针</a>
+<a class="nav-link" href="03-结构体与数组.html">03 · 结构体、一维数组与字符串</a>
+<a class="nav-link" href="04-二维数组.html">04 · 二维数组与多维数组</a>
+<a class="nav-link" href="05-排序与稳定性.html">05 · 排序与稳定性</a>
+<a class="nav-link" href="06-递推与复杂度.html">06 · 递推与复杂度估算</a>
+<a class="nav-link" href="07-文件与异常.html">07 · 文件与异常</a>
+</div></nav>
+<main class="main-content"><div class="content-wrapper">
+<div class="hero-section" style="text-align:center;padding:40px 20px 28px;background:linear-gradient(135deg,#1a1d28 0%,#2a2d3a 60%,#1e293b 100%);border-radius:16px;margin-bottom:28px;border:1px solid #334155;position:relative;overflow:hidden">
+<div style="position:absolute;top:-40px;right:-40px;width:200px;height:200px;background:radial-gradient(circle,var(--primary) 0%,transparent 70%);opacity:.15;border-radius:50%"></div>
+<div style="position:absolute;bottom:-60px;left:-30px;width:180px;height:180px;background:radial-gradient(circle,var(--accent) 0%,transparent 70%);opacity:.1;border-radius:50%"></div>
+<h1 style="font-size:32px;font-weight:800;color:#fff;margin:0 0 6px;letter-spacing:-.5px;position:relative">🧩 GESP C++ 四级 · 函数与参数传递</h1>
+<p style="font-size:16px;color:#94a3b8;margin:0 0 20px;position:relative">定义、调用与声明、形参与实参、作用域、值传递/引用传递/指针传递</p>
+<div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;position:relative">
+<span style="background:rgba(79,110,247,.2);color:#93a5ff;padding:5px 14px;border-radius:20px;font-size:13px;font-weight:600;border:1px solid rgba(79,110,247,.3)">⚡ 选择 43 题 + 判断 27 题</span>
+<span style="background:rgba(245,158,11,.15);color:#fbbf24;padding:5px 14px;border-radius:20px;font-size:13px;font-weight:600;border:1px solid rgba(245,158,11,.25)">📊 15 场考试中 15 场出现</span>
+<span style="background:rgba(16,185,129,.15);color:#34d399;padding:5px 14px;border-radius:20px;font-size:13px;font-weight:600;border:1px solid rgba(16,185,129,.25)">⭐ 本讲占客观题 19.8%</span>
+</div></div>
+<section id="step1">
+<h2 class="section-num"><span class="num-badge">1</span> 一、生活引入</h2>
+<div class="card accent">
+<div class="card-title">🎯 本节学习目标</div>
+<ul>
+<li>说清函数定义的四个组成部分，能判断一段代码能否通过编译与链接</li>
+<li>区分声明与定义，知道调用点之前必须有声明、定义可以放在后面</li>
+<li>按位置把实参对到形参上，会用默认参数且不写出二义性调用</li>
+<li>画出值传递、引用传递、指针传递的内存图，判断函数调用后实参是否改变</li>
+<li>分辨全局、局部、块内、形参四层作用域，会用 <code class="inline-code">::</code> 取被遮蔽的全局变量</li>
+</ul>
+</div>
+<h3>1.1 一台复印机与一份原件</h3>
+<div class="highlight-box">
+<div class="hb-title">🔑 🎯 本节学习目标</div>
+<ul>
+<li>说清函数定义的四要素，判断一段代码能否编译、能否链接</li>
+<li>分清声明与定义，知道调用点之前必须有什么</li>
+<li>按位置把实参对到形参，会用默认参数且不写出二义性</li>
+<li>画出三种传递的内存图，判断调用之后实参到底变没变</li>
+</ul>
+</div>
+<p>生活里有两件事长得很像，结果完全不同。</p>
+<p>第一件：你把一份文件交给同事，他拿去<strong>复印了一份</strong>，然后在复印件上改得面目全非。等你拿回自己那份，一个字都没变。这就是<strong>值传递</strong>——函数拿到的是一份副本。</p>
+<p>第二件：你把<strong>原件</strong>递过去，他在上面直接划改。拿回来的时候，文件已经变了。这就是<strong>引用传递</strong>——函数拿到的是同一个东西。</p>
+<p>第三件介于两者之间：你给他一张写着「文件放在第三排第二个柜子」的纸条。他照着纸条找到柜子，取出文件来改，你的文件就变了；但如果他只是把纸条上的柜号改成别的，你的文件还是原样。这就是<strong>指针传递</strong>——纸条是副本，柜子里的东西是原件。</p>
+<p>C++ 的函数调用，永远在这三种关系里选一种。看不懂一道函数题，九成是因为没先问一句：<strong>这个形参，到底是复印件、原件，还是一张写着地址的纸条？</strong></p>
+<h3>1.2 为什么这一章必须先画图</h3>
+<p>人脑读代码是线性的，从左往右扫过去，很容易把 <code class="inline-code">x = 100</code> 读成「变量 x 变成 100」。但计算机执行函数时是「跳过去、开一块新内存、改那块新内存、再跳回来」。那块新内存就是栈帧，函数一返回就整块销毁。</p>
+<p>所以本章的操作规程只有一条：<strong>遇到调用，先画三行——调用者有什么、被调函数的帧里有什么、哪些名字指向同一格</strong>。图画出来，答案自己就浮出来了。</p>
+<h3>1.3 本章在四级里的位置</h3>
+<p>这一章是后面所有内容的地基。递归要靠「每层调用都有独立的形参副本」才能成立；排序里的 <code class="inline-code">swap</code> 写不对，整个排序就废；结构体、类传参时的拷贝开销，也全靠引用与指针来解决。70 道真题里没有一道需要复杂算法，全部是在考「你有没有看清内存」。</p>
+</section>
+<section id="step2">
+<h2 class="section-num"><span class="num-badge">2</span> 二、核心概念</h2>
+<h3>2.1 一个函数由四部分组成</h3>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>要素</th>
+<th>位置</th>
+<th>要求</th>
+</tr></thead>
+<tbody>
+<tr><td>返回类型</td><td>函数名之前</td><td>必须有；无返回值写 <code class="inline-code">void</code></td></tr>
+<tr><td>函数名</td><td>紧跟返回类型</td><td>必须有，调用时靠它定位</td></tr>
+<tr><td>参数表</td><td>圆括号内</td><td>可以为空，每个形参必须写类型</td></tr>
+<tr><td>函数体</td><td>花括号内</td><td>真正执行的语句</td></tr>
+</tbody></table></div>
+<p>调用一次，机器压入一帧栈：形参、局部变量都在这帧里。函数返回，整帧销毁。这就是「函数没被调用时，它的参数不占内存」的原因。</p>
+<div class="code-block"><span class="lang-tag">CPP</span>
+<pre><code class="language-cpp">int square(int x) { return x * x; }   // 有返回值
+void show(int x)  { cout &lt;&lt; x; }      // 无返回值
+int now()         { return 2026; }    // 无参数</code></pre></div>
+<h3>2.2 三种参数传递对比</h3>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>对比项</th>
+<th>值传递 <code class="inline-code">int x</code></th>
+<th>引用传递 <code class="inline-code">int&amp; x</code></th>
+<th>指针传递 <code class="inline-code">int* p</code></th>
+</tr></thead>
+<tbody>
+<tr><td>调用写法</td><td><code class="inline-code">f(a)</code></td><td><code class="inline-code">f(a)</code></td><td><code class="inline-code">f(&amp;a)</code></td></tr>
+<tr><td>形参里装什么</td><td>a 的副本</td><td>就是 a 本身（别名）</td><td>a 的地址</td></tr>
+<tr><td>改形参，实参变吗</td><td>不变</td><td>变</td><td><code class="inline-code">*p = ...</code> 才变</td></tr>
+<tr><td>是否复制对象</td><td>复制整个对象</td><td>不复制</td><td>只复制地址</td></tr>
+<tr><td>能不能为空</td><td>不涉及</td><td>必须绑定对象</td><td>可传 <code class="inline-code">nullptr</code></td></tr>
+<tr><td>典型用途</td><td>小数据、只读计算</td><td>大对象、需要回写</td><td>数组、动态内存、可空参数</td></tr>
+</tbody></table></div>
+<p>一句话记：<strong>值传递给复印件，引用传递给原件，指针传递给写着地址的纸条</strong>。</p>
+<h3>2.3 形参与实参的对应</h3>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>对比项</th>
+<th>形参</th>
+<th>实参</th>
+</tr></thead>
+<tbody>
+<tr><td>写在哪</td><td>函数定义的参数表</td><td>函数调用的括号里</td></tr>
+<tr><td>什么时候确定</td><td>写函数的时候</td><td>调用的时候</td></tr>
+<tr><td>有没有内存</td><td>调用时才在栈上创建</td><td>本来就是调用者的变量或临时值</td></tr>
+<tr><td>作用域</td><td>只在函数体内</td><td>调用者所在的那段代码</td></tr>
+<tr><td>名字</td><td>声明中可以省略</td><td>不必有名字，可以是表达式</td></tr>
+</tbody></table></div>
+<p>对应只看三件事：<strong>个数、顺序、类型</strong>。名字完全不相干，<code class="inline-code">f(a, b)</code> 传进去的第一个值永远给第一个形参。</p>
+<div class="vis">
+<svg viewBox="0 0 680 220" width="680" height="220" role="img" aria-label="main 调用 f、f 调用 g 的三层栈帧示意">
+<rect x="0" y="0" width="680" height="220" fill="#f8fafc"/>
+<text x="340" y="20" text-anchor="middle" font-size="13" fill="#1e293b">调用栈：每进一层函数，就压入一帧新的形参与局部变量</text>
+<line x1="86" y1="172" x2="86" y2="54" stroke="#94a3b8" stroke-width="2"/>
+<polygon points="86,40 80,54 92,54" fill="#94a3b8"/>
+<text x="70" y="112" text-anchor="middle" font-size="11" fill="#64748b" transform="rotate(-90 70 112)">调用方向</text>
+<rect x="120" y="32" width="452" height="42" rx="8" fill="#eef2ff" stroke="#4f6ef7"/>
+<text x="132" y="49" font-size="12" fill="#3730a3">g(n)　第三层</text>
+<text x="132" y="65" font-size="11" fill="#1e293b">形参 n = 4（y 的副本）　　局部变量：无</text>
+<text x="466" y="58" font-size="11" fill="#b91c1c">return 10</text>
+<rect x="120" y="82" width="452" height="42" rx="8" fill="#eef2ff" stroke="#4f6ef7"/>
+<text x="132" y="99" font-size="12" fill="#3730a3">f(x)　第二层</text>
+<text x="132" y="115" font-size="11" fill="#1e293b">形参 x = 3（a 的副本）　　局部变量 y = 4</text>
+<text x="466" y="108" font-size="11" fill="#b91c1c">返回 10</text>
+<rect x="120" y="132" width="452" height="42" rx="8" fill="#ecfdf5" stroke="#10b981"/>
+<text x="132" y="149" font-size="12" fill="#047857">main　第一层</text>
+<text x="132" y="165" font-size="11" fill="#1e293b">局部变量 a = 3、b = 10（b 承接 f 的返回值）</text>
+<text x="340" y="194" text-anchor="middle" font-size="11" fill="#64748b">g 返回后整帧销毁，n 随之消失；f 返回后 x、y 消失，只有返回值带回 main</text>
+<text x="340" y="212" text-anchor="middle" font-size="11" fill="#b91c1c">关键：形参 x 是 a 的副本，改 x 时 a 一动不动</text>
+</svg>
+<div class="vis-caption">三层栈帧由下往上压栈，每层的形参都是上一层的副本，返回时整帧销毁</div>
+</div>
+</section>
+<section id="step3">
+<h2 class="section-num"><span class="num-badge">3</span> 三、语法详解</h2>
+<h3>3.1 定义、声明、调用写在一起</h3>
+<div class="code-block"><span class="lang-tag">CPP</span>
+<pre><code class="language-cpp">int add(int a, int b = 1);      // 声明：只给类型和默认值，结尾有分号
+
+int main() {
+    int x = 5;
+    cout &lt;&lt; add(x) &lt;&lt; endl;     // 3.2 之前见过声明，编译通过；b 取默认值 1
+    cout &lt;&lt; add(x, 2) &lt;&lt; endl;  // 显式传 b，默认值被覆盖
+    return 0;
+}
+
+int add(int a, int b) {         // 定义：不能再写 = 1
+    return a + b;               // return 交出值并结束函数
+}
+
+void reset(int&amp; v) {            // 引用形参：改 v 就是改实参
+    v = 0;
+}
+
+void bump(int* p) {             // 指针形参：必须解引用才落到实参
+    (*p)++;
+}</code></pre></div>
+<h3>3.2 三种传递并排看</h3>
+<div class="code-block"><span class="lang-tag">CPP</span>
+<pre><code class="language-cpp">void byValue(int x)    { x = 100; }    // 只改副本
+void byRef(int&amp; x)     { x = 200; }    // 改的就是实参
+void byPointer(int* p) { *p = 300; }   // 解引用后改实参
+
+int a = 1, b = 2, c = 3;
+byValue(a);        // a 还是 1
+byRef(b);          // b 变成 200
+byPointer(&amp;c);     // c 变成 300</code></pre></div>
+<h3>3.3 常见报错对照表</h3>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>报错信息</th>
+<th>原因</th>
+<th>改法</th>
+</tr></thead>
+<tbody>
+<tr><td><code class="inline-code">'f' was not declared in this scope</code></td><td>未声明就调用</td><td>在调用点之前补 <code class="inline-code">int f(int);</code></td></tr>
+<tr><td><code class="inline-code">return-statement with a value, in function returning 'void'</code></td><td>返回类型不匹配</td><td><code class="inline-code">void</code> 函数只写裸 <code class="inline-code">return;</code></td></tr>
+<tr><td><code class="inline-code">control reaches end of non-void function</code></td><td>有路径没 <code class="inline-code">return</code></td><td>每条分支都补上返回值</td></tr>
+<tr><td><code class="inline-code">conflicting declaration 'int f(int)'</code></td><td>声明与定义的参数表不一致</td><td>两处类型、个数改成一致</td></tr>
+<tr><td><code class="inline-code">redefinition of 'int f(int)'</code></td><td>同一函数定义了两次</td><td>只保留一份定义</td></tr>
+<tr><td><code class="inline-code">'ra' declared as reference but not initialized</code></td><td>引用未初始化</td><td>写成 <code class="inline-code">int&amp; ra = a;</code></td></tr>
+<tr><td><code class="inline-code">cannot bind non-const lvalue reference to an rvalue</code></td><td>引用绑到了表达式</td><td>先存变量，或改用 <code class="inline-code">const int&amp;</code></td></tr>
+<tr><td><code class="inline-code">too few arguments to function</code></td><td>实参个数不足</td><td>补齐实参，或给形参加默认值</td></tr>
+<tr><td><code class="inline-code">call of overloaded 'f(int)' is ambiguous</code></td><td>默认参数与重载撞车</td><td>删掉重复的重载版本</td></tr>
+<tr><td><code class="inline-code">uninitialized local variable 'x' used</code></td><td>局部变量没赋初值就用</td><td>定义时给初值</td></tr>
+</tbody></table></div>
+<div class="vis">
+<svg viewBox="0 0 680 220" width="680" height="220" role="img" aria-label="值传递、引用传递、指针传递的内存布局对比">
+<rect x="0" y="0" width="680" height="220" fill="#f8fafc"/>
+<text x="340" y="16" text-anchor="middle" font-size="12" fill="#1e293b">同一个 a = 10，三种传参在内存里的三种关系</text>
+<text x="14" y="52" font-size="12" fill="#3730a3">值传递</text>
+<rect x="96" y="36" width="80" height="36" rx="6" fill="#eef2ff" stroke="#4f6ef7"/>
+<text x="104" y="50" font-size="9" fill="#64748b">a</text>
+<text x="136" y="63" text-anchor="middle" font-size="14" fill="#1e293b">10</text>
+<line x1="180" y1="54" x2="244" y2="54" stroke="#94a3b8" stroke-dasharray="4 3"/>
+<polygon points="252,54 240,49 240,59" fill="#94a3b8"/>
+<text x="212" y="47" text-anchor="middle" font-size="9" fill="#64748b">复制</text>
+<rect x="254" y="36" width="80" height="36" rx="6" fill="#f5f3ff" stroke="#8b5cf6"/>
+<text x="262" y="50" font-size="9" fill="#64748b">x</text>
+<text x="294" y="63" text-anchor="middle" font-size="14" fill="#1e293b">10</text>
+<text x="350" y="59" font-size="11" fill="#b91c1c">两块格子，改 x 不动 a</text>
+<text x="14" y="110" font-size="12" fill="#3730a3">引用传递</text>
+<rect x="96" y="92" width="80" height="36" rx="6" fill="#eef2ff" stroke="#4f6ef7"/>
+<text x="104" y="106" font-size="9" fill="#64748b">a</text>
+<text x="136" y="119" text-anchor="middle" font-size="14" fill="#1e293b">10</text>
+<rect x="254" y="98" width="46" height="24" rx="6" fill="#fef3c7" stroke="#f59e0b"/>
+<text x="277" y="115" text-anchor="middle" font-size="12" fill="#b45309">x</text>
+<line x1="252" y1="110" x2="184" y2="110" stroke="#f59e0b" stroke-width="1.5"/>
+<polygon points="176,110 188,105 188,115" fill="#f59e0b"/>
+<text x="350" y="115" font-size="11" fill="#b91c1c">同一块格子，x 是别名</text>
+<text x="14" y="180" font-size="12" fill="#3730a3">指针传递</text>
+<text x="140" y="172" text-anchor="middle" font-size="9" fill="#64748b">地址 0x1000</text>
+<rect x="96" y="176" width="88" height="34" rx="6" fill="#eef2ff" stroke="#4f6ef7"/>
+<text x="104" y="190" font-size="9" fill="#64748b">a</text>
+<text x="146" y="201" text-anchor="middle" font-size="14" fill="#1e293b">10</text>
+<rect x="296" y="176" width="104" height="34" rx="6" fill="#ecfdf5" stroke="#10b981"/>
+<text x="348" y="197" text-anchor="middle" font-size="12" fill="#047857">p = 0x1000</text>
+<line x1="294" y1="192" x2="192" y2="192" stroke="#10b981" stroke-width="1.5"/>
+<polygon points="184,192 196,187 196,197" fill="#10b981"/>
+<text x="243" y="185" text-anchor="middle" font-size="9" fill="#047857">*p</text>
+<text x="412" y="190" font-size="11" fill="#b91c1c">p 存的是 a 的地址</text>
+<text x="412" y="205" font-size="10" fill="#64748b">（p 本身也是副本）</text>
+</svg>
+<div class="vis-caption">值传递多开一格，引用传递共用一格，指针传递另存一格地址再指回去</div>
+</div>
+</section>
+<section id="step4">
+<h2 class="section-num"><span class="num-badge">4</span> 四、手工模拟</h2>
+<h3>4.1 逐帧推演：main 调 f，f 再调 g</h3>
+<div class="code-block"><span class="lang-tag">CPP</span>
+<pre><code class="language-cpp">int g(int n) { n += 1; return n * 2; }        // 第 2 层
+int f(int x) { int y = x + 1; return g(y); }  // 第 1 层
+int main() { int a = 3, b; b = f(a); }        // 第 0 层</code></pre></div>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>步骤</th>
+<th>执行动作</th>
+<th>调用栈（底→顶）</th>
+<th>a</th>
+<th>b</th>
+<th>x</th>
+<th>y</th>
+<th>n</th>
+</tr></thead>
+<tbody>
+<tr><td>0</td><td><code class="inline-code">int a=3, b;</code></td><td>main</td><td>3</td><td>未初始化</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>1</td><td>调用 <code class="inline-code">f(a)</code>，压入新帧</td><td>main, f</td><td>3</td><td>未初始化</td><td>3</td><td>—</td><td>—</td></tr>
+<tr><td>2</td><td><code class="inline-code">int y = x + 1;</code></td><td>main, f</td><td>3</td><td>未初始化</td><td>3</td><td>4</td><td>—</td></tr>
+<tr><td>3</td><td>调用 <code class="inline-code">g(y)</code>，再压一帧</td><td>main, f, g</td><td>3</td><td>未初始化</td><td>3</td><td>4</td><td>4</td></tr>
+<tr><td>4</td><td><code class="inline-code">n += 1;</code></td><td>main, f, g</td><td>3</td><td>未初始化</td><td>3</td><td>4</td><td>5</td></tr>
+<tr><td>5</td><td><code class="inline-code">return n*2</code> 得 10，g 帧销毁</td><td>main, f</td><td>3</td><td>未初始化</td><td>3</td><td>4</td><td>—</td></tr>
+<tr><td>6</td><td>f 返回 10，f 帧销毁</td><td>main</td><td>3</td><td>未初始化</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>7</td><td><code class="inline-code">b = f(a)</code> 赋值</td><td>main</td><td>3</td><td>10</td><td>—</td><td>—</td><td>—</td></tr>
+</tbody></table></div>
+<p>每一步都要盯住两件事：<strong>新帧里的名字是新的</strong>，<code class="inline-code">n</code>、<code class="inline-code">x</code>、<code class="inline-code">y</code> 各自独立；<strong>帧一销毁，里面的名字全部消失</strong>，所以第 5 步之后 n 就查不到了。</p>
+<h3>4.2 同一段代码，三种传法</h3>
+<div class="code-block"><span class="lang-tag">CPP</span>
+<pre><code class="language-cpp">void byValue(int x)    { x = 100; }
+void byRef(int&amp; x)     { x = 200; }
+void byPointer(int* p) { *p = 300; }</code></pre></div>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>调用</th>
+<th>形参和实参的关系</th>
+<th>函数内赋值</th>
+<th>调用结束后实参</th>
+</tr></thead>
+<tbody>
+<tr><td><code class="inline-code">byValue(a)</code>，a=1</td><td>x 是新建的副本，装 1</td><td><code class="inline-code">x = 100</code> 只改副本</td><td>a = 1</td></tr>
+<tr><td><code class="inline-code">byRef(b)</code>，b=2</td><td>x 就是 b，同一格</td><td><code class="inline-code">x = 200</code> 直接写 b</td><td>b = 200</td></tr>
+<tr><td><code class="inline-code">byPointer(&amp;c)</code>，c=3</td><td>p 存 c 的地址</td><td><code class="inline-code">*p = 300</code> 找到 c 再写</td><td>c = 300</td></tr>
+</tbody></table></div>
+<h3>4.3 逐轮推演：值传递与引用传递混用</h3>
+<div class="code-block"><span class="lang-tag">CPP</span>
+<pre><code class="language-cpp">void swap(int a, int &amp;b) { int temp = a; a = b; b = temp; }
+int main() { int x = 1, y = 2; swap(x, y); cout &lt;&lt; x &lt;&lt; y; }</code></pre></div>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>轮次</th>
+<th>语句</th>
+<th>形参 a（x 的副本）</th>
+<th>形参 b（y 的别名）</th>
+<th>实参 x</th>
+<th>实参 y</th>
+</tr></thead>
+<tbody>
+<tr><td>0</td><td>调用前</td><td>—</td><td>—</td><td>1</td><td>2</td></tr>
+<tr><td>1</td><td><code class="inline-code">int temp = a</code></td><td>1</td><td>2</td><td>1</td><td>2</td></tr>
+<tr><td>2</td><td><code class="inline-code">a = b</code></td><td>2</td><td>2</td><td>1</td><td>2</td></tr>
+<tr><td>3</td><td><code class="inline-code">b = temp</code></td><td>2</td><td>1</td><td>1</td><td>1</td></tr>
+<tr><td>4</td><td>函数返回，帧销毁</td><td>—</td><td>—</td><td>1</td><td>1</td></tr>
+</tbody></table></div>
+<p>a 改了没人知道，b 一改 y 就跟着变，所以最后输出 11。把 <code class="inline-code">int a</code> 换成 <code class="inline-code">int &amp;a</code>，两个数才真正交换。</p>
+<h3>4.4 逐帧推演：同名变量的遮蔽</h3>
+<div class="code-block"><span class="lang-tag">CPP</span>
+<pre><code class="language-cpp">int x = 10;
+void f() { int x = 20; cout &lt;&lt; x &lt;&lt; " " &lt;&lt; ::x; }
+int main() { int x = 30; f(); cout &lt;&lt; " " &lt;&lt; x; }</code></pre></div>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>轮次</th>
+<th>所在作用域</th>
+<th>这一层的 x</th>
+<th>输出</th>
+</tr></thead>
+<tbody>
+<tr><td>0</td><td>全局</td><td>10</td><td>—</td></tr>
+<tr><td>1</td><td>main 局部</td><td>30</td><td>—</td></tr>
+<tr><td>2</td><td>f 局部（遮蔽全局）</td><td>20</td><td>20</td></tr>
+<tr><td>3</td><td><code class="inline-code">::x</code> 绕过局部</td><td>10</td><td>10</td></tr>
+<tr><td>4</td><td>回到 main</td><td>30</td><td>30</td></tr>
+</tbody></table></div>
+<p>最终输出 <code class="inline-code">20 10 30</code>。三个 x 是三块完全不同的内存，只是名字撞了。</p>
+</section>
+<section id="step5">
+<h2 class="section-num"><span class="num-badge">5</span> 五、常见陷阱</h2>
+<div class="warning-box">
+<div class="wb-title">🚨 形参不是实参</div>
+<p>值传递的形参是调用时新建的副本，函数里 <code class="inline-code">x = 100</code>、<code class="inline-code">x += 5</code>、<code class="inline-code">money += 20</code> 全都只改副本，函数一返回副本就销毁。看到「调用后实参是多少」，先确认形参有没有 <code class="inline-code">&amp;</code> 或 <code class="inline-code">*</code>。</p>
+</div>
+<div class="warning-box">
+<div class="wb-title">🚨 引用必须初始化，而且不能改绑</div>
+<p><code class="inline-code">int&amp; ra;</code> 单独一行就是编译错误，必须写成 <code class="inline-code">int&amp; ra = a;</code>。绑定之后 <code class="inline-code">ra = b</code> 改的是 a 的值，不是让 ra 改指向 b。想中途换目标，只能用指针。</p>
+</div>
+<div class="warning-box">
+<div class="wb-title">🚨 默认参数别写两遍，也别和重载撞车</div>
+<p>默认值通常只写在声明处，定义处再写一次就是重复指定。更隐蔽的是二义性：<code class="inline-code">int f(int, int=10)</code> 与 <code class="inline-code">int f(int)</code> 同时存在时，<code class="inline-code">f(5)</code> 两条路都能走，编译直接报 ambiguous。</p>
+</div>
+<div class="warning-box">
+<div class="wb-title">🚨 局部变量没初始化就是垃圾</div>
+<p><code class="inline-code">int rc;</code> 之后 <code class="inline-code">++rc</code>，结果不是 0 也不是 1，而是栈上残留数据加一，选项里凡给出确定数字的多半是陷阱。另外 <code class="inline-code">int x = x + 1;</code> 里的 x 在初始化前已进入作用域，右边读到的是自己，不是外层的同名变量。</p>
+</div>
+<div class="warning-box">
+<div class="wb-title">🚨 只改指针本身，改不到实参</div>
+<p><code class="inline-code">void f(int* p) { p = &amp;other; }</code> 里 p 是地址的副本，改成别的地址对调用者毫无影响。要改实参必须 <code class="inline-code">*p = ...</code>；要改指针本身，形参得写成 <code class="inline-code">int*&amp; p</code>。</p>
+</div>
+</section>
+<section id="step6">
+<h2 class="section-num"><span class="num-badge">6</span> 六、真题实战</h2>
+<div class="card primary">
+<div class="card-title">📊 本讲真题概览</div>
+<p style="margin-bottom:4px">覆盖 2023年6月 ~ 2026年12月 共 <strong>15 场</strong>考试，含 <strong>43 道选择题</strong> + <strong>27 道判断题</strong>，共 70 题。</p>
+<p style="margin:0;font-size:14px;color:var(--text-tertiary)">提示：点击「显示答案」按钮查看答案及解析。建议先自己做一遍再看。</p>
+</div>
+<div class="card flat" style="border-left:4px solid var(--purple);background:var(--purple-light)">
+<div class="card-title" style="color:var(--purple-dark)">🔹 定义、调用与声明（15 题）</div>
+<p>先看调用点之前有没有声明，再看返回类型与 return 是否配套，最后才看输出。</p>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 1（2023年6月第5题）</div>
+<p>下列关于 C++语言中函数的叙述，正确的是（　　）。</p>
+<p>A. 函数必须有名字。</p>
+<p>B. 函数必须有参数。</p>
+<p>C. 函数必须有返回值。</p>
+<p>D. 函数定义必须写在函数调用前。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：A</strong><br>解析：函数可以不收参数（<code class="inline-code">void f()</code>），也可以没有返回值（<code class="inline-code">void</code>），所以 B、C 都错；定义写在调用之后同样能编译，只要调用前有声明，D 错。函数名是调用时唯一的入口标识，所以「必须有名字」正确。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 2（2023年9月第6题）</div>
+<p>下列关于C++语言中函数的叙述，正确的是（　　）。</p>
+<p>A. 函数调用前必须定义。</p>
+<p>B. 函数调用时必须提供足够的实际参数。</p>
+<p>C. 函数定义前必须声明。</p>
+<p>D. 函数声明只能写在函数调用前。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：调用前有声明即可，定义可以写在后面，A 错；定义前不必再声明，C 错；声明写在调用前、头文件里都行，位置没有限制，D 错。实参个数必须满足形参要求，少传或多传都不合法，B 正确。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 3（2023年9月第7题）</div>
+<p>下列关于C++语言中函数的叙述，不正确的是（　　）。</p>
+<p>A. 两个函数的声明可以相同。</p>
+<p>B. 两个函数的局部变量可以重名。</p>
+<p>C. 两个函数的参数可以重名。</p>
+<p>D. 两个函数可以重名。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：A</strong><br>解析：本题选「不正确」的一项。同一作用域里两个函数声明完全相同，等于把同一个函数声明了两遍，编译器报重复声明，A 错。不同函数的局部变量、形参各在自己的作用域内，重名合法；函数重名只要参数表不同就是重载，也合法。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 4（2024年6月第2题）</div>
+<p>下面函数不能正常执行的是（　　）</p>
+<p>A. #include&lt;iostream&gt;<br>using namespace std;<br>int func()<br>{<br>//...<br>}<br>int main()<br>{<br>//...<br>}</p>
+<p>B. #include&lt;iostream&gt;<br>using namespace std;<br>int main()<br>{<br>func();<br>}<br>int func()<br>{<br>//...<br>}</p>
+<p>C. #include&lt;iostream&gt;<br>using namespace std;<br>int func()<br>{<br>//...<br>}<br>int main()<br>{<br>func();<br>}</p>
+<p>D. #include&lt;iostream&gt;<br>using namespace std;<br>int func();<br>int main()<br>{<br>func();<br>}<br>int func()<br>{<br>//...<br>}</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：B 中 main 调用 func 时，前面既没有声明也没有定义，编译器不认识这个名字，直接报未声明标识符。A、C 都是先定义后调用，D 是先声明、再调用、最后定义，三条路都能通过编译与链接，只有 B 不能执行。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 5（2024年9月第1题）</div>
+<p>在 C++ 中，( )正确定义了一个返回整数值并接受两个整数参数的函数（　　）</p>
+<p>A. int add(int a, int b) { return a + b; }</p>
+<p>B. void add(int a, int b) { return a + b; }</p>
+<p>C. int add(a, b) { return a + b; }</p>
+<p>D. void add(int a, int b) { return a - b; }</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：A</strong><br>解析：要返回整数必须写 int，void 不能带回值，B 排除；C 的形参只写了名字没写类型，语法不成立；D 返回类型虽是 void，函数体却算的是减法，与题意不符。只有 A 的返回类型、形参类型、函数体三处全对。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 6（2024年12月第1题）</div>
+<p>下面的语句中，( )正确定义了一个计算浮点数 x 的平方(x2 = x × x)的函数，并成功调用该函数（　　）</p>
+<p>A. float square(float x) {<br>return x * x;<br>}<br>float area = square(2);</p>
+<p>B. square(float x) {<br>return x * x;<br>}<br>float area = square(2);</p>
+<p>C. void square(float x) {<br>return x * x;<br>}<br>area = square(2.0);</p>
+<p>D. void square(float x) {<br>x * x;<br>return;<br>}<br>area = square(2);</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：A</strong><br>解析：函数要带回浮点结果必须写 float 返回类型，B 缺返回类型；C 用 void 却写 return 表达式，且调用结果不能赋给 area；D 只算不返回。A 的返回类型、return 语句、调用处赋值三样齐全，能定义也能调用。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 7（2024年12月判断第2题）</div>
+<p>一个函数必须在调用之前既声明又定义。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：错在「既……又……」。调用点之前只要有声明就够了，定义可以放到调用之后甚至另一个源文件，由链接器接上；若定义本来就在调用之前，连声明都可以不写。所以「必须同时声明和定义」不成立。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 8（2025年3月第1题）</div>
+<p>关于下述代码，说法错误的是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int multiply(int x, int y);
+
+int main() {
+    int a = 4;
+    int b = 5;
+    int result = multiply(a, b);
+    std::cout &lt;&lt; "The result is: " &lt;&lt; result &lt;&lt; std::endl;
+    return 0;
+}
+
+int multiply(int x, int y) {
+    return x * y;
+}</code></pre></div>
+<p>A. 函数 multiply 的定义应该放到函数 main 之前。</p>
+<p>B. 函数声明 int multiply(int x, int y); 中明确指定了函数 multiply() 的返回值为整数类型。</p>
+<p>C. 在 main 函数中，函数 multiply 通过 multiply(a, b) 被调用，其中 a 和 b 是定义在 main 函数中的变量，它们作为实参传递给了 multiply 函数的形参 x 和 y 。</p>
+<p>D. 运行上述代码，将输出 The result is: 20 。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：A</strong><br>解析：本题选错误项。代码前面已有原型声明，定义放在 main 之后完全合法：编译器靠声明检查调用，链接器再去找定义，因此 A 说「应该放到 main 之前」是错的。B 讲返回值类型、C 讲实参传形参、D 的结果 20 都成立。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 9（2025年3月判断第1题）</div>
+<p>函数是C++中的核心概念，用于封装可重用的代码块。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：函数就是把完成特定任务的语句打包、命名，需要时按名调用，从而复用代码、分工编写、单独修改。这句话准确描述了函数封装与复用的价值，没有夸大也没有缩小范围，判断正确。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 10（2025年3月判断第2题）</div>
+<p>在C++中，函数的返回类型可以省略，默认为 int 。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：错在「可以省略、默认为 int」。C++ 要求函数定义必须写明返回类型，省掉就是语法错误；只有构造函数、析构函数这类特殊成员函数没有返回类型，普通函数不存在默认 int 的规则。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 11（2025年6月第4题）</div>
+<p>关于以下 C++代码，说法正确的是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int main() {
+    greet();
+    return 0;
+}
+
+void greet() {
+    cout &lt;&lt; "Hello!" &lt;&lt; endl;
+}</code></pre></div>
+<p>A. 正确编译并输出 Hello!</p>
+<p>B. 编译错误：找不到函数 greet()</p>
+<p>C. 编译警告但可以运行</p>
+<p>D. 链接错误</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：C++ 是先声明后使用。main 里调用 greet 时编译器还没见过这个名字，直接报未声明标识符，编译阶段就失败，根本走不到链接。所以 A 的「正确输出」和 C 的「只是警告」都不成立，D 的链接错误发生在编译通过之后。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 12（2025年6月判断第1题）</div>
+<p>下面C++代码正确声明了一个返回 int 类型、接受两个 int 参数的函数。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int add(int, int);</code></pre></div>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：函数声明只需交代返回类型、函数名和形参类型，形参名可以省略，<code class="inline-code">int add(int, int);</code> 与 <code class="inline-code">int add(int a, int b);</code> 等价。两个 int 已经说明参数个数与类型，声明合法，判断正确。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 13（2026年6月第2题）</div>
+<p>下面程序想通过函数计算三门课总分，横线处应填入的是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int sumScore(int a, int b, int c) {
+    return a + b + c;
+}
+int main() {
+    int chinese = 88, math = 95, english = 90;
+    int total = __________;
+    cout &lt;&lt; total;
+    return 0;
+}</code></pre></div>
+<p>A. sumScore</p>
+<p>B. sumScore(chinese, math, english)</p>
+<p>C. sumScore(int chinese, int math, int english)</p>
+<p>D. sumScore(a, b, c)</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：调用函数要写函数名加括号，括号内按形参顺序放实参。A 只写函数名，得到的是函数入口地址而非总分；C 在实参位置重复写类型，语法错误；D 的 a、b、c 是形参名，main 里根本没有这三个变量。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 14（2026年9月判断第2题）</div>
+<p>一个函数必须在调用之前既声明又定义。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：错在「必须」二字。调用点之前有声明，编译器就能通过检查，定义可以放到文件后面甚至另一个源文件；若定义本身就在调用之前，声明也可省。因此「既声明又定义」不是调用成立的必要条件。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 67（2026年12月第1题）</div>
+<p>关于 C++ 中的函数定义与调用，下列说法正确的是（　　）。</p>
+<p>A. 函数必须定义在 main() 函数之前</p>
+<p>B. 每个函数都必须具有返回值</p>
+<p>C. 函数可以在定义之前被调用，但调用前必须有相应的声明</p>
+<p>D. 函数的定义可以嵌套在另一个普通函数的函数体中</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：C</strong><br>解析：函数只要求「先声明后使用」，定义可以放在 main 之后，A 错；void 函数没有返回值，B 错；调用点之前有原型声明就能通过编译，C 正确；C++ 不允许在普通函数体里再定义另一个函数，D 错。</div></div>
+</div>
+<div class="card flat" style="border-left:4px solid var(--purple);background:var(--purple-light)">
+<div class="card-title" style="color:var(--purple-dark)">🔹 形参与实参、默认参数（10 题）</div>
+<p>实参按位置对形参；默认值从右往左给，只写一次，别和重载撞车。</p>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 15（2023年6月判断第3题）</div>
+<p>在 C++语言中，函数的参数默认以引用传递方式进行传递。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：错在「默认以引用传递」。C++ 的默认方式是值传递，实参的值被复制一份交给形参；要按引用传必须显式写 <code class="inline-code">&amp;</code>，要按地址传必须显式写 <code class="inline-code">*</code> 并在调用处取地址。把默认方式说成引用，方向整个反了。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 16（2024年9月第2题）</div>
+<p>在C++中，形参与实参的关系描述正确的是（　　）。</p>
+<p>A. 形参在函数调用时指定，实参在函数定义时传递</p>
+<p>B. 形参在函数定义时指定，实参在函数调用时传递</p>
+<p>C. 形参和实参可以互换</p>
+<p>D. 形参和实参必须是完全相同的类型，不能有任何差异。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：形参写在函数定义的参数表里，是占位的变量名；实参写在调用处的括号里，是真正参与运算的值。A 把两者说反；C 说可互换，实际位置与角色都固定；D 说类型必须完全相同，实际允许隐式转换。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 17（2024年12月第2题）</div>
+<p>下面代码的描述中，正确的是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">void n_chars(char c, int n) {
+    while (n-- &gt; 0)
+        cout &lt;&lt; c;
+}
+
+char my_char = 'w';
+int times = 5;
+n_chars(my_char, times);</code></pre></div>
+<p>A. 代码执行结束后，times 的值为0</p>
+<p>B. n 是形参，times 是实参</p>
+<p>C. n 是实参，times 是形参</p>
+<p>D. 代码最后一行换成 n_chars(times, my_char); 也可以</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：<code class="inline-code">n_chars</code> 定义中的 <code class="inline-code">n</code> 是形参，调用时把 <code class="inline-code">times</code> 的值复制过去，所以 <code class="inline-code">times</code> 是实参，B 对。值传递下 <code class="inline-code">times</code> 本身不会变，A 错；C 把两者说反；D 交换顺序后 <code class="inline-code">times</code> 对不上 <code class="inline-code">char</code> 形参，类型不符。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 18（2025年6月第6题）</div>
+<p>以下哪个选项正确描述了C++中形参和实参的区别?（　　）</p>
+<p>A. 形参是函数调用时传递给函数的具体值，实参是函数定义中声明的变量。</p>
+<p>B. 形参是函数定义中声明的变量，实参是函数调用时传递给函数的具体值。</p>
+<p>C. 形参和实参在函数调用时是完全相同的。</p>
+<p>D. 形参只在函数内部可见，实参在函数外部可见。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：形参出现在函数定义的参数表，本质是函数内部的局部变量；实参出现在调用表达式中，是调用者给出的具体值。A 把两者说反；C 说调用时完全相同，忽略了复制这一步；D 讲的是可见性，不是形参与实参的定义。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 19（2025年9月第4题）</div>
+<p>下面这段代码会输出（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int add(int a, int b = 1); // 函数声明
+
+int main() {
+    cout &lt;&lt; add(2) &lt;&lt; " " &lt;&lt; add(2, 3);
+    return 0;
+}
+
+int add(int a, int b) { // 函数定义
+    return a + b;
+}</code></pre></div>
+<p>A. 3 5</p>
+<p>B. 编译失败：定义处少了默认参数</p>
+<p>C. 运行错误</p>
+<p>D. 链接失败：未定义引用</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：A</strong><br>解析：默认参数只需写在声明里，定义处不能再写一遍，所以不会编译失败，B、D 排除。<code class="inline-code">add(2)</code> 省略第二个实参，取默认值 1，得 3；<code class="inline-code">add(2,3)</code> 显式传两个实参，默认值被覆盖，得 5，输出「3 5」。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 20（2025年12月判断第9题）</div>
+<p>下面代码可以正常编译并输出 10 。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+
+int calculate(int x, int y = 10);
+
+int main() {
+    cout &lt;&lt; calculate(5); // 调用1
+    return 0;
+}
+
+int calculate(int x, int y) {
+    return x * y;
+}
+
+int calculate(int x) { // 重载函数
+    return x * 2;
+}</code></pre></div>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：<code class="inline-code">calculate(5)</code> 既能匹配「补上默认参数的两参版本」，又能精确匹配「一参的重载版本」，两条路都可行，调用产生二义性，编译直接报错。既然编译都不通过，就不可能输出 10，这句话错在结论。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 21（2026年3月第1题）</div>
+<p>执行下面程序后，输出为（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int f(int x = 2){
+    return x * 3;
+}
+
+int main(){
+    cout &lt;&lt; f() &lt;&lt; " " &lt;&lt; f(4);
+}</code></pre></div>
+<p>A. 2 12</p>
+<p>B. 6 12</p>
+<p>C. 6 4</p>
+<p>D. 12 6</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：形参 <code class="inline-code">x</code> 有默认值 2，<code class="inline-code">f()</code> 不传实参就取 2，返回 2×3=6；<code class="inline-code">f(4)</code> 显式传 4，默认值被覆盖，返回 4×3=12。A 把第一个结果当成 2，C、D 把实参与默认值用反了。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 22（2026年3月判断第4题）</div>
+<p>下面程序可以正常编译并输出 10 。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int calc(int x, int y = 10);
+int calc(int x) { return x * 2; }
+int calc(int x, int y) { return x * y; }
+
+int main() {
+    cout &lt;&lt; calc(5);
+}</code></pre></div>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：前面声明了带默认参数的两参版本，后面又定义了一参版本，<code class="inline-code">calc(5)</code> 同时匹配这两条路，二义性导致编译失败。编译都过不去，输出 10 无从谈起，这句话错在「可以正常编译」。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 23（2026年6月第3题）</div>
+<p>下面程序输出结果是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int addOne(int x) {
+    return x + 1;
+}
+int main() {
+    int a = 6;
+    cout &lt;&lt; addOne(a) + addOne(3);
+    return 0;
+}</code></pre></div>
+<p>A. 9</p>
+<p>B. 10</p>
+<p>C. 11</p>
+<p>D. 12</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：C</strong><br>解析：<code class="inline-code">addOne(a)</code> 把 6 传进去返回 7，<code class="inline-code">addOne(3)</code> 返回 4，两次调用各自独立、互不影响，相加得 11。A 只算了一次加一，B 把第二次也当成 6，D 多算了一次，都没有按两次独立调用分别求值。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 70（2026年12月判断第2题）</div>
+<p>在 C++ 中，函数声明可以指定默认参数，函数定义中不必重复指定该默认参数。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：默认参数只需在调用点之前可见的声明处指定一次，定义处不能再重复写，重复写反而编译报错。因此「声明指定、定义不必重复」说法正确。</div></div>
+</div>
+<div class="card flat" style="border-left:4px solid var(--purple);background:var(--purple-light)">
+<div class="card-title" style="color:var(--purple-dark)">🔹 值传递：改不动实参（10 题）</div>
+<p>形参拿到的是副本，函数里改成什么都留在栈帧里，返回即销毁。</p>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 24（2023年6月判断第5题）</div>
+<p>在 C++语言中，一个函数没有被调用时，它的参数不占用内存。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：形参是函数被调用时才在栈上创建的局部变量，随栈帧一起产生、一起销毁。函数没被调用时，参数表只是定义的一部分，并不存在对应的存储单元，所以「不占用内存」的说法成立。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 25（2024年3月第7题）</div>
+<p>下面C++代码执行以后输出的是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int rc=5;
+int main()
+{
+    int rc;
+    cout &lt;&lt; ++rc &lt;&lt; endl;
+
+    cout &lt;&lt; endl;
+    return 0;
+}</code></pre></div>
+<p>A. 0</p>
+<p>B. 1</p>
+<p>C. 6</p>
+<p>D. 不确定</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：D</strong><br>解析：main 里的 <code class="inline-code">int rc;</code> 是未初始化的局部变量，初值是栈上残留的数据，<code class="inline-code">++rc</code> 在其基础上的结果无法预测，D 对。A、B、C 都把未初始化变量当 0 处理；外层那个 <code class="inline-code">rc=5</code> 已被内层同名变量遮蔽，读不到。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 26（2024年6月第1题）</div>
+<p>下列代码中，输出结果是（　　）</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">#include&lt;iostream&gt;
+using namespace std;
+int func(int x,int y)
+{
+    int a=x,b=y;
+    int t;
+    t=a;
+    a=b;
+    b=t;
+    cout&lt;&lt;a&lt;&lt;" "&lt;&lt;b&lt;&lt;" ";
+}
+int main()
+{
+    int c,d;
+    c=12;
+    d=24;
+    func(12,24);
+    cout&lt;&lt;c&lt;&lt;" "&lt;&lt;d&lt;&lt;endl;
+}</code></pre></div>
+<p>A. 12 24 24 12</p>
+<p>B. 24 12 12 24</p>
+<p>C. 12 12 24 24</p>
+<p>D. 24 24 12 12</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：<code class="inline-code">func</code> 先把形参复制成局部变量 a、b 再交换，打印的是函数内的 24 和 12；main 的 c、d 从未传给函数，仍是 12 和 24。值传递只改副本，A 误以为实参跟着换，C、D 的对应关系更乱。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 27（2025年3月第5题）</div>
+<p>执行下述代码，将输出（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">void swap(int a, int &amp;b) {
+    int temp = a;
+    a = b;
+    b = temp;
+}
+int main() {
+    int x = 1, y = 2;
+    swap(x, y);
+    std::cout &lt;&lt; x &lt;&lt; y;
+    return 0;
+}</code></pre></div>
+<p>A. 12</p>
+<p>B. 21</p>
+<p>C. 22</p>
+<p>D. 11</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：D</strong><br>解析：第一个形参是值传递，函数内换掉只影响副本；第二个形参是引用，<code class="inline-code">b = temp</code> 把实参 y 直接改成了 a 的初值 1。于是 x 保持 1，y 变成 1，输出 11。A、B 都以为值传递也能改动实参。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 28（2025年6月判断第2题）</div>
+<p>下面C++代码的输出是 15 。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">void foo(int x) {
+    x += 5;
+}
+int main() {
+    int a = 10;
+    foo(a);
+    cout &lt;&lt; a &lt;&lt; endl;
+}</code></pre></div>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：<code class="inline-code">foo</code> 的形参是值传递，<code class="inline-code">x += 5</code> 只把副本从 10 改成 15，函数返回后副本销毁，main 里的 a 仍是 10，输出 10 而不是 15。这句话错在把形参的副本当成了实参本身。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 29（2026年3月第7题）</div>
+<p>执行下面代码后输出为（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">struct S { int a; int b; };
+
+void g(S s){ s.a += 10; }
+void h(S&amp; s){ s.b += 10; }
+
+int main(){
+    S s{1,2};
+    g(s);
+    h(s);
+    cout &lt;&lt; s.a &lt;&lt; " " &lt;&lt; s.b;
+}</code></pre></div>
+<p>A. 11 12</p>
+<p>B. 1 12</p>
+<p>C. 11 2</p>
+<p>D. 1 2</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：<code class="inline-code">g(S s)</code> 按值接收，改的是结构体副本，<code class="inline-code">s.a</code> 无法回传；<code class="inline-code">h(S&amp; s)</code> 按引用接收，直接改原对象，<code class="inline-code">s.b</code> 从 2 变 12。最终 a 仍是 1、b 是 12。A 以为值传递能改 a，C、D 把引用那一步漏掉了。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 30（2026年6月判断第9题）</div>
+<p>小杨想通过下面程序给饭卡充值，程序会输出 70 。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">void recharge(int money) {
+    money += 20;
+}
+int main() {
+    int card = 50;
+    recharge(card);
+    cout &lt;&lt; card;
+    return 0;
+}</code></pre></div>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：<code class="inline-code">recharge(int money)</code> 是值传递，<code class="inline-code">money += 20</code> 只把副本从 50 加到 70，函数结束副本销毁，main 里的 card 仍是 50。要真正充值必须写成 <code class="inline-code">int&amp; money</code>。这句话错在把副本值当成了卡内余额。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 31（2026年9月第6题）</div>
+<p>执行下面程序后，输出结果是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">struct Device {
+    int id;
+    int state;
+};
+
+void reset(Device d) {
+    d.state = 0;
+}
+
+void start(Device &amp;d) {
+    d.state += 1;
+}
+
+int main() {
+    Device d{7, 2};
+    reset(d);
+    start(d);
+    cout &lt;&lt; d.id &lt;&lt; " " &lt;&lt; d.state;
+    return 0;
+}</code></pre></div>
+<p>A. 7 0</p>
+<p>B. 7 1</p>
+<p>C. 7 2</p>
+<p>D. 7 3</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：D</strong><br>解析：<code class="inline-code">reset(Device d)</code> 按值接收，把副本的 state 清 0，不影响原对象；<code class="inline-code">start(Device &amp;d)</code> 按引用接收，把原对象 state 从 2 加到 3。id 始终是 7，最终输出 7 3。A 误以为 reset 生效，B、C 少算了引用那一步。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 32（2026年9月判断第4题）</div>
+<p>执行下面程序后会输出 20 。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">void change(int x) {
+    x = 20;
+}
+
+int main() {
+    int x = 10;
+    change(x);
+    cout &lt;&lt; x;
+    return 0;
+}</code></pre></div>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：<code class="inline-code">change(int x)</code> 是值传递，<code class="inline-code">x = 20</code> 改的是形参副本，main 里的 x 仍是 10，输出 10。要变成 20 必须写 <code class="inline-code">int&amp; x</code> 传引用，或者传指针再解引用。这句话错在把形参当成了实参。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 68（2026年12月第2题）</div>
+<p>运行以下程序后，输出的是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">void update(int a, int &amp;b) {
+    a += b;
+    b = a - b;
+}
+int main() {
+    int x = 4, y = 7;
+    update(x, y);
+    cout &lt;&lt; x &lt;&lt; " " &lt;&lt; y;
+    return 0;
+}</code></pre></div>
+<p>A. 11 4</p>
+<p>B. 4 7</p>
+<p>C. 4 4</p>
+<p>D. 11 7</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：C</strong><br>解析：<code class="inline-code">update(int a, int &amp;b)</code> 中 a 是值传递，只拿到 x=4 的副本，<code class="inline-code">a += b</code> 把它变成 11，x 不变；b 是引用，绑定 y=7，<code class="inline-code">b = a - b</code> 用已改成 11 的 a 算出 4，y 也变成 4，所以输出 4 4。A 把 a 当成了 x 的引用，B、D 分别漏算了引用回写或把 b 算成 7。</div></div>
+</div>
+<div class="card flat" style="border-left:4px solid var(--purple);background:var(--purple-light)">
+<div class="card-title" style="color:var(--purple-dark)">🔹 引用传递：别名改实参（11 题）</div>
+<p>形参与实参共用一格内存，写形参就是写实参；但绑定终身不变。</p>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 33（2023年9月判断第4题）</div>
+<p>在C++语言中，在函数调用时，通过引用传递的参数不会复制实际参数，因此不会额外占用内存。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：前半句对，引用确实不复制实参；错在后半句的因果。引用本身要占存储，通常按指针方式实现，保存所绑定对象的地址，只是比复制一个大对象省得多。说「不会额外占用内存」过于绝对。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 34（2024年3月第1题）</div>
+<p>若函数声明为 int f(int &amp;x){ x+=3; return x; } ,则对声明的变量 int a=3 ,下面哪个调用能够改变 a 的值（　　）。</p>
+<p>A. f(&amp;a) ;</p>
+<p>B. f(*a) ;</p>
+<p>C. f(a) ;</p>
+<p>D. f(a-3) ;</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：C</strong><br>解析：形参声明为 <code class="inline-code">int&amp;</code>，调用时直接写变量名，a 就成为形参绑定的对象，函数内 <code class="inline-code">x += 3</code> 改的就是 a。A 传的是地址，类型不匹配；B 对 int 解引用不合法；D 传的是表达式 <code class="inline-code">a-3</code>，没有变量可供绑定。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 35（2024年6月判断第2题）</div>
+<p>以下代码不能够正确执行。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">#include&lt;iostream&gt;
+using namespace std;
+int main()
+{
+    int a=20;
+    int&amp; ra;
+    ra=&amp;a;
+    cout&lt;&lt;ra&lt;&lt;endl;
+}</code></pre></div>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：引用必须在定义时立即绑定对象，<code class="inline-code">int&amp; ra;</code> 只声明不初始化，编译直接报错；后面 <code class="inline-code">ra = &amp;a</code> 想把地址赋给引用也不成立，引用的赋值是改值而不是改绑定。所以这段代码确实不能执行，判断正确。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 36（2024年9月判断第2题）</div>
+<p>在 C++ 中，引用传递允许函数修改传递给它的参数的值。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：引用是实参的别名，形参与实参共享同一块存储，函数内对形参赋值就是对实参赋值。这正是引用传递与值传递最本质的差别，所以「允许函数修改传入参数的值」成立，判断正确。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 37（2024年12月第3题）</div>
+<p>给定以下代码，执行上述代码后，变量 a 的值为（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">void func(int&amp; x) {
+    x = x * 2;
+}
+
+int a = 5;
+func(a);</code></pre></div>
+<p>A. 5</p>
+<p>B. 10</p>
+<p>C. 15</p>
+<p>D. 20</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：形参 <code class="inline-code">int&amp; x</code> 绑定到 a，<code class="inline-code">x = x * 2</code> 等价于 <code class="inline-code">a = a * 2</code>，a 从 5 变成 10。A 是值传递才会出现的结果；C、D 把乘 2 错算成加 10 或乘 4，只有 10 符合引用传参的效果。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 38（2024年12月判断第3题）</div>
+<p>函数参数可以通过值传递、引用传递和指针传递，这样函数内对参数的修改可以直接修改传入变量的值。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：错在「都可以直接修改」。值传递只把实参复制给形参，函数内怎么改都传不回去，只有引用传递和指针传递能作用到原变量。这句话把三种方式混为一谈，判断时要逐个核对是否真的回写。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 39（2025年6月判断第4题）</div>
+<p>在C++中，相比于值传递，使用引用传递作的优点可以直接操作和修改原始变量，避免数据拷贝，提高效率。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：引用是实参的别名，函数内操作形参就是操作原变量，既能改值，又不必复制整个对象，对大对象尤其省时省空间。这句话把「直接操作原变量」与「避免拷贝」两个优点都说对了，判断正确。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 40（2025年12月判断第4题）</div>
+<p>执行下面程序后，变量 a 的值会变成 15 。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">void add(int &amp;x){
+    x += 10;
+}
+
+int a = 5;
+add(a);</code></pre></div>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：<code class="inline-code">add(int &amp;x)</code> 的形参绑定到全局变量 a，<code class="inline-code">x += 10</code> 就是 <code class="inline-code">a += 10</code>，a 从 5 变成 15。引用传递不产生副本，改动直接落在实参上，所以这句话的结论正确。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 41（2026年3月判断第1题）</div>
+<p>下面代码执行结束时，变量 a 的值变成 15。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">void add10(int &amp;x) { x += 10; }
+
+int main() {
+    int a = 5;
+    add10(a);
+}</code></pre></div>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：<code class="inline-code">add10(int &amp;x)</code> 的形参是引用，调用 <code class="inline-code">add10(a)</code> 后形参成为 a 的别名，<code class="inline-code">x += 10</code> 让 a 从 5 变 15。若形参写成 <code class="inline-code">int x</code> 则 a 不变。这里确实是引用，结论正确。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 42（2026年3月判断第2题）</div>
+<p>引用一旦绑定某个变量，就不能再绑定其他变量。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：引用在初始化时绑定对象，之后这个名字就固定指向那块存储，再写 <code class="inline-code">ra = b</code> 只是把 b 的值赋给 ra 所绑定的变量，绑定关系不变。指针可以改指向，引用没有这个能力，说法正确。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 43（2026年6月判断第2题）</div>
+<p>在 C++ 中，引用一旦初始化并绑定到某个变量后，可以通过赋值语句将其重新绑定到另一个变量。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：错在「可以重新绑定」。引用一旦初始化就终身绑定同一对象，之后的赋值语句改的是那个对象的值，不会改变指向。想中途换目标只能用指针。这句话把引用的赋值误当成了重新绑定。</div></div>
+</div>
+<div class="card flat" style="border-left:4px solid var(--purple);background:var(--purple-light)">
+<div class="card-title" style="color:var(--purple-dark)">🔹 指针传递：地址换值（8 题）</div>
+<p>形参存地址，<code class="inline-code">*p</code> 才落到实参那格；改指针本身仍是改副本。</p>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 44（2023年12月第1题）</div>
+<p>下面有关函数参数的说法，正确的是（　　）。</p>
+<p>A. 函数参数传递时，主函数当中采用值传递方式将参数传递给子函数时，若子函数将参数值改变，主函数当中的参数值不变。</p>
+<p>B. 函数参数传递时，主函数当中采用值传递方式将参数传递给子函数时，若子函数将参数值改变，主函数当中的参数值将随子函数一样改变而改变。</p>
+<p>C. 函数参数传递时，主函数如果将参数的地址传递给子函数，若子函数将参数值改变，主函数当中的参数值将不改变。</p>
+<p>D. 函数参数传递可以不满足子函数的参数个数要求。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：A</strong><br>解析：值传递把实参复制给形参，函数内改动传不回来，A 对、B 说反了。传地址后函数通过 <code class="inline-code">*p</code> 改的是原变量，C 说「不改变」正好相反。D 说可以不满足参数个数要求，与函数调用的基本规则冲突。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 45（2024年6月判断第6题）</div>
+<p>函数参数传递过程中，如果传常量值、常量引用和常量指针都是不能被修改的，它们可以防止函数对实参的值或地址进行修改。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：常量值、常量引用、常量指针在函数内都只能读，写操作一律编译报错，因此确实能防止函数改动实参的值或地址。写 const 就等于在签名里作出「只读」承诺，调用者可以放心把大对象交过去。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 46（2025年3月第4题）</div>
+<p>以下哪种参数传递方式可以避免拷贝大型对象?（　　）</p>
+<p>A. 只能用值传递</p>
+<p>B. 只能用引用传递</p>
+<p>C. 只能用指针传递</p>
+<p>D. 引用传递和指针传递均可</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：D</strong><br>解析：值传递要把整个对象复制一份，对象越大开销越大，A 错。引用传的是别名，指针传的是地址，两者都不复制对象本体，都能避免大对象拷贝，所以 B、C 各只说对一半，D 才完整。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 47（2025年6月第5题）</div>
+<p>在C++中，如果希望通过函数修改传入的结构体对象的内容，应该使用哪种参数传递方式?（　　）</p>
+<p>A. 值传递或引用传递</p>
+<p>B. 值传递或指针传递</p>
+<p>C. 引用传递或指针传递</p>
+<p>D. 仅指针传递</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：C</strong><br>解析：要改传入的结构体，形参必须能指回原对象：引用是别名，指针存地址再解引用，两者都行。值传递只拿到副本，改不动原对象，凡含值传递的 A、B 都错；D 说「仅指针」把引用排除掉，也不对。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 48（2025年9月第6题）</div>
+<p>下面程序运行的结果是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">void increaseA(int x) {
+    x++;
+}
+void increaseB(int* p) {
+    (*p)++;
+}
+int main() {
+    int a = 5;
+    increaseA(a);
+    cout &lt;&lt; a &lt;&lt; " ";
+    increaseB(&amp;a);
+    cout &lt;&lt; a;
+}</code></pre></div>
+<p>A. 6 7</p>
+<p>B. 6 6</p>
+<p>C. 5 6</p>
+<p>D. 5 5</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：C</strong><br>解析：<code class="inline-code">increaseA</code> 是值传递，<code class="inline-code">x++</code> 只改副本，a 仍是 5；<code class="inline-code">increaseB</code> 收到 <code class="inline-code">&amp;a</code>，<code class="inline-code">(*p)++</code> 直接作用到 a，a 变 6。两次输出合起来是 5 和 6。A、B 以为值传递也生效，D 漏掉了指针那一步。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 49（2025年12月第7题）</div>
+<p>执行完下面的代码后，a 、 b 和 c 的值分别是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">void byValue(int x) { x = 100; }
+void byRef(int&amp; x) { x = 200; }
+void byPointer(int* x) { *x = 300; }
+
+int main() {
+    int a = 1, b = 2, c = 3;
+    byValue(a);
+    byRef(b);
+    byPointer(&amp;c);
+    return 0;
+}</code></pre></div>
+<p>A. 100 200 300</p>
+<p>B. 1 2 3</p>
+<p>C. 1 200 300</p>
+<p>D. 1 2 300</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：C</strong><br>解析：<code class="inline-code">byValue</code> 改副本，a 保持 1；<code class="inline-code">byRef</code> 的形参是别名，b 变 200；<code class="inline-code">byPointer</code> 收到 <code class="inline-code">&amp;c</code>，解引用赋值让 c 变 300。三种方式各走一条路，结果是 1、200、300，其余选项都把某一路的效果抹掉了。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 50（2026年3月第4题）</div>
+<p>执行下面程序后，输出为（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">void fun(int a, int &amp;b, int *c){
+    a += 1;
+    b += 2;
+    *c += 3;
+}
+
+int main(){
+    int x = 1, y = 1, z = 1;
+    fun(x, y, &amp;z);
+    cout &lt;&lt; x &lt;&lt; " " &lt;&lt; y &lt;&lt; " " &lt;&lt; z;
+}</code></pre></div>
+<p>A. 2 3 4</p>
+<p>B. 1 3 4</p>
+<p>C. 2 1 4</p>
+<p>D. 1 1 1</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：<code class="inline-code">a</code> 是值传递，<code class="inline-code">a += 1</code> 只改副本，x 仍是 1；<code class="inline-code">b</code> 是引用，<code class="inline-code">b += 2</code> 让 y 从 1 变 3；<code class="inline-code">*c</code> 解引用后 <code class="inline-code">*c += 3</code> 让 z 从 1 变 4。输出 1 3 4，A 错在把值传递也算进去了。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 51（2026年6月第1题）</div>
+<p>小杨正在编写一个“数字交换器”程序，他希望通过函数交换两个变量的值。请问运行以下代码后，屏幕上输出的是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">void exchange(int *a, int &amp;b) {
+    int t = *a;
+    *a = b;
+    b = t;
+}
+int main() {
+    int x = 100, y = 200;
+    exchange(&amp;x, y);
+    cout &lt;&lt; x &lt;&lt; " " &lt;&lt; y;
+    return 0;
+}</code></pre></div>
+<p>A. 100 200</p>
+<p>B. 200 100</p>
+<p>C. 200 200</p>
+<p>D. 编译错误</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：<code class="inline-code">int *a</code> 收到 <code class="inline-code">&amp;x</code>，<code class="inline-code">int &amp;b</code> 绑定到 y。先把 <code class="inline-code">*a</code>（即 x 的 100）存进 t，再让 x 变成 b 的值 200，最后让 y 变成 t 的 100。指针与引用各改一个，交换成立，输出 200 100。C 是只做了一半的结果。</div></div>
+</div>
+<div class="card flat" style="border-left:4px solid var(--purple);background:var(--purple-light)">
+<div class="card-title" style="color:var(--purple-dark)">🔹 作用域与遮蔽（16 题）</div>
+<p>先判断每个名字此刻属于哪一层，再用 <code class="inline-code">::</code> 区分全局与局部。</p>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 52（2023年6月第6题）</div>
+<p>下列关于 C++语言中变量的叙述，正确的是（　　）。</p>
+<p>A. 变量定义后可以一直使用。</p>
+<p>B. 两个变量的变量名不能是相同的。</p>
+<p>C. 两个变量的变量名可以相同，但它们的类型必须是不同的。</p>
+<p>D. 两个变量的变量名可以相同，但它们的作用域必须是不同的。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：D</strong><br>解析：变量出了作用域就不能再用，A 太绝对；不同作用域里允许同名，B 错；同名变量的类型可以相同也可以不同，C 错。名字相同而不冲突的唯一条件是处在不同作用域，D 说对了，B 忽略作用域这一维。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 53（2023年9月判断第3题）</div>
+<p>在C++语言中，每个变量都有其作用域。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：作用域是名字有效的范围，任何变量都在某个块或文件范围内声明，出了这个范围名字就失效。全局变量的作用域是整个程序，局部变量是所在的块，所以「每个变量都有作用域」成立。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 54（2024年3月第13题）</div>
+<p>C++语言中下面哪个关键字能够限定对象的作用域（　　）。</p>
+<p>A. extern</p>
+<p>B. static</p>
+<p>C. inline</p>
+<p>D. public</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：<code class="inline-code">static</code> 修饰局部变量可延长生命周期，修饰全局变量或函数可把作用域限制在本文件；<code class="inline-code">extern</code> 是扩大可见范围，<code class="inline-code">inline</code> 管函数内联展开，<code class="inline-code">public</code> 是类成员的访问控制。能限定作用域的是 static。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 55（2024年3月判断第4题）</div>
+<p>两个函数之间可以使用全局变量来传递数据。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：全局变量定义在所有函数之外，作用域覆盖整个文件，任何函数都能读写它，因此两个函数之间可以借它交换数据。代价是耦合变高、不易维护，但「可以使用」这个说法本身成立。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 56（2024年6月第3题）</div>
+<p>下面程序输出的是（　　）</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">#include&lt;iostream&gt;
+using namespace std;
+int func();
+int main()
+{
+    int i=2;
+    cout&lt;&lt;i&lt;&lt;endl;
+    for(int x=0;x&lt;1;x++)
+        {
+        int i=10;
+        cout&lt;&lt;i&lt;&lt;endl;
+    }
+i=i+1;
+cout&lt;&lt;i&lt;&lt;endl;
+{
+    i=i*i;
+    cout&lt;&lt;i&lt;&lt;endl;
+}
+}</code></pre></div>
+<p>A. 2 2 3 9</p>
+<p>B. 2 10 3 9</p>
+<p>C. 2 10 11 121</p>
+<p>D. 2 10 3 100</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：外层 i=2 先输出 2；for 里新定义的 i=10 只在这个块内有效，输出 10，离开块后外层 i 仍是 2，加 1 得 3；最后的花括号没有重新定义 i，<code class="inline-code">i=i*i</code> 改的是外层 i，得 9。所以是 2 10 3 9。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 57（2024年9月第3题）</div>
+<p>运行以下代码，屏幕上将输出（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+
+int var = 100;
+
+void function() {
+    int var = 200;
+
+    cout &lt;&lt; var &lt;&lt; " ";
+    cout &lt;&lt; ::var &lt;&lt; " ";
+}
+
+int main() {
+    cout &lt;&lt; var &lt;&lt; " ";
+
+    function();
+
+    var += 100;
+    cout &lt;&lt; var &lt;&lt; " ";
+
+    return 0;
+}</code></pre></div>
+<p>A. 100 200 100 200</p>
+<p>B. 100 200 100 300</p>
+<p>C. 100 200 200 200</p>
+<p>D. 100 200 200 300</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：A</strong><br>解析：main 先输出全局 var=100；function 内定义同名局部 var=200，先输出 200，<code class="inline-code">::var</code> 强制取全局仍是 100；回到 main，<code class="inline-code">var += 100</code> 改的是全局，100 变 200，最后输出 200。顺序是 100 200 100 200。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 58（2025年3月第2题）</div>
+<p>执行下述代码将输出（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int x = 10;
+void func() { int x = 20; std::cout &lt;&lt; x; }
+int main() {
+    func();
+    std::cout &lt;&lt; x;
+    return 0;
+}</code></pre></div>
+<p>A. 2020</p>
+<p>B. 2010</p>
+<p>C. 1010</p>
+<p>D. 编译错误</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：func 内定义局部 x=20，遮蔽全局 x，输出 20；回到 main，这里没有同名局部变量，读到的是全局 x=10，输出 10。拼起来是 2010。A 以为两处都读全局，C、D 的遮蔽方向或顺序不对。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 59（2025年6月第7题）</div>
+<p>运行如下代码会输出（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int value = 100;
+
+void print1() {
+    int value = 50;
+    cout &lt;&lt; value &lt;&lt; " ";
+    cout &lt;&lt; ::value &lt;&lt; " ";
+}
+
+void print2() {
+    cout &lt;&lt; value &lt;&lt; " ";
+}
+
+print1();
+print2();</code></pre></div>
+<p>A. 100 100 100</p>
+<p>B. 50 50 50</p>
+<p>C. 50 100 100</p>
+<p>D. 50 50 100</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：C</strong><br>解析：print1 内局部 value=50 遮蔽全局，先输出 50，<code class="inline-code">::value</code> 取全局输出 100；print2 内没有同名变量，直接读全局 100。三次输出是 50 100 100。A、B 没有体现遮蔽，D 把 print2 也当成了局部。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 60（2025年9月第5题）</div>
+<p>下面这段代码会输出（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int x = 5;
+
+void foo() {
+    int x = 10;
+    cout &lt;&lt; x &lt;&lt; " ";
+}
+
+void bar() {
+    cout &lt;&lt; x &lt;&lt; " ";
+}
+
+int main() {
+    foo();
+    bar();
+}</code></pre></div>
+<p>A. 5 5</p>
+<p>B. 10 10</p>
+<p>C. 5 10</p>
+<p>D. 10 5</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：D</strong><br>解析：foo 内 <code class="inline-code">int x = 10</code> 遮蔽全局，输出 10；bar 内没有同名变量，读到全局 x=5，输出 5。局部变量的作用域仅限本函数，出了 foo 就失效，所以两次输出不同，选 10 5。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 61（2025年9月判断第2题）</div>
+<p>执行下面C++代码将输出 11 。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int x = 10;
+void f() {
+    int x = x + 1;
+    cout &lt;&lt; x &lt;&lt; endl;
+}
+
+int main() {
+    f();
+}</code></pre></div>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：<code class="inline-code">int x = x + 1;</code> 中，名字 x 在初始化之前就已进入作用域，右边读到的是这个尚未初始化的新局部变量，不是全局的 10，结果不确定。全局 x 被遮蔽，不会参与运算，输出不可能是 11。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 62（2025年12月第6题）</div>
+<p>执行完下面的代码后，输出是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int a = 1;
+
+void test() {
+    int a = 2;
+    {
+        int a = 3;
+        a++;
+    }
+a++;
+cout &lt;&lt; a &lt;&lt; " ";
+}
+
+int main() {
+    test();
+    cout &lt;&lt; a;
+    return 0;
+}</code></pre></div>
+<p>A. 3 1</p>
+<p>B. 4 1</p>
+<p>C. 3 2</p>
+<p>D. 4 2</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：A</strong><br>解析：test 内 a=2，内层花括号又定义 a=3，<code class="inline-code">a++</code> 只改最内层，离开花括号即失效；回到 test 层，<code class="inline-code">a++</code> 把 2 变成 3 并输出 3；main 里读的是全局 a=1。三层各管各的，输出 3 1。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 63（2026年3月第5题）</div>
+<p>执行下面程序后输出为（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int x = 3;
+void f(int&amp; x){
+    x += 2;
+}
+int main(){
+    int x = 10;
+    f(x);
+    cout &lt;&lt; x &lt;&lt; " " &lt;&lt; ::x;
+}</code></pre></div>
+<p>A. 12 3</p>
+<p>B. 10 5</p>
+<p>C. 12 5</p>
+<p>D. 10 3</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：A</strong><br>解析：main 里的局部 x=10，传给引用形参后 <code class="inline-code">x += 2</code> 使其变 12，输出 12；<code class="inline-code">::x</code> 绕过局部直接取全局 x=3，输出 3。B 忘了引用会改实参，C 把全局也加了 2，D 两处都没改。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 64（2026年3月判断第5题）</div>
+<p>下面程序执行后输出 2010 。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int x = 10;
+void f() { int x = 20; cout &lt;&lt; x; }
+
+int main() {
+    f();
+    cout &lt;&lt; x;
+}</code></pre></div>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：f 内局部 x=20 遮蔽全局，输出 20；main 里没有同名局部变量，直接读全局 x=10，输出 10，拼起来正是 2010。遮蔽只在 f 内部生效，出了函数就恢复，说法正确。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 65（2026年6月第4题）</div>
+<p>关于下面程序，说法正确的是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">void show() {
+    int stars = 5;
+}
+int main() {
+    cout &lt;&lt; stars;
+    return 0;
+}</code></pre></div>
+<p>A. 程序输出 5</p>
+<p>B. 程序可以通过编译，但输出随机值</p>
+<p>C. 程序不能通过编译，因为 stars 只在 show 函数中有效</p>
+<p>D. 程序不能通过编译，因为 cout 不能输出变量</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：C</strong><br>解析：<code class="inline-code">stars</code> 是 show 的局部变量，作用域只到 show 的右花括号为止，main 里写 <code class="inline-code">stars</code> 属于未声明标识符，编译报错。A、B 都以为能读到；D 的理由不成立，cout 输出变量完全合法。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 66（2026年9月第5题）</div>
+<p>执行下面程序后，输出结果是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int score = 60;
+
+void update(int &amp;score) {
+    score += 5;
+}
+
+int main() {
+    int score = 80;
+    update(score);
+    cout &lt;&lt; score &lt;&lt; " " &lt;&lt; ::score;
+    return 0;
+}</code></pre></div>
+<p>A. 85 60</p>
+<p>B. 80 65</p>
+<p>C. 85 65</p>
+<p>D. 80 60</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：A</strong><br>解析：main 的局部 score=80 传给引用形参，<code class="inline-code">score += 5</code> 使其变 85，但只作用于这个局部变量；<code class="inline-code">::score</code> 取全局 score=60。两个同名变量分处不同作用域，互不干扰，所以输出 85 60。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 69（2026年12月第4题）</div>
+<p>下列说法错误的是（　　）。</p>
+<p>A. 实参可以是常量、变量或表达式</p>
+<p>B. 不同函数中的局部变量可以具有相同的名称</p>
+<p>C. 函数的形参可以直接在其他函数中访问</p>
+<p>D. 局部变量与全局变量同名时，在该局部变量的作用域内，直接使用该名称通常访问的是局部变量</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：C</strong><br>解析：形参是函数被调用时才创建的局部变量，作用域只限函数体，其他函数不能直接访问，C 错。实参可以是常量、变量或表达式，不同函数的局部变量各自独立可以同名，局部同名变量在作用域内遮蔽全局变量，A、B、D 都正确。</div></div>
+</div>
+</section>
+<section id="cheatsheet"><hr class="divider">
+<h2 class="section-num"><span class="num-badge">📋</span> 知识速查卡</h2>
+<h3>三种传递速查</h3>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>写法</th>
+<th>形参是什么</th>
+<th>改形参影响实参</th>
+<th>调用</th>
+</tr></thead>
+<tbody>
+<tr><td><code class="inline-code">void f(int x)</code></td><td>副本</td><td>否</td><td><code class="inline-code">f(a)</code></td></tr>
+<tr><td><code class="inline-code">void f(int&amp; x)</code></td><td>a 的别名</td><td>是</td><td><code class="inline-code">f(a)</code></td></tr>
+<tr><td><code class="inline-code">void f(int* p)</code></td><td>a 的地址</td><td><code class="inline-code">*p=</code> 才影响</td><td><code class="inline-code">f(&amp;a)</code></td></tr>
+<tr><td><code class="inline-code">void f(const int&amp; x)</code></td><td>只读别名</td><td>否（也改不了）</td><td><code class="inline-code">f(a)</code></td></tr>
+<tr><td><code class="inline-code">void f(int*&amp; p)</code></td><td>指针的别名</td><td>是（连指针一起改）</td><td><code class="inline-code">f(ptr)</code></td></tr>
+</tbody></table></div>
+<h3>声明与默认参数速查</h3>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>项目</th>
+<th>规则</th>
+</tr></thead>
+<tbody>
+<tr><td>声明形式</td><td><code class="inline-code">int f(int, int);</code> 分号结尾，形参名可省</td></tr>
+<tr><td>声明位置</td><td>必须在调用点之前</td></tr>
+<tr><td>定义位置</td><td>可在调用之后，链接器负责接上</td></tr>
+<tr><td>默认值写在哪</td><td>只写一次，通常写声明</td></tr>
+<tr><td>默认值顺序</td><td>从右往左连续给，中间不能断</td></tr>
+<tr><td>禁止</td><td>默认参数与重载造成二义性</td></tr>
+</tbody></table></div>
+<h3>作用域速查</h3>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>名字种类</th>
+<th>作用域</th>
+<th>生命周期</th>
+</tr></thead>
+<tbody>
+<tr><td>全局变量</td><td>整个程序</td><td>程序全程</td></tr>
+<tr><td>局部变量</td><td>定义处到所在块结束</td><td>进出块</td></tr>
+<tr><td>形参</td><td>函数体</td><td>一次调用</td></tr>
+<tr><td><code class="inline-code">static</code> 局部</td><td>仍限本函数</td><td>程序全程，只初始化一次</td></tr>
+<tr><td>取全局</td><td><code class="inline-code">::name</code></td><td>绕过所有局部同名变量</td></tr>
+</tbody></table></div>
+<div class="card danger">
+<div class="card-title">🦸 本章黄金法则</div>
+<ol>
+<li>形参是函数被调用时才在栈上创建的局部变量，函数返回即销毁；值传递装的是副本。</li>
+<li>调用点之前必须有声明，定义可以放在调用之后；返回类型不可省略，形参名在声明中可以省略。</li>
+<li>引用是实参的别名，定义时必须绑定、之后不能改绑；指针存地址，要改实参必须解引用。</li>
+<li>默认参数从右往左连续给，只写一次（通常在声明处），且不能与重载构成二义性。</li>
+<li>内层同名变量遮蔽外层，<code class="inline-code">::name</code> 取全局；未初始化的局部变量值是垃圾，不能预测。</li>
+</ol>
+</div>
+</section>
+</div></main>
+<button class="back-to-top" id="backToTop">↑</button>
+<script>
+const navLinks=document.querySelectorAll('.nav-link');const secs=[];
+navLinks.forEach(l=>{const h=l.getAttribute('href');if(h&&h.startsWith('#')){const e=document.getElementById(h.slice(1));if(e)secs.push({el:e,link:l})}});
+function updateActive(){const sy=window.scrollY+80;let cur=secs[0];for(const s of secs){if(s.el.offsetTop<=sy)cur=s}for(const s of secs)s.link.classList.remove('active');if(cur)cur.link.classList.add('active')}
+window.addEventListener('scroll',updateActive);window.addEventListener('load',updateActive);
+const b=document.getElementById('backToTop');window.addEventListener('scroll',()=>b.classList.toggle('visible',window.scrollY>500));b.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+const mt=document.getElementById('menuToggle'),sb=document.getElementById('sidebar');mt.addEventListener('click',()=>{sb.classList.toggle('open');mt.textContent=sb.classList.contains('open')?'✕':'☰'});navLinks.forEach(l=>{l.addEventListener('click',()=>{if(window.innerWidth<=900){sb.classList.remove('open');mt.textContent='☰'}})});
+function toggleAnswer(b){const c=b.nextElementSibling;const o=c.classList.contains('open');if(o){c.classList.remove('open');b.classList.remove('open');b.innerHTML='<span class=\"arrow\">▶</span> 显示答案'}else{c.classList.add('open');b.classList.add('open');b.innerHTML='<span class=\"arrow\">▶</span> 隐藏答案'}}
+
+// Card Color Cycling
+document.addEventListener('DOMContentLoaded',function(){const colors=['purple','pink','teal','indigo','orange'];const cards=document.querySelectorAll('#step6>.card.success');cards.forEach((card,i)=>{card.classList.remove('success');card.classList.add(colors[i%colors.length])})});
+</script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    document.querySelectorAll('pre code').forEach(function(block) {
+        hljs.highlightElement(block);
+    });
+});
+</script>
+</body></html>

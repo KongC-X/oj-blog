@@ -1,875 +1,1555 @@
-<!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-<meta charset="UTF-8">
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>GESP五级培训 · 链表</title>
-<link rel="stylesheet" href="/vendor/highlight/atom-one-dark.min.css">
 <style>
-:root {
-    --bg: #fafbfc;
-    --surface: #ffffff;
-    --surface-alt: #f8f9fb;
-    --text: #1a1d28;
-    --text-secondary: #5a6072;
-    --text-tertiary: #8b8fa3;
-    --border: #e4e7ed;
-    --border-light: #eef0f4;
-    --primary: #4f6ef7;
-    --primary-light: #eef2ff;
-    --primary-dark: #3b54d4;
-    --accent: #f59e0b;
-    --accent-light: #fffbeb;
-    --accent-dark: #d97706;
-    --success: #10b981;
-    --success-light: #ecfdf5;
-    --danger: #ef4444;
-    --danger-light: #fef2f2;
-    --font-mono: 'SF Mono','Cascadia Code','Consolas','Monaco',monospace;
-    --font-sans: -apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;
-    --purple: #8b5cf6;
-    --purple-light: #f5f3ff;
-    --purple-dark: #6d28d9;
-    --pink: #ec4899;
-    --pink-light: #fdf2f8;
-    --pink-dark: #be185d;
-    --teal: #14b8a6;
-    --teal-light: #f0fdfa;
-    --teal-dark: #0d9488;
-    --orange: #f97316;
-    --orange-light: #fff7ed;
-    --orange-dark: #c2410c;
-    --indigo: #6366f1;
-    --indigo-light: #eef2ff;
-    --indigo-dark: #4338ca;
-    --gray-50: #f8fafc;
-    --gray-100: #f1f5f9;
-    --gray-200: #e2e8f0;
-    --gray-700: #334155;
-    --gray-800: #1e293b;
-    --shadow-sm: 0 1px 2px rgba(0,0,0,.05);
-    --shadow-md: 0 4px 12px rgba(0,0,0,.08);
-    --shadow-lg: 0 8px 24px rgba(0,0,0,.12);
-}
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:var(--font-sans);background:var(--bg);color:var(--text);line-height:1.7;display:flex;flex-direction:row;min-height:100vh}
-
+:root{--bg:#fafbfc;--surface:#ffffff;--surface-alt:#f8f9fb;--text:#1a1d28;--text-secondary:#5a6072;--text-tertiary:#8b8fa3;--border:#e4e7ed;--border-light:#eef0f4;--primary:#4f6ef7;--primary-light:#eef2ff;--primary-dark:#3b54d4;--accent:#f59e0b;--accent-light:#fffbeb;--accent-dark:#d97706;--success:#10b981;--success-light:#ecfdf5;--danger:#ef4444;--danger-light:#fef2f2;--font-mono:'SF Mono','Cascadia Code','Consolas','Monaco',monospace;--font-sans:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;--purple:#8b5cf6;--purple-light:#f5f3ff;--purple-dark:#6d28d9;--pink:#ec4899;--pink-light:#fdf2f8;--pink-dark:#be185d;--teal:#14b8a6;--teal-light:#f0fdfa;--teal-dark:#0d9488;--orange:#f97316;--orange-light:#fff7ed;--orange-dark:#c2410c;--indigo:#6366f1;--indigo-light:#eef2ff;--indigo-dark:#4338ca;--gray-50:#f8fafc;--gray-100:#f1f5f9;--gray-800:#1e293b;--shadow-sm:0 1px 2px rgba(0,0,0,.05);--shadow-md:0 4px 12px rgba(0,0,0,.08);--shadow-lg:0 8px 24px rgba(0,0,0,.12)}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}body{font-family:var(--font-sans);background:var(--bg);color:var(--text);line-height:1.7;display:flex;flex-direction:row;min-height:100vh}
 nav.sidebar{position:fixed;top:0;left:0;width:236px;height:100vh;overflow-y:auto;background:var(--surface);border-right:1px solid var(--border);padding:20px 0;z-index:100;flex-shrink:0}
-.sidebar-logo{display:flex;align-items:center;gap:10px;padding:0 20px 16px;border-bottom:1px solid var(--border);margin-bottom:12px;font-weight:700;font-size:15px;color:var(--primary)}
-.sidebar-logo .icon{font-size:22px}
-.nav-section{margin-bottom:8px}
-.nav-section-title{padding:6px 20px;font-size:11px;text-transform:uppercase;letter-spacing:0.5px;color:var(--text-tertiary);font-weight:600}
+.sidebar-logo{display:flex;align-items:center;gap:10px;padding:0 20px 16px;border-bottom:1px solid var(--border);margin-bottom:12px;font-weight:700;font-size:15px;color:var(--primary)}.sidebar-logo .icon{font-size:22px}
+.nav-section{margin-bottom:8px}.nav-section-title{padding:6px 20px;font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--text-tertiary);font-weight:600}
 .nav-link{display:block;padding:7px 20px 7px 24px;font-size:13.5px;color:var(--text-secondary);text-decoration:none;border-left:3px solid transparent;transition:all .15s;cursor:pointer}
-.nav-link:hover{color:var(--primary);background:var(--surface-alt)}
-.nav-link.active{color:var(--primary);border-left-color:var(--primary);background:var(--primary-light);font-weight:600}
-
-main.main-content{margin-left:236px;flex:1;min-width:0}
-.content-wrapper{max-width:880px;margin:0 auto;padding:40px 48px 80px}
-
-h1{font-size:2.2rem;font-weight:800;line-height:1.3;margin-bottom:4px;color:var(--text)}
-h2.section-num{font-size:1.35rem;font-weight:700;margin:44px 0 16px;padding:12px 0 10px 16px;color:var(--text);display:flex;align-items:center;gap:10px;position:relative;background:linear-gradient(to right,var(--primary-light),transparent);border-left:4px solid var(--primary);border-bottom:none;border-radius:0 8px 8px 0}
+.nav-link:hover{color:var(--primary);background:var(--surface-alt)}.nav-link.active{color:var(--primary);border-left-color:var(--primary);background:var(--primary-light);font-weight:600}
+main.main-content{margin-left:236px;flex:1;min-width:0}.content-wrapper{max-width:880px;margin:0 auto;padding:40px 48px 80px}
+h1{font-size:2.2rem;font-weight:800;line-height:1.3;margin-bottom:4px;color:var(--text)}h1 .sub{display:block;font-size:1rem;font-weight:400;color:var(--text-secondary);margin-top:6px}
+.subtitle-main{color:var(--text-tertiary);font-size:15px;margin-bottom:32px;padding-bottom:20px;border-bottom:1px solid var(--border)}
+h2.section-num{font-size:1.35rem;font-weight:700;margin:44px 0 16px;color:var(--text);display:flex;align-items:center;gap:10px;background:linear-gradient(to right,var(--primary-light),transparent);padding-left:16px;border-left:4px solid var(--primary);border-bottom:none;padding-bottom:0}
 h2 .num-badge{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:8px;background:var(--primary);color:#fff;font-size:14px;font-weight:700;flex-shrink:0}
-h3{font-size:1.1rem;font-weight:600;margin:28px 0 10px;color:var(--text)}
-h4{font-size:1rem;font-weight:600;margin:20px 0 8px;color:var(--text-secondary)}
-p{margin-bottom:14px;color:var(--text-secondary)}
-strong{color:var(--text);font-weight:600}
-ul,ol{margin:8px 0 16px;padding-left:24px;color:var(--text-secondary)}
-li{margin-bottom:6px}
-
+h3{font-size:1.1rem;font-weight:600;margin:28px 0 10px;color:var(--text)}h4{font-size:1rem;font-weight:600;margin:20px 0 8px;color:var(--text-secondary)}
+p{margin-bottom:14px;color:var(--text-secondary)}strong{color:var(--text);font-weight:600}
+ul,ol{margin:8px 0 16px;padding-left:24px;color:var(--text-secondary)}li{margin-bottom:6px}
 .card{border-radius:12px;padding:18px 22px;margin:20px 0;border:1.5px solid}
-.card.accent{background:var(--accent-light);border-color:var(--accent)}
-.card.accent .card-title{color:var(--accent-dark)}
-.card.primary{background:var(--primary-light);border-color:var(--primary)}
-.card.primary .card-title{color:var(--primary-dark)}
-.card.success{background:var(--success-light);border-color:var(--success)}
-.card.success .card-title{color:#047857}
-.card.danger{background:var(--danger-light);border-color:var(--danger)}
-.card.danger .card-title{color:#b91c1c}
-.card.purple{background:var(--purple-light);border-color:var(--purple)}
-.card.purple .card-title{color:var(--purple-dark)}
-.card.pink{background:var(--pink-light);border-color:var(--pink)}
-.card.pink .card-title{color:var(--pink-dark)}
-.card.teal{background:var(--teal-light);border-color:var(--teal)}
-.card.teal .card-title{color:var(--teal-dark)}
-.card.indigo{background:var(--indigo-light);border-color:var(--indigo)}
-.card.indigo .card-title{color:var(--indigo-dark)}
-.card.orange{background:var(--orange-light);border-color:var(--orange)}
-.card.orange .card-title{color:var(--orange-dark)}
-.card.flat{background:var(--surface);border-color:var(--border);box-shadow:var(--shadow-sm)}
-.card.flat .card-title{color:var(--text-secondary)}
-.card-title{font-weight:700;font-size:14px;margin-bottom:8px;text-transform:uppercase;letter-spacing:0.3px}
-.card p:last-child{margin-bottom:0}
-
+.card.accent{background:var(--accent-light);border-color:var(--accent)}.card.accent .card-title{color:var(--accent-dark)}
+.card.primary{background:var(--primary-light);border-color:var(--primary)}.card.primary .card-title{color:var(--primary-dark)}
+.card.success{background:var(--success-light);border-color:var(--success)}.card.success .card-title{color:#047857}
+.card.danger{background:var(--danger-light);border-color:var(--danger)}.card.danger .card-title{color:#b91c1c}
+.card.purple{background:var(--purple-light);border-color:var(--purple)}.card.purple .card-title{color:var(--purple-dark)}
+.card.pink{background:var(--pink-light);border-color:var(--pink)}.card.pink .card-title{color:var(--pink-dark)}
+.card.teal{background:var(--teal-light);border-color:var(--teal)}.card.teal .card-title{color:var(--teal-dark)}
+.card.indigo{background:var(--indigo-light);border-color:var(--indigo)}.card.indigo .card-title{color:var(--indigo-dark)}
+.card.orange{background:var(--orange-light);border-color:var(--orange)}.card.orange .card-title{color:var(--orange-dark)}
+.card.flat{background:var(--surface);border-color:var(--border);box-shadow:var(--shadow-sm)}.card.flat .card-title{color:var(--text-secondary)}
+.highlight-box{border-radius:10px;padding:16px 20px;margin:18px 0;border-left:4px solid;background:linear-gradient(135deg,var(--primary-light),#fff);font-size:14.5px}.highlight-box.green{background:linear-gradient(135deg,var(--success-light),#fff);border-color:var(--success)}.highlight-box.yellow{background:linear-gradient(135deg,var(--accent-light),#fff);border-color:var(--accent)}.highlight-box.purple{background:linear-gradient(135deg,var(--purple-light),#fff);border-color:var(--purple)}.highlight-box.red{background:linear-gradient(135deg,var(--danger-light),#fff);border-color:var(--danger)}.highlight-box .hb-title{font-weight:700;font-size:14px;margin-bottom:6px;display:flex;align-items:center;gap:6px}.highlight-box p:last-child{margin-bottom:0}
+.think-box{background:linear-gradient(135deg,#f0f4ff,#fff);border:1.5px dashed var(--indigo);border-radius:12px;padding:16px 20px;margin:18px 0}.think-box .tb-title{font-weight:700;color:var(--indigo-dark);font-size:14px;margin-bottom:6px;display:flex;align-items:center;gap:6px}.think-box p:last-child{margin-bottom:0}
+.warning-box{background:var(--danger-light);border:1.5px solid var(--danger);border-radius:10px;padding:14px 18px;margin:18px 0;font-size:14px;color:#991b1b}.warning-box .wb-title{font-weight:700;font-size:14px;margin-bottom:4px;display:flex;align-items:center;gap:6px;color:#b91c1c}.warning-box p:last-child{margin-bottom:0}.warning-box .code-block{margin:10px 0}
+.tip-box{background:linear-gradient(135deg,var(--accent-light),#fff);border:1.5px solid var(--accent);border-radius:10px;padding:14px 18px;margin:18px 0;font-size:14px}.tip-box .tip-title{font-weight:700;font-size:14px;margin-bottom:4px;display:flex;align-items:center;gap:6px;color:var(--accent-dark)}.tip-box p:last-child{margin-bottom:0}
+.key-point{display:inline-block;background:linear-gradient(135deg,var(--primary-light),#e0e7ff);color:var(--primary-dark);font-weight:600;padding:1px 10px;border-radius:4px;font-size:inherit}.key-point.success{background:linear-gradient(135deg,var(--success-light),#d1fae5);color:#047857}.key-point.warn{background:linear-gradient(135deg,var(--accent-light),#fef3c7);color:var(--accent-dark)}.key-point.danger{background:linear-gradient(135deg,var(--danger-light),#fee2e2);color:#b91c1c}
+.card-title{font-weight:700;font-size:14px;margin-bottom:8px;text-transform:uppercase;letter-spacing:.3px}.card p:last-child{margin-bottom:0}
 .quote-box{background:var(--accent-light);border-left:4px solid var(--accent);padding:14px 18px;margin:18px 0;border-radius:0 8px 8px 0;font-size:14.5px;color:var(--text-secondary)}
-
-.highlight-box{border-radius:10px;padding:16px 20px;margin:18px 0;border-left:4px solid;font-size:14.5px}
-.highlight-box.blue{background:linear-gradient(135deg,var(--primary-light),#fff);border-color:var(--primary)}
-.highlight-box.green{background:linear-gradient(135deg,var(--success-light),#fff);border-color:var(--success)}
-.highlight-box.yellow{background:linear-gradient(135deg,var(--accent-light),#fff);border-color:var(--accent)}
-.highlight-box.purple{background:linear-gradient(135deg,var(--purple-light),#fff);border-color:var(--purple)}
-.highlight-box.red{background:linear-gradient(135deg,var(--danger-light),#fff);border-color:var(--danger)}
-.highlight-box .hb-title{font-weight:700;font-size:14px;margin-bottom:6px;display:flex;align-items:center;gap:6px}
-.highlight-box p:last-child{margin-bottom:0}
-
-.think-box{background:linear-gradient(135deg,#f0f4ff,#fff);border:1.5px dashed var(--indigo);border-radius:12px;padding:16px 20px;margin:18px 0}
-.think-box .tb-title{font-weight:700;color:var(--indigo-dark);font-size:14px;margin-bottom:6px;display:flex;align-items:center;gap:6px}
-
-.warning-box{background:var(--danger-light);border:1.5px solid var(--danger);border-radius:10px;padding:14px 18px;margin:18px 0;font-size:14px;color:#991b1b}
-.warning-box .wb-title{font-weight:700;font-size:14px;margin-bottom:4px;display:flex;align-items:center;gap:6px;color:#b91c1c}
-.warning-box p:last-child{margin-bottom:0}
-
-.tip-box{background:linear-gradient(135deg,var(--accent-light),#fff);border:1.5px solid var(--accent);border-radius:10px;padding:14px 18px;margin:18px 0;font-size:14px}
-.tip-box .tip-title{font-weight:700;font-size:14px;margin-bottom:4px;display:flex;align-items:center;gap:6px;color:var(--accent-dark)}
-
-.key-point{display:inline-block;background:linear-gradient(135deg,var(--primary-light),#e0e7ff);color:var(--primary-dark);font-weight:600;padding:1px 10px;border-radius:4px;font-size:inherit}
-.key-point.success{background:linear-gradient(135deg,var(--success-light),#d1fae5);color:#047857}
-.key-point.warn{background:linear-gradient(135deg,var(--accent-light),#fef3c7);color:var(--accent-dark)}
-.key-point.danger{background:linear-gradient(135deg,var(--danger-light),#fee2e2);color:#b91c1c}
-
-.formula-box{background:var(--gray-800);color:#e2e8f0;border-radius:8px;padding:14px 18px;margin:14px 0;font-family:var(--font-mono);font-size:14px;text-align:center;letter-spacing:0.5px}
-
-.table-wrapper{overflow-x:auto;margin:16px 0}
-table{width:100%;border-collapse:collapse;font-size:14px}
+.table-wrapper{overflow-x:auto;margin:16px 0}table{width:100%;border-collapse:collapse;font-size:14px}
 thead th{background:var(--surface-alt);color:var(--text-secondary);font-weight:600;padding:10px 14px;text-align:left;border-bottom:2px solid var(--border);font-size:13px}
-tbody td{padding:10px 14px;border-bottom:1px solid var(--border-light);color:var(--text-secondary)}
-tbody tr:hover{background:var(--surface-alt)}
+tbody td{padding:10px 14px;border-bottom:1px solid var(--border-light);color:var(--text-secondary)}tbody tr:hover{background:var(--surface-alt)}
 .mono{font-family:var(--font-mono);color:var(--primary);font-size:13px}
-
 .code-block{background:#1e293b;border-radius:10px;margin:16px 0;overflow:hidden;position:relative}
 .code-block .lang-tag{position:absolute;top:8px;right:10px;font-size:11px;color:#94a3b8;background:#334155;padding:2px 8px;border-radius:4px;font-family:var(--font-mono)}
 .code-block pre{padding:18px 20px;overflow-x:auto;font-family:var(--font-mono);font-size:13.5px;line-height:1.6;color:#e2e8f0;margin:0}
 
-.answer-toggle{display:inline-flex;align-items:center;gap:6px;margin-top:12px;padding:7px 16px;border:1.5px solid var(--primary);border-radius:6px;background:var(--primary-light);color:var(--primary);font-size:13px;font-weight:600;cursor:pointer;transition:all .2s;font-family:var(--font-sans)}
-.answer-toggle:hover{background:var(--primary);color:#fff}
-.answer-toggle .arrow{display:inline-block;transition:transform .25s;font-size:12px}
-.answer-toggle.open .arrow{transform:rotate(90deg)}
-.answer-content{max-height:0;overflow:hidden;transition:max-height .35s ease-out,opacity .25s;opacity:0}
-.answer-content.open{max-height:800px;opacity:1}
-.answer-content .quote-box{margin-top:12px;margin-bottom:0}
-
-hr.divider{border:none;border-top:1px solid var(--border);margin:32px 0}
-
+.inline-code{font-family:var(--font-mono);background:var(--surface-alt);padding:2px 6px;border-radius:4px;font-size:13px;color:var(--primary);border:1px solid var(--border-light)}
+hr.divider{border:none;border-top:1px solid var(--border);margin:32px 0}hr.divider.dashed{border-top-style:dashed}
 .back-to-top{position:fixed;bottom:28px;right:28px;width:44px;height:44px;border-radius:50%;background:var(--surface);border:1px solid var(--border);color:var(--text-secondary);font-size:20px;cursor:pointer;display:none;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.08);z-index:200;transition:all .2s}
-.back-to-top:hover{background:var(--primary);color:#fff;border-color:var(--primary)}
-.back-to-top.visible{display:flex}
-
+.back-to-top:hover{background:var(--primary);color:#fff;border-color:var(--primary)}.back-to-top.visible{display:flex}
+.goal-box{background:linear-gradient(135deg,var(--primary-light),#fff);border:1.5px solid var(--primary);border-radius:12px;padding:18px 22px;margin:20px 0}
+.goal-box h3{color:var(--primary-dark);margin-top:0;font-size:15px}.goal-box ul{margin-bottom:0}
+.tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:4px;font-weight:600;margin-right:4px}
+.tag-blue{background:var(--primary-light);color:var(--primary)}.tag-green{background:var(--success-light);color:var(--success)}.tag-red{background:var(--danger-light);color:var(--danger)}.tag-yellow{background:var(--accent-light);color:var(--accent-dark)}
+.answer-toggle{display:inline-flex;align-items:center;gap:6px;margin-top:12px;padding:7px 16px;border:1.5px solid var(--primary);border-radius:6px;background:var(--primary-light);color:var(--primary);font-size:13px;font-weight:600;cursor:pointer;transition:all .2s;font-family:var(--font-sans)}
+.answer-toggle:hover{background:var(--primary);color:#fff}.answer-toggle .arrow{display:inline-block;transition:transform .25s;font-size:12px}
+.answer-toggle.open .arrow{transform:rotate(90deg)}.answer-content{max-height:0;overflow:hidden;transition:max-height .35s ease-out,opacity .25s;opacity:0}
+.answer-content.open{max-height:600px;opacity:1}.answer-content .quote-box{margin-top:12px;margin-bottom:0}
+.vis{background:linear-gradient(135deg,#f0f4ff,#fff);border:1.5px dashed var(--primary);border-radius:12px;padding:16px;margin:16px 0;text-align:center}
+.vis svg{max-width:100%;height:auto}.vis-caption{font-size:13px;color:var(--text-tertiary);margin-top:8px}
 @media(max-width:900px){
-    nav.sidebar{transform:translateX(-100%);transition:transform .3s}
-    nav.sidebar.open{transform:translateX(0)}
-    .menu-toggle{display:flex!important;position:fixed;top:14px;left:14px;z-index:300;width:40px;height:40px;border-radius:8px;background:var(--surface);border:1px solid var(--border);align-items:center;justify-content:center;font-size:20px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.06)}
-    main.main-content{margin-left:0;padding-top:10px}
-    .content-wrapper{padding:24px 20px 60px}
-    h1{font-size:1.7rem}
-}
+nav.sidebar{transform:translateX(-100%);transition:transform .3s}nav.sidebar.open{transform:translateX(0)}
+.menu-toggle{display:flex!important;position:fixed;top:14px;left:14px;z-index:300;width:40px;height:40px;border-radius:8px;background:var(--surface);border:1px solid var(--border);align-items:center;justify-content:center;font-size:20px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+main.main-content{margin-left:0;padding-top:10px}.content-wrapper{padding:24px 20px 60px}h1{font-size:1.7rem}}
 @media(min-width:901px){.menu-toggle{display:none}}
-
-nav.sidebar::-webkit-scrollbar{width:4px}
-nav.sidebar::-webkit-scrollbar-track{background:transparent}
-nav.sidebar::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px}
+nav.sidebar::-webkit-scrollbar{width:4px}nav.sidebar::-webkit-scrollbar-track{background:transparent}nav.sidebar::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}.content-wrapper>*{animation:fadeUp .4s ease-out}
 </style>
-</head>
-<body>
-
-<button class="menu-toggle" onclick="document.querySelector('.sidebar').classList.toggle('open')">☰</button>
-
-<nav class="sidebar">
-    <div class="sidebar-logo"><span class="icon">🔗</span> GESP C++ · 五级</div>
-    <div class="nav-section">
-        <div class="nav-section-title">教学步骤</div>
-        <a class="nav-link" href="#hero">🏠 课程概览</a>
-        <a class="nav-link" href="#step1">第一步 生活引入</a>
-        <a class="nav-link" href="#step2">第二步 核心概念</a>
-        <a class="nav-link" href="#step3">第三步 代码详解</a>
-        <a class="nav-link" href="#step4">第四步 手工模拟</a>
-        <a class="nav-link" href="#step5">第五步 常见陷阱</a>
-        <a class="nav-link" href="#step6">第六步 真题实战</a>
-        <a class="nav-link" href="#cheatsheet">📋 知识速查卡</a>
-    </div>
-    <div class="nav-section">
-        <div class="nav-section-title">更多课件</div>
-        <a class="nav-link" href="03-高精度运算.html">← 高精度运算</a>
-        <a class="nav-link" href="05-二分查找.html">二分查找 →</a>
-    </div>
-</nav>
-
-<main class="main-content">
-<div class="content-wrapper">
-
-<div id="hero">
+<link rel="stylesheet" href="/vendor/highlight/atom-one-dark.min.css">
+<script src="/vendor/highlight/highlight.min.js"></script>
+</head><body>
+<button class="menu-toggle" id="menuToggle">☰</button>
+<nav class="sidebar" id="sidebar">
+<div class="sidebar-logo"><span class="icon">🔗</span> GESP 五级 · 链表</div>
+<div class="nav-section"><div class="nav-section-title">教学流程</div>
+<a class="nav-link active" href="#step1">第一步：生活引入</a>
+<a class="nav-link" href="#step2">第二步：核心概念</a>
+<a class="nav-link" href="#step3">第三步：语法详解</a>
+<a class="nav-link" href="#step4">第四步：手工模拟</a>
+<a class="nav-link" href="#step5">第五步：常见陷阱</a>
+<a class="nav-link" href="#step6">第六步：真题实战</a>
+<a class="nav-link" href="#cheatsheet">速查表</a>
+</div>
+<div class="nav-section"><div class="nav-section-title">课程导航</div>
+<a class="nav-link" href="01-初等数论与辗转相除.html">01 · 初等数论与辗转相除法</a>
+<a class="nav-link" href="02-素数筛.html">02 · 素数筛</a>
+<a class="nav-link" href="03-高精度运算.html">03 · 高精度运算</a>
+<a class="nav-link" href="04-链表.html">04 · 链表</a>
+<a class="nav-link" href="05-二分查找与二分答案.html">05 · 二分查找与二分答案</a>
+<a class="nav-link" href="06-贪心算法.html">06 · 贪心算法</a>
+<a class="nav-link" href="07-分治与排序.html">07 · 分治与排序</a>
+<a class="nav-link" href="08-递归.html">08 · 递归</a>
+<a class="nav-link" href="09-复杂度估算.html">09 · 复杂度估算</a>
+</div></nav>
+<main class="main-content"><div class="content-wrapper">
 <div class="hero-section" style="text-align:center;padding:40px 20px 28px;background:linear-gradient(135deg,#1a1d28 0%,#2a2d3a 60%,#1e293b 100%);border-radius:16px;margin-bottom:28px;border:1px solid #334155;position:relative;overflow:hidden">
 <div style="position:absolute;top:-40px;right:-40px;width:200px;height:200px;background:radial-gradient(circle,var(--primary) 0%,transparent 70%);opacity:.15;border-radius:50%"></div>
 <div style="position:absolute;bottom:-60px;left:-30px;width:180px;height:180px;background:radial-gradient(circle,var(--accent) 0%,transparent 70%);opacity:.1;border-radius:50%"></div>
-<h1 style="font-size:32px;font-weight:800;color:#fff;margin:0 0 6px;letter-spacing:-.5px">🔗 GESP C++ 五级 · 链表</h1>
-<p style="font-size:16px;color:#94a3b8;margin:0 0 20px">Linked List — Single / Double / Circular</p>
-<div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center">
-<span style="background:rgba(79,110,247,.2);color:#93a5ff;padding:5px 14px;border-radius:20px;font-size:13px;font-weight:600;border:1px solid rgba(79,110,247,.3)">⚡ 16 道选择题 + 12 道判断题</span>
-<span style="background:rgba(245,158,11,.15);color:#fbbf24;padding:5px 14px;border-radius:20px;font-size:13px;font-weight:600;border:1px solid rgba(245,158,11,.25)">📊 每场必考，年均 3~4 道</span>
-<span style="background:rgba(16,185,129,.15);color:#34d399;padding:5px 14px;border-radius:20px;font-size:13px;font-weight:600;border:1px solid rgba(16,185,129,.25)">⭐ 占选择判断分 ≈ 18%</span>
-</div></div></div>
-
-<!-- ========== STEP 1 ========== -->
+<h1 style="font-size:32px;font-weight:800;color:#fff;margin:0 0 6px;letter-spacing:-.5px;position:relative">🔗 GESP C++ 五级 · 链表</h1>
+<p style="font-size:16px;color:#94a3b8;margin:0 0 20px;position:relative">单链表、双链表、循环链表与插删指针操作</p>
+<div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;position:relative">
+<span style="background:rgba(79,110,247,.2);color:#93a5ff;padding:5px 14px;border-radius:20px;font-size:13px;font-weight:600;border:1px solid rgba(79,110,247,.3)">⚡ 选择 36 题 + 判断 22 题</span>
+<span style="background:rgba(245,158,11,.15);color:#fbbf24;padding:5px 14px;border-radius:20px;font-size:13px;font-weight:600;border:1px solid rgba(245,158,11,.25)">📊 14 场考试中 14 场出现</span>
+<span style="background:rgba(16,185,129,.15);color:#34d399;padding:5px 14px;border-radius:20px;font-size:13px;font-weight:600;border:1px solid rgba(16,185,129,.25)">⭐ 本讲占客观题 17.1%</span>
+</div></div>
 <section id="step1">
-<h2 class="section-num"><span class="num-badge">1</span> 生活引入：火车车厢</h2>
-
+<h2 class="section-num"><span class="num-badge">1</span> 一、生活引入</h2>
 <div class="card accent">
-<div class="card-title">🚂 场景一：火车编组站</div>
-<p>一列火车的每节车厢，只知道自己前面是谁、后面是谁。如果你想在中间加一节车厢，只需要断开一节挂钩，挂上新车厢，再重新连接——<strong>不需要移动整车</strong>。</p>
-<p>这就是 <span class="key-point">链表</span> 的核心思想：<strong>节点之间用指针连接，插入删除不用搬动数据。</strong></p>
-</div>
-
-<div class="card accent">
-<div class="card-title">🔄 场景二：音乐播放器</div>
-<p>手机上播放音乐的"播放列表"：当前歌曲放完后自动切到下一首，也可以点"上一首"返回。如果开启循环播放，最后一首播完又回到第一首——这就是 <span class="key-point">循环链表</span>。</p>
-</div>
-
-<div class="goal-box" style="background:linear-gradient(135deg,var(--primary-light),#fff);border:1.5px solid var(--primary);border-radius:12px;padding:18px 22px;margin:20px 0">
-<h3 style="color:var(--primary-dark);margin-top:0;font-size:15px">🎯 本节学习目标</h3>
-<ul style="margin-bottom:0">
-    <li>理解链表节点结构（data + next/prev）和三种链表类型</li>
-    <li>掌握单链表/双链表的插入与删除操作</li>
-    <li>掌握虚拟头节点的用途与 Floyd 快慢指针判环</li>
-    <li>熟记链表 vs 数组的核心区别（高频考点！）</li>
+<div class="card-title">🎯 本节学习目标</div>
+<ul>
+<li>说清数组与链表在存储、访问、插删三方面的差别，认出被调换的那条描述</li>
+<li>写出单链表结点定义，用 head、tail 完成头插、尾插与按值删除</li>
+<li>按「先接后断」写出单链表、双链表的插入与删除，指出每条被改动的指针</li>
+<li>分清单链表、双链表、循环链表、带头结点链表的判空条件与遍历终止条件</li>
+<li>用快慢指针判环、找中点，说明为什么链表上不能做二分查找</li>
 </ul>
 </div>
+<h3>1.1 一张只写下一个地点的纸条</h3>
+<div class="highlight-box">
+<div class="hb-title">🔑 🎯 本节学习目标</div>
+<ul>
+<li>说清数组与链表在存储、访问、插删上的四条差别</li>
+<li>写出单链表结点定义，用 head、tail 完成头插与尾插</li>
+<li>按「先接后断」写出单链表、双链表的插入与删除</li>
+<li>分清单链表、双链表、循环链表的判空与遍历条件</li>
+</ul>
+</div>
+<p>小时候玩过一种寻宝游戏：第一张纸条写着「去书桌抽屉」，抽屉里的第二张写着「去阳台花盆」，花盆下第三张写着「去冰箱顶上」，最后一张写着「到此为止」。</p>
+<p>这种纸条有三个特点。第一，你<strong>必须按顺序找</strong>，拿到第一张才能知道第二张在哪，不可能直接跳到第四张——这就是链表的顺序访问，取第 i 个要 O(n)。第二，纸条可以藏在任何地方，书房、阳台、厨房，物理位置毫无规律——这就是链表结点的分散存储。第三，如果想在「书桌」和「阳台」之间插一张新纸条，你只要在新纸条上写「去阳台」，再把书桌上的那张改成「去新纸条」——两步搞定，不用把后面所有纸条重抄一遍。这就是链表的 O(1) 插入。</p>
+<p>但有个致命的细节：改书桌那张纸条时，<strong>必须先把新纸条写好</strong>。如果先把「去书桌抽屉」擦掉改成「去新纸条」，再想写新纸条的下一站，你已经想不起来原来是阳台了——后面一整串线索全丢。这就是「先接后断」的全部道理。</p>
+<h3>1.2 为什么这一章容易丢分</h3>
+<p>数组的思维太顺手了：<code class="inline-code">a[i]</code> 一步到位，长度一望便知，插删慢一点也能忍。于是很多同学下意识把链表也当成「能按下标取的一排格子」，一看到「用二分查找链表」就点头，一看到「链表插入 O(n)」也点头。命题人正好利用这一点，把数组和链表的优缺点对调着写，一句话就是一个陷阱。</p>
+<p>第二个坑在指针顺序。单链表插入两句、双链表插入四句，每一句都在覆盖一个旧的箭头。写反了程序不一定立刻崩，可能只是悄悄丢掉后半段，或者留下一条断掉的反向链——考场上不给运行，只能靠脑中的图判断。</p>
+<h3>1.3 本章的位置</h3>
+<p>链表是五级新增的内容，14 场考试场场都有，58 道题占全卷近五分之一。它往后接着树与图：二叉树的结点也是「数据 + 几个指针」，图的邻接表就是「数组 + 链表」。这一章把「指针即箭头」这件事想透，后面的树、图就只是箭头变多了而已。</p>
 </section>
-
-<hr class="divider">
-
-<!-- ========== STEP 2 ========== -->
 <section id="step2">
-<h2 class="section-num"><span class="num-badge">2</span> 核心概念</h2>
-
-<h3>📦 节点结构</h3>
-
-<div class="card primary">
-<div class="card-title">🔵 单链表节点</div>
-<p><span class="mono">struct Node { int data; Node* next; };</span>——数据域 + 一个指针指向后继。</p>
-</div>
-
-<div class="card purple">
-<div class="card-title">🟣 双链表节点</div>
-<p><span class="mono">struct Node { int data; Node* prev; Node* next; };</span>——数据域 + prev 指针 + next 指针，可双向遍历。</p>
-</div>
-
-<h3>📊 链表 vs 数组</h3>
-<div class="table-wrapper">
-<table>
-<thead><tr><th style="width:20%">对比维度</th><th style="width:40%">数组</th><th style="width:40%">链表</th></tr></thead>
-<tbody>
-<tr><td><strong>随机访问</strong></td><td><span class="key-point success">O(1)</span> 直接取下标</td><td><span class="key-point danger">O(n)</span> 必须从头遍历</td></tr>
-<tr><td><strong>插入/删除（已知位置）</strong></td><td><span class="key-point danger">O(n)</span> 需移动元素</td><td><span class="key-point success">O(1)</span> 只改指针</td></tr>
-<tr><td><strong>存储空间</strong></td><td>连续，可能浪费</td><td>离散，额外存指针（占用更多）</td></tr>
-<tr><td><strong>大小</strong></td><td>固定（或需重新分配）</td><td>动态调整</td></tr>
-<tr><td><strong>缓存友好性</strong></td><td>连续存储，缓存友好</td><td>分散存储，缓存不友好</td></tr>
-<tr><td><strong>适用场景</strong></td><td>读多写少、需随机访问</td><td>频繁增删、大小不确定</td></tr>
-</tbody>
-</table>
-</div>
-
-<h3>🔗 三种链表对比</h3>
-<div class="table-wrapper">
-<table>
-<thead><tr><th>类型</th><th>节点结构</th><th>遍历方向</th><th>尾节点 next</th><th>典型应用</th></tr></thead>
-<tbody>
-<tr><td><strong>单链表</strong></td><td>data + next</td><td>只能单向</td><td>nullptr</td><td>栈、队列实现</td></tr>
-<tr><td><strong>双链表</strong></td><td>data + prev + next</td><td>可双向</td><td>nullptr</td><td>需要前驱/后继的场景</td></tr>
-<tr><td><strong>单循环链表</strong></td><td>data + next</td><td>单向循环</td><td>指向头节点</td><td>约瑟夫问题、进程调度</td></tr>
-<tr><td><strong>双循环链表</strong></td><td>data + prev + next</td><td>双向循环</td><td>指向头节点，头 prev 指向尾</td><td>需要双向遍历的环</td></tr>
-</tbody>
-</table>
-</div>
-
-<h3>🎭 虚拟头节点（Dummy Head）</h3>
-
-<div class="card primary">
-<div class="card-title">🔵 为什么需要虚拟头节点？</div>
-<p>当我们需要删除链表中所有值为 <span class="mono">val</span> 的节点时，如果头节点本身也需要删除，处理逻辑就会变得特殊。引入一个<strong>虚拟头节点</strong>作为原链表的前驱，<strong>统一了所有节点的删除逻辑</strong>。</p>
-</div>
-
-<div class="highlight-box blue">
-<div class="hb-title">📌 核心思路</div>
-<p>在原始头节点 <span class="mono">head</span> 前添加一个 <span class="mono">dummy</span> 节点，<span class="mono">cur</span> 从 <span class="mono">dummy</span> 开始遍历。这样即使要删原 <span class="mono">head</span>，也能用统一的"删 <span class="mono">cur->next</span>"逻辑处理。</p>
-</div>
-</section>
-
-<hr class="divider">
-
-<!-- ========== STEP 3 ========== -->
-<section id="step3">
-<h2 class="section-num"><span class="num-badge">3</span> 代码详解</h2>
-
-<h3>📎 单链表操作模板</h3>
-
-<div class="highlight-box blue">
-<div class="hb-title">🔹 节点定义 + 插入 + 删除</div>
-</div>
-<div class="code-block">
-<span class="lang-tag">C++</span>
-<pre><code class="language-cpp">struct Node { int data; Node* next; };
-
-// 在 p 之后插入新节点（两步操作）
-void insertAfter(Node* p, int val) {
-    Node* newNode = new Node{val, nullptr};
-    newNode->next = p->next;   // ① 新节点的 next = p 的 next
-    p->next = newNode;         // ② p 的 next = 新节点
-}
-
-// 删除 p 之后的节点
-void deleteAfter(Node* p) {
-    if (p == nullptr || p->next == nullptr) return;
-    Node* temp = p->next;
-    p->next = p->next->next;   // 跳过一个节点
-    delete temp;
-}
-
-// 查找（必须从头遍历） O(n)
-Node* find(Node* head, int target) {
-    Node* p = head;
-    while (p != nullptr) {
-        if (p->data == target) return p;
-        p = p->next;
-    }
-    return nullptr;
-}</code></pre>
-</div>
-
-<h3>🔗 双链表插入与删除</h3>
-
-<div class="highlight-box purple">
-<div class="hb-title">🟣 在 p 之后插入 s —— 四步顺序（高频考点！）</div>
-</div>
-<div class="code-block">
-<span class="lang-tag">C++</span>
-<pre><code class="language-cpp">struct Node { int data; Node* prev; Node* next; };
-
-// 在 p 之后插入新节点 s（正确顺序）
-s->next = p->next;      // ① 新节点的 next
-p->next->prev = s;      // ② 原后继的 prev 指向 s
-s->prev = p;            // ③ 新节点的 prev
-p->next = s;            // ④ p 的 next 指向 s
-
-// 删除 p 节点（p 的前驱后继均非空）
-p->prev->next = p->next;   // 前驱跳过 p
-p->next->prev = p->prev;   // 后继跳过 p
-delete p;</code></pre>
-</div>
-
-<div class="tip-box">
-<div class="tip-title">💡 插入顺序口诀</div>
-<p><strong>"先处理新节点 → 再断裂旧链接"</strong>：必须在 <span class="mono">p->next = s</span> 之前先设置 <span class="mono">s->next</span> 和 <span class="mono">p->next->prev</span>，否则会丢失原后继节点的引用。</p>
-</div>
-
-<h3>🎭 虚拟头节点（统一删除逻辑）</h3>
-<div class="code-block">
-<span class="lang-tag">C++</span>
-<pre><code class="language-cpp">Node* removeElements(Node* head, int val) {
-    Node dummy(0, head);        // 虚拟头节点，next 指向原 head
-    Node* cur = &dummy;
-    while (cur->next != nullptr) {
-        if (cur->next->data == val) {
-            Node* tmp = cur->next;
-            cur->next = cur->next->next;   // 跳过要删的节点
-            delete tmp;
-        } else {
-            cur = cur->next;
-        }
-    }
-    return dummy.next;          // 返回新的头节点
-}</code></pre>
-</div>
-
-<h3>🐢 Floyd 快慢指针判环</h3>
-
-<div class="card primary">
-<div class="card-title">🔵 算法思想</div>
-<p><strong>慢指针 slow 每次走 1 步，快指针 fast 每次走 2 步。</strong>如果链表有环，两指针最终会相遇；如果 fast 走到 nullptr，则无环。</p>
-</div>
-
-<div class="code-block">
-<span class="lang-tag">C++</span>
-<pre><code class="language-cpp">bool hasCycle(Node* head) {
-    if (head == nullptr || head->next == nullptr) return false;
-    Node* slow = head;
-    Node* fast = head->next;    // 也可 fast = head
-    while (fast != nullptr && fast->next != nullptr) {
-        if (slow == fast) return true;   // 相遇 → 有环
-        slow = slow->next;               // slow 走 1 步
-        fast = fast->next->next;         // fast 走 2 步
-    }
-    return false;               // fast 到 nullptr → 无环
-}</code></pre>
-</div>
-
-<div class="think-box">
-<div class="tb-title">🤔 想一想</div>
-<p>为什么快指针每次走 2 步而不是 3 步？走 2 步能保证在 O(n) 时间内追上；走 3 步在极端情况下可能"套圈"错过。</p>
-</div>
-</section>
-
-<hr class="divider">
-
-<!-- ========== STEP 4 ========== -->
-<section id="step4">
-<h2 class="section-num"><span class="num-badge">4</span> 手工模拟：双向循环链表插入</h2>
-
-<h3>🎬 在 p 之后插入新节点 s 的四步图解</h3>
-
-<div class="think-box">
-<div class="tb-title">🖐 插入前状态</div>
-<p>链表中有节点 ... ← → <strong>A(p)</strong> ← → <strong>B(p->next)</strong> ← → ...</p>
-<p>要在 A 之后插入新节点 s。</p>
-</div>
-
-<div class="table-wrapper">
-<table>
-<thead><tr><th style="width:10%">步骤</th><th>操作</th><th>链表变化</th></tr></thead>
-<tbody>
-<tr>
-    <td><strong>步骤①</strong></td>
-    <td><span class="mono">s->next = p->next;</span></td>
-    <td>s 的 next 指向 B</td>
-</tr>
-<tr>
-    <td><strong>步骤②</strong></td>
-    <td><span class="mono">p->next->prev = s;</span></td>
-    <td>B 的 prev 指向 s（不再指向 A）</td>
-</tr>
-<tr>
-    <td><strong>步骤③</strong></td>
-    <td><span class="mono">s->prev = p;</span></td>
-    <td>s 的 prev 指向 A</td>
-</tr>
-<tr>
-    <td><strong>步骤④</strong></td>
-    <td><span class="mono">p->next = s;</span></td>
-    <td>A 的 next 指向 s（不再指向 B）</td>
-</tr>
-</tbody>
-</table>
-</div>
-
-<div class="highlight-box green">
-<div class="hb-title">✅ 插入后结构</div>
-<p>... ← → <strong>A(p)</strong> ← → <strong>s(新节点)</strong> ← → <strong>B(p->next 的原值)</strong> ← → ...</p>
-</div>
-
-<div class="formula-box">
-<strong>口诀：先接后续（s的next、原后继prev指向s），再接前驱（s的prev、p的next指向s）</strong>
-</div>
-
-<div class="warning-box">
-<div class="wb-title">⚠️ 如果顺序错了会怎样？</div>
-<p>如果先把 <span class="mono">p->next = s</span>（步骤④提前做），那么原后继 B 节点的引用就丢了！后续无法设置 B 的 prev 指针。</p>
-<p><strong>正确顺序的核心：必须在修改 p->next 之前，完成所有需要用到 p->next 原值的操作（步骤①②）。</strong></p>
-</div>
-</section>
-
-<hr class="divider">
-
-<!-- ========== STEP 5 ========== -->
-<section id="step5">
-<h2 class="section-num"><span class="num-badge">5</span> 常见陷阱</h2>
-
-<div class="warning-box">
-<div class="wb-title">🚨 陷阱 1：链表不能随机访问，查找 O(n)（最高频考点！）</div>
-<p>"链表支持随机访问"或"链表比数组查找更快"都是错误描述。</p>
-<p>链表的节点离散存储，必须从头逐个遍历才能找到目标节点。数组通过下标直接定位，是 O(1)。<strong>GESP 高频考点！</strong></p>
-</div>
-
-<div class="warning-box">
-<div class="wb-title">🚨 陷阱 2：双向循环链表插入顺序必须正确</div>
-<p>插入时必须先保存 <span class="mono">p->next</span> 的引用（通过设置 <span class="mono">s->next</span> 和 <span class="mono">p->next->prev</span>），再修改 <span class="mono">p->next</span>。</p>
-<p><span class="key-point danger">常见错误</span>：先执行 <span class="mono">p->next = s</span>，导致原后继节点引用丢失。</p>
-</div>
-
-<div class="warning-box">
-<div class="wb-title">🚨 陷阱 3：链表比数组占用更多内存</div>
-<p>"存储相同数目的整数，数组比链表所需的内存多"——这句话是 <strong>❌ 错的</strong>。</p>
-<p>链表每个节点除了存储数据，还要存 1~2 个指针（next 和可能的 prev）。存储相同数量元素时，链表占用的内存反而更多。</p>
-</div>
-
-<div class="warning-box">
-<div class="wb-title">🚨 陷阱 4：单链表删除非尾结点（不知道头结点）</div>
-<p>如果不知道前驱节点，无法直接删除 p。技巧是：用 <span class="mono">p->next</span> 的数据和指针覆盖 p，然后删除 <span class="mono">p->next</span>。</p>
-<div class="code-block"><pre><code class="language-cpp">// 不知道头节点时删除非尾结点 p
-p->data = p->next->data;   // 用后继的值覆盖 p
-Node* temp = p->next;
-p->next = p->next->next;   // p 跳过原后继
-delete temp;                // 删除原后继</code></pre></div>
-</div>
-
-<div class="warning-box">
-<div class="wb-title">🚨 陷阱 5：遍历循环链表必须设终止条件</div>
-<p>循环链表中 <span class="mono">p->next</span> 永远不会等于 <span class="mono">nullptr</span>。如果不用终止条件（如再次遇到头节点），会陷入 <strong>死循环</strong>。</p>
-</div>
-</section>
-
-<hr class="divider">
-
-<!-- ========== STEP 6 ========== -->
-<section id="step6">
-<h2 class="section-num"><span class="num-badge">6</span> 真题实战</h2>
-
-<!-- 链表 vs 数组 -->
-<div class="card flat" style="margin:32px 0 12px;border-left:4px solid var(--primary)">
-<div class="card-title" style="color:var(--primary)">📌 考点一：链表 vs 数组</div>
-</div>
-
-<div class="card success">
-<div class="card-title">📝 真题 1（2026/03 第1题）</div>
-<p>链表不具备的特点是哪一个？</p>
-<p><strong>A.</strong> 可随机访问任何一个元素<br>
-<strong>B.</strong> 插入、删除操作不需要移动元素<br>
-<strong>C.</strong> 无需事先估计存储空间大小<br>
-<strong>D.</strong> 所需存储空间与存储元素个数成正比</p>
-<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
-<div class="answer-content"><div class="quote-box"><strong>答案：A</strong> · 链表不能随机访问，只能从头/尾顺序遍历。A 说"可随机访问"是错的。</div></div>
-</div>
-
-<div class="card success">
-<div class="card-title">📝 真题 2（2024/12 第1题）</div>
-<p>关于链表和数组的描述，错误的是哪一个？</p>
-<p><strong>A.</strong> 数据数量不确定时，链表大小可动态调整<br>
-<strong>B.</strong> 链表访问节点效率较低，O(n)<br>
-<strong>C.</strong> 链表插入和删除元素效率较低，时间复杂度为 O(n)<br>
-<strong>D.</strong> 链表的节点在内存中分散存储</p>
-<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
-<div class="answer-content"><div class="quote-box"><strong>答案：C</strong> · 链表在已知位置插入/删除是 O(1)，不是 O(n)。C 的描述是错的。</div></div>
-</div>
-
-<div class="card success">
-<div class="card-title">📝 真题 3（2024/09 第1题）</div>
-<p>关于链表和数组的描述，错误的是哪一个？</p>
-<p><strong>A.</strong> 数组大小固定，链表大小可动态调整<br>
-<strong>B.</strong> 数组支持随机访问，链表只能顺序访问<br>
-<strong>C.</strong> 存储相同数目的整数，数组比链表所需的内存多<br>
-<strong>D.</strong> 数组插入和删除元素效率低，链表插入和删除元素效率高</p>
-<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
-<div class="answer-content"><div class="quote-box"><strong>答案：C</strong> · 链表每个节点还要存储指针，所以链表占用内存更多。</div></div>
-</div>
-
-<div class="card success">
-<div class="card-title">📝 真题 4（2025/09 第1题）</div>
-<p>以下哪种情况使用链表比数组更合适？</p>
-<p><strong>A.</strong> 数据量固定且读多写少<br>
-<strong>B.</strong> 需要频繁在中间或开头插入、删除元素<br>
-<strong>C.</strong> 需要高效随机访问元素<br>
-<strong>D.</strong> 存储空间必须连续</p>
-<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
-<div class="answer-content"><div class="quote-box"><strong>答案：B</strong> · 链表的优势就是频繁插入/删除不需要移动元素。</div></div>
-</div>
-
-<!-- 双链表 -->
-<div class="card flat" style="margin:32px 0 12px;border-left:4px solid var(--purple)">
-<div class="card-title" style="color:var(--purple-dark)">📌 考点二：双链表操作</div>
-</div>
-
-<div class="card success">
-<div class="card-title">📝 真题 5（2025/03 第2题）</div>
-<p>双向链表中删除结点 p（前驱后继均非空），下面代码片段中错误的是哪一个？</p>
-<div class="code-block"><pre><code class="language-cpp">A. p->next->prev = p->next;  p->prev->next = p->prev;  delete p;
-B. p->prev->next = p->next;  p->next->prev = p->prev;  delete p;
-C. p->next->prev = p->prev;  p->next->prev->next = p->next;  delete p;
-D. p->prev->next = p->next;  p->prev->next->prev = p->prev;  delete p;</code></pre></div>
-<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
-<div class="answer-content"><div class="quote-box"><strong>答案：A</strong> · A 中 p->next->prev = p->next 让后继的 prev 指向后继自己，断了与 p->prev 的链接。B/C/D 都是正确的删除方式。</div></div>
-</div>
-
-<div class="card success">
-<div class="card-title">📝 真题 6（2026/03 第2题）</div>
-<p>双向循环链表中，在节点 p 之后插入新节点 s，正确的操作顺序是哪一个？</p>
-<p><strong>A.</strong> p->next->prev=s; s->prev=p; p->next=s; s->next=p->next;<br>
-<strong>B.</strong> p->next->prev=s; p->next=s; s->prev=p; s->next=p->next;<br>
-<strong>C.</strong> s->prev=p; s->next=p->next; p->next=s; p->next->prev=s;<br>
-<strong>D.</strong> s->next=p->next; p->next->prev=s; s->prev=p; p->next=s;</p>
-<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
-<div class="answer-content"><div class="quote-box"><strong>答案：D</strong> · D 的顺序完全正确：先处理新节点的 next/prev，再调整 p 及其原后继。</div></div>
-</div>
-
-<div class="card success">
-<div class="card-title">📝 真题 7（2025/03 第3题）</div>
-<p>双向循环链表带哨兵结点 head 和 tail，初始化空链表的代码中横线应填哪一个？</p>
-<div class="code-block"><pre><code class="language-cpp">void InitLinkedList(LinkedList* list) {
-    list->head = new ListNode&lt;T&gt;;
-    list->tail = new ListNode&lt;T&gt;;
-    ________________________________
+<h2 class="section-num"><span class="num-badge">2</span> 二、核心概念</h2>
+<h3>2.1 结点：数据域加指针域</h3>
+<div class="code-block"><span class="lang-tag">CPP</span>
+<pre><code class="language-cpp">struct Node {
+    int data;      // 数据域
+    Node* next;    // 指针域：存下一个结点的地址
 };</code></pre></div>
-<p><strong>A.</strong> list->head->prev=list->head; list->tail->prev=list->head;<br>
-<strong>B.</strong> list->head->next=list->tail; list->tail->prev=list->head;<br>
-<strong>C.</strong> list->head->next=list->tail; list->tail->next=list->head;<br>
-<strong>D.</strong> list->head->next=list->tail; list->tail->next=nullptr;</p>
-<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
-<div class="answer-content"><div class="quote-box"><strong>答案：B</strong> · 空双向链表：head 的 next 指向 tail，tail 的 prev 指向 head。C 多了 tail->next=head（那是循环链表才需要的）。</div></div>
+<p><code class="inline-code">head</code> 是头指针，本身不是结点，只存第一个结点的地址；<code class="inline-code">tail</code> 是尾指针，存最后一个结点的地址。尾结点的 <code class="inline-code">next</code> 为 <code class="inline-code">nullptr</code>。</p>
+<div class="vis">
+<svg viewBox="0 0 680 210" width="680" height="210" role="img" aria-label="单链表三个结点由 next 指针依次连接，尾结点指向 NULL">
+<rect x="0" y="0" width="680" height="210" fill="#f8fafc"/>
+<text x="340" y="22" text-anchor="middle" font-size="13" fill="#1e293b">单链表：每个结点只知道「下一个结点在哪」</text>
+<text x="16" y="98" font-size="12" fill="#3730a3">head</text>
+<line x1="58" y1="93" x2="102" y2="93" stroke="#4f6ef7" stroke-width="1.6"/>
+<polygon points="112,93 100,88 100,98" fill="#4f6ef7"/>
+<rect x="114" y="66" width="112" height="54" rx="6" fill="#eef2ff" stroke="#4f6ef7"/>
+<line x1="178" y1="66" x2="178" y2="120" stroke="#4f6ef7"/>
+<text x="146" y="83" text-anchor="middle" font-size="10" fill="#64748b">data</text>
+<text x="146" y="107" text-anchor="middle" font-size="15" fill="#1e293b">10</text>
+<text x="205" y="83" text-anchor="middle" font-size="10" fill="#64748b">next</text>
+<line x1="226" y1="93" x2="266" y2="93" stroke="#4f6ef7" stroke-width="1.6"/>
+<polygon points="276,93 264,88 264,98" fill="#4f6ef7"/>
+<rect x="278" y="66" width="112" height="54" rx="6" fill="#eef2ff" stroke="#4f6ef7"/>
+<line x1="342" y1="66" x2="342" y2="120" stroke="#4f6ef7"/>
+<text x="310" y="83" text-anchor="middle" font-size="10" fill="#64748b">data</text>
+<text x="310" y="107" text-anchor="middle" font-size="15" fill="#1e293b">20</text>
+<text x="369" y="83" text-anchor="middle" font-size="10" fill="#64748b">next</text>
+<line x1="390" y1="93" x2="430" y2="93" stroke="#4f6ef7" stroke-width="1.6"/>
+<polygon points="440,93 428,88 428,98" fill="#4f6ef7"/>
+<rect x="442" y="66" width="112" height="54" rx="6" fill="#eef2ff" stroke="#4f6ef7"/>
+<line x1="506" y1="66" x2="506" y2="120" stroke="#4f6ef7"/>
+<text x="474" y="83" text-anchor="middle" font-size="10" fill="#64748b">data</text>
+<text x="474" y="107" text-anchor="middle" font-size="15" fill="#1e293b">30</text>
+<text x="533" y="83" text-anchor="middle" font-size="10" fill="#64748b">next</text>
+<line x1="554" y1="93" x2="582" y2="93" stroke="#94a3b8" stroke-width="1.6"/>
+<polygon points="592,93 580,88 580,98" fill="#94a3b8"/>
+<text x="616" y="97" text-anchor="middle" font-size="11" fill="#b91c1c">NULL</text>
+<text x="170" y="142" text-anchor="middle" font-size="10" fill="#64748b">首元结点</text>
+<text x="334" y="142" text-anchor="middle" font-size="10" fill="#64748b">中间结点</text>
+<text x="498" y="142" text-anchor="middle" font-size="10" fill="#64748b">尾结点</text>
+<text x="340" y="172" text-anchor="middle" font-size="11" fill="#1e293b">next 存的是下一个结点的地址，只能顺着箭头一站一站走，不能跳</text>
+<text x="340" y="194" text-anchor="middle" font-size="11" fill="#b91c1c">尾结点的 next 为 NULL；把它改成指向首元结点，就成了循环链表</text>
+</svg>
+<div class="vis-caption">三个结点物理位置随意，靠 next 串成一条链，链尾用 NULL 收口</div>
 </div>
+<h3>2.2 数组与链表：四条差别</h3>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>对比项</th>
+<th>数组</th>
+<th>链表</th>
+</tr></thead>
+<tbody>
+<tr><td>内存布局</td><td>一整块连续空间</td><td>结点分散，靠指针连接</td></tr>
+<tr><td>按下标访问</td><td>O(1)</td><td>O(n)，必须从头走</td></tr>
+<tr><td>已知位置插删</td><td>O(n)，要搬元素</td><td>O(1)，只改指针</td></tr>
+<tr><td>额外空间</td><td>无</td><td>每个结点多一个或两个指针</td></tr>
+<tr><td>容量</td><td>固定</td><td>按需 <code class="inline-code">new</code></td></tr>
+<tr><td>缓存</td><td>连续访问，命中率高</td><td>结点跳跃，命中率低</td></tr>
+</tbody></table></div>
+<p>一句话记：<strong>数组拿空间换时间，链表拿指针换灵活</strong>。所以「链表省内存」是错的，它只是不预留空位。</p>
+<h3>2.3 三种链表：指针个数与终止条件</h3>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>类型</th>
+<th>指针数</th>
+<th>判空</th>
+<th>遍历终止</th>
+</tr></thead>
+<tbody>
+<tr><td>单链表</td><td>1（next）</td><td><code class="inline-code">head == nullptr</code></td><td><code class="inline-code">p == nullptr</code></td></tr>
+<tr><td>双链表</td><td>2（prev、next）</td><td><code class="inline-code">head == nullptr</code></td><td><code class="inline-code">p == nullptr</code></td></tr>
+<tr><td>循环单链表</td><td>1（next）</td><td><code class="inline-code">head-&gt;next == head</code>（带头结点）</td><td><code class="inline-code">p == head</code></td></tr>
+<tr><td>循环双链表</td><td>2（prev、next）</td><td><code class="inline-code">head-&gt;next == head</code></td><td><code class="inline-code">p == head</code></td></tr>
+</tbody></table></div>
+<p>最后一行最容易翻车：循环链表里没有 NULL，判 <code class="inline-code">p != nullptr</code> 会绕圈绕到超时。</p>
+</section>
+<section id="step3">
+<h2 class="section-num"><span class="num-badge">3</span> 三、语法详解</h2>
+<h3>3.1 结点定义与建表</h3>
+<div class="code-block"><span class="lang-tag">CPP</span>
+<pre><code class="language-cpp">struct Node {
+    int data;                                  // 数据域
+    Node* next;                                // 指针域
+    Node(int v) : data(v), next(nullptr) {}    // 构造即置空，防野指针
+};
 
-<!-- 虚拟头节点 -->
-<div class="card flat" style="margin:32px 0 12px;border-left:4px solid var(--teal)">
-<div class="card-title" style="color:var(--teal-dark)">📌 考点三：虚拟头节点</div>
-</div>
+// 头插：逆序建表，新结点永远在最前
+void pushFront(Node*&amp; head, int v) {
+    Node* s = new Node(v);
+    s-&gt;next = head;        // 新结点接住原来的第一个
+    head = s;              // 头指针前移
+}
 
-<div class="card success">
-<div class="card success">
-<div class="card-title">📝 真题 8（2024/03 第4题）</div>
-<p>双向链表中删除节点，横线应填什么？</p>
-<div class="code-block"><pre><code class="language-cpp">if (current->prev != nullptr) {
-    ____________________________________ // 在此处填入代码
-} else {
-    head = current->next;
+// 尾插：维护 tail，正序建表
+void pushBack(Node*&amp; head, Node*&amp; tail, int v) {
+    Node* s = new Node(v);
+    if (head == nullptr) head = tail = s;   // 空表要单独处理
+    else { tail-&gt;next = s; tail = s; }
 }</code></pre></div>
-<p><strong>A.</strong> <span class="mono">if (current->next != nullptr) current->next->prev = current->prev;</span><br>
-<strong>B.</strong> <span class="mono">current->prev->next = current->next;</span><br>
-<strong>C.</strong> <span class="mono">delete current->next;</span><br>
-<strong>D.</strong> <span class="mono">current->prev = current->next;</span></p>
-<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
-<div class="answer-content"><div class="quote-box"><strong>答案：B</strong> · 删除节点时，前驱的 next 应指向当前节点的后继，即跳过当前节点。</div></div>
-</div>
+<h3>3.2 单链表插入与删除</h3>
+<div class="code-block"><span class="lang-tag">CPP</span>
+<pre><code class="language-cpp">// 在 p 之后插入 s：两句，先接后断
+s-&gt;next = p-&gt;next;     // ① 新结点先握住后继
+p-&gt;next = s;           // ② 前驱再松手，指向新结点
 
-<div class="card success">
-<div class="card-title">📝 真题 9（2025/06 第2题）</div>
-<p>双向链表判断是否为空，横线处<strong>不能</strong>填写什么？</p>
-<div class="code-block"><pre><code class="language-cpp">bool is_empty() const { _______________________ }</code></pre></div>
-<p><strong>A.</strong> <span class="mono">return head == nullptr;</span><br>
-<strong>B.</strong> <span class="mono">return tail == nullptr;</span><br>
-<strong>C.</strong> <span class="mono">return head.data == 0;</span><br>
-<strong>D.</strong> <span class="mono">return size == 0;</span></p>
-<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
-<div class="answer-content"><div class="quote-box"><strong>答案：C</strong> · head 是指针，不能用 <span class="mono">.data</span>，应用 <span class="mono">head->data</span>（且即便正确写法语义也不对，head==nullptr 时无法访问成员）。</div></div>
-</div>
+// 删除 p：必须知道前驱 pre
+pre-&gt;next = p-&gt;next;   // 前驱跨过 p
+delete p;              // 再释放，顺序不能反
 
+// 删除头结点：先存新头，再释放旧头
+Node* old = head;
+head = head-&gt;next;
+delete old;</code></pre></div>
+<h3>3.3 双链表删除与插入</h3>
+<div class="code-block"><span class="lang-tag">CPP</span>
+<pre><code class="language-cpp">// 删除 p：两条链都要闭合，不需要找前驱
+p-&gt;prev-&gt;next = p-&gt;next;   // 前驱跨过 p
+p-&gt;next-&gt;prev = p-&gt;prev;   // 后继回接 p 的前驱
+delete p;
+
+// 在 p 之后插入 s：四条，⑷ 必须最后
+s-&gt;next = p-&gt;next;         // ⑴ 新结点接住后继
+s-&gt;prev = p;               // ⑵ 新结点回指前驱
+if (p-&gt;next) p-&gt;next-&gt;prev = s;   // ⑶ 原后继回指新结点
+p-&gt;next = s;               // ⑷ 前驱最后才指向新结点</code></pre></div>
+<div class="vis">
+<svg viewBox="0 0 680 220" width="680" height="220" role="img" aria-label="双链表三个结点，prev 与 next 两条箭头方向相反">
+<rect x="0" y="0" width="680" height="220" fill="#f8fafc"/>
+<text x="340" y="22" text-anchor="middle" font-size="13" fill="#1e293b">双链表：每个结点同时握着前驱和后继，两条链方向相反</text>
+<text x="28" y="112" font-size="11" fill="#3730a3">head</text>
+<line x1="58" y1="112" x2="68" y2="112" stroke="#4f6ef7" stroke-width="1.6"/>
+<polygon points="72,112 62,107 62,117" fill="#4f6ef7"/>
+<rect x="72" y="76" width="126" height="64" rx="6" fill="#eef2ff" stroke="#4f6ef7"/>
+<line x1="114" y1="76" x2="114" y2="140" stroke="#4f6ef7"/>
+<line x1="156" y1="76" x2="156" y2="140" stroke="#4f6ef7"/>
+<text x="93" y="94" text-anchor="middle" font-size="9" fill="#64748b">prev</text>
+<text x="135" y="94" text-anchor="middle" font-size="9" fill="#64748b">data</text>
+<text x="177" y="94" text-anchor="middle" font-size="9" fill="#64748b">next</text>
+<text x="135" y="126" text-anchor="middle" font-size="14" fill="#1e293b">10</text>
+<rect x="258" y="76" width="126" height="64" rx="6" fill="#eef2ff" stroke="#4f6ef7"/>
+<line x1="300" y1="76" x2="300" y2="140" stroke="#4f6ef7"/>
+<line x1="342" y1="76" x2="342" y2="140" stroke="#4f6ef7"/>
+<text x="279" y="94" text-anchor="middle" font-size="9" fill="#64748b">prev</text>
+<text x="321" y="94" text-anchor="middle" font-size="9" fill="#64748b">data</text>
+<text x="363" y="94" text-anchor="middle" font-size="9" fill="#64748b">next</text>
+<text x="321" y="126" text-anchor="middle" font-size="14" fill="#1e293b">20</text>
+<rect x="444" y="76" width="126" height="64" rx="6" fill="#eef2ff" stroke="#4f6ef7"/>
+<line x1="486" y1="76" x2="486" y2="140" stroke="#4f6ef7"/>
+<line x1="528" y1="76" x2="528" y2="140" stroke="#4f6ef7"/>
+<text x="465" y="94" text-anchor="middle" font-size="9" fill="#64748b">prev</text>
+<text x="507" y="94" text-anchor="middle" font-size="9" fill="#64748b">data</text>
+<text x="549" y="94" text-anchor="middle" font-size="9" fill="#64748b">next</text>
+<text x="507" y="126" text-anchor="middle" font-size="14" fill="#1e293b">30</text>
+<line x1="198" y1="92" x2="250" y2="92" stroke="#4f6ef7" stroke-width="1.6"/>
+<polygon points="258,92 246,87 246,97" fill="#4f6ef7"/>
+<text x="228" y="84" text-anchor="middle" font-size="9" fill="#4f6ef7">next</text>
+<line x1="384" y1="92" x2="436" y2="92" stroke="#4f6ef7" stroke-width="1.6"/>
+<polygon points="444,92 432,87 432,97" fill="#4f6ef7"/>
+<line x1="258" y1="124" x2="206" y2="124" stroke="#10b981" stroke-width="1.6"/>
+<polygon points="198,124 210,119 210,129" fill="#10b981"/>
+<text x="228" y="138" text-anchor="middle" font-size="9" fill="#10b981">prev</text>
+<line x1="444" y1="124" x2="392" y2="124" stroke="#10b981" stroke-width="1.6"/>
+<polygon points="384,124 396,119 396,129" fill="#10b981"/>
+<text x="572" y="112" font-size="11" fill="#b91c1c">尾结点的 next</text>
+<text x="572" y="128" font-size="11" fill="#b91c1c">为 NULL</text>
+<text x="340" y="172" text-anchor="middle" font-size="11" fill="#1e293b">蓝色箭头走 next 向后，绿色箭头走 prev 向前；改一条就留下一个反向断口</text>
+<text x="340" y="196" text-anchor="middle" font-size="11" fill="#b91c1c">把尾的 next 改为指头、头的 prev 改为指尾，就是循环双链表</text>
+</svg>
+<div class="vis-caption">prev 与 next 成对出现，删除或插入必须同时照顾两条链</div>
+</div>
+<h3>3.4 写错一句，会出现什么</h3>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>写错的顺序</th>
+<th>现象</th>
+<th>正确写法</th>
+</tr></thead>
+<tbody>
+<tr><td>先 <code class="inline-code">p-&gt;next = s</code>，再 <code class="inline-code">s-&gt;next = p-&gt;next</code></td><td>新结点指向自己，后半段全丢</td><td>先 <code class="inline-code">s-&gt;next = p-&gt;next</code></td></tr>
+<tr><td>删除时先 <code class="inline-code">delete p</code>，再读 <code class="inline-code">p-&gt;next</code></td><td>访问已释放内存，head 变垃圾值</td><td>先用 <code class="inline-code">next</code> 存住，再 delete</td></tr>
+<tr><td>双链表只改 <code class="inline-code">p-&gt;prev-&gt;next</code></td><td>正向通、反向断，倒着遍历崩溃</td><td>补 <code class="inline-code">p-&gt;next-&gt;prev = p-&gt;prev</code></td></tr>
+<tr><td>循环链表遍历写 <code class="inline-code">p != nullptr</code></td><td>绕圈不停，死循环</td><td>用 do-while 到 <code class="inline-code">p == head</code></td></tr>
+<tr><td>头插忘了改原首结点的 <code class="inline-code">prev</code></td><td>反向链指向已废弃的旧结点</td><td>补 <code class="inline-code">head-&gt;prev = p</code></td></tr>
+</tbody></table></div>
+</section>
+<section id="step4">
+<h2 class="section-num"><span class="num-badge">4</span> 四、手工模拟</h2>
+<h3>4.1 手工模拟：在 1 → 3 中插入 2</h3>
+<div class="code-block"><span class="lang-tag">CPP</span>
+<pre><code class="language-cpp">Node* p = head;              // p 指向值 1
+Node* s = new Node(2);       // 新结点，还没有接入链
+s-&gt;next = p-&gt;next;           // ① 新结点先接住 3
+p-&gt;next = s;                 // ② 前驱再指向新结点</code></pre></div>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>步骤</th>
+<th>执行的语句</th>
+<th>链表当前状态</th>
+</tr></thead>
+<tbody>
+<tr><td>0</td><td>初始</td><td><code class="inline-code">1 → 3 → NULL</code>，<code class="inline-code">p</code> 指向 1，<code class="inline-code">s</code> 不存在</td></tr>
+<tr><td>1</td><td><code class="inline-code">s = new Node(2);</code></td><td><code class="inline-code">1 → 3 → NULL</code>；<code class="inline-code">s</code> 独立存在，<code class="inline-code">s-&gt;next</code> 为空</td></tr>
+<tr><td>2</td><td><code class="inline-code">s-&gt;next = p-&gt;next;</code></td><td><code class="inline-code">1 → 3 → NULL</code>；同时 <code class="inline-code">s → 3</code>，两个指针都指向 3</td></tr>
+<tr><td>3</td><td><code class="inline-code">p-&gt;next = s;</code></td><td><code class="inline-code">1 → 2 → 3 → NULL</code>，插入完成</td></tr>
+<tr><td>错</td><td>先执行 <code class="inline-code">p-&gt;next = s;</code></td><td><code class="inline-code">1 → 2</code>，<code class="inline-code">2-&gt;next</code> 仍是空，3 再也找不到</td></tr>
+</tbody></table></div>
+<p>第 2 步之后，结点 3 有两个指针指着它（来自 1 和来自 s），这是正常的「临时冗余」；第 3 步把 1 的旧箭头改掉，冗余消失，链就成形了。反过来先做第 3 步，<code class="inline-code">p-&gt;next</code> 一被覆盖，第 2 步的 <code class="inline-code">p-&gt;next</code> 读到的就是 <code class="inline-code">s</code>，<code class="inline-code">s-&gt;next = s</code> 成自环，3 彻底失联。</p>
+<div class="vis">
+<svg viewBox="0 0 680 340" width="680" height="340" role="img" aria-label="在 1 与 3 之间插入 2 的前后对比，红色标出被修改的两条指针">
+<rect x="0" y="0" width="680" height="340" fill="#f8fafc"/>
+<text x="340" y="22" text-anchor="middle" font-size="13" fill="#1e293b">插入 2：先把新结点接上，再让前驱松手</text>
+<text x="16" y="76" font-size="11" fill="#3730a3">插入前</text>
+<rect x="80" y="48" width="76" height="44" rx="6" fill="#eef2ff" stroke="#4f6ef7"/>
+<text x="118" y="76" text-anchor="middle" font-size="15" fill="#1e293b">1</text>
+<line x1="156" y1="70" x2="288" y2="70" stroke="#4f6ef7" stroke-width="1.6"/>
+<polygon points="300,70 286,64 286,76" fill="#4f6ef7"/>
+<rect x="300" y="48" width="76" height="44" rx="6" fill="#eef2ff" stroke="#4f6ef7"/>
+<text x="338" y="76" text-anchor="middle" font-size="15" fill="#1e293b">3</text>
+<line x1="376" y1="70" x2="418" y2="70" stroke="#94a3b8" stroke-width="1.6"/>
+<polygon points="428,70 416,64 416,76" fill="#94a3b8"/>
+<text x="452" y="75" font-size="11" fill="#b91c1c">NULL</text>
+<rect x="190" y="126" width="76" height="44" rx="6" fill="#fef2f2" stroke="#b91c1c" stroke-dasharray="5 4"/>
+<text x="228" y="154" text-anchor="middle" font-size="15" fill="#b91c1c">2</text>
+<text x="228" y="190" text-anchor="middle" font-size="10" fill="#b91c1c">s = new Node(2)</text>
+<line x1="156" y1="76" x2="188" y2="134" stroke="#b91c1c" stroke-width="1.4" stroke-dasharray="5 4"/>
+<polygon points="192,140 186,130 195,132" fill="#b91c1c"/>
+<line x1="266" y1="140" x2="296" y2="96" stroke="#b91c1c" stroke-width="1.4" stroke-dasharray="5 4"/>
+<polygon points="300,92 291,97 297,104" fill="#b91c1c"/>
+<text x="352" y="128" font-size="10" fill="#b91c1c">虚线：两条待接的指针</text>
+<text x="352" y="146" font-size="10" fill="#64748b">① s-&gt;next = p-&gt;next</text>
+<text x="352" y="164" font-size="10" fill="#64748b">② p-&gt;next = s</text>
+<text x="16" y="250" font-size="11" fill="#047857">插入后</text>
+<rect x="80" y="222" width="76" height="44" rx="6" fill="#ecfdf5" stroke="#10b981"/>
+<text x="118" y="250" text-anchor="middle" font-size="15" fill="#1e293b">1</text>
+<line x1="156" y1="244" x2="192" y2="244" stroke="#dc2626" stroke-width="2"/>
+<polygon points="204,244 190,238 190,250" fill="#dc2626"/>
+<text x="180" y="232" text-anchor="middle" font-size="10" fill="#dc2626">②</text>
+<rect x="204" y="222" width="76" height="44" rx="6" fill="#ecfdf5" stroke="#10b981"/>
+<text x="242" y="250" text-anchor="middle" font-size="15" fill="#1e293b">2</text>
+<line x1="280" y1="244" x2="316" y2="244" stroke="#dc2626" stroke-width="2"/>
+<polygon points="328,244 314,238 314,250" fill="#dc2626"/>
+<text x="304" y="232" text-anchor="middle" font-size="10" fill="#dc2626">①</text>
+<rect x="328" y="222" width="76" height="44" rx="6" fill="#ecfdf5" stroke="#10b981"/>
+<text x="366" y="250" text-anchor="middle" font-size="15" fill="#1e293b">3</text>
+<line x1="404" y1="244" x2="446" y2="244" stroke="#94a3b8" stroke-width="1.6"/>
+<polygon points="456,244 444,238 444,250" fill="#94a3b8"/>
+<text x="480" y="249" font-size="11" fill="#b91c1c">NULL</text>
+<text x="340" y="300" text-anchor="middle" font-size="11" fill="#1e293b">红色两条就是被改动的指针：先 ① 后 ②，3 始终有人指着</text>
+<text x="340" y="322" text-anchor="middle" font-size="11" fill="#b91c1c">若先做 ②，p-&gt;next 已被覆盖，① 里的 p-&gt;next 读到 s，2 指向自己，3 丢失</text>
+</svg>
+<div class="vis-caption">上半是插入前的 1 → 3，中间虚线是待接的两条指针，下半红色标出真正被修改的两条</div>
+</div>
+<h3>4.2 手工模拟：从 1 → 2 → 3 删除 2</h3>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>步骤</th>
+<th>执行的语句</th>
+<th>链表当前状态</th>
+</tr></thead>
+<tbody>
+<tr><td>0</td><td><code class="inline-code">pre = head; p = pre-&gt;next;</code></td><td><code class="inline-code">1 → 2 → 3</code>，<code class="inline-code">pre</code> 在 1，<code class="inline-code">p</code> 在 2</td></tr>
+<tr><td>1</td><td><code class="inline-code">pre-&gt;next = p-&gt;next;</code></td><td><code class="inline-code">1 → 3</code>，2 还有人指（来自 p），但链上已无人可达</td></tr>
+<tr><td>2</td><td><code class="inline-code">delete p;</code></td><td><code class="inline-code">1 → 3 → NULL</code>，2 被释放，<code class="inline-code">p</code> 成为悬垂指针</td></tr>
+<tr><td>3</td><td><code class="inline-code">p = nullptr;</code></td><td>防止误用，删除结束</td></tr>
+</tbody></table></div>
+<p>删除的关键是第 1 步必须发生在第 2 步之前。<code class="inline-code">delete</code> 只归还内存，不会自动帮你把前驱的箭头改掉；两个动作的先后一错，要么丢链，要么读到已释放的内容。</p>
+<h3>4.3 手工模拟：双链表删 p</h3>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>步骤</th>
+<th>执行的语句</th>
+<th>受影响的两条链</th>
+</tr></thead>
+<tbody>
+<tr><td>0</td><td>初始 <code class="inline-code">1 ⇄ 2 ⇄ 3</code></td><td>正向、反向都完整</td></tr>
+<tr><td>1</td><td><code class="inline-code">p-&gt;prev-&gt;next = p-&gt;next;</code></td><td>正向：1 直接指向 3</td></tr>
+<tr><td>2</td><td><code class="inline-code">p-&gt;next-&gt;prev = p-&gt;prev;</code></td><td>反向：3 直接指回 1</td></tr>
+<tr><td>3</td><td><code class="inline-code">delete p;</code></td><td>2 释放，两条链都已闭合</td></tr>
+</tbody></table></div>
+<p>如果只做第 1 步，从 3 往前会走到 2，而 2 已经不在链上了，反向遍历立刻出错。这类题的错误选项往往就是把两条语句写成同一个方向，例如 <code class="inline-code">p-&gt;next-&gt;prev = p-&gt;next</code>，让邻居指向自己。</p>
+</section>
+<section id="step5">
+<h2 class="section-num"><span class="num-badge">5</span> 五、常见陷阱</h2>
+<div class="warning-box">
+<div class="wb-title">🚨 先断后接，后半段必丢</div>
+<p>插入的两句必须是 <code class="inline-code">s-&gt;next = p-&gt;next;</code> 在前，<code class="inline-code">p-&gt;next = s;</code> 在后。反过来写，第一句的 <code class="inline-code">p-&gt;next</code> 已经被改成 <code class="inline-code">s</code>，新结点的 <code class="inline-code">next</code> 指向自己，原来那一串结点再没有任何指针可达，程序不报错，只是数据凭空少了一半。</p>
+</div>
+<div class="warning-box">
+<div class="wb-title">🚨 删除后忘记 delete，或者 delete 在前</div>
+<p><code class="inline-code">pre-&gt;next = p-&gt;next;</code> 只是把 p 摘出链，p 占的内存还在，不 <code class="inline-code">delete</code> 就泄漏。反过来先 <code class="inline-code">delete p</code> 再读 <code class="inline-code">p-&gt;next</code>，读的是已经还给系统的内存，值不可预测，<code class="inline-code">head</code> 可能变成垃圾地址。记住顺序：先摘链，再释放。</p>
+</div>
+<div class="warning-box">
+<div class="wb-title">🚨 循环链表遍历写成 p != nullptr</div>
+<p>循环链表里根本不存在 NULL，尾结点的 next 指回头。写成 <code class="inline-code">while (p != nullptr)</code> 会绕圈绕到超时。正确写法是 <code class="inline-code">do { ... p = p-&gt;next; } while (p != head);</code>，先输出再判断，才能把第一个结点也算进去。</p>
+</div>
+<div class="warning-box">
+<div class="wb-title">🚨 双链表只改一条链</div>
+<p><code class="inline-code">p-&gt;prev-&gt;next = p-&gt;next;</code> 只修好了正向，<code class="inline-code">p-&gt;next-&gt;prev</code> 还指着 p。正向遍历看着正常，一旦从后往前走就撞上一个已经删掉的结点。双链表的两条链必须成对修改，四条指针一条都不能漏。</p>
+</div>
+<div class="warning-box">
+<div class="wb-title">🚨 空链表与单结点没单独处理</div>
+<p>空表时 <code class="inline-code">head == nullptr</code>，任何 <code class="inline-code">head-&gt;next</code> 都是对空指针解引用；只有一个结点时，头插的 <code class="inline-code">head-&gt;prev</code> 和尾插的 <code class="inline-code">tail-&gt;next</code> 指向同一个结点，漏判就会写出自环。凡是插删函数，第一行先问「表是不是空的、是不是只剩一个」。</p>
+</div>
+</section>
+<section id="step6">
+<h2 class="section-num"><span class="num-badge">6</span> 六、真题实战</h2>
+<div class="card primary">
+<div class="card-title">📊 本讲真题概览</div>
+<p style="margin-bottom:4px">覆盖 2023年9月 ~ 2026年12月 共 <strong>14 场</strong>考试，含 <strong>36 道选择题</strong> + <strong>22 道判断题</strong>，共 58 题。</p>
+<p style="margin:0;font-size:14px;color:var(--text-tertiary)">提示：点击「显示答案」按钮查看答案及解析。建议先自己做一遍再看。</p>
+</div>
+<div class="card flat" style="border-left:4px solid var(--purple);background:var(--purple-light)">
+<div class="card-title" style="color:var(--purple-dark)">🔹 链表与数组：两种线性表（11 题）</div>
+<p>先问「要不要按下标跳着取」，再问「插删多不多」，两条一答，选项自己就分开了。</p>
+</div>
 <div class="card success">
-<div class="card-title">📝 真题 10（2025/06 第3题）</div>
-<p>双向链表尾部追加节点 <span class="mono">append()</span>，横线应填什么？</p>
-<div class="code-block"><pre><code class="language-cpp">void append(int data) {
-    Node* newNode = new Node{data, nullptr, nullptr};
-    if (is_empty()) {
-        head = tail = newNode;
-    } else {
-        _______________________
+<div class="card-title">📝 真题 1（2024年6月判断第2题）</div>
+<p>数组和链表都是线性表，链表的优点是插入删除不需要移动元素，并且能随机查找。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：错在「能随机查找」这一句。链表结点分散存放，没有下标可算，取第 i 个只能从头顺着 next 走 i 步，是 O(n)。插入删除确实不用搬元素，这一点对；但「随机查找」是连续存储的数组才有的本事，不能安到链表头上。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 2（2024年6月判断第3题）</div>
+<p>链表的存储空间物理上可以连续，也可以不连续。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：链表只要求逻辑上相邻，不要求物理上相邻。结点用 new 逐个申请，落在哪块空闲内存都可以，靠 next 里存的地址把次序固定下来；要求一整块连续空间的只有数组。所以「可以连续，也可以不连续」成立。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 3（2024年9月第1题）</div>
+<p>下面关于链表和数组的描述，错误的是（　　）。</p>
+<p>A. 数组大小固定，链表大小可动态调整。</p>
+<p>B. 数组支持随机访问，链表只能顺序访问。</p>
+<p>C. 存储相同数目的整数，数组比链表所需的内存多。</p>
+<p>D. 数组插入和删除元素效率低，链表插入和删除元素效率高。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：C</strong><br>解析：同样存 n 个整数，链表每个结点除了数据还要多存一个 next 指针，占用只会更多，C 正好说反。A 讲容量可动态调整、B 讲链表只能顺序访问、D 讲插删不必搬元素，三条都成立，只有 C 与事实相反。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 4（2024年12月第1题）</div>
+<p>下面关于链表和数组的描述，错误的是（　　）。</p>
+<p>A. 当数据数量不确定时，为了应对各种可能的情况，需要申请一个较大的数组，可能浪费空间；此时用链表比较合适，大小可动态调整。</p>
+<p>B. 在链表中访问节点的效率较低，时间复杂度为O(n)。</p>
+<p>C. 链表插入和删除元素效率较低，时间复杂度为O(n)。</p>
+<p>D. 链表的节点在内存中是分散存储的，通过指针连在一起。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：C</strong><br>解析：链表在已知位置插删只改几条指针，是 O(1)；要 O(n) 的是数组，因为得把后面的元素整体搬移。C 把两者的代价对调了。A 说数据量不定时链表更合适、B 说访问 O(n)、D 说结点分散存储，三句都正确。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 5（2025年3月第1题）</div>
+<p>链表不具备的特点是（　　）。</p>
+<p>A. 可随机访问任何一个元素</p>
+<p>B. 插入、删除操作不需要移动元素</p>
+<p>C. 无需事先估计存储空间大小</p>
+<p>D. 所需存储空间与存储元素个数成正比</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：A</strong><br>解析：随机访问靠下标直接算出地址，只有连续存储的数组做得到；链表必须从头遍历，取第 i 个是 O(n)，所以 A 不是链表的特点。B 不搬元素、C 不必预估容量、D 空间随元素个数增长，三条都是链表的优点。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 6（2025年3月判断第2题）</div>
+<p>链表存储线性表时要求内存中可用存储单元地址是连续的。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：错在「要求……连续」。链表靠指针维持逻辑次序，结点可以散落在内存各处，正是这份分散换来了插入时不必整体搬移；要求地址连续的恰恰是数组。这句话把两者的存储要求说反了。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 7（2025年6月第1题）</div>
+<p>与数组相比，链表在（　　）操作上通常具有更高的效率。</p>
+<p>A. 随机访问元素</p>
+<p>B. 查找指定元素</p>
+<p>C. 在已知位置插入或删除节点</p>
+<p>D. 遍历所有元素</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：C</strong><br>解析：已知位置插删只改常数条指针，与链表长度无关，是 O(1)，这是链表唯一稳定胜过数组的地方。随机访问要 O(n)，按值查找要 O(n)，整体遍历也要 O(n)，A、B、D 三项链表都不占优。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 8（2025年9月第1题）</div>
+<p>以下哪种情况使用链表比数组更合适（　　）</p>
+<p>A. 数据量固定且读多写少</p>
+<p>B. 需要频繁在中间或开头插入、删除元素</p>
+<p>C. 需要高效随机访问元素</p>
+<p>D. 存储空间必须连续</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：频繁在中间或开头插删正是链表的长处：找到位置后改几条指针即可，不必搬动元素。A 读多写少、C 要高效随机访问、D 要求空间连续，三条都是数组的适用场景，换成链表只会更慢。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 9（2025年9月判断第4题）</div>
+<p>链表通过更改指针实现高效的结点插入与删除，但结点访问效率低、占用内存较多，且对缓存利用不友好。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：三句都说对了。插删只改指针、不搬元素，是链表的优点；访问要顺着 next 一个个走，是 O(n)；每个结点额外存指针，内存开销大，结点分散又让缓存命中率变低。这句话把链表的收益和代价都说全了。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 10（2025年12月判断第1题）</div>
+<p>数组和链表都是线性表。链表的优点是插入删除不需要移动元素，并且能随机查找。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：前半句对，后半句错在「能随机查找」。随机查找要求 O(1) 直接定位，链表结点地址不连续，只能从头顺序走，取最后一个要 O(n)。插删不搬元素是链表的优点，但不能由此推出它能随机访问。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 11（2026年6月判断第1题）</div>
+<p>数组的存储空间在物理上通常是连续的，而链表的结点可以存储在不连续的内存空间中。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：数组不管开在栈上还是 new 出来的，都是一整块连续内存，靠基址加偏移定位；链表结点各自 new 出来，地址互不相邻，全靠 next 里的地址建立次序。两者的存储方式差别正在这里，说法正确。</div></div>
+</div>
+<div class="card flat" style="border-left:4px solid var(--purple);background:var(--purple-light)">
+<div class="card-title" style="color:var(--purple-dark)">🔹 单链表：结点、遍历与插删（13 题）</div>
+<p>单链表只有一条 next 链，任何操作都先问「前驱在哪」，再问「两句赋值的先后」。</p>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 12（2023年9月第15题）</div>
+<p>有关下面代码的说法正确的是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">#include &lt;iostream&gt;
+class Node {
+    public:
+    int Value;
+    Node * Next;
+    Node(int Val, Node * Nxt = nullptr) {
+        Value = Val;
+        Next = Nxt;
     }
-    ++size;
+};
+int main() {
+    Node * firstNode = new Node(10);
+    firstNode-&gt;Next = new Node(100);
+    firstNode-&gt;Next-&gt;Next = new Node(111, firstNode);
+    return 0;
 }</code></pre></div>
-<p><strong>A.</strong> <span class="mono">newNode->next = tail; tail->prev = newNode; tail = newNode;</span><br>
-<strong>B.</strong> <span class="mono">head->next = newNode; newNode->prev = head;</span><br>
-<strong>C.</strong> <span class="mono">tail = newNode; newNode->prev = head;</span><br>
-<strong>D.</strong> <span class="mono">tail->next = newNode; newNode->prev = tail; tail = newNode;</span></p>
+<p>A. 上述代码构成单向链表。</p>
+<p>B. 上述代码构成双向链表。</p>
+<p>C. 上述代码构成循环链表。</p>
+<p>D. 上述代码构成指针链表。</p>
 <button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
-<div class="answer-content"><div class="quote-box"><strong>答案：D</strong> · 尾部追加：先接原尾节点 next，再设新节点 prev，最后更新 tail 指针。</div></div>
+<div class="answer-content"><div class="quote-box"><strong>答案：C</strong><br>解析：最后一个结点构造时把 Next 传成 firstNode，于是尾结点的 next 回指第一个结点，链条闭合成环，所以是循环链表。全篇只有 Next 一个指针域，没有 Prev，B 排除；「指针链表」不是链表的分类，D 排除。</div></div>
 </div>
-
 <div class="card success">
-<div class="card-title">📝 真题 11（2026/03 第3题）</div>
-<p>使用虚拟头节点删除所有值为 val 的节点，横线上应填入的代码是哪一个？</p>
-<div class="code-block"><pre><code class="language-cpp">LinkedNode* dummyHead = new LinkedNode(0);
+<div class="card-title">📝 真题 13（2024年3月第15题）</div>
+<p>假设给定链表为：1 → 3 → 5 → 7 → nullptr,若调用 searchValue(head, 5) ,函数返回值为（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int searchValue(ListNode* head, int target) {
+    while (head != nullptr) {
+        if (head-&gt;val == target) {
+            return 1;
+        }
+    head = head-&gt;next;
+}
+return 0;
+}</code></pre></div>
+<p>A. 返回 1</p>
+<p>B. 返回 0</p>
+<p>C. 死循环，无法返回</p>
+<p>D. 返回 -1</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：A</strong><br>解析：从 head 出发依次比较 1、3、5，走到 5 时命中，立即 return 1，后面的 7 不再看。这个函数的约定是找到返回 1、走完没找到返回 0。B 是没找到时的结果；链表无环，不会死循环；代码里也没有返回 -1 的路径。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 14（2024年12月判断第1题）</div>
+<p>单链表只支持在表头进行插入和删除操作。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：错在「只支持表头」。只要有前驱指针，任何位置都能插；删除时先从 head 走到前驱 pre，再让 pre-&gt;next 跨过 p 即可。表头特殊只是因为找不到前驱，需要单独改 head，并不代表别的位置不能操作。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 15（2025年3月判断第1题）</div>
+<p>单链表中删除某个结点 p (非尾结点),但不知道头结点，可行的操作是将 p 的值设为 p-&gt;next 的值，然后删除 p-&gt;next 。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：没有头指针就找不到前驱，但可以换个思路：把后继的值抄进 p，再把 p 的后继摘掉，效果等价于删掉了 p 所代表的值。前提是 p 不是尾结点，否则没有后继可抄。这是 O(1) 删已知结点的标准做法。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 16（2025年12月判断第3题）</div>
+<p>在单链表中，已知指针 p 指向要删除的结点(非尾结点),想在 O(1) 删除 p ,可行做法是用 p-&gt;next 覆盖 p 的值与 next ,然后删除 p-&gt;next 。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：这就是覆盖法：p-&gt;data = p-&gt;next-&gt;data 把后继的值搬到 p 上，再让 p-&gt;next 跳过原来的后继并释放它，两条语句都是 O(1)，不用遍历找前驱。因为要读后继，所以限定 p 不是尾结点，判断正确。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 17（2025年9月第2题）</div>
+<p>函数 removeElements 删除单链表中所有结点值等于 val 的结点，并返回新的头结点，其中链表头结点为 head ,则横线处填写（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">// 结点结构体
+struct Node {
+    int val;
+    Node* next;
+
+    Node() : val(0), next(nullptr) {}
+    Node(int x) : val(x), next(nullptr) {}
+    Node(int x, Node *next) : val(x), next(next) {}
+};
+
+Node* removeElements(Node* head, int val) {
+    Node dummy(0, head); // 哑结点，统一处理头结点
+    Node* cur = &amp;dummy;
+    while (cur-&gt;next) {
+        if (cur-&gt;next-&gt;val == val) {
+            _______________________ // 在此填入代码
+
+        }
+    else {
+        cur = cur-&gt;next;
+    }
+}
+return dummy.next;
+}</code></pre></div>
+<p>A. Node* del = cur;<br>cur = del-&gt;next;<br>delete del;</p>
+<p>B. Node* del = cur-&gt;next;<br>cur-&gt;next = del;<br>delete del;</p>
+<p>C. Node* del = cur-&gt;next;<br>cur-&gt;next = del-&gt;next;<br>delete del;</p>
+<p>D. Node* del = cur-&gt;next;<br>delete del;<br>cur-&gt;next = del-&gt;next;</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：C</strong><br>解析：哑结点的 next 指向 head，cur 从 &amp;dummy 出发，于是头结点也有了前驱。命中时用 del 记住待删结点，让 cur 跨过它，再释放 del。A 删的是 cur 自己，B 让 cur-&gt;next 仍指着 del，D 先释放再取 del-&gt;next，读到已释放内存。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 18（2026年3月判断第1题）</div>
+<p>有一个存储了 n 个整数的线性表，分别用数组和单链表两种方式实现。在已知下标(或结点指针)的前提下，数组的随机访问是 O(1), 而在链表中已知某结点的指针时，在该结点之后插入一个新结点的操作也是 O(1)。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：数组元素等长且连续，基址加下标乘长度就能算出地址，是 O(1)；单链表已知 p 时，插入只需 s-&gt;next = p-&gt;next 与 p-&gt;next = s 两句，与 n 无关，也是 O(1)。两处都限定了「已知位置」，所以成立。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 19（2026年9月判断第1题）</div>
+<p>下面代码在已知结点 p 的情况下，能够以 O(1) 的时间在单链表的 p 结点之后插入新结点 s 。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">s-&gt;next = p-&gt;next;
+p-&gt;next = s;</code></pre></div>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：两行赋值只动了 s-&gt;next 和 p-&gt;next 两个指针，没有遍历也没有搬移，代价与链表长度无关。顺序上要先让 s 牵住 p 原来的后继，再让 p 指向 s；写反会丢掉后半段，但仍然只是一次常数操作。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 20（2026年9月判断第2题）</div>
+<p>下面代码可以安全地删除单链表的头结点，并使 head 指向删除后的新头结点。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">Node *p = head;
+delete p;
+head = p-&gt;next;</code></pre></div>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：错在顺序。delete p 已经把结点还给系统，p-&gt;next 里的地址随之失效，再去读它是访问已释放内存，head 很可能拿到垃圾值。正确写法是先 head = p-&gt;next 把后继存下来，再 delete 旧头。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 21（2025年12月第2题）</div>
+<p>区块链技术是比特币的基础。在区块链中，每个区块指向前一个区块，构成链式列表，新区块只能接在链尾，不允许在中间插入或删除。下面代码实现插入区块添加函数，则横线处填写（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">//区块（节点）
+struct Block {
+    int index; // 区块编号（高度）
+    string data; // 区块里保存的数据
+    Block* prev; // 指向前一个区块
+
+    Block(int idx, const string&amp; d, Block* p) : index(idx), data(d), prev(p) {}
+};
+
+// 区块链
+struct Blockchain {
+    Block* tail;
+
+    // 初始化
+    void init() {
+        tail = new Block(0, "Genesis Block", nullptr);
+    }
+
+// 插入新区块
+void addBlock(const string&amp; data) {
+    _______________________ //在此处填入代码
+}
+
+// 释放内存
+void clear() {
+    Block* cur = tail;
+    while (cur != nullptr) {
+        Block* p = cur-&gt;prev;
+        delete cur;
+        cur = p;
+    }
+tail = nullptr;
+}
+};</code></pre></div>
+<p>A. Block* newBlock = new Block(tail-&gt;index + 1, data, tail);<br>tail = newBlock-&gt;prev;</p>
+<p>B. Block* newBlock = new Block(tail-&gt;index + 1, data, tail);<br>tail = newBlock;</p>
+<p>C. Block* newBlock = new Block(tail-&gt;index + 1, data, tail-&gt;prev);<br>tail = newBlock;</p>
+<p>D. Block* newBlock = new Block(tail-&gt;index + 1, data, tail-&gt;prev);<br>tail = newBlock-&gt;prev;</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：区块链每个块只有 prev，tail 指向最新块，新区块要接在尾巴上：prev 指向当前 tail，然后把 tail 移到新块。A 反而把 tail 挪到了前一块，等于没插；C、D 让新块的 prev 指向 tail-&gt;prev，链条在第一环就断了。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 22（2024年12月第3题）</div>
+<p>为了方便链表的增删操作，一些算法生成一个虚拟头节点，方便统一删除头节点和其他节点。下面代码实现了删除链表中值为 val 的节点，横线上应填的最佳代码是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">struct LinkedNode {
+    int val;
+    LinkedNode* next;
+    LinkedNode(int val):val(val), next(nullptr){}
+};
+
+void removeElements(LinkedNode* head, int val) {
+    if (head == nullptr) {
+        return;
+    }
+LinkedNode* cur;
+LinkedNode* dummyHead = new LinkedNode(0); //虚拟头节点
 ________________________________ // 在此处填入代码
-while (cur->next != nullptr) { ... }</code></pre></div>
-<p><strong>A.</strong> dummyHead->next=head; cur=dummyHead;<br>
-<strong>B.</strong> dummyHead->next=head->next; cur=dummyHead;<br>
-<strong>C.</strong> dummyHead->next=head; cur=dummyHead->next;<br>
-<strong>D.</strong> dummyHead->next=head->next; cur=dummyHead->next;</p>
-<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
-<div class="answer-content"><div class="quote-box"><strong>答案：A</strong> · 虚拟头节点要先接上原链表，cur 从 dummyHead 开始（不是 dummyHead->next），这样才能处理头节点被删的情况。</div></div>
-</div>
 
-<!-- 循环链表 -->
-<div class="card flat" style="margin:32px 0 12px;border-left:4px solid var(--orange)">
-<div class="card-title" style="color:var(--orange-dark)">📌 考点四：循环链表</div>
-</div>
-
-<div class="card success">
-<div class="card-title">📝 真题 12（2024/12 第2题）</div>
-<p>循环单链表中，最后一个节点的 next 指针指向什么？</p>
-<p><strong>A.</strong> 当前节点 &nbsp;&nbsp; <strong>B.</strong> nullptr &nbsp;&nbsp; <strong>C.</strong> 第一个节点 &nbsp;&nbsp; <strong>D.</strong> 上一个节点</p>
-<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
-<div class="answer-content"><div class="quote-box"><strong>答案：C</strong> · 循环链表的尾节点 next 指向头节点（第一个节点），形成环。</div></div>
-</div>
-
-<!-- 快慢指针 & 查找 -->
-<div class="card flat" style="margin:32px 0 12px;border-left:4px solid var(--pink)">
-<div class="card-title" style="color:var(--pink-dark)">📌 考点五：快慢指针 & 链表查找</div>
-</div>
-
-<div class="card success">
-<div class="card success">
-<div class="card-title">📝 真题 13（2025/06 第4题）</div>
-<p>循环链表解决约瑟夫问题，横线应填什么？</p>
-<div class="code-block"><pre><code class="language-cpp">while (p->next != p) {
-    for (int count = 1; count &lt; k; ++count) { prev = p; p = p->next; }
-    _______________________
-}</code></pre></div>
-<p><strong>A.</strong> <span class="mono">prev->next = p->next; delete p; p = prev->next;</span><br>
-<strong>B.</strong> <span class="mono">p = p->next; delete prev; prev = p;</span><br>
-<strong>C.</strong> <span class="mono">p->next = prev->next; delete prev; p = p->next;</span><br>
-<strong>D.</strong> <span class="mono">prev = p->next; delete p; p = prev;</span></p>
-<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
-<div class="answer-content"><div class="quote-box"><strong>答案：A</strong> · 数到 k 的人出局：前驱跳过被删节点 p，删除 p，然后从下一个继续数。</div></div>
-</div>
-
-<div class="card success">
-<div class="card-title">📝 真题 14（2024/06 第3题）</div>
-<p>在双链表中查找某首歌曲，下面函数的时间复杂度为哪一个？</p>
-<div class="code-block"><pre><code class="language-cpp">dl_node* search(dl_node* head, string my_song) {
-    dl_node* temp = head;
-    while (temp != nullptr) {
-        if (temp->song == my_song) return temp;
-        temp = temp->next;
+while(cur -&gt;next != nullptr) {
+    if(cur-&gt;next-&gt;val == val) {
+        LinkedNode* tmp = cur-&gt;next;
+        cur-&gt;next = cur-&gt;next-&gt;next;
+        delete tmp;
+        tmp = nullptr;
     }
-    return nullptr;
+else {
+    cur = cur -&gt;next;
+}
+}
+head = dummyHead-&gt;next;
+delete dummyHead;
+dummyHead = nullptr;
 }</code></pre></div>
-<p><strong>A.</strong> O(1) &nbsp;&nbsp; <strong>B.</strong> O(n) &nbsp;&nbsp; <strong>C.</strong> O(log n) &nbsp;&nbsp; <strong>D.</strong> O(n²)</p>
+<p>A. dummyHead-&gt;next = head; cur = dummyHead;</p>
+<p>B. dummyHead-&gt;next = head-&gt;next; cur = dummyHead;</p>
+<p>C. dummyHead-&gt;next = head; cur = dummyHead-&gt;next;</p>
+<p>D. dummyHead-&gt;next = head-&gt;next; cur = dummyHead-&gt;next;</p>
 <button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
-<div class="answer-content"><div class="quote-box"><strong>答案：B</strong> · 链表查找最坏需要遍历所有 n 个节点，时间复杂度 O(n)。</div></div>
+<div class="answer-content"><div class="quote-box"><strong>答案：A</strong><br>解析：循环判断的是 cur-&gt;next，所以 cur 必须停在待删结点的前一个。让哑结点的 next 指向 head，cur 从哑结点出发，头结点才有前驱可改。C 让 cur 直接站在 head 上，头结点命中时会被跳过。</div></div>
 </div>
-
 <div class="card success">
-<div class="card-title">📝 真题 15（2025/06 第1题）</div>
-<p>与数组相比，链表在什么操作上通常具有更高的效率？</p>
-<p><strong>A.</strong> 随机访问元素 &nbsp;&nbsp; <strong>B.</strong> 查找指定元素 &nbsp;&nbsp; <strong>C.</strong> 在已知位置插入或删除节点 &nbsp;&nbsp; <strong>D.</strong> 遍历所有元素</p>
+<div class="card-title">📝 真题 23（2026年3月第3题）</div>
+<p>下面函数用“哑结点”统一处理删除单向链表中的头结点与中间结点。横线处应填（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">struct Node{
+    int val;
+    Node* next;
+    Node(int v):val(v),next(nullptr){}
+};
+
+Node* eraseAll(Node* head, int x){
+    Node dummy(0);
+    dummy.next = head;
+    Node* cur = &amp;dummy;
+    while(cur-&gt;next){
+        if(cur-&gt;next-&gt;val == x){
+            Node* del = cur-&gt;next;
+            ______________________
+            delete del;
+        }else cur = cur-&gt;next;
+}
+return dummy.next;
+}</code></pre></div>
+<p>A. cur = cur-&gt;next;</p>
+<p>B. cur-&gt;next = del-&gt;next;</p>
+<p>C. del-&gt;next = cur-&gt;next;</p>
+<p>D. cur-&gt;next = nullptr;</p>
 <button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
-<div class="answer-content"><div class="quote-box"><strong>答案：C</strong> · 链表在已知位置插入/删除只需 O(1) 改指针，而数组需要 O(n) 移动元素。</div></div>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：del 已经指向待删结点，只要让前驱 cur 跨过它：cur-&gt;next = del-&gt;next，再 delete del。A 只把 cur 往后挪了一步，结点还在链上；C 把 del 指向原后继，等于把 del 自己摘出链外；D 直接把后半段截断。</div></div>
 </div>
-
 <div class="card success">
-<div class="card-title">📝 真题 16（2024/06 第4题）</div>
-<p>在双链表头部插入新节点，横线处应填入什么代码？</p>
-<div class="code-block"><pre><code class="language-cpp">void insert(dl_node* head, string my_song) {
-    p = new dl_node; p->song = my_song;
-    p->prev = nullptr; p->next = head;
+<div class="card-title">📝 真题 56（2026年12月第1题）</div>
+<p>小杨需要将一个非空单链表的首结点移动到链表末尾。已知链表至少有两个结点，head 和 tail 分别指向首结点和尾结点。下面操作正确的是（　　）。</p>
+<p>A. Node* p = head;<br>head = head-&gt;next;<br>tail-&gt;next = p;<br>p-&gt;next = nullptr;<br>tail = p;</p>
+<p>B. Node* p = head;<br>tail-&gt;next = p;<br>tail = p;<br>head = p;</p>
+<p>C. head = head-&gt;next;<br>tail-&gt;next = head;</p>
+<p>D. head-&gt;next = nullptr;<br>tail = head;</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：A</strong><br>解析：移动首结点要四步：用 p 记住首结点，head 越过它指向下一个结点，让 tail 的 next 接上 p，再把 p 的 next 置空并让 tail 指向 p。A 的顺序完全正确。B 中 tail-&gt;next = p 把尾结点接回首结点形成环，head 也没有后移；C 直接改 head 丢掉原首结点，且 tail-&gt;next = head 同样成环；D 只把 head 后面截断，根本没有把首结点接到末尾。</div></div>
+</div>
+<div class="card flat" style="border-left:4px solid var(--purple);background:var(--purple-light)">
+<div class="card-title" style="color:var(--purple-dark)">🔹 双链表：两条链一起改（12 题）</div>
+<p>每个结点有两条链，改一条就留一个反向断口，四条指针一条都不能漏。</p>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 24（2023年12月第5题）</div>
+<p>下面的C++代码用于将字符串保存到带头节点的双向链表中，并对重复的串计数，然后将最新访问的串的节点放在链头便于查找。横线处应填入代码是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">typedef struct Node{
+    string str;
+    int ref;
+    struct Node *next, *prev;
+}Node;
+Node * Insert(Node *pHead, string s)
+{
+    Node *p = pHead-&gt;next;
+    Node *q;
+    while(p) {
+        if(p-&gt;str == s) {
+            p-&gt;ref++;
+            p-&gt;next-&gt;prev = p-&gt;prev;
+            p-&gt;prev-&gt;next = p-&gt;next;
+            break;
+        }
+    p=p-&gt;next;
+}
+if(!p) {
+    p = new Node;
+    p-&gt;str = s;
+    p-&gt;ref=0;
+    p-&gt;next = p-&gt;prev = NULL;
+}
+____________________________;
+pHead-&gt;next = p, p-&gt;prev = pHead;
+return pHead;
+}</code></pre></div>
+<p>A. if(pHead) {p-&gt;next = pHead-&gt;next, pHead-&gt;next-&gt;prev = p;}</p>
+<p>B. if(pHead-&gt;next) {p-&gt;next = pHead-&gt;next, pHead-&gt;next-&gt;prev = p;}</p>
+<p>C. p-&gt;next = pHead-&gt;next, pHead-&gt;next-&gt;prev = p;</p>
+<p>D. 触发异常，不能对空指针进行操作。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：命中重复串时先把 p 从原位置摘下，接着要插到表头之后。表非空时先让 p-&gt;next 接住原首结点、原首结点的 prev 回指 p；表空时 p-&gt;next 就该是空，此时解引用 pHead-&gt;next-&gt;prev 会崩，所以必须加 if 判断。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 25（2023年12月第12题）</div>
+<p>有关下面C++代码的说法正确的是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">class Node
+{
+    public:
+    int Value;
+    Node* Prev;
+    Node* Next;
+    Node(int Val, Node* Prv = NULL, Node* Nxt = NULL);
+};
+Node::Node(int Val,Node*Prv,Node* Nxt)
+{
+    this-&gt;Value = Val;
+    this-&gt;Prev = Prv;
+    this-&gt;Next = Nxt;
+}
+int main()
+{
+    Node firstNode = Node(10);
+    firstNode.Next = new Node(100, &amp;firstNode);
+    firstNode.Next-&gt;Next = new Node(111, firstNode.Next);
+}</code></pre></div>
+<p>A. 上述代码构成单向链表</p>
+<p>B. 上述代码构成双向链表</p>
+<p>C. 上述代码构成循环链表</p>
+<p>D. 上述代码构成指针链表</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：每个结点同时有 Prev 和 Next，第二个结点构造时把 Prev 指向 firstNode，第三个又把 Prev 指向第二个，前后两个方向都通，构成双向链表。只有 Next 被赋值才叫单链表；尾的 Next 为空、没有回指头，C 排除。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 26（2024年3月第4题）</div>
+<p>下面的代码片段用于在双向链表中删除一个节点。请在横线处填入（　　）,使其能正确实现相应功能。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">void deleteNode(DoublyListNode*&amp; head, int value) {
+    DoublyListNode* current = head;
+    while (current != nullptr &amp;&amp; current-&gt;val != value) {
+        current = current-&gt;next;
+    }
+if (current != nullptr) {
+    if (current-&gt;prev != nullptr) {
+        ____________________________________ // 在此处填入代码
+    } else {
+    head = current-&gt;next;
+}
+if (current-&gt;next != nullptr) {
+    current-&gt;next-&gt;prev = current-&gt;prev;
+}
+delete current;
+}
+}</code></pre></div>
+<p>A. if (current-&gt;next != nullptr) current-&gt;next-&gt;prev = current-&gt;prev;</p>
+<p>B. current-&gt;prev-&gt;next = current-&gt;next;</p>
+<p>C. delete current-&gt;next;</p>
+<p>D. current-&gt;prev = current-&gt;next;</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：删除 current 要同时修两条链：前驱的 next 跨过它，后继的 prev 回接前驱。空处正是 current-&gt;prev-&gt;next = current-&gt;next，后面的代码已给出 next-&gt;prev 那条。A 是重复的后半段，C 删错对象，D 只改了自己的 prev。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 27（2024年6月第4题）</div>
+<p>小杨想在如上题所述的双向链表中加入一首新歌曲。为了能快速找到该歌曲，他将其作为链表的第一首歌曲，则下面横线上应填入的代码为（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">void insert(dl_node *head, string my_song) {
+    p = new dl_node;
+    p-&gt;song = my_song;
+    p-&gt;prev = nullptr;
+    p-&gt;next = head;
+
     if (head != nullptr) {
         ________________________________ // 在此处填入代码
     }
-    head = p;
+head = p;
 }</code></pre></div>
-<p><strong>A.</strong> head->next->prev=p; &nbsp;&nbsp; <strong>B.</strong> head->next=p; &nbsp;&nbsp; <strong>C.</strong> head->prev=p; &nbsp;&nbsp; <strong>D.</strong> 触发异常</p>
+<p>A. head-&gt;next-&gt;prev = p;</p>
+<p>B. head-&gt;next = p;</p>
+<p>C. head-&gt;prev = p;</p>
+<p>D. 触发异常，不能对空指针进行操作。</p>
 <button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
-<div class="answer-content"><div class="quote-box"><strong>答案：C</strong> · 在头部插入，新节点变成新的 head 的前驱，所以要设置原 head 的 prev 指针指向新节点。</div></div>
+<div class="answer-content"><div class="quote-box"><strong>答案：C</strong><br>解析：头插要接三条：p-&gt;next 指原首结点（已写）、原首结点的 prev 回指 p、head 移到 p。原首结点就是 head 本身，所以填 head-&gt;prev = p。A 改的是第二个结点的 prev，B 会截断原链，D 担心的空指针已被 if 挡住。</div></div>
 </div>
-
-</section>
-
-<hr class="divider">
-
-<!-- ========== CHEATSHEET ========== -->
-<section id="cheatsheet">
-<h2 class="section-num"><span class="num-badge">📋</span> 知识速查卡</h2>
-
-<h3>📊 链表 vs 数组核心对比</h3>
-<div class="table-wrapper">
-<table>
-<thead><tr><th style="width:20%">操作</th><th style="width:40%">数组</th><th style="width:40%">链表</th></tr></thead>
-<tbody>
-<tr><td><strong>随机访问</strong></td><td><span class="key-point success">O(1)</span></td><td><span class="key-point danger">O(n)</span></td></tr>
-<tr><td><strong>插入/删除（已知位置）</strong></td><td><span class="key-point danger">O(n)</span></td><td><span class="key-point success">O(1)</span></td></tr>
-<tr><td><strong>存储空间</strong></td><td>仅存数据。</td><td>数据 + 1~2 个指针，<strong>占用更多</strong></td></tr>
-<tr><td><strong>缓存友好性</strong></td><td>连续，友好</td><td>离散，不友好</td></tr>
-<tr><td><strong>适用场景</strong></td><td>读多写少、随机访问</td><td>频繁增删、大小变化大</td></tr>
-</tbody>
-</table>
+<div class="card success">
+<div class="card-title">📝 真题 28（2024年9月第2题）</div>
+<p>通过（　　）操作，能完成在双向循环链表结点 p 之后插入结点 s 的功能(其中 next 域为结点的直接后继，prev 域为结点的直接前驱)。</p>
+<p>A. p-&gt;next-&gt;prev = s; s-&gt;prev = p; p-&gt;next = s; s-&gt;next = p-&gt;next;</p>
+<p>B. p-&gt;next-&gt;prev = s; p-&gt;next = s; s-&gt;prev = p; s-&gt;next = p-&gt;next;</p>
+<p>C. s-&gt;prev = p; s-&gt;next = p-&gt;next; p-&gt;next = s; p-&gt;next-&gt;prev = s;</p>
+<p>D. s-&gt;next = p-&gt;next; p-&gt;next-&gt;prev = s; s-&gt;prev = p; p-&gt;next = s;</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：D</strong><br>解析：D 是先给 s 接好两条，再改原链：s-&gt;next = p-&gt;next、p-&gt;next-&gt;prev = s、s-&gt;prev = p，最后 p-&gt;next = s。A、B 提前改 p-&gt;next，后写的 s-&gt;next 就取到自己，成自环；C 先改 p-&gt;next，末句实际改的是 s-&gt;prev。</div></div>
 </div>
-
-<h3>🔗 插入/删除操作速查</h3>
-<div class="table-wrapper">
-<table>
-<thead><tr><th style="width:30%">操作</th><th style="width:35%">正确代码</th><th>易错提醒</th></tr></thead>
-<tbody>
-<tr>
-    <td><strong>单链表在 p 后插入</strong></td>
-    <td class="mono">s->next=p->next; p->next=s;</td>
-    <td>顺序不能反，否则链表断裂</td>
-</tr>
-<tr>
-    <td><strong>单链表删除 p 后一个</strong></td>
-    <td class="mono">Node* t=p->next; p->next=p->next->next; delete t;</td>
-    <td>必须用 t 临时保存，delete 释放内存</td>
-</tr>
-<tr>
-    <td><strong>双链表在 p 后插入 s</strong></td>
-    <td class="mono">s->next=p->next; p->next->prev=s; s->prev=p; p->next=s;</td>
-    <td>必须在 p->next=s 之前完成前两步</td>
-</tr>
-<tr>
-    <td><strong>双链表删除 p（非头尾）</strong></td>
-    <td class="mono">p->prev->next=p->next; p->next->prev=p->prev; delete p;</td>
-    <td>注意两行顺序可以互换，但不能漏</td>
-</tr>
-<tr>
-    <td><strong>虚拟头节点</strong></td>
-    <td class="mono">Node dummy(0,head); cur=&dummy;</td>
-    <td>cur 从 dummy 开始，不能从 dummy.next 开始</td>
-</tr>
-<tr>
-    <td><strong>Floyd 判环</strong></td>
-    <td class="mono">slow=slow->next; fast=fast->next->next;</td>
-    <td>必须先判 fast 和 fast->next 非空</td>
-</tr>
-<tr>
-    <td><strong>单链删非尾结点（无头）</strong></td>
-    <td class="mono">p->val=p->next->val; p->next=p->next->next; delete t;</td>
-    <td>用后继覆盖后删后继，不能删尾结点</td>
-</tr>
-</tbody>
-</table>
+<div class="card success">
+<div class="card-title">📝 真题 29（2025年3月第2题）</div>
+<p>双向链表中每个结点有两个指针域 prev 和 next ,分别指向该结点的前驱及后继结点。设 p 指向链表中的一个结点，它的前驱结点和后继结点均非空。要删除结点 p ,则下述语句中错误的是（　　）。</p>
+<p>A. p-&gt;next-&gt;prev = p-&gt;next;<br>p-&gt;prev-&gt;next = p-&gt;prev;<br>delete p;</p>
+<p>B. p-&gt;prev-&gt;next = p-&gt;next;<br>p-&gt;next-&gt;prev = p-&gt;prev;<br>delete p;</p>
+<p>C. p-&gt;next-&gt;prev = p-&gt;prev;<br>p-&gt;next-&gt;prev-&gt;next = p-&gt;next;<br>delete p;</p>
+<p>D. p-&gt;prev-&gt;next = p-&gt;next;<br>p-&gt;prev-&gt;next-&gt;prev = p-&gt;prev;<br>delete p;</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：A</strong><br>解析：A 两句都在原地打转：p-&gt;next-&gt;prev 被指向它自己，p-&gt;prev-&gt;next 也被指向它自己，前后邻居再也找不到彼此。B、C、D 只是换了写法，实质都是让前驱跨过 p、后继回接 p 的前驱，效果等价。</div></div>
 </div>
+<div class="card success">
+<div class="card-title">📝 真题 30（2025年6月第2题）</div>
+<p>下面C++代码实现双向链表。函数 is_empty() 判断链表是否为空，如链表为空返回 true ,否则返回 false 。横线处不能填写（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">// 节点结构体
+struct Node {
+    int data;
+    Node* prev;
+    Node* next;
+};
 
-<div class="highlight-box yellow" style="margin-top:28px">
-<div class="hb-title">💡 一句话记住</div>
-<p><strong>"链表插入改指针，删除要动前后缘；双向四步记顺序，虚拟头统删除；快慢两倍走，相遇即判环。"</strong></p>
-</div>
-</section>
+// 双向链表结构体
+struct DoubleLink {
+    Node* head;
+    Node* tail;
+    int size;
 
-</div><!-- .content-wrapper -->
-</main>
+    DoubleLink() {
+        head = nullptr;
+        tail = nullptr;
+        size = 0;
+    }
 
-<button class="back-to-top" id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
-
-<script src="/vendor/highlight/highlight.min.js"></script>
-<script>
-hljs.highlightAll();
-
-function toggleAnswer(b){
-    const c = b.nextElementSibling;
-    const o = c.classList.contains('open');
-    if(o){
-        c.classList.remove('open'); b.classList.remove('open');
-        b.innerHTML='<span class="arrow">▶</span> 显示答案'
-    }else{
-        c.classList.add('open'); b.classList.add('open');
-        b.innerHTML='<span class="arrow">▶</span> 隐藏答案'
+~DoubleLink() {
+    Node* curr = head;
+    while (curr) {
+        Node* next = curr-&gt;next;
+        delete curr;
+        curr = next;
     }
 }
 
+// 判断链表是否为空
+bool is_empty() const {
+    _______________________
+}
+};</code></pre></div>
+<p>A. return head == nullptr;</p>
+<p>B. return tail == nullptr;</p>
+<p>C. return head.data == 0;</p>
+<p>D. return size == 0;</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：C</strong><br>解析：head 是 Node* 指针，用 head.data 是拿指针去访问成员，语法上必须写 head-&gt;data，编译就通不过，所以它不能填。A、B 判两个指针是否为空，D 判长度是否为 0，三条都能正确反映空表。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 31（2025年6月第3题）</div>
+<p>基于上题代码正确的前提下，填入相应代码完善 append() ,用于在双向链表尾部增加新节点，横线上应填写（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">void append(int data) {
+    Node* newNode = new Node{data, nullptr, nullptr};
+
+    if (is_empty()) {
+        head = tail = newNode;
+    } else {
+    _______________________
+}
+++size;
+}</code></pre></div>
+<p>A. tail-&gt;next = newNode;</p>
+<p>B. newNode-&gt;prev = tail;<br>tail = newNode;</p>
+<p>C. tail = newNode;<br>newNode-&gt;prev = tail;<br>tail-&gt;next = newNode;</p>
+<p>D. tail-&gt;next = newNode;<br>newNode-&gt;prev = tail;<br>tail = newNode;</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：D</strong><br>解析：尾插三步：原尾的 next 指向新结点、新结点的 prev 指回原尾、tail 移到新结点。C 先把 tail 改掉，再取 tail-&gt;next 就成了给新结点自己接自己；A、B 各漏一条链，正向或反向会断开。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 32（2026年3月第2题）</div>
+<p>双向循环链表中要在结点 p 之前插入新结点 s (均非空),以下指针操作正确的是（　　）。</p>
+<p>A. s -&gt; next = p;<br>p -&gt; prev = s;<br>p -&gt; next = s;<br>s -&gt; prev = p;</p>
+<p>B. s -&gt; prev = p;<br>s -&gt; next = p -&gt; next;<br>p -&gt; next -&gt; prev = s;<br>p -&gt; next = s;</p>
+<p>C. s -&gt; next = p;<br>s -&gt; prev = p-&gt;prev;<br>p -&gt; prev -&gt; next = s;<br>p -&gt; prev = s;</p>
+<p>D. s -&gt; next = p;<br>s -&gt; prev = nullptr;<br>p -&gt; prev = s;</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：C</strong><br>解析：在 p 前插入，新结点要接住 p 和 p 的原前驱：s-&gt;next = p、s-&gt;prev = p-&gt;prev，再让原前驱的 next 指向 s，最后 p-&gt;prev 改为 s。D 把 s-&gt;prev 置空，A 的顺序把 p 的两条链都改坏，B 做的是在 p 之后插入。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 33（2026年6月第3题）</div>
+<p>双链表结点定义如下，若要删除双链表中的中间结点(非首尾节点) p ,下面写法正确的是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">struct Node {
+    int val;
+    Node* prev;
+    Node* next;
+};</code></pre></div>
+<p>A. p-&gt;prev-&gt;next = p-&gt;next;<br>p-&gt;next-&gt;prev = p-&gt;prev;<br>delete p;</p>
+<p>B. p-&gt;next-&gt;prev = p-&gt;next;<br>p-&gt;prev-&gt;next = p-&gt;prev;<br>delete p;</p>
+<p>C. p-&gt;prev = p-&gt;next;<br>p-&gt;next = p-&gt;prev;<br>delete p;</p>
+<p>D. p-&gt;next-&gt;next = p-&gt;prev;<br>p-&gt;prev-&gt;prev = p-&gt;next;<br>delete p;</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：A</strong><br>解析：非首尾结点两侧都非空，先让前驱跨过 p，再让后继回接 p 的前驱，两条链同时闭合，最后才释放 p。B 把邻居指回了自己，C 只改了 p 自己的两个域，D 跳过 p 直接连到更远的结点，都会断链。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 34（2026年9月第2题）</div>
+<p>在不带哨兵结点的双向链表中，结点 p 既不是头结点也不是尾结点。删除 p 的正确代码是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">struct Node {
+    int value;
+    Node *prev;
+    Node *next;
+};</code></pre></div>
+<p>A. p-&gt;prev = p-&gt;next;<br>p-&gt;next = p-&gt;prev;<br>delete p;</p>
+<p>B. p-&gt;prev-&gt;next = p;<br>p-&gt;next-&gt;prev = p;<br>delete p;</p>
+<p>C. p-&gt;prev-&gt;next = p-&gt;next;<br>p-&gt;next-&gt;prev = p-&gt;prev;<br>delete p;</p>
+<p>D. p-&gt;next = p-&gt;prev;<br>p-&gt;prev-&gt;next = nullptr;<br>delete p;</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：C</strong><br>解析：和上一题同型：p-&gt;prev-&gt;next = p-&gt;next 让前驱直接接住后继，p-&gt;next-&gt;prev = p-&gt;prev 让后继回指前驱，两条链都改完再 delete p。A 只在 p 内部改指针，B 把邻居指回 p，D 覆盖了 p-&gt;next，都会断链。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 57（2026年12月第2题）</div>
+<p>对于一个不带哨兵结点的非空双向链表，下面函数用于反转链表并返回新的头结点。横线处应填写（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">struct Node {
+    int val;
+    Node* prev;
+    Node* next;
+};
+Node* reverseList(Node* head) {
+    Node* p = head;
+    Node* last = nullptr;
+    while (p != nullptr) {
+        Node* q = p-&gt;next;
+        swap(p-&gt;prev, p-&gt;next);
+        last = p;
+        ______________________
+    }
+    return last;
+}</code></pre></div>
+<p>A. p = p-&gt;next;</p>
+<p>B. p = q;</p>
+<p>C. p = last;</p>
+<p>D. p = head;</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：交换 prev 与 next 之后，p-&gt;next 已经指向原前驱，不能再拿来推进；进入循环时已用 q 保存了原后继，所以这里应写 p = q，沿原方向继续处理下一个结点。last 每轮记住刚处理的结点，循环结束时停在原尾结点，它就是反转后的头。写 p = p-&gt;next 会往回走，p = last 原地打转，p = head 会反复回到起点。</div></div>
+</div>
+<div class="card flat" style="border-left:4px solid var(--purple);background:var(--purple-light)">
+<div class="card-title" style="color:var(--purple-dark)">🔹 循环链表与哨兵（12 题）</div>
+<p>尾结点回头就是环，判空与遍历条件全要换一套写法。</p>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 35（2023年9月判断第5题）</div>
+<p>在C++中，通过恰当的实现，可以将链表首尾相接，形成循环链表。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：循环链表就是把尾结点的 next 从空改成指向第一个结点，遍历时以「回到起点」为终止条件，不再看空指针。C++ 里没有任何语法障碍，只是要自己维护这条回指的指针，并相应改掉判空与遍历的写法。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 36（2024年6月判断第1题）</div>
+<p>如果将双向链表的最后一个结点的下一项指针指向第一个结点，第一个结点的前一项指针指向最后一个结点，则该双向链表构成循环链表。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：双向链表若尾的 next 指头、头的 prev 指尾，则从任一结点出发，顺着 next 或 prev 都能绕回自己，两条链首尾闭合，正是循环双链表。只改其中一个方向，就只有半个环，从另一边走仍会撞上空指针。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 37（2024年9月判断第1题）</div>
+<p>在操作系统中，需要对一组进程进行循环。每个进程被赋予一个时间片，当时间片用完时，CPU将切换到下一个进程。这种循环操作可以通过环形链表来实现。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：进程按固定次序轮转，时间片用完就切到下一个，最后一个之后回到第一个，正好是循环链表的遍历次序，摘掉一个结点、接上下一个也只是一次指针操作。用数组要额外取模，循环链表天然闭合，说法正确。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 38（2024年12月第2题）</div>
+<p>在循环单链表中，节点的 next 指针指向下一个节点，最后一个节点的 next 指针指向（　　）。</p>
+<p>A. 当前节点</p>
+<p>B. nullptr</p>
+<p>C. 第一个节点</p>
+<p>D. 上一个节点</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：C</strong><br>解析：循环单链表里没有空指针，尾结点的 next 不再为 nullptr，而是回指第一个结点，这样从任何位置出发都能绕回来。A 指向自己、D 指向前一个，都会破坏原有的次序；B 描述的是普通单链表。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 39（2025年3月第3题）</div>
+<p>假设双向循环链表包含头尾哨兵结点(不存储实际内容),分别为 head 和 tail ,链表中每个结点有两个指针域 prev 和 next ,分别指向该结点的前驱及后继结点。下面代码实现了一个空的双向循环链表，横线上应填的最佳代码是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">// 链表结点
+template &lt;typename T&gt;
+struct ListNode {
+    T data;
+    ListNode* prev;
+    ListNode* next;
+
+    // 构造函数
+    explicit ListNode(const T&amp; val = T())
+    : data(val), prev(nullptr), next(nullptr) {}
+};
+
+struct LinkedList {
+    ListNode&lt;T&gt;* head;
+    ListNode&lt;T&gt;* tail;
+};
+
+void InitLinkedList(LinkedList* list) {
+    list-&gt;head = new ListNode&lt;T&gt;;
+    list-&gt;tail = new ListNode&lt;T&gt;;
+    ________________________________ // 在此处填入代码
+};</code></pre></div>
+<p>A. list-&gt;head-&gt;prev = list-&gt;head;<br>list-&gt;tail-&gt;prev = list-&gt;head;</p>
+<p>B. list-&gt;head-&gt;next = list-&gt;tail;<br>list-&gt;tail-&gt;prev = list-&gt;head;</p>
+<p>C. list-&gt;head-&gt;next = list-&gt;tail;<br>list-&gt;tail-&gt;next = list-&gt;head;</p>
+<p>D. list-&gt;head-&gt;next = list-&gt;tail;<br>list-&gt;tail-&gt;next = nullptr;</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：空表要让两个哨兵互指：head-&gt;next = tail 建立正向，tail-&gt;prev = head 建立反向，两个方向各一条。A 两条都写成 prev，正向是空的；C 把尾的 next 指回头，反向仍缺；D 让尾的 next 为 nullptr，环根本没闭。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 40（2025年6月第4题）</div>
+<p>下列C++代码用循环链表解决约瑟夫问题，即假设 n 个人围成一圈，从第一个人开始数，每次数到第 k 个的人就出圈，输出最后留下的那个人的编号。横线上应填写（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">struct Node {
+    int data;
+    Node* next;
+};
+
+Node* createCircularList(int n) {
+    Node* head = new Node{1, nullptr};
+    Node* prev = head;
+    for (int i = 2; i &lt;= n; ++i) {
+        Node* node = new Node{i, nullptr};
+        prev-&gt;next = node;
+        prev = node;
+    }
+prev-&gt;next = head;
+return head;
+}
+
+int fingLastSurvival(int n, int k) {
+    Node* head = createCircularList(n);
+    Node* p = head;
+    Node* prev = nullptr;
+
+    while (p-&gt;next != p) {
+        for (int count = 1; count &lt; k; ++count) {
+            prev = p;
+            p = p-&gt;next;
+        }
+    _______________________
+}
+
+cout &lt;&lt; "最后留下的人编号是: " &lt;&lt; p-&gt;data &lt;&lt; endl;
+delete p;
+
+return 0;
+}</code></pre></div>
+<p>A. prev-&gt;next = p-&gt;next;<br>delete p;<br>p = prev-&gt;next;</p>
+<p>B. delete p;<br>prev-&gt;next = p-&gt;next;<br>p = prev-&gt;next;</p>
+<p>C. delete p;<br>p = prev-&gt;next;<br>prev-&gt;next = p-&gt;next;</p>
+<p>D. prev-&gt;next = p-&gt;next;<br>p = prev-&gt;next;<br>delete p;</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：A</strong><br>解析：出圈要先把 p 从环上摘掉：prev-&gt;next = p-&gt;next；再释放 p；最后让 p 站到 prev 的后继上继续报数。B、C 先 delete 再读 p-&gt;next，访问的是已释放内存；D 删完之后才移动，同样拿到悬垂指针。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 41（2025年12月第1题）</div>
+<p>对如下定义的循环单链表，横线处填写（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">// 循环单链表的结点
+struct Node {
+    int data; // 数据域
+    Node* next; // 指针域
+
+    Node(int d) : data(d), next(nullptr) {}
+};
+
+// 创建一个只有一个结点的循环单链表
+Node* createList(int value) {
+    Node* head = new Node(value);
+    head-&gt;next = head;
+    return head;
+}
+
+// 在循环单链表尾部插入新结点
+void insertTail(Node* head, int value) {
+    Node* p = head;
+    while (p-&gt;next != head) {
+        p = p-&gt;next;
+    }
+Node* node = new Node(value);
+node-&gt;next = head;
+p-&gt;next = node;
+}
+
+// 遍历并输出循环单链表
+void printList(Node* head) {
+    if (head == nullptr) return;
+
+    Node* p = head;
+    _______________________ //在此处填入代码
+    cout &lt;&lt; endl;
+}</code></pre></div>
+<p>A. while (p != nullptr){<br>cout &lt;&lt; p-&gt;data &lt;&lt; " ";<br>p = p-&gt;next;<br>}</p>
+<p>B. while (p-&gt;next != nullptr){<br>cout &lt;&lt; p-&gt;data &lt;&lt; " ";<br>p = p-&gt;next;<br>}</p>
+<p>C. do {<br>cout &lt;&lt; p-&gt;data &lt;&lt; " ";<br>p = p-&gt;next;<br>} while (p != head);</p>
+<p>D. for(; p; p=p-&gt;next){<br>cout &lt;&lt; p-&gt;data &lt;&lt; " ";<br>}</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：C</strong><br>解析：循环链表没有 nullptr 作终点，必须先输出再判断，用 do-while 在 p 绕回 head 时停下。A、D 都以空指针为条件，绕完一圈也不会遇到空，直接死循环；B 判 p-&gt;next 为空，同样永远不成立。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 42（2026年3月第1题）</div>
+<p>关于单链表、双链表和循环链表，下列说法正确的是（　　）。</p>
+<p>A. 在单链表中，若已知任意结点的指针，则可以在 O(1) 时间内删除该结点。</p>
+<p>B. 循环链表中一定不存在空指针。</p>
+<p>C. 在循环双链表中，尾结点的 next 指针一定为 nullptr 。</p>
+<p>D. 在带头结点的循环单链表中，判定链表是否为空只需判断头结点的 next 是否指向自身。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：D</strong><br>解析：带头结点的循环单链表判空就是 head-&gt;next == head，空表时头结点自己指自己。A 错在「任意结点」，尾结点必须找前驱；B 中空链表的 head 本身就是空指针；C 的尾 next 在循环表里指回头结点，不是空。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 43（2026年6月第1题）</div>
+<p>假设 head != nullptr ,下面是实现单向循环链表在头节点后插入新节点的代码，横线处应填入（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">struct Node {
+    int val;
+    Node* next;
+};
+
+void insertAfterHead(Node* head, int x) {
+    Node* newNode = new Node;
+    newNode-&gt;val = x;
+    ______________________ // 在此处填入代码
+}</code></pre></div>
+<p>A. newNode-&gt;next = head;<br>head-&gt;next = newNode;</p>
+<p>B. newNode-&gt;next = head-&gt;next;<br>head-&gt;next = newNode;</p>
+<p>C. head-&gt;next = newNode;<br>newNode-&gt;next = head-&gt;next;</p>
+<p>D. newNode-&gt;next = head-&gt;next;<br>head = newNode;</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：插在头结点之后，新结点先接住原来的第一个数据结点，再让 head-&gt;next 指向新结点，尾结点的 next 仍指 head，环不受影响。A 直接连到 head 会成环并丢掉原首结点；C 先改 head-&gt;next 再取它，新结点指向自己；D 改的是 head 本身。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 44（2026年6月第2题）</div>
+<p>下面代码遍历并输出一个循环单链表，其中 head 指向链表的第一个节点，横线处应填入的是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">struct Node {
+    int val;
+    Node* next;
+};
+
+void printList(Node* head) {
+    if (head == nullptr) return;
+    Node* p = head;
+    _______________________ // 在此处填入代码
+    cout &lt;&lt; endl;
+}</code></pre></div>
+<p>A. while (p != nullptr) {<br>cout &lt;&lt; p-&gt;val &lt;&lt; " ";<br>p = p-&gt;next;<br>}</p>
+<p>B. while (p-&gt;next != nullptr) {<br>cout &lt;&lt; p-&gt;val &lt;&lt; " ";<br>p = p-&gt;next;<br>}</p>
+<p>C. do {<br>cout &lt;&lt; p-&gt;val &lt;&lt; " ";<br>p = p-&gt;next;<br>} while (p != head);</p>
+<p>D. for (; p; p = p-&gt;next) {<br>cout &lt;&lt; p-&gt;val &lt;&lt; " ";<br>}</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：C</strong><br>解析：和前面的循环遍历同型：p 从 head 出发，先输出再前移，回到 head 时结束，用 do-while 才能把第一个结点算进去。A、D 用 p != nullptr 或 p 为真作条件，绕一圈也遇不到空指针；B 判 p-&gt;next 为空，同样永不成立。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 45（2026年6月判断第2题）</div>
+<p>带哨兵头尾节点的双向循环链表，在表头插入节点 p ,以下四步操作无论什么顺序执行结果都正确。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">① p-&gt;next = head-&gt;next;
+② p-&gt;prev = head;
+③ head-&gt;next-&gt;prev = p;
+④ head-&gt;next = p;</code></pre></div>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：错在「无论什么顺序」。③ 依赖 head-&gt;next 还指着原首结点，必须在 ④ 之前完成；④ 又必须在 ①② 之后，否则 p-&gt;next 取到 p 自己。正确顺序固定为 ①②③④，换任何一步都会断链或形成自环。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 58（2026年12月判断第2题）</div>
+<p>一个循环单链表包含 4 个结点，沿 next 方向从 head 开始，各结点的 val 依次为 1、2、3、4，最后一个结点指回 head 。执行下面代码后输出为 3 。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">Node* p = head; // head 指向 val为 1 的结点
+for (int i = 0; i &lt; 7; i++) {
+    p = p-&gt;next;
+    if (i % 2 == 0) p = p-&gt;next;
+}
+cout &lt;&lt; p-&gt;val;</code></pre></div>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：在 1→2→3→4→1 的环上逐步走：i = 0 走两步到 3，i = 1 走一步到 4，i = 2 走两步到 2，i = 3 走一步到 3，i = 4 走两步到 1，i = 5 走一步到 2，i = 6 走两步到 4。循环结束 p 指向 val 为 4 的结点，输出 4 而不是 3，判断错误。</div></div>
+</div>
+<div class="card flat" style="border-left:4px solid var(--purple);background:var(--purple-light)">
+<div class="card-title" style="color:var(--purple-dark)">🔹 查找、快慢指针与复杂度（10 题）</div>
+<p>链表上一切「取第几个」都要先算代价，快慢指针是唯一能一趟走完的常用技巧。</p>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 46（2023年9月判断第4题）</div>
+<p>在C++中，可以使用二分法查找链表中的元素。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：错在「可以使用二分」。二分每一步都要跳到区间中点，数组靠下标 O(1) 做到；链表没有下标，取中点必须从头走一半，跳跃访问退化成 O(n)，总代价 O(n log n)，比顺序扫一遍的 O(n) 还慢。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 47（2023年12月判断第10题）</div>
+<p>同样的整数序列分别保存在单链表和双向链中，这两种链表上的简单冒泡排序的复杂度相同。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：冒泡只比较相邻两个元素，必要时交换它们的值，单链表和双链表都能顺着 next 走完每一趟，比较与交换的次数完全一样，都是约 n²/2 次比较，所以复杂度同为 O(n²)。多一个 prev 域并不减少比较次数。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 48（2024年3月判断第9题）</div>
+<p>单链表和双链表都可以在常数时间内实现在链表头部插入或删除节点的操作。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：头部插入只需新结点指住原首结点、head 前移；头部删除只需 head = head-&gt;next 再释放旧头。单链表和双链表这两步都不涉及遍历，与链表长度无关，所以都是 O(1)。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 49（2024年6月第3题）</div>
+<p>小杨采用如下双链表结构保存他喜欢的歌曲列表：小杨想在头指针为 head 的双链表中查找他喜欢的某首歌曲，采用如下查询函数，该操作的时间复杂度为（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">struct dl_node {
+    string song;
+    dl_node* next;
+    dl_node* prev;
+};
+
+dl_node* search(dl_node* head, string my_song) {
+    dl_node* temp = head;
+    while (temp != nullptr) {
+        if (temp-&gt;song == my_song)
+            return temp;
+        temp = temp-&gt;next;
+    }
+return nullptr;
+}</code></pre></div>
+<p>A. O(1)</p>
+<p>B. O(n)</p>
+<p>C. O(log n)</p>
+<p>D. O(n2)</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：按值查找只能从 head 出发，顺着 next 逐个比较，最坏要走完 n 个结点，是 O(n)。双链表的 prev 只方便反向走，仍不能按下标直达；链表上的任何查找都不会是 O(1) 或 O(log n)。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 50（2024年12月判断第8题）</div>
+<p>二分查找仅适用于数组而不适合链表，因为二分查找需要跳跃式访问元素，链表中执行跳跃式访问的效率低。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：二分依赖三件事：序列有序、能按下标取中点、区间能折半。链表有序没问题，但取中点要顺着 next 走一半，单次就是 O(n)，跳跃访问的优势全没了。所以说二分只适合数组、不适合链表，成立。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 51（2025年9月第3题）</div>
+<p>函数 hasCycle 采用Floyd快慢指针法判断一个单链表中是否存在环，链表的头节点为 head ,即用两个指针在链表上前进：slow 每次走 1 步，fast 每次走 2 步，若存在环，fast 终会追上 slow (相遇);若无环，fast 会先到达 nullptr,则横线上应填写（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">struct Node {
+    int val;
+    Node *next;
+    Node(int x) : val(x), next(nullptr) {}
+};
+
+bool hasCycle(Node *head) {
+    if (!head || !head-&gt;next)
+        return false;
+    Node* slow = head;
+    Node* fast = head-&gt;next;
+    while (fast &amp;&amp; fast-&gt;next) {
+        if (slow == fast) return true;
+        _______________________ // 在此填入代码
+    }
+return false;
+}</code></pre></div>
+<p>A. slow = slow-&gt;next;<br>fast = fast-&gt;next-&gt;next;</p>
+<p>B. slow = fast-&gt;next;<br>fast = slow-&gt;next-&gt;next;</p>
+<p>C. slow = slow-&gt;next;<br>fast = slow-&gt;next-&gt;next;</p>
+<p>D. slow = fast-&gt;next;<br>fast = fast-&gt;next-&gt;next;</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：A</strong><br>解析：slow 每次一步、fast 每次两步，两者必须各自前进：slow = slow-&gt;next，fast = fast-&gt;next-&gt;next。B、D 让 slow 从 fast 出发，C 让 fast 跟着 slow 走，都破坏了「一快一慢」，在环里永远追不上。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 52（2025年12月第3题）</div>
+<p>下面关于单链表和双链表的描述中，正确的是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">struct DNode {
+    int data;
+    DNode* prev;
+    DNode* next;
+};
+
+// 在双链表中删除指定节点
+void deleteNode(DNode* node) {
+    if (node-&gt;prev) {
+        node-&gt;prev-&gt;next = node-&gt;next;
+    }
+if (node-&gt;next) {
+    node-&gt;next-&gt;prev = node-&gt;prev;
+}
+delete node;
+}
+
+struct SNode {
+    int data;
+    SNode* next;
+};
+
+// 在单链表中删除指定节点
+void deleteSNode(SNode* head, SNode* node) {
+    SNode* prev = head;
+    while (prev-&gt;next != node) {
+        prev = prev-&gt;next;
+    }
+prev-&gt;next = node-&gt;next;
+delete node;
+}</code></pre></div>
+<p>A. 双链表删除指定节点是O(1),单链表是O(1)</p>
+<p>B. 双链表删除指定节点是O(n),单链表是O(1)</p>
+<p>C. 双链表删除指定节点是O(1),单链表是O(n)</p>
+<p>D. 双链表删除指定节点是O(n),单链表是O(n)</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：C</strong><br>解析：双链表结点自带 prev，删除时改两条指针即可，不必找前驱，是 O(1)；单链表没有 prev，deleteSNode 得先 while 走到 node 的前一个，最坏 n 步，是 O(n)。A、B、D 都把其中一边的代价说反了。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 53（2026年6月判断第7题）</div>
+<p>二分查找不仅可以应用于有序数组，也可以在不增加时间复杂度的情况下应用于有序的单链表，因为链表也支持 O(1) 时间内的随机访问。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：错在「支持 O(1) 随机访问」。链表结点地址不连续，取第 i 个必须从头走 i 步，是 O(n)。二分每步都要取中点，用在链表上总代价 O(n log n)，并不比顺序查找的 O(n) 更优，做不到「不增加复杂度」。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 54（2026年9月第1题）</div>
+<p>小杨用单链表保存任务序列，并同时维护头指针 head 和尾指针 tail 。在链表非空且已知 tail 的情况下，在表尾插入新结点的时间复杂度是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">struct Node {
+    int value;
+    Node *next;
+};
+
+Node *head;
+Node *tail;</code></pre></div>
+<p>A. O(1)</p>
+<p>B. O(log n)</p>
+<p>C. O(n)</p>
+<p>D. O(n log n)</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：A</strong><br>解析：已经握着 tail，尾插只需 tail-&gt;next = 新结点、tail 前移两句，与链表长度无关，是 O(1)。若没有尾指针，才需要 O(n) 从头找尾。B、C、D 都把「找尾」的开销算了进去，只有 A 对。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 55（2026年9月第3题）</div>
+<p>下面函数使用快慢指针查找单链表的中间结点。横线处应填写（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">struct Node {
+    int value;
+    Node *next;
+};
+
+Node *middle(Node *head) {
+    Node *slow = head;
+    Node *fast = head;
+    while (fast != nullptr &amp;&amp; fast-&gt;next != nullptr) {
+        slow = slow-&gt;next;
+        ______________________
+    }
+return slow;
+}</code></pre></div>
+<p>A. fast = fast-&gt;next;</p>
+<p>B. fast = fast-&gt;next-&gt;next;</p>
+<p>C. fast = slow-&gt;next;</p>
+<p>D. fast = head-&gt;next;</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：fast 要走两步，slow 走一步时才会正好落在中点。写成 fast = fast-&gt;next 就与 slow 同速，循环结束时 slow 停在倒数第二个结点；C、D 让 fast 跑回前面，循环条件立刻失效。</div></div>
+</div>
+</section>
+<section id="cheatsheet"><hr class="divider">
+<h2 class="section-num"><span class="num-badge">📋</span> 知识速查卡</h2>
+<h3>单链表插删模板</h3>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>操作</th>
+<th>代码</th>
+<th>复杂度</th>
+</tr></thead>
+<tbody>
+<tr><td>在 p 后插入 s</td><td><code class="inline-code">s-&gt;next = p-&gt;next; p-&gt;next = s;</code></td><td>O(1)</td></tr>
+<tr><td>在 p 前插入 s</td><td>先找到 p 的前驱，再按上一条做</td><td>O(n)</td></tr>
+<tr><td>删除 p（有前驱 pre）</td><td><code class="inline-code">pre-&gt;next = p-&gt;next; delete p;</code></td><td>O(1)</td></tr>
+<tr><td>删除头结点</td><td><code class="inline-code">head = head-&gt;next; delete 旧头;</code></td><td>O(1)</td></tr>
+<tr><td>头插建表</td><td><code class="inline-code">s-&gt;next = head; head = s;</code></td><td>O(1)</td></tr>
+<tr><td>尾插建表（有 tail）</td><td><code class="inline-code">tail-&gt;next = s; tail = s;</code></td><td>O(1)</td></tr>
+</tbody></table></div>
+<h3>双链表插删模板</h3>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>操作</th>
+<th>代码</th>
+<th>条数</th>
+</tr></thead>
+<tbody>
+<tr><td>p 后插入 s</td><td><code class="inline-code">s-&gt;next = p-&gt;next; s-&gt;prev = p; if (p-&gt;next) p-&gt;next-&gt;prev = s; p-&gt;next = s;</code></td><td>4</td></tr>
+<tr><td>p 前插入 s</td><td><code class="inline-code">s-&gt;next = p; s-&gt;prev = p-&gt;prev; p-&gt;prev-&gt;next = s; p-&gt;prev = s;</code></td><td>4</td></tr>
+<tr><td>删除 p</td><td><code class="inline-code">p-&gt;prev-&gt;next = p-&gt;next; p-&gt;next-&gt;prev = p-&gt;prev; delete p;</code></td><td>2</td></tr>
+<tr><td>尾插（有 tail）</td><td><code class="inline-code">tail-&gt;next = s; s-&gt;prev = tail; tail = s;</code></td><td>3</td></tr>
+</tbody></table></div>
+<h3>遍历与判空</h3>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>场景</th>
+<th>判空</th>
+<th>遍历写法</th>
+</tr></thead>
+<tbody>
+<tr><td>单链表 / 双链表</td><td><code class="inline-code">head == nullptr</code></td><td><code class="inline-code">for (p = head; p; p = p-&gt;next)</code></td></tr>
+<tr><td>循环单链表（无头结点）</td><td><code class="inline-code">head == nullptr</code></td><td><code class="inline-code">do { ... } while (p != head);</code></td></tr>
+<tr><td>循环单链表（带头结点）</td><td><code class="inline-code">head-&gt;next == head</code></td><td><code class="inline-code">p = head-&gt;next; while (p != head)</code></td></tr>
+<tr><td>循环双链表</td><td><code class="inline-code">head-&gt;next == head</code></td><td>顺 next 或 prev 均可，遇 head 停</td></tr>
+<tr><td>找中点</td><td>无</td><td><code class="inline-code">slow = slow-&gt;next; fast = fast-&gt;next-&gt;next;</code></td></tr>
+<tr><td>判环</td><td>无</td><td>快慢指针相遇即有环</td></tr>
+</tbody></table></div>
+<div class="card danger">
+<div class="card-title">🦸 本章黄金法则</div>
+<ol>
+<li>数组按下标算地址，随机访问 O(1)；链表结点分散，取第 i 个必须从头走，O(n)。</li>
+<li>链表插删只改指针，已知位置 O(1)；数组要搬元素，O(n)。两者正好互补，不能两头都占。</li>
+<li>插入的顺序是「先接后断」：先让新结点接住后继，再让前驱指向新结点，反了就丢链。</li>
+<li>双链表有两条链，改一条必留反向断口；删除 p 要用 <code class="inline-code">p-&gt;prev-&gt;next = p-&gt;next</code> 与 <code class="inline-code">p-&gt;next-&gt;prev = p-&gt;prev</code> 两句。</li>
+<li>循环链表没有 NULL 终点，判空看 <code class="inline-code">head-&gt;next == head</code>，遍历用 do-while 到 <code class="inline-code">p == head</code> 为止。</li>
+</ol>
+</div>
+</section>
+</div></main>
+<button class="back-to-top" id="backToTop">↑</button>
+<script>
+const navLinks=document.querySelectorAll('.nav-link');const secs=[];
+navLinks.forEach(l=>{const h=l.getAttribute('href');if(h&&h.startsWith('#')){const e=document.getElementById(h.slice(1));if(e)secs.push({el:e,link:l})}});
+function updateActive(){const sy=window.scrollY+80;let cur=secs[0];for(const s of secs){if(s.el.offsetTop<=sy)cur=s}for(const s of secs)s.link.classList.remove('active');if(cur)cur.link.classList.add('active')}
+window.addEventListener('scroll',updateActive);window.addEventListener('load',updateActive);
+const b=document.getElementById('backToTop');window.addEventListener('scroll',()=>b.classList.toggle('visible',window.scrollY>500));b.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+const mt=document.getElementById('menuToggle'),sb=document.getElementById('sidebar');mt.addEventListener('click',()=>{sb.classList.toggle('open');mt.textContent=sb.classList.contains('open')?'✕':'☰'});navLinks.forEach(l=>{l.addEventListener('click',()=>{if(window.innerWidth<=900){sb.classList.remove('open');mt.textContent='☰'}})});
+function toggleAnswer(b){const c=b.nextElementSibling;const o=c.classList.contains('open');if(o){c.classList.remove('open');b.classList.remove('open');b.innerHTML='<span class=\"arrow\">▶</span> 显示答案'}else{c.classList.add('open');b.classList.add('open');b.innerHTML='<span class=\"arrow\">▶</span> 隐藏答案'}}
+
+// Card Color Cycling
+document.addEventListener('DOMContentLoaded',function(){const colors=['purple','pink','teal','indigo','orange'];const cards=document.querySelectorAll('#step6>.card.success');cards.forEach((card,i)=>{card.classList.remove('success');card.classList.add(colors[i%colors.length])})});
+</script>
+<script>
 document.addEventListener('DOMContentLoaded', function() {
-    const colors = ['purple', 'pink', 'teal', 'indigo', 'orange'];
-    const cards = document.querySelectorAll('#step6 > .card.success');
-    cards.forEach((card, i) => {
-        card.classList.remove('success');
-        card.classList.add(colors[i % colors.length]);
+    document.querySelectorAll('pre code').forEach(function(block) {
+        hljs.highlightElement(block);
     });
 });
-
-(function(){
-    const sections = document.querySelectorAll('section[id], div[id="hero"]');
-    const navLinks = document.querySelectorAll('.nav-link');
-    window.addEventListener('scroll',()=>{
-        let current = '';
-        sections.forEach(s=>{
-            const top = s.offsetTop - 100;
-            if(window.scrollY >= top) current = s.getAttribute('id');
-        });
-        navLinks.forEach(l=>{
-            l.classList.remove('active');
-            if(l.getAttribute('href') === '#'+current) l.classList.add('active');
-        });
-    });
-})();
-
-(function(){
-    const btn = document.getElementById('backTop');
-    window.addEventListener('scroll',()=>{
-        btn.classList.toggle('visible', window.scrollY > 500);
-    });
-})();
 </script>
-
-</body>
-</html>
+</body></html>

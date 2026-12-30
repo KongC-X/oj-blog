@@ -1,0 +1,1267 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>GESP五级培训 · 二分查找与二分答案</title>
+<style>
+:root{--bg:#fafbfc;--surface:#ffffff;--surface-alt:#f8f9fb;--text:#1a1d28;--text-secondary:#5a6072;--text-tertiary:#8b8fa3;--border:#e4e7ed;--border-light:#eef0f4;--primary:#4f6ef7;--primary-light:#eef2ff;--primary-dark:#3b54d4;--accent:#f59e0b;--accent-light:#fffbeb;--accent-dark:#d97706;--success:#10b981;--success-light:#ecfdf5;--danger:#ef4444;--danger-light:#fef2f2;--font-mono:'SF Mono','Cascadia Code','Consolas','Monaco',monospace;--font-sans:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;--purple:#8b5cf6;--purple-light:#f5f3ff;--purple-dark:#6d28d9;--pink:#ec4899;--pink-light:#fdf2f8;--pink-dark:#be185d;--teal:#14b8a6;--teal-light:#f0fdfa;--teal-dark:#0d9488;--orange:#f97316;--orange-light:#fff7ed;--orange-dark:#c2410c;--indigo:#6366f1;--indigo-light:#eef2ff;--indigo-dark:#4338ca;--gray-50:#f8fafc;--gray-100:#f1f5f9;--gray-800:#1e293b;--shadow-sm:0 1px 2px rgba(0,0,0,.05);--shadow-md:0 4px 12px rgba(0,0,0,.08);--shadow-lg:0 8px 24px rgba(0,0,0,.12)}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}body{font-family:var(--font-sans);background:var(--bg);color:var(--text);line-height:1.7;display:flex;flex-direction:row;min-height:100vh}
+nav.sidebar{position:fixed;top:0;left:0;width:236px;height:100vh;overflow-y:auto;background:var(--surface);border-right:1px solid var(--border);padding:20px 0;z-index:100;flex-shrink:0}
+.sidebar-logo{display:flex;align-items:center;gap:10px;padding:0 20px 16px;border-bottom:1px solid var(--border);margin-bottom:12px;font-weight:700;font-size:15px;color:var(--primary)}.sidebar-logo .icon{font-size:22px}
+.nav-section{margin-bottom:8px}.nav-section-title{padding:6px 20px;font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--text-tertiary);font-weight:600}
+.nav-link{display:block;padding:7px 20px 7px 24px;font-size:13.5px;color:var(--text-secondary);text-decoration:none;border-left:3px solid transparent;transition:all .15s;cursor:pointer}
+.nav-link:hover{color:var(--primary);background:var(--surface-alt)}.nav-link.active{color:var(--primary);border-left-color:var(--primary);background:var(--primary-light);font-weight:600}
+main.main-content{margin-left:236px;flex:1;min-width:0}.content-wrapper{max-width:880px;margin:0 auto;padding:40px 48px 80px}
+h1{font-size:2.2rem;font-weight:800;line-height:1.3;margin-bottom:4px;color:var(--text)}h1 .sub{display:block;font-size:1rem;font-weight:400;color:var(--text-secondary);margin-top:6px}
+.subtitle-main{color:var(--text-tertiary);font-size:15px;margin-bottom:32px;padding-bottom:20px;border-bottom:1px solid var(--border)}
+h2.section-num{font-size:1.35rem;font-weight:700;margin:44px 0 16px;color:var(--text);display:flex;align-items:center;gap:10px;background:linear-gradient(to right,var(--primary-light),transparent);padding-left:16px;border-left:4px solid var(--primary);border-bottom:none;padding-bottom:0}
+h2 .num-badge{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:8px;background:var(--primary);color:#fff;font-size:14px;font-weight:700;flex-shrink:0}
+h3{font-size:1.1rem;font-weight:600;margin:28px 0 10px;color:var(--text)}h4{font-size:1rem;font-weight:600;margin:20px 0 8px;color:var(--text-secondary)}
+p{margin-bottom:14px;color:var(--text-secondary)}strong{color:var(--text);font-weight:600}
+ul,ol{margin:8px 0 16px;padding-left:24px;color:var(--text-secondary)}li{margin-bottom:6px}
+.card{border-radius:12px;padding:18px 22px;margin:20px 0;border:1.5px solid}
+.card.accent{background:var(--accent-light);border-color:var(--accent)}.card.accent .card-title{color:var(--accent-dark)}
+.card.primary{background:var(--primary-light);border-color:var(--primary)}.card.primary .card-title{color:var(--primary-dark)}
+.card.success{background:var(--success-light);border-color:var(--success)}.card.success .card-title{color:#047857}
+.card.danger{background:var(--danger-light);border-color:var(--danger)}.card.danger .card-title{color:#b91c1c}
+.card.purple{background:var(--purple-light);border-color:var(--purple)}.card.purple .card-title{color:var(--purple-dark)}
+.card.pink{background:var(--pink-light);border-color:var(--pink)}.card.pink .card-title{color:var(--pink-dark)}
+.card.teal{background:var(--teal-light);border-color:var(--teal)}.card.teal .card-title{color:var(--teal-dark)}
+.card.indigo{background:var(--indigo-light);border-color:var(--indigo)}.card.indigo .card-title{color:var(--indigo-dark)}
+.card.orange{background:var(--orange-light);border-color:var(--orange)}.card.orange .card-title{color:var(--orange-dark)}
+.card.flat{background:var(--surface);border-color:var(--border);box-shadow:var(--shadow-sm)}.card.flat .card-title{color:var(--text-secondary)}
+.highlight-box{border-radius:10px;padding:16px 20px;margin:18px 0;border-left:4px solid;background:linear-gradient(135deg,var(--primary-light),#fff);font-size:14.5px}.highlight-box.green{background:linear-gradient(135deg,var(--success-light),#fff);border-color:var(--success)}.highlight-box.yellow{background:linear-gradient(135deg,var(--accent-light),#fff);border-color:var(--accent)}.highlight-box.purple{background:linear-gradient(135deg,var(--purple-light),#fff);border-color:var(--purple)}.highlight-box.red{background:linear-gradient(135deg,var(--danger-light),#fff);border-color:var(--danger)}.highlight-box .hb-title{font-weight:700;font-size:14px;margin-bottom:6px;display:flex;align-items:center;gap:6px}.highlight-box p:last-child{margin-bottom:0}
+.think-box{background:linear-gradient(135deg,#f0f4ff,#fff);border:1.5px dashed var(--indigo);border-radius:12px;padding:16px 20px;margin:18px 0}.think-box .tb-title{font-weight:700;color:var(--indigo-dark);font-size:14px;margin-bottom:6px;display:flex;align-items:center;gap:6px}.think-box p:last-child{margin-bottom:0}
+.warning-box{background:var(--danger-light);border:1.5px solid var(--danger);border-radius:10px;padding:14px 18px;margin:18px 0;font-size:14px;color:#991b1b}.warning-box .wb-title{font-weight:700;font-size:14px;margin-bottom:4px;display:flex;align-items:center;gap:6px;color:#b91c1c}.warning-box p:last-child{margin-bottom:0}.warning-box .code-block{margin:10px 0}
+.tip-box{background:linear-gradient(135deg,var(--accent-light),#fff);border:1.5px solid var(--accent);border-radius:10px;padding:14px 18px;margin:18px 0;font-size:14px}.tip-box .tip-title{font-weight:700;font-size:14px;margin-bottom:4px;display:flex;align-items:center;gap:6px;color:var(--accent-dark)}.tip-box p:last-child{margin-bottom:0}
+.key-point{display:inline-block;background:linear-gradient(135deg,var(--primary-light),#e0e7ff);color:var(--primary-dark);font-weight:600;padding:1px 10px;border-radius:4px;font-size:inherit}.key-point.success{background:linear-gradient(135deg,var(--success-light),#d1fae5);color:#047857}.key-point.warn{background:linear-gradient(135deg,var(--accent-light),#fef3c7);color:var(--accent-dark)}.key-point.danger{background:linear-gradient(135deg,var(--danger-light),#fee2e2);color:#b91c1c}
+.card-title{font-weight:700;font-size:14px;margin-bottom:8px;text-transform:uppercase;letter-spacing:.3px}.card p:last-child{margin-bottom:0}
+.quote-box{background:var(--accent-light);border-left:4px solid var(--accent);padding:14px 18px;margin:18px 0;border-radius:0 8px 8px 0;font-size:14.5px;color:var(--text-secondary)}
+.table-wrapper{overflow-x:auto;margin:16px 0}table{width:100%;border-collapse:collapse;font-size:14px}
+thead th{background:var(--surface-alt);color:var(--text-secondary);font-weight:600;padding:10px 14px;text-align:left;border-bottom:2px solid var(--border);font-size:13px}
+tbody td{padding:10px 14px;border-bottom:1px solid var(--border-light);color:var(--text-secondary)}tbody tr:hover{background:var(--surface-alt)}
+.mono{font-family:var(--font-mono);color:var(--primary);font-size:13px}
+.code-block{background:#1e293b;border-radius:10px;margin:16px 0;overflow:hidden;position:relative}
+.code-block .lang-tag{position:absolute;top:8px;right:10px;font-size:11px;color:#94a3b8;background:#334155;padding:2px 8px;border-radius:4px;font-family:var(--font-mono)}
+.code-block pre{padding:18px 20px;overflow-x:auto;font-family:var(--font-mono);font-size:13.5px;line-height:1.6;color:#e2e8f0;margin:0}
+
+.inline-code{font-family:var(--font-mono);background:var(--surface-alt);padding:2px 6px;border-radius:4px;font-size:13px;color:var(--primary);border:1px solid var(--border-light)}
+hr.divider{border:none;border-top:1px solid var(--border);margin:32px 0}hr.divider.dashed{border-top-style:dashed}
+.back-to-top{position:fixed;bottom:28px;right:28px;width:44px;height:44px;border-radius:50%;background:var(--surface);border:1px solid var(--border);color:var(--text-secondary);font-size:20px;cursor:pointer;display:none;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.08);z-index:200;transition:all .2s}
+.back-to-top:hover{background:var(--primary);color:#fff;border-color:var(--primary)}.back-to-top.visible{display:flex}
+.goal-box{background:linear-gradient(135deg,var(--primary-light),#fff);border:1.5px solid var(--primary);border-radius:12px;padding:18px 22px;margin:20px 0}
+.goal-box h3{color:var(--primary-dark);margin-top:0;font-size:15px}.goal-box ul{margin-bottom:0}
+.tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:4px;font-weight:600;margin-right:4px}
+.tag-blue{background:var(--primary-light);color:var(--primary)}.tag-green{background:var(--success-light);color:var(--success)}.tag-red{background:var(--danger-light);color:var(--danger)}.tag-yellow{background:var(--accent-light);color:var(--accent-dark)}
+.answer-toggle{display:inline-flex;align-items:center;gap:6px;margin-top:12px;padding:7px 16px;border:1.5px solid var(--primary);border-radius:6px;background:var(--primary-light);color:var(--primary);font-size:13px;font-weight:600;cursor:pointer;transition:all .2s;font-family:var(--font-sans)}
+.answer-toggle:hover{background:var(--primary);color:#fff}.answer-toggle .arrow{display:inline-block;transition:transform .25s;font-size:12px}
+.answer-toggle.open .arrow{transform:rotate(90deg)}.answer-content{max-height:0;overflow:hidden;transition:max-height .35s ease-out,opacity .25s;opacity:0}
+.answer-content.open{max-height:600px;opacity:1}.answer-content .quote-box{margin-top:12px;margin-bottom:0}
+.vis{background:linear-gradient(135deg,#f0f4ff,#fff);border:1.5px dashed var(--primary);border-radius:12px;padding:16px;margin:16px 0;text-align:center}
+.vis svg{max-width:100%;height:auto}.vis-caption{font-size:13px;color:var(--text-tertiary);margin-top:8px}
+@media(max-width:900px){
+nav.sidebar{transform:translateX(-100%);transition:transform .3s}nav.sidebar.open{transform:translateX(0)}
+.menu-toggle{display:flex!important;position:fixed;top:14px;left:14px;z-index:300;width:40px;height:40px;border-radius:8px;background:var(--surface);border:1px solid var(--border);align-items:center;justify-content:center;font-size:20px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+main.main-content{margin-left:0;padding-top:10px}.content-wrapper{padding:24px 20px 60px}h1{font-size:1.7rem}}
+@media(min-width:901px){.menu-toggle{display:none}}
+nav.sidebar::-webkit-scrollbar{width:4px}nav.sidebar::-webkit-scrollbar-track{background:transparent}nav.sidebar::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}.content-wrapper>*{animation:fadeUp .4s ease-out}
+</style>
+<link rel="stylesheet" href="/vendor/highlight/atom-one-dark.min.css">
+<script src="/vendor/highlight/highlight.min.js"></script>
+</head><body>
+<button class="menu-toggle" id="menuToggle">☰</button>
+<nav class="sidebar" id="sidebar">
+<div class="sidebar-logo"><span class="icon">🎯</span> GESP 五级 · 二分查找与二分答案</div>
+<div class="nav-section"><div class="nav-section-title">教学流程</div>
+<a class="nav-link active" href="#step1">第一步：生活引入</a>
+<a class="nav-link" href="#step2">第二步：核心概念</a>
+<a class="nav-link" href="#step3">第三步：语法详解</a>
+<a class="nav-link" href="#step4">第四步：手工模拟</a>
+<a class="nav-link" href="#step5">第五步：常见陷阱</a>
+<a class="nav-link" href="#step6">第六步：真题实战</a>
+<a class="nav-link" href="#cheatsheet">速查表</a>
+</div>
+<div class="nav-section"><div class="nav-section-title">课程导航</div>
+<a class="nav-link" href="01-初等数论与辗转相除.html">01 · 初等数论与辗转相除法</a>
+<a class="nav-link" href="02-素数筛.html">02 · 素数筛</a>
+<a class="nav-link" href="03-高精度运算.html">03 · 高精度运算</a>
+<a class="nav-link" href="04-链表.html">04 · 链表</a>
+<a class="nav-link" href="05-二分查找与二分答案.html">05 · 二分查找与二分答案</a>
+<a class="nav-link" href="06-贪心算法.html">06 · 贪心算法</a>
+<a class="nav-link" href="07-分治与排序.html">07 · 分治与排序</a>
+<a class="nav-link" href="08-递归.html">08 · 递归</a>
+<a class="nav-link" href="09-复杂度估算.html">09 · 复杂度估算</a>
+</div></nav>
+<main class="main-content"><div class="content-wrapper">
+<div class="hero-section" style="text-align:center;padding:40px 20px 28px;background:linear-gradient(135deg,#1a1d28 0%,#2a2d3a 60%,#1e293b 100%);border-radius:16px;margin-bottom:28px;border:1px solid #334155;position:relative;overflow:hidden">
+<div style="position:absolute;top:-40px;right:-40px;width:200px;height:200px;background:radial-gradient(circle,var(--primary) 0%,transparent 70%);opacity:.15;border-radius:50%"></div>
+<div style="position:absolute;bottom:-60px;left:-30px;width:180px;height:180px;background:radial-gradient(circle,var(--accent) 0%,transparent 70%);opacity:.1;border-radius:50%"></div>
+<h1 style="font-size:32px;font-weight:800;color:#fff;margin:0 0 6px;letter-spacing:-.5px;position:relative">🎯 GESP C++ 五级 · 二分查找与二分答案</h1>
+<p style="font-size:16px;color:#94a3b8;margin:0 0 20px;position:relative">有序区间收缩、边界处理和答案二分</p>
+<div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;position:relative">
+<span style="background:rgba(79,110,247,.2);color:#93a5ff;padding:5px 14px;border-radius:20px;font-size:13px;font-weight:600;border:1px solid rgba(79,110,247,.3)">⚡ 选择 22 题 + 判断 10 题</span>
+<span style="background:rgba(245,158,11,.15);color:#fbbf24;padding:5px 14px;border-radius:20px;font-size:13px;font-weight:600;border:1px solid rgba(245,158,11,.25)">📊 14 场考试中 13 场出现</span>
+<span style="background:rgba(16,185,129,.15);color:#34d399;padding:5px 14px;border-radius:20px;font-size:13px;font-weight:600;border:1px solid rgba(16,185,129,.25)">⭐ 本讲占客观题 9.4%</span>
+</div></div>
+<section id="step1">
+<h2 class="section-num"><span class="num-badge">1</span> 一、生活引入</h2>
+<div class="card accent">
+<div class="card-title">🎯 本节学习目标</div>
+<ul>
+<li>说清二分成立的前提是有序或单调，判断哪些结构能二分、哪些不能</li>
+<li>写出闭区间与左闭右开两套模板，知道各自适合什么题型</li>
+<li>判断 <code class="inline-code">mid</code> 该下取整还是上取整，避免 <code class="inline-code">l = mid</code> 造成的死循环</li>
+<li>用二分答案把「求最大/最小」改写成「判定 mid 是否可行」</li>
+<li>数清二分查找的比较轮次，写出 O(log n) 的复杂度分析</li>
+</ul>
+</div>
+<h3>1.1 猜数字：一次砍掉一半</h3>
+<div class="highlight-box">
+<div class="hb-title">🔑 🎯 本节学习目标</div>
+<ul>
+<li>说清二分为什么必须有序，判断哪些数据结构和场景能二分</li>
+<li>写出闭区间与左闭右开两套模板，知道各自适合什么题</li>
+<li>判断 mid 该下取整还是上取整，避开死循环</li>
+<li>把「求最大/最小」改写成「判定 mid 行不行」，写对 check 与收缩方向</li>
+</ul>
+</div>
+<p>我在心里想一个 1 到 100 之间的整数，你每猜一个，我只回答「大了」「小了」或者「对了」。</p>
+<p>如果你从 1 开始一个一个猜，最坏要猜 100 次。换一种猜法：先猜 50。我说「小了」，那 1 到 50 就全部作废，答案一定在 51 到 100 里；再猜 75，我说「大了」，76 到 100 又全部作废。<strong>每问一次，候选范围就少一半</strong>，100 → 50 → 25 → 13 → 7 → 4 → 2 → 1，最多 7 次一定猜中。</p>
+<p>这就是二分。它能成立，靠的是那句「小了」——因为数字是按大小排好的，只要 50 比答案小，比 50 更小的所有数都不可能对。如果这 100 个数是随机打乱放在 100 个抽屉里，我说「第 50 个抽屉里的数比你猜的小」，你根本推不出别的抽屉里是什么，一个都排除不了。</p>
+<p>所以整章要盯住的其实是三件事：<strong>候选区间是哪一段、这一步能不能整块扔掉、什么时候停</strong>。答案永远由这三个变量决定，跟循环写了几行没有关系。</p>
+<h3>1.2 为什么这一章的错误率最高</h3>
+<p>二分是少数「代码越短越容易错」的算法。五行循环里塞了四个决策：区间开还是闭、<code class="inline-code">mid</code> 上取整还是下取整、<code class="inline-code">while</code> 用 <code class="inline-code">&lt;</code> 还是 <code class="inline-code">&lt;=</code>、回缩时减不减一。四个决策互相牵制，错一个就前功尽弃，而且往往不报错——要么答案差一，要么原地死循环。</p>
+<p>考试也正是盯着这四处出题：给你一段代码问循环几次、问 <code class="inline-code">mid</code> 依次取到什么、挖一条横线让你填 <code class="inline-code">r = mid</code> 还是 <code class="inline-code">r = mid - 1</code>。这些题都不需要灵感，只需要你把区间当成一个数学对象，老老实实推。</p>
+<h3>1.3 本章在五级里的位置</h3>
+<p>二分是五级唯一一个「用 O(log n) 换掉 O(n)」的工具，也是后面所有「最大化最小值」「最小化最大值」题型的通用解法。它只依赖数组下标和一次比较，代码短、思路清楚，是五级里性价比最高的一个考点——只要模板记对，32 道题里有二十多道能稳稳拿下。</p>
+</section>
+<section id="step2">
+<h2 class="section-num"><span class="num-badge">2</span> 二、核心概念</h2>
+<h3>2.1 两套模板的分工</h3>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>对比项</th>
+<th>闭区间 <code class="inline-code">[l, r]</code></th>
+<th>左闭右开 <code class="inline-code">[l, r)</code></th>
+</tr></thead>
+<tbody>
+<tr><td>初值</td><td><code class="inline-code">l = 0, r = n - 1</code></td><td><code class="inline-code">l = 0, r = n</code></td></tr>
+<tr><td>循环条件</td><td><code class="inline-code">while (l &lt;= r)</code></td><td><code class="inline-code">while (l &lt; r)</code></td></tr>
+<tr><td><code class="inline-code">mid</code> 取整</td><td>下取整</td><td>下取整</td></tr>
+<tr><td>收缩写法</td><td><code class="inline-code">l = mid + 1</code> / <code class="inline-code">r = mid - 1</code></td><td><code class="inline-code">l = mid + 1</code> / <code class="inline-code">r = mid</code></td></tr>
+<tr><td>退出时</td><td><code class="inline-code">l &gt; r</code>，区间为空</td><td><code class="inline-code">l == r</code>，剩一个位置</td></tr>
+<tr><td>退出后 <code class="inline-code">l</code> 是</td><td>第一个大于目标的位置</td><td>第一个满足条件的位置</td></tr>
+<tr><td>适合</td><td>查某个值在不在</td><td>查第一个 ≥ x、第一个 &gt; x</td></tr>
+</tbody></table></div>
+<p>一句话记：<strong>闭区间里 mid 被比较过，不合格就整块扔；左闭右开里 mid 只是候选，得留在区间内</strong>。</p>
+<h3>2.2 二分查找与二分答案的分工</h3>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>对比项</th>
+<th>二分查找</th>
+<th>二分答案</th>
+</tr></thead>
+<tbody>
+<tr><td>二分对象</td><td>数组下标</td><td>答案的取值</td></tr>
+<tr><td>依赖</td><td>数组有序</td><td>判定函数关于答案单调</td></tr>
+<tr><td>比较什么</td><td><code class="inline-code">a[mid]</code> 与 target</td><td><code class="inline-code">check(mid)</code> 的真假</td></tr>
+<tr><td>每轮代价</td><td>O(1)</td><td>O(n)，要扫一遍判定</td></tr>
+<tr><td>总复杂度</td><td>O(log n)</td><td>O(n log(答案范围))</td></tr>
+<tr><td>典型问法</td><td>在不在、第几个</td><td>最大长度、最小载重、最大间距</td></tr>
+<tr><td>常见错法</td><td>区间写错、死循环</td><td><code class="inline-code">check</code> 写反、收缩方向反了</td></tr>
+</tbody></table></div>
+<h3>2.3 前提检查清单</h3>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>检查项</th>
+<th>通过标准</th>
+<th>不通过时</th>
+</tr></thead>
+<tbody>
+<tr><td>数据是否有序</td><td>升序、降序或可排序</td><td>先 <code class="inline-code">sort</code>，或改用线性查找</td></tr>
+<tr><td>结构能否随机访问</td><td>数组、<code class="inline-code">vector</code></td><td>链表不能二分</td></tr>
+<tr><td>判定是否单调</td><td><code class="inline-code">check</code> 真的一侧连成一段</td><td>不能二分答案，换思路</td></tr>
+<tr><td>答案范围是否封闭</td><td>真答案一定落在 <code class="inline-code">[l, r]</code> 内</td><td>放宽边界，宁可多算几轮</td></tr>
+</tbody></table></div>
+<div class="vis">
+<svg viewBox="0 0 680 290" width="680" height="290" role="img" aria-label="在 1 3 5 7 9 11 13 中查找 11 的区间收缩过程">
+<rect x="0" y="0" width="680" height="290" fill="#f8fafc"/>
+<text x="340" y="22" text-anchor="middle" font-size="12" fill="#1e293b">在 {1, 3, 5, 7, 9, 11, 13} 里查 11：候选区间一轮砍一半</text>
+<rect x="150" y="40" width="66" height="36" rx="4" fill="#eef2ff" stroke="#94a3b8"/>
+<text x="183" y="64" text-anchor="middle" font-size="14" fill="#1e293b">1</text>
+<rect x="220" y="40" width="66" height="36" rx="4" fill="#eef2ff" stroke="#94a3b8"/>
+<text x="253" y="64" text-anchor="middle" font-size="14" fill="#1e293b">3</text>
+<rect x="290" y="40" width="66" height="36" rx="4" fill="#eef2ff" stroke="#94a3b8"/>
+<text x="323" y="64" text-anchor="middle" font-size="14" fill="#1e293b">5</text>
+<rect x="360" y="40" width="66" height="36" rx="4" fill="#eef2ff" stroke="#94a3b8"/>
+<text x="393" y="64" text-anchor="middle" font-size="14" fill="#1e293b">7</text>
+<rect x="430" y="40" width="66" height="36" rx="4" fill="#eef2ff" stroke="#94a3b8"/>
+<text x="463" y="64" text-anchor="middle" font-size="14" fill="#1e293b">9</text>
+<rect x="500" y="40" width="66" height="36" rx="4" fill="#eef2ff" stroke="#94a3b8"/>
+<text x="533" y="64" text-anchor="middle" font-size="14" fill="#1e293b">11</text>
+<rect x="570" y="40" width="66" height="36" rx="4" fill="#eef2ff" stroke="#94a3b8"/>
+<text x="603" y="64" text-anchor="middle" font-size="14" fill="#1e293b">13</text>
+<text x="183" y="90" text-anchor="middle" font-size="9" fill="#64748b">0</text>
+<text x="253" y="90" text-anchor="middle" font-size="9" fill="#64748b">1</text>
+<text x="323" y="90" text-anchor="middle" font-size="9" fill="#64748b">2</text>
+<text x="393" y="90" text-anchor="middle" font-size="9" fill="#64748b">3</text>
+<text x="463" y="90" text-anchor="middle" font-size="9" fill="#64748b">4</text>
+<text x="533" y="90" text-anchor="middle" font-size="9" fill="#64748b">5</text>
+<text x="603" y="90" text-anchor="middle" font-size="9" fill="#64748b">6</text>
+<text x="8" y="118" font-size="12" fill="#1e293b">第 1 轮</text>
+<text x="8" y="132" font-size="9" fill="#64748b">l=0 r=6 mid=3</text>
+<rect x="150" y="104" width="486" height="26" rx="4" fill="#dbeafe" stroke="#93c5fd"/>
+<rect x="150" y="104" width="276" height="26" rx="4" fill="#e2e8f0" stroke="#cbd5e1"/>
+<text x="436" y="121" font-size="10" fill="#1e40af">a[3]=7 &lt; 11 → l=4</text>
+<text x="8" y="164" font-size="12" fill="#1e293b">第 2 轮</text>
+<text x="8" y="178" font-size="9" fill="#64748b">l=4 r=6 mid=5</text>
+<text x="150" y="167" font-size="10" fill="#b45309">a[5]=11，等于目标</text>
+<rect x="430" y="150" width="206" height="26" rx="4" fill="#dbeafe" stroke="#93c5fd"/>
+<rect x="500" y="150" width="66" height="26" rx="4" fill="#fed7aa" stroke="#fb923c"/>
+<text x="575" y="167" font-size="10" fill="#b45309">命中</text>
+<text x="8" y="210" font-size="12" fill="#1e293b">定位</text>
+<text x="8" y="224" font-size="9" fill="#64748b">下标 5，值 11</text>
+<rect x="150" y="196" width="486" height="26" rx="4" fill="#e2e8f0" stroke="#cbd5e1"/>
+<rect x="500" y="196" width="66" height="26" rx="4" fill="#bbf7d0" stroke="#34d399"/>
+<text x="575" y="213" font-size="10" fill="#047857">返回 5</text>
+<rect x="150" y="238" width="14" height="12" rx="2" fill="#e2e8f0" stroke="#cbd5e1"/>
+<text x="170" y="248" font-size="10" fill="#475569">已排除区间</text>
+<rect x="262" y="238" width="14" height="12" rx="2" fill="#dbeafe" stroke="#93c5fd"/>
+<text x="282" y="248" font-size="10" fill="#475569">候选区间</text>
+<rect x="374" y="238" width="14" height="12" rx="2" fill="#fed7aa" stroke="#fb923c"/>
+<text x="394" y="248" font-size="10" fill="#475569">mid 比较位</text>
+<rect x="486" y="238" width="14" height="12" rx="2" fill="#bbf7d0" stroke="#34d399"/>
+<text x="506" y="248" font-size="10" fill="#475569">命中位置</text>
+<text x="340" y="276" text-anchor="middle" font-size="10" fill="#64748b">候选从 7 个缩到 3 个再缩到 1 个：两轮比较就定位到下标 5</text>
+</svg>
+<div class="vis-caption">每一轮比较后，mid 与目标的大小关系决定扔掉左半还是右半，候选区间长度减半</div>
+</div>
+</section>
+<section id="step3">
+<h2 class="section-num"><span class="num-badge">3</span> 三、语法详解</h2>
+<h3>3.1 闭区间模板（找某个值）</h3>
+<div class="code-block"><span class="lang-tag">CPP</span>
+<pre><code class="language-cpp">int findValue(vector&lt;int&gt;&amp; a, int target) {
+    int l = 0, r = (int)a.size() - 1;        // 区间 [l, r]，两端都可能是答案
+    while (l &lt;= r) {                          // 区间里还有元素
+        int mid = l + (r - l) / 2;            // 下取整，防止 l+r 溢出
+        if (a[mid] == target) return mid;     // 命中
+        else if (a[mid] &lt; target) l = mid + 1; // mid 比目标小，左半边全废
+        else r = mid - 1;                     // mid 比目标大，右半边全废
+    }
+    return -1;                                // 区间空尽，没找到
+}</code></pre></div>
+<p><code class="inline-code">l &lt;= r</code> 对应「区间非空」，所以退出时 <code class="inline-code">l</code> 已经越过了 <code class="inline-code">r</code>；两处收缩都必须带 <code class="inline-code">±1</code>，因为 <code class="inline-code">a[mid]</code> 已经被判定过，留着只会让它反复被比较。</p>
+<h3>3.2 左闭右开模板（找第一个满足条件的位置）</h3>
+<div class="code-block"><span class="lang-tag">CPP</span>
+<pre><code class="language-cpp">int lowerBound(vector&lt;int&gt;&amp; a, int x) {
+    int l = 0, r = (int)a.size();             // 区间 [l, r)，r 是哨兵
+    while (l &lt; r) {                            // 区间里还有元素
+        int mid = l + (r - l) / 2;             // 下取整
+        if (a[mid] &gt;= x) r = mid;              // mid 可能是答案，必须保留
+        else l = mid + 1;                      // mid 一定不是答案
+    }
+    return l;                                  // 第一个 &gt;= x 的位置，或 n
+}</code></pre></div>
+<p><code class="inline-code">r = mid</code> 和 <code class="inline-code">l = mid + 1</code> 是这套模板的固定搭配：一个保留候选，一个排除非候选，区间每次必然缩短。</p>
+<h3>3.3 标准库的 lower_bound</h3>
+<div class="code-block"><span class="lang-tag">CPP</span>
+<pre><code class="language-cpp">vector&lt;int&gt; a = {1, 3, 3, 5, 7};
+auto it = lower_bound(a.begin(), a.end(), 3);  // 第一个 &gt;= 3，指向下标 1
+cout &lt;&lt; it - a.begin();                        // 1
+auto it2 = upper_bound(a.begin(), a.end(), 3); // 第一个 &gt; 3，指向下标 3
+cout &lt;&lt; it2 - a.begin();                       // 3
+// 3 出现的个数 = upper_bound - lower_bound = 3 - 1 = 2</code></pre></div>
+<p><code class="inline-code">lower_bound</code> 和 <code class="inline-code">upper_bound</code> 都要求区间已按升序排好，内部就是上面那段左闭右开二分。返回值是迭代器，减去 <code class="inline-code">begin()</code> 得到下标；找不到时返回 <code class="inline-code">end()</code>，减完正好是 <code class="inline-code">n</code>。</p>
+<h3>3.4 写错 → 现象对照</h3>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>写错的地方</th>
+<th>运行现象</th>
+<th>正确写法</th>
+</tr></thead>
+<tbody>
+<tr><td><code class="inline-code">while(l&lt;r)</code> 配 <code class="inline-code">l = mid</code>（下取整）</td><td>死循环，区间只剩两格时不动</td><td>改成 <code class="inline-code">l = mid</code> 配 <code class="inline-code">(l+r+1)/2</code></td></tr>
+<tr><td><code class="inline-code">while(l&lt;r)</code> 配 <code class="inline-code">r = mid</code>（上取整）</td><td>死循环，<code class="inline-code">r</code> 不再后退</td><td><code class="inline-code">r = mid</code> 只能配下取整</td></tr>
+<tr><td>求「第一个满足」时写 <code class="inline-code">r = mid - 1</code></td><td>漏解，答案偏大或返回 -1</td><td>写 <code class="inline-code">r = mid</code></td></tr>
+<tr><td>求「最后一个满足」时写 <code class="inline-code">l = mid + 1</code></td><td>漏解，答案偏小</td><td>写 <code class="inline-code">l = mid</code> 配上取整</td></tr>
+<tr><td><code class="inline-code">(l + r) / 2</code>，两数接近 2×10⁹</td><td>下标变负，段错误</td><td>写 <code class="inline-code">l + (r - l) / 2</code></td></tr>
+<tr><td>闭区间写 <code class="inline-code">while(l&lt;r)</code></td><td>最后一个元素永远检查不到</td><td>改成 <code class="inline-code">l &lt;= r</code></td></tr>
+<tr><td><code class="inline-code">check</code> 里的不等号写反</td><td>不报错、不死循环，答案错</td><td>回到单调性重新推一遍</td></tr>
+</tbody></table></div>
+<h3>3.5 二分答案模板</h3>
+<div class="code-block"><span class="lang-tag">CPP</span>
+<pre><code class="language-cpp">// 求「最小的可行 x」
+int solve(int l, int r) {
+    while (l &lt; r) {
+        int mid = l + (r - l) / 2;
+        if (check(mid)) r = mid;      // mid 可行，答案不大于 mid
+        else l = mid + 1;             // mid 不可行，答案更大
+    }
+    return l;
+}
+
+// 求「最大的可行 x」
+int solveMax(int l, int r) {
+    while (l &lt; r) {
+        int mid = l + (r - l + 1) / 2; // 上取整，配下面的 l = mid
+        if (check(mid)) l = mid;       // mid 可行，试着更大
+        else r = mid - 1;
+    }
+    return l;
+}</code></pre></div>
+<p>两个模板只差三处：<code class="inline-code">check</code> 为真时缩哪边、<code class="inline-code">mid</code> 取整方向、回报 <code class="inline-code">l</code> 还是 <code class="inline-code">r</code>。认准「求最小配下取整 + <code class="inline-code">r = mid</code>，求最大配上取整 + <code class="inline-code">l = mid</code>」，就不会乱。</p>
+</section>
+<section id="step4">
+<h2 class="section-num"><span class="num-badge">4</span> 四、手工模拟</h2>
+<h3>4.1 在 {1, 3, 5, 7, 9, 11, 13} 中查 11</h3>
+<div class="code-block"><span class="lang-tag">CPP</span>
+<pre><code class="language-cpp">int l = 0, r = 6;                     // 闭区间 [0, 6]
+while (l &lt;= r) {
+    int mid = l + (r - l) / 2;
+    if (a[mid] == 11) return mid;
+    else if (a[mid] &lt; 11) l = mid + 1;
+    else r = mid - 1;
+}
+return -1;</code></pre></div>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>轮次</th>
+<th>l</th>
+<th>r</th>
+<th>mid</th>
+<th>a[mid]</th>
+<th>判断</th>
+<th>新区间</th>
+</tr></thead>
+<tbody>
+<tr><td>1</td><td>0</td><td>6</td><td>3</td><td>7</td><td>7 小于 11，l = mid + 1</td><td>[4, 6]</td></tr>
+<tr><td>2</td><td>4</td><td>6</td><td>5</td><td>11</td><td>相等，返回下标 5</td><td>—</td></tr>
+</tbody></table></div>
+<p>两轮结束。第 1 轮末尾 <code class="inline-code">l</code> 从 0 跳到 4，一次性扔掉了 0 到 3 四个格子；第 2 轮 mid 正好落在 5，<code class="inline-code">a[5]</code> 就是 11。如果目标是 12，第 2 轮会判「11 小于 12」使 <code class="inline-code">l = 6</code>，第 3 轮 mid 取 6 得 13，判「13 大于 12」使 <code class="inline-code">r = 5</code>，此时 <code class="inline-code">l = 6 &gt; r = 5</code>，循环退出返回 -1，共比较 3 次。</p>
+<h3>4.2 同一数组查 11，改成左闭右开</h3>
+<div class="code-block"><span class="lang-tag">CPP</span>
+<pre><code class="language-cpp">int l = 0, r = 7;                     // 区间 [0, 7)，7 是哨兵
+while (l &lt; r) {
+    int mid = (l + r) / 2;
+    if (a[mid] &gt;= 11) r = mid;
+    else l = mid + 1;
+}
+return (l &lt; 7 &amp;&amp; a[l] == 11) ? l : -1;</code></pre></div>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>轮次</th>
+<th>l</th>
+<th>r</th>
+<th>mid</th>
+<th>a[mid]</th>
+<th>判断</th>
+<th>新区间</th>
+</tr></thead>
+<tbody>
+<tr><td>1</td><td>0</td><td>7</td><td>3</td><td>7</td><td>7 小于 11，l = mid + 1</td><td>[4, 7)</td></tr>
+<tr><td>2</td><td>4</td><td>7</td><td>5</td><td>11</td><td>11 不小于 11，r = mid</td><td>[4, 5)</td></tr>
+<tr><td>3</td><td>4</td><td>5</td><td>4</td><td>9</td><td>9 小于 11，l = mid + 1</td><td>[5, 5)</td></tr>
+</tbody></table></div>
+<p>退出时 <code class="inline-code">l == r == 5</code>，<code class="inline-code">a[5]</code> 是 11，命中。这里多走了一轮，因为 <code class="inline-code">r = mid</code> 只是把区间收到「mid 这个位置」，并不确认它就是答案，最后还要再比一次 <code class="inline-code">a[l] == 11</code>。这是左闭右开模板的代价，也是它不用 <code class="inline-code">-1</code> 兜底的原因。</p>
+<h3>4.3 二分答案的手工推演：切木头</h3>
+<p>长度 10 的木头，最多切 2 刀，求「每段都不超过 x」的最小 x。判定函数是 <code class="inline-code">cuts = (L - 1) / x</code>，<code class="inline-code">cuts &lt;= K</code> 为可行。</p>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>轮次</th>
+<th>l</th>
+<th>r</th>
+<th>mid</th>
+<th>cuts = 9/mid</th>
+<th>可行</th>
+<th>新区间</th>
+</tr></thead>
+<tbody>
+<tr><td>1</td><td>1</td><td>10</td><td>5</td><td>1</td><td>是</td><td>[1, 5]</td></tr>
+<tr><td>2</td><td>1</td><td>5</td><td>3</td><td>3</td><td>否</td><td>[4, 5]</td></tr>
+<tr><td>3</td><td>4</td><td>5</td><td>4</td><td>2</td><td>是</td><td>[4, 4]</td></tr>
+</tbody></table></div>
+<p>退出时 <code class="inline-code">l = 4</code>：x 取 4 只要 2 刀，x 取 3 要 3 刀，最小可行值就是 4。注意第 1 轮可行之后写的是 <code class="inline-code">r = mid</code> 而不是 <code class="inline-code">mid - 1</code>——5 本身可能就是答案，不能扔。</p>
+</section>
+<section id="step5">
+<h2 class="section-num"><span class="num-badge">5</span> 五、常见陷阱</h2>
+<div class="warning-box">
+<div class="wb-title">🚨 在无序数组上二分</div>
+<p>二分每轮都靠「a[mid] 比目标小 ⇒ 左边全小」来扔一半，这句话只在有序时成立。无序数组上跑二分不会报错，但它扔掉的那一半里可能正藏着答案，结果随机。要么先 <code class="inline-code">sort</code>，要么老实线性扫描。</p>
+</div>
+<div class="warning-box">
+<div class="wb-title">🚨 <code class="inline-code">l = mid</code> 不配上取整必然死循环</div>
+<p>区间收到只剩两格时，下取整的 <code class="inline-code">mid</code> 恒等于 <code class="inline-code">l</code>，<code class="inline-code">l = mid</code> 就是原地踏步：<code class="inline-code">l</code> 不动、<code class="inline-code">r</code> 不动、<code class="inline-code">mid</code> 也不动。只要代码里有 <code class="inline-code">l = mid</code>，<code class="inline-code">mid</code> 就必须写成 <code class="inline-code">(l + r + 1) / 2</code>。反过来 <code class="inline-code">r = mid</code> 只能配下取整，配成上取整同样卡死。</p>
+</div>
+<div class="warning-box">
+<div class="wb-title">🚨 边界值查不到：<code class="inline-code">mid ± 1</code> 与初值</div>
+<p>判据只有一句：<strong>mid 本身有没有可能是答案</strong>。求「第一个 ≥ x」时 <code class="inline-code">a[mid] &gt;= x</code> 说明 mid 是候选，必须写 <code class="inline-code">r = mid</code>；写成 <code class="inline-code">mid - 1</code> 就把唯一可能的答案扔了，返回位置偏大甚至越界。另一头是初值：闭区间误写 <code class="inline-code">while(l &lt; r)</code> 会漏掉最后一个元素，左闭右开把 <code class="inline-code">r</code> 写成 <code class="inline-code">n - 1</code> 同样会漏。写完拿 <code class="inline-code">a[0]</code> 和 <code class="inline-code">a[n-1]</code> 各代一遍。</p>
+</div>
+<div class="warning-box">
+<div class="wb-title">🚨 比较次数别按 n/2 估</div>
+<p>每轮砍一半，n 个数最多 ⌈log₂ n⌉ 次，不是 n/2 次。100 个数答 7，1000 个数答 10。有人用「第一次 50、第二次 25」往下加，把 50+25+12… 当成次数，这是把区间长度当成了比较次数。</p>
+</div>
+<div class="warning-box">
+<div class="wb-title">🚨 二分答案的 check 写反</div>
+<p><code class="inline-code">check</code> 里的不等号决定了哪一侧可行，写反之后二分会在错误的一侧一路收敛，最后返回边界值——不报错、不死循环，只是答案错。写完先用最小的 x 和最大的 x 各代一次 <code class="inline-code">check</code>，确认真假分布是「一段真、一段假」。</p>
+</div>
+</section>
+<section id="step6">
+<h2 class="section-num"><span class="num-badge">6</span> 六、真题实战</h2>
+<div class="card primary">
+<div class="card-title">📊 本讲真题概览</div>
+<p style="margin-bottom:4px">覆盖 2023年12月 ~ 2026年12月 共 <strong>13 场</strong>考试，含 <strong>22 道选择题</strong> + <strong>10 道判断题</strong>，共 32 题。</p>
+<p style="margin:0;font-size:14px;color:var(--text-tertiary)">提示：点击「显示答案」按钮查看答案及解析。建议先自己做一遍再看。</p>
+</div>
+<div class="card flat" style="border-left:4px solid var(--purple);background:var(--purple-light)">
+<div class="card-title" style="color:var(--purple-dark)">🔹 二分的前提与适用性（6 题）</div>
+<p>先问「这个序列单调吗、这个结构能一步跳到中间吗」，两个都成立才能二分。</p>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 1（2024年3月判断第3题）</div>
+<p>二分查找要求被搜索的序列是有序的，否则无法保证正确性。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：有序是「砍掉一半」的唯一依据：只有升序才能由 <code class="inline-code">a[mid]</code> 小于目标推出左边全小。无序时这条推断失效，可能把答案所在的一半扔掉，所以「否则无法保证正确性」成立。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 2（2024年9月判断第8题）</div>
+<p>二分查找要求被搜索的序列是有序的，否则无法保证正确性。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：与上一题同一条原理。二分每轮都靠 <code class="inline-code">a[mid]</code> 与目标的大小关系整块排除一侧，这个排除成立的前提正是元素按同一规则排好序，因此说法正确。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 3（2025年3月判断第8题）</div>
+<p>二分查找适用于对无序数组和有序数组的查找。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：错在「无序数组」。二分只对有序或单调的数据成立；面对无序数组必须先排序才能用，直接套二分得到的下标毫无意义。这句话把前提整个抹掉了。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 4（2025年6月判断第6题）</div>
+<p>查字典这个小学生必备技能，可以把字典视为一个已排序的数组。假设小杨要查找一个音首字母为 g 的单词，他首先翻到字典约一半的页数，发现该页的首字母是 m ,由于字母表中 g 位于 m 之前，所以排除字典后半部分，查找范围缩小到前半部分；不断重复上述步骤，直至找到首字母为 g 的页码。这种查字典的一系列操作可看作二分查找。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：字典按音序排好，翻到中间比较首字母，据此排除一半，再在剩下的一半里重复——这正是「取中点、比较、砍一半」三步。把字典看成一个有序数组，操作完全对应，判断正确。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 5（2025年9月判断第5题）</div>
+<p>二分查找依赖数据的有序性，通过循环逐步缩减一半搜索区间来进行查找，且仅适用于数组或基于数组实现的数据结构。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：有序性提供排除依据；数组支持 O(1) 下标访问，才能一步跳到 mid。链表要走到 mid 得 O(n) 步，走 log n 次就是 O(n log n)，比线性扫描还慢，所以二分只适合数组类结构，说法正确。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 6（2025年12月判断第5题）</div>
+<p>二分查找仅适用于有序数据。若输入数据无序，当仅进行一次查找时，为了使用二分而排序通常不划算。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：无序时先排序要 O(n log n)，只查一次不如直接 O(n) 扫一遍；只有查询次数很多时，排序成本才摊得回来。两句话都成立，判断正确。</div></div>
+</div>
+<div class="card flat" style="border-left:4px solid var(--purple);background:var(--purple-light)">
+<div class="card-title" style="color:var(--purple-dark)">🔹 查找过程、中点与终止（8 题）</div>
+<p>老老实实抄下每一轮的 l、r、mid，mid 用下取整，别跳步。</p>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 7（2023年12月第9题）</div>
+<p>下面C++代码用于有序 list 的二分查找，有关说法错误的是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int _binarySearch(vector&lt;int&gt;lst, int Low, int High,int Target)
+{
+    if (Low &gt; High)
+        return -1;
+    int Mid = (Low + High) / 2;
+    if (Target == lst[Mid])
+        return Mid;
+    else if (Target &lt; lst[Mid])
+    return _binarySearch(lst, Low, Mid - 1, Target);
+    else
+        return _binarySearch(lst, Mid + 1, High, Target);
+}
+int bSearch(vector&lt;int&gt;lst, int Val)
+{
+    return _binarySearch(lst, 0, lst.size(), Val);
+}</code></pre></div>
+<p>A. 代码采用二分法实现有序 list 的查找</p>
+<p>B. 代码采用分治算法实现有序 list 的查找</p>
+<p>C. 代码采用递归方式实现有序 list 的查找</p>
+<p>D. 代码采用动态规划算法实现有序 list 的查找</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：D</strong><br>解析：代码把区间折半后递归处理其中一半，属于分治，也确实是二分与递归。选「错误」项：全程没有重叠子问题和状态转移，与动态规划无关，D 把分治硬说成 DP。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 8（2024年3月第8题）</div>
+<p>给定序列：1,3,6,9,17,31,39,52,61,79,81,90,96。使用以下代码进行二分查找查找元素 82 时，需要循环多少次，即最后输出的 times 值为（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int binarySearch(const std::vector&lt;int&gt;&amp; arr, int target) {
+    int left = 0;
+    int right = arr.size() - 1;
+    int times = 0;
+    while (left &lt;= right) {
+        times ++;
+        int mid = left + (right - left) / 2;
+        if (arr[mid] == target) {
+            cout &lt;&lt; times &lt;&lt; endl;
+            return mid;
+        } else if (arr[mid] &lt; target) {
+        left = mid + 1;
+    } else {
+    right = mid - 1;
+}
+}
+cout &lt;&lt; times &lt;&lt; endl;
+return -1;
+}</code></pre></div>
+<p>A. 2</p>
+<p>B. 5</p>
+<p>C. 3</p>
+<p>D. 4</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：D</strong><br>解析：13 个元素按 [0,12] 起手，mid 依次取 6 得 39、9 得 79、11 得 90、10 得 81，四次都没命中。最后一次 81 小于 82 使 l 变成 11，越过 r=10 才退出，所以 times=4。C 的 3 少算了最后一次比较，B 的 5 多算了一轮空区间。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 9（2024年6月第11题）</div>
+<p>根据下述二分查找法，在排好序的数组 1,3,6,9,17,31,39,52,61,79,81,90,96 中查找数值 82,和82比较的数组元素分别是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int binary_search(vector&lt;int&gt;&amp; nums, int target) {
+    int left = 0;
+    int right = nums.size() - 1;
+    while (left &lt;= right) {
+        int mid = (left + right) / 2;
+        if (nums[mid] == target) {
+            return mid;
+        } else if (nums[mid] &lt; target) {
+        left = mid + 1;
+    } else {
+    right = mid - 1;
+}
+}
+return -1; // 如果找不到目标元素，返回-1
+}</code></pre></div>
+<p>A. 52, 61, 81, 90</p>
+<p>B. 52, 79, 90, 81</p>
+<p>C. 39, 79, 90, 81</p>
+<p>D. 39, 79, 90</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：C</strong><br>解析：每次取 left 与 right 的中点：6 得 39、9 得 79、11 得 90、10 得 81。39、79、81 都小于 82，把 left 推到 mid+1；90 大于 82，把 right 收到 mid-1，所以比较序列正是 39、79、90、81。A、B 从 52 起手，是中点算错了。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 10（2024年9月第13题）</div>
+<p>根据下述二分查找法，在排好序的数组 1,3,6,9,17,31,39,52,61,79 中查找数值 31 ,循环 while (left &lt;= right) 执行的次数为（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int binary_search(vector&lt;int&gt;&amp; nums, int target) {
+    int left = 0;
+    int right = nums.size() - 1;
+
+    while (left &lt;= right) {
+        int mid = left + (right - left) / 2;
+
+        if (nums[mid] == target) {
+            return mid;
+        }
+    else if (nums[mid] &lt; target) {
+        left = mid + 1;
+    }
+else {
+    right = mid - 1;
+}
+}
+
+return -1; // 如果找不到目标元素，返回-1
+}</code></pre></div>
+<p>A. 1</p>
+<p>B. 2</p>
+<p>C. 3</p>
+<p>D. 4</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：C</strong><br>解析：10 个元素区间是 [0,9]，mid 依次为 4 得 17、7 得 52、5 得 31。前两次分别把 left 推到 5、right 收到 6，第三次 <code class="inline-code">a[5]</code> 等于目标立即 return，循环体正好执行 3 次。D 的 4 把退出后的判断也算成了一轮。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 11（2024年12月第11题）</div>
+<p>给定一个长度为n的有序数组 nums,其中所有元素都是唯一的。下面的函数返回数组中元素 target 的索引。关于上述函数，描述不正确的是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int binarySearch(vector&lt;int&gt; &amp;nums, int target, int left, int right) {
+    if (left &gt; right) {
+        return -1;
+    }
+
+int middle = left + ((right - left) / 2);
+if (nums[middle] == target) {
+    return middle;
+}
+else if (nums[middle] &lt; target) {
+    return binarySearch(nums, target, middle + 1, right);
+}
+else
+    return binarySearch(nums, target, left, middle - 1);
+}
+
+int Find(vector&lt;int&gt; &amp;nums, int target) {
+    int n = nums.size();
+    return binarySearch(nums, target, 0, n - 1);
+}</code></pre></div>
+<p>A. 函数采用二分查找，每次计算搜索当前搜索区间的中点，然后根据中点的元素值排除一半搜索区间。</p>
+<p>B. 函数采用递归求解，每次问题的规模减小一半。</p>
+<p>C. 递归的终止条件是中间元素的值等于 target,若数组中不包含该元素，递归不会终止。</p>
+<p>D. 算法的复杂度为O(log n)。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：C</strong><br>解析：终止条件写的是 <code class="inline-code">left &gt; right</code>，即区间为空；找不到目标时 l 会越过 r，递归照样结束。C 说终止条件是「中点等于 target」、找不到就「不会终止」，两处都错。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 12（2024年12月判断第9题）</div>
+<p>对有序数组 {5,13,19,21,37,56,64,75,88,92,100} 进行二分查找，成功查找元素 19 的比较次数是2。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：11 个元素，第一次 mid=5 取到 56，19 小于 56，区间缩到左半 [0,4]；第二次 mid=2 取到 19，直接命中。两次比较就结束，与题述的 2 次一致，判断正确。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 13（2025年3月第11题）</div>
+<p>若用二分法在[1, 100]内猜数，最多需要猜（　　）次。</p>
+<p>A. 100</p>
+<p>B. 10</p>
+<p>C. 7</p>
+<p>D. 5</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：C</strong><br>解析：1 到 100 共 100 个候选，每猜一次排除一半。2⁶=64 小于 100，2⁷=128 不小于 100，所以最多 7 次必定猜中。B 的 10 是按十进制位数估的，A 的 100 是从头逐个猜，D 的 5 只够覆盖 2⁵=32 个数。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 14（2025年3月第12题）</div>
+<p>下面代码实现了二分查找算法，在数组 arr 找到目标元素 target 的位置，则横线上能填写的最佳代码是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int binarySearch(int arr[], int left, int right, int target) {
+    while (left &lt;= right) {
+        ________________________________ // 在此处填入代码
+
+        if (arr[mid] == target)
+            return mid;
+        else if (arr[mid] &lt; target)
+        left = mid + 1;
+        else
+            right = mid - 1;
+    }
+return -1;
+}</code></pre></div>
+<p>A. int mid = left + (right - left) / 2;</p>
+<p>B. int mid = left;</p>
+<p>C. int mid = (left + right) / 2;</p>
+<p>D. int mid = right;</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：A</strong><br>解析：<code class="inline-code">left + (right - left) / 2</code> 先减后加，中间量不超过 right，永远不会溢出，是标准写法。C 的 <code class="inline-code">(left + right) / 2</code> 在两数都接近 int 上限时和变负，mid 成了负下标，访问 arr[mid] 直接越界；B、D 根本没取中点。</div></div>
+</div>
+<div class="card flat" style="border-left:4px solid var(--purple);background:var(--purple-light)">
+<div class="card-title" style="color:var(--purple-dark)">🔹 边界收缩与「第一个满足条件」（9 题）</div>
+<p>看清 mid 本身是不是候选：是候选就 <code class="inline-code">r = mid</code>，不是候选才 <code class="inline-code">mid ± 1</code>。</p>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 15（2024年12月第12题）</div>
+<p>给定一个长度为n的有序数组 nums,其中可能包含重复元素。下面的函数返回数组中某个元素 target 的左边界，若数组中不包含该元素，则返回 −1。例如在数组 nums = [5,7,7,8,8,10] 中查找 target=8,函数返回8在数组中的左边界的索引为3。则横线上应填写的代码为（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int getLeftBoundary(vector&lt;int&gt;&amp; nums, int target) {
+    int left = 0;
+    int right = nums.size() - 1;
+
+    while (left &lt; right) {
+        int middle = left + ((right - left) / 2);
+        if (target &lt;= nums[middle])
+            ________________________________ // 在此处填入代码
+        else
+            left = middle+1;
+    }
+
+return nums[left]==target?left:-1;
+}</code></pre></div>
+<p>A. right = middle - 1;</p>
+<p>B. right = middle;</p>
+<p>C. right = middle + 1;</p>
+<p>D. 以上都不对</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：求左边界时，<code class="inline-code">target &lt;= nums[middle]</code> 说明 mid 可能就是第一个目标，答案落在 [left, middle] 内，应写 <code class="inline-code">right = middle</code>。写成 mid-1 会把唯一的候选扔掉，区间跳过答案，最后返回 -1 或错误下标；C 的 mid+1 则让区间反而不收缩。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 16（2025年6月第11题）</div>
+<p>下面的 C++ 代码用于在升序数组 lst 中查找目标值 target 最后一次出现的位置。相关说法，正确的是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int binary_search_last_occurrence(const vector&lt;int&gt;&amp; lst, int target) {
+    if (lst.empty()) return -1;
+
+    int low = 0, high = lst.size() - 1;
+
+    while (low &lt; high) {
+        int mid = (low + high + 1) / 2;
+        if (lst[mid] &lt;= target) {
+            low = mid;
+        } else {
+        high = mid - 1;
+    }
+}
+
+if (lst[low] == target)
+    return low;
+else
+    return -1;
+}</code></pre></div>
+<p>A. 当 lst 中存在重复的 target 时，该函数总能返回最后一个 target 的位置，即便 lst 全由相同元素组成</p>
+<p>B. 当 target 小于 lst 中所有元素时，该函数会返回 0</p>
+<p>C. 循环条件改为 while (low &lt;= high) 程序执行效果相同，且能提高准确性</p>
+<p>D. 将代码中 (low + high + 1) / 2 修改为 (low + high) / 2 效果相同</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：A</strong><br>解析：求最后一次出现要用上取整 <code class="inline-code">(low+high+1)/2</code> 配 <code class="inline-code">low = mid</code>，区间只剩两格时 mid 取到右边，收缩才不卡死；全相同元素也能收敛到最后一个。B 实际返回 -1，C、D 都会死循环。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 17（2025年12月第11题）</div>
+<p>下面代码尝试在有序数组中查找第一个大于等于 x 的元素位置。如果没有大于等于 x 的元素，返回 arr.size() 。以下说法正确的是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int lower_bound(vector&lt;int&gt;&amp; arr, int x) {
+    int l = 0, r = arr.size();
+    while(l &lt; r) {
+        int mid = l + (r - l) / 2;
+        if(arr[mid] &gt;= x) r = mid;
+        else l = mid + 1;
+    }
+return l;
+}</code></pre></div>
+<p>A. 上述代码逻辑正确</p>
+<p>B. 上述代码逻辑错误，while 循环条件应该用 l &lt;= r</p>
+<p>C. 上述代码逻辑错误，mid 计算错误</p>
+<p>D. 上述代码逻辑错误，边界条件不对</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：A</strong><br>解析：r 取 <code class="inline-code">arr.size()</code> 当哨兵，区间是左闭右开的 [l, r)。<code class="inline-code">a[mid] &gt;= x</code> 时 <code class="inline-code">r = mid</code> 保留候选，否则 <code class="inline-code">l = mid + 1</code> 排除。循环退出时 l 就是第一个不小于 x 的位置，全都小于 x 时正好等于 size，与题述约定一致，逻辑正确。B 要求改用闭区间，反而要多写边界特判。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 18（2026年3月第8题）</div>
+<p>在升序数组中查找第一个大于等于 x 的位置，下面循环中横线应填（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int lowerBound(const vector&lt;int&gt;&amp; a, int x){
+    int l=0, r=a.size();
+    while(l&lt;r){
+        int mid = l + (r - l)/2;
+        if(a[mid] &gt;= x) _____________;
+        else l = mid + 1;
+    }
+return l;
+}</code></pre></div>
+<p>A. r = mid;</p>
+<p>B. r = mid - 1;</p>
+<p>C. l = mid;</p>
+<p>D. l = mid + 1;</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：A</strong><br>解析：找第一个不小于 x 的元素，<code class="inline-code">a[mid] &gt;= x</code> 时 mid 本身就是候选，区间必须保留它，填 <code class="inline-code">r = mid</code>。写 <code class="inline-code">r = mid - 1</code> 会把 mid 扔掉，若 mid 正是答案就再也找不回来，结果偏大；而 <code class="inline-code">l = mid</code> 不配上取整会死循环。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 19（2026年3月判断第2题）</div>
+<p>若数组 a 已按升序排列，则下面代码可以正确实现 “在 a 中查找第一个大于等于 x 的元素的位置”。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int lowerBound(vector&lt;int&gt;&amp; a,int x){
+    int l=0, r=a.size();
+    while(l &lt; r) {
+        int mid = (l + r) / 2;
+        if( a[mid] &gt;= x) r = mid;
+        else l = mid + 1;
+    }
+return l;
+}</code></pre></div>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：左闭右开区间 [l, r)，r 初值取 size；<code class="inline-code">a[mid] &gt;= x</code> 时 r=mid 保留候选，否则 l=mid+1 排除。区间缩到一格时 l 就是第一个满足条件的位置，全都小于 x 时返回 size，这正是 lower_bound 的定义，判断正确。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 20（2026年6月第9题）</div>
+<p>在一个有序数组中查找第一个大于或等于 x 的元素位置，横线处应填写（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int lowerBound(vector&lt;int&gt;&amp; a, int x) {
+    int l = 0, r = a.size();
+    while (l &lt; r) {
+        int mid = l + (r - l) / 2;
+        if (a[mid] &gt;= x) ________________; // 在此处填入代码
+        else l = mid + 1;
+    }
+return l;
+}</code></pre></div>
+<p>A. r = mid + 1</p>
+<p>B. r = mid - 1</p>
+<p>C. r = mid</p>
+<p>D. l = mid</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：C</strong><br>解析：<code class="inline-code">a[mid] &gt;= x</code> 说明 mid 可能是第一个满足条件的位置，右端必须收到 mid 而不是 mid-1，填 <code class="inline-code">r = mid</code>。B 会跳过 mid 造成漏解，D 的 <code class="inline-code">l = mid</code> 不配上取整，区间只剩两格时原地打转。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 21（2026年9月第9题）</div>
+<p>在升序数组中查找第一个严格大于 x 的元素位置，下面代码中的横线应填写（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int upperBound(const vector&lt;int&gt; &amp;a, int x) {
+    int l = 0, r = (int)a.size();
+    while (l &lt; r) {
+        int mid = l + (r - l) / 2;
+        if (__________________) {
+            l = mid + 1;
+        } else {
+        r = mid;
+    }
+}
+return l;
+}</code></pre></div>
+<p>A. a[mid] &lt; x</p>
+<p>B. a[mid] &gt;= x</p>
+<p>C. a[mid] &lt;= x</p>
+<p>D. a[mid] &gt; x</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：C</strong><br>解析：求第一个严格大于 x 的位置，<code class="inline-code">a[mid] &lt;= x</code> 时 mid 及其左边全都不满足条件，应执行 <code class="inline-code">l = mid + 1</code>；只有 <code class="inline-code">a[mid] &gt; x</code> 才把 r 收到 mid。所以横线填 <code class="inline-code">a[mid] &lt;= x</code>，若写成 <code class="inline-code">&lt; x</code> 求到的就是第一个不小于 x 的位置。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 22（2026年9月判断第6题）</div>
+<p>若数组 a 已按升序排列，下面函数能够返回最后一个小于等于 x 的元素下标；如果不存在，则返回 -1 。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int findLastLE(const vector&lt;int&gt; &amp;a, int x) {
+    int l = 0, r = (int)a.size() - 1;
+    int ans = -1;
+    while (l &lt;= r) {
+        int mid = l + (r - l) / 2;
+        if (a[mid] &lt;= x) {
+            ans = mid;
+            l = mid + 1;
+        } else {
+        r = mid - 1;
+    }
+}
+return ans;
+}</code></pre></div>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：闭区间模板：<code class="inline-code">a[mid] &lt;= x</code> 时先记下 ans 再右移 l，否则左移 r。循环结束时 ans 就是最后一个不大于 x 的下标；一个都不满足时 ans 保持初值 -1，说法正确。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 31（2026年12月第9题）</div>
+<p>数组按非递减顺序排列，可能包含重复元素。下面函数用于统计严格小于 x 的元素个数。横线处应填写（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int countLess(const vector&lt;int&gt;&amp; a, int x) {
+    int l = 0, r = (int)a.size() - 1;
+    int ans = 0;
+    while (l &lt;= r) {
+        int mid = l + (r - l) / 2;
+        if (a[mid] &lt; x) {
+            ans = mid + 1;
+            ______________________
+        } else {
+            r = mid - 1;
+        }
+    }
+    return ans;
+}</code></pre></div>
+<p>A. r = mid - 1;</p>
+<p>B. l = mid;</p>
+<p>C. r = mid;</p>
+<p>D. l = mid + 1;</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：D</strong><br>解析：a[mid] &lt; x 说明从 0 到 mid 都严格小于 x（数组非递减），前 mid + 1 个元素都满足，ans 记为 mid + 1，接下来要到右半段 [mid + 1, r] 继续找，所以填 l = mid + 1。B 的 l = mid 在区间只剩两个元素时会原地打转；C 的 r = mid 把已经确定满足的 mid 又放回待查区间，可能死循环；A 把 r 改小，方向弄反。</div></div>
+</div>
+<div class="card flat" style="border-left:4px solid var(--purple);background:var(--purple-light)">
+<div class="card-title" style="color:var(--purple-dark)">🔹 二分答案：判定与区间调整（9 题）</div>
+<p>先把「可行/不可行」定死在 check 里，再决定求最小还是求最大。</p>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 23（2023年12月判断第2题）</div>
+<p>小杨在生日聚会时拿一块H*W的巧克力招待来的K个小朋友，保证每位小朋友至少能获得一块相同大小的巧克力。那么小杨想分出来最大边长的巧克力可以使用二分法。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：错在「最大边长」没有定义。只有规定每块是边长 x 的正方形，判定 ⌊H/x⌋×⌊W/x⌋ ≥ K 才随 x 单调，才能二分答案；题干只说「相同大小」，边长这个量无从谈起，不能断言可用二分。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 24（2025年6月第12题）</div>
+<p>有关下面C++代码的说法，错误的是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">double sqrt_binary(long long n, double epsilon = 1e-10) {
+    if (n &lt; 0) {
+        throw invalid_argument("输入必须为非负整数");
+    }
+
+if (n == 0 || n == 1) return n;
+
+// 阶段 1
+long long low = 1, high = n;
+long long k = 0;
+
+while (low &lt;= high) {
+    long long mid = (low + high) / 2;
+    long long mid_sq = mid * mid;
+
+    if (mid_sq == n) {
+        return mid;
+    } else if (mid_sq &lt; n) {
+    k = mid;
+    low = mid + 1;
+} else {
+high = mid - 1;
+}
+}
+
+long long next_k = k + 1;
+if (next_k * next_k == n) {
+    return next_k;
+}
+
+// 阶段 2
+double low_d = (double)k;
+double high_d = (double)(k + 1);
+double mid;
+
+while (high_d - low_d &gt;= epsilon) {
+    mid = (low_d + high_d) / 2;
+    double mid_sq = mid * mid;
+
+    if (mid_sq &lt; n) {
+        low_d = mid;
+    } else {
+    high_d = mid;
+}
+}
+
+double result = (low_d + high_d) / 2;
+long long check_int = (long long)(result + 0.5);
+if (check_int * check_int == n) {
+    return check_int;
+}
+
+return result;
+}</code></pre></div>
+<p>A. “阶段1”的目标是寻找正整数 n 可能的正完全平方根</p>
+<p>B. “阶段2”的目标是如果正整数 n 没有正完全平方根，则在可能产生完全平方根附近寻找带小数点的平方根</p>
+<p>C. 代码 check_int = (long long)(result + 0.5) 是检查因浮点误差是否为正完全平方根</p>
+<p>D. 阶段2的二分法中 high_d - low_d &gt;= epsilon 不能用于浮点数比较，会进入死循环</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：D</strong><br>解析：浮点二分的停止条件正是 <code class="inline-code">high_d - low_d &lt; epsilon</code>，用差值比较是标准写法，不会死循环。A、B 讲两阶段各自的目标，C 讲四舍五入用来识别浮点误差下的完全平方数，三句都成立。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 25（2025年9月第10题）</div>
+<p>给定一个 n x n 的矩阵 matrix ,矩阵的每一行和每一列都按升序排列。函数 countLE 返回矩阵中第 k 小的元素，则两处横线上应分别填写（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">// 统计矩阵中 &lt;= x 的元素个数：从左下角开始
+int countLE(const vector&lt;vector&lt;int&gt;&gt;&amp; matrix, int x) {
+    int n = (int)matrix.size();
+    int i = n - 1, j = 0, cnt = 0;
+    while (i &gt;= 0 &amp;&amp; j &lt; n) {
+        if (matrix[i][j] &lt;= x) {
+            cnt += i + 1;
+            ++j;
+        }
+    else {
+        --i;
+    }
+}
+return cnt;
+}
+
+int kthSmallest(vector&lt;vector&lt;int&gt;&gt;&amp; matrix, int k) {
+    int n = (int)matrix.size();
+    int lo = matrix[0][0];
+    int hi = matrix[n - 1][n - 1];
+
+    while (lo &lt; hi) {
+        int mid = lo + (hi - lo) / 2;
+        if (countLE(matrix, mid) &gt;= k) {
+            ________________ // 在此处填入代码
+        } else {
+        ________________ // 在此处填入代码
+    }
+}
+return lo;
+}</code></pre></div>
+<p>A. hi = mid - 1;<br>lo = mid + 1;</p>
+<p>B. hi = mid;<br>lo = mid;</p>
+<p>C. hi = mid;<br>lo = mid + 1;</p>
+<p>D. hi = mid + 1;<br>lo = mid;</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：C</strong><br>解析：<code class="inline-code">countLE(mid) &gt;= k</code> 说明第 k 小的元素不超过 mid，答案落在 [lo, mid]，写 <code class="inline-code">hi = mid</code>；否则说明 mid 偏小，写 <code class="inline-code">lo = mid + 1</code>。这是「找第一个满足条件的位置」，写 mid-1 会把 mid 排除掉；A 两侧都多减或多加了一格。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 26（2025年12月第12题）</div>
+<p>小杨要把一根长度为 L 的木头切成 K 段，使得每段长度小于等于 x 。已知每切一刀只能把一段木头分成两段，他用二分法找到满足条件的最小 x ( x 为正整数),则横线处应填写（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">// 判断：在不超过 K 次切割内，是否能让每段长度 &lt;= x
+bool check(int L, int K, int x) {
+    int cuts = (L - 1) / x;
+    return cuts &lt;= K;
+}
+
+// 二分查找最小可行的 x
+int binary_cut(int L, int K) {
+    int l = 1, r = L;
+    while (l &lt; r) {
+        int mid = l + (r - l) / 2;
+        ________________________________ // 在此处填入代码
+    }
+return l;
+}
+
+int main() {
+    int L = 10; // 木头长度
+    int K = 2; // 最多切 K 刀
+
+    cout &lt;&lt; binary_cut(L, K) &lt;&lt; endl;
+    return 0;
+}</code></pre></div>
+<p>A. if (check(L, K, mid))<br>r = mid;<br>else<br>l = mid + 1;</p>
+<p>B. if (check(L, K, mid))<br>r = mid+1;<br>else<br>l = mid + 1;</p>
+<p>C. if (check(L, K, mid))<br>r = mid + 1;<br>else<br>l = mid - 1;</p>
+<p>D. if (check(L, K, mid))<br>r = mid + 1;<br>else<br>l = mid;</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：A</strong><br>解析：<code class="inline-code">check(mid)</code> 为真说明 x 取 mid 已经可行，但要求最小值，答案可能是 mid 也可能更小，所以写 <code class="inline-code">r = mid</code>；不可行才 <code class="inline-code">l = mid + 1</code>。区间收到一格时 l 就是最小可行值，B 的 mid+1 会把可行解跳过去。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 27（2026年3月第7题）</div>
+<p>下面程序的运行结果为（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">bool check(int n, int a[], int k, int dist) {
+    int cnt = 1;
+    int last = a[0];
+
+    for (int i = 1; i &lt; n; i++) {
+        if (a[i] - last &gt;= dist) {
+            cnt++;
+            last = a[i];
+        }
+}
+
+return cnt &gt;= k;
+}
+
+int solve(int n, int a[], int k) {
+    std::sort(a, a + n);
+
+    int l = 0;
+    int r = a[n - 1] - a[0];
+
+    while (l &lt; r) {
+        int mid = (l + r + 1) / 2;
+
+        if (check(n, a, k, mid))
+            l = mid;
+        else
+            r = mid - 1;
+    }
+
+return l;
+}
+
+int main() {
+    int a[] = {1, 2, 8, 4, 9};
+    int n = 5;
+    int k = 3;
+
+    std::cout &lt;&lt; solve(n, a, k) &lt;&lt; std::endl;
+
+    return 0;
+}</code></pre></div>
+<p>A. 2</p>
+<p>B. 3</p>
+<p>C. 4</p>
+<p>D. 5</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：排序后为 1、2、4、8、9，答案范围 [0, 8]。mid 取 4 时只能凑出两段，不可行，缩到 r=3；mid 取 2 可行，l=2；mid 取 3 也可行，l=3，返回 3。最终选出 1、4、8 三段，最小间距正是 3。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 28（2026年3月第10题）</div>
+<p>给定 n 根木头，第 i 根长度为 a[i] 。要切成不少于 m 段等长木段，求最大可能长度，则横线上应填写（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">const int MAXN = 100005;
+long long a[MAXN];
+int n, m;
+
+bool check(long long x){
+    long long cnt = 0;
+    for(int i = 1; i &lt;= n; i++){
+        if(x == 0) return true;
+        cnt += a[i] / x;
+        if(cnt &gt;= m) return true;
+    }
+return false;
+}
+
+int main(){
+    cin &gt;&gt; n &gt;&gt; m;
+    long long mx = 0;
+    for(int i = 1; i &lt;= n; i++){
+        cin &gt;&gt; a[i];
+        mx = max(mx, a[i]);
+    }
+
+long long l = 1, r = mx;
+long long ans = 0;
+
+while(l &lt;= r){
+    long long mid = l + (r - l) / 2;
+
+    if(check(mid)){
+        ans = mid;
+        ______________________
+    }else{
+    ______________________
+}
+}
+
+cout &lt;&lt; ans &lt;&lt; endl;
+return 0;
+}</code></pre></div>
+<p>A. l = mid + 1;<br>r = mid - 1;</p>
+<p>B. l = mid - 1;<br>r = mid + 1;</p>
+<p>C. l = mid + 1;<br>r = mid;</p>
+<p>D. l = mid;<br>r = mid + 1;</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：A</strong><br>解析：闭区间配 ans 记录最大可行值：check 成立就把 mid 记进 ans 并 <code class="inline-code">l = mid + 1</code> 去试更大的，不成立才 <code class="inline-code">r = mid - 1</code>。两边都必须带 ±1，因为 mid 已被判定过，留在区间里会死循环。B 方向写反，C、D 各缺一侧的 ±1。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 29（2026年6月第10题）</div>
+<p>有若干根木头，长度存于 wood 。每切一刀可以把一段木头分成两段。函数 check(wood, K, x) 返回：用不超过 K 刀，能否使所有木段长度都不超过 x 。下面代码使用二分答案查找最小可行的 x ,横线处应填（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int binary_cut(vector&lt;int&gt;&amp; wood, int K) {
+    int l = 1;
+    int r = 0;
+
+    for (int len : wood) r = max(r, len);
+    while (l &lt; r) {
+        int mid = l + (r - l) / 2;
+        if (check(wood, K, mid))
+            ________________; // 在此处填入代码
+        else l = mid + 1;
+    }
+return l;
+}</code></pre></div>
+<p>A. r = mid + 1</p>
+<p>B. r = mid</p>
+<p>C. l = mid</p>
+<p>D. r = mid - 1</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：求最小可行 x，<code class="inline-code">check(mid)</code> 为真说明答案不大于 mid，右端收到 mid，填 <code class="inline-code">r = mid</code>；否则 <code class="inline-code">l = mid + 1</code>。区间是左闭右开，右端写 mid-1 会漏掉唯一解，写 mid+1 则把可行的 mid 直接跳过。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 30（2026年9月第10题）</div>
+<p>小杨需要把若干箱货物按原顺序分配到 days 天中，每天运输连续的若干箱，求能够完成任务的最小载重量。函数 check(cap) 判断载重量为 cap 时能否在规定天数内运完。横线处应填写（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">long long l = maxWeight;
+long long r = totalWeight;
+
+while (l &lt; r) {
+    long long mid = l + (r - l) / 2;
+    if (check(mid)) {
+        ____________________
+    } else {
+    ____________________
+}
+}
+cout &lt;&lt; l;</code></pre></div>
+<p>A. l = mid + 1; 和 r = mid;</p>
+<p>B. r = mid; 和 l = mid + 1;</p>
+<p>C. r = mid - 1; 和 l = mid;</p>
+<p>D. l = mid; 和 r = mid - 1;</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：最小载重问题，<code class="inline-code">check(mid)</code> 为真说明 mid 够用，答案在 [l, mid]，写 <code class="inline-code">r = mid</code>；为假说明运不完，写 <code class="inline-code">l = mid + 1</code>。A 把两个分支写反，C、D 的 mid-1 会漏掉边界上的最优解。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 32（2026年12月第10题）</div>
+<p>4 个包裹按到达顺序的重量依次为 7 kg、10 kg、5 kg、8 kg。两辆车的额定载重相同，每个包裹必须整件装上同一辆车。按到达顺序将包裹分成前后两段，第一辆车装前一段，第二辆车装后一段。要一趟运走全部包裹，每辆车的额定载重最小为（　　）kg。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int a[] = {7, 10, 5, 8};
+bool check(int x) {
+    int cnt = 1, sum = 0;
+    for (int i = 0; i &lt; 4; i++) {
+        if (a[i] &gt; x)
+            return false;
+        if (sum + a[i] &gt; x) {
+            cnt++;
+            sum = a[i];
+        } else {
+            sum += a[i];
+        }
+    }
+    return cnt &lt;= 2;
+}
+int main() {
+    int l = 10, r = 30;
+    while (l &lt; r) {
+        int mid = l + (r - l) / 2;
+        if (check(mid))
+            r = mid;
+        else
+            l = mid + 1;
+    }
+    cout &lt;&lt; l;
+    return 0;
+}</code></pre></div>
+<p>A. 15</p>
+<p>B. 16</p>
+<p>C. 17</p>
+<p>D. 18</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：C</strong><br>解析：check(x) 把包裹按到达顺序装车，装不下就开新车并返回是否不超过 2 段，答案是满足 check 的最小载重。分段点三选一：第一辆和第二辆分别为 (7) 与 (10 + 5 + 8 = 23)、(7 + 10 = 17) 与 (5 + 8 = 13)、(7 + 10 + 5 = 22) 与 (8)，最大载重分别是 23、17、22，最小为 17。载重 16 时 7 + 10 装不进同一辆，10 + 5 + 8 又超过 16，至少要三辆，所以 17 正好；程序二分的输出也是 17。</div></div>
+</div>
+</section>
+<section id="cheatsheet"><hr class="divider">
+<h2 class="section-num"><span class="num-badge">📋</span> 知识速查卡</h2>
+<h3>闭区间模板</h3>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>项目</th>
+<th>写法</th>
+</tr></thead>
+<tbody>
+<tr><td>初值</td><td><code class="inline-code">l = 0, r = n - 1</code></td></tr>
+<tr><td>循环</td><td><code class="inline-code">while (l &lt;= r)</code></td></tr>
+<tr><td>mid</td><td><code class="inline-code">l + (r - l) / 2</code></td></tr>
+<tr><td>命中</td><td><code class="inline-code">a[mid] == target</code> 时返回 mid</td></tr>
+<tr><td>左移</td><td><code class="inline-code">l = mid + 1</code></td></tr>
+<tr><td>右移</td><td><code class="inline-code">r = mid - 1</code></td></tr>
+<tr><td>退出后</td><td>区间为空，<code class="inline-code">l &gt; r</code></td></tr>
+<tr><td>用途</td><td>查值在不在、求最后一个满足的位置（配 ans）</td></tr>
+</tbody></table></div>
+<h3>左闭右开模板</h3>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>项目</th>
+<th>写法</th>
+</tr></thead>
+<tbody>
+<tr><td>初值</td><td><code class="inline-code">l = 0, r = n</code></td></tr>
+<tr><td>循环</td><td><code class="inline-code">while (l &lt; r)</code></td></tr>
+<tr><td>mid</td><td><code class="inline-code">l + (r - l) / 2</code></td></tr>
+<tr><td>满足条件</td><td><code class="inline-code">r = mid</code>（保留候选）</td></tr>
+<tr><td>不满足</td><td><code class="inline-code">l = mid + 1</code>（排除）</td></tr>
+<tr><td>退出后</td><td><code class="inline-code">l == r</code>，<code class="inline-code">l</code> 即第一个满足位置</td></tr>
+<tr><td>找不到</td><td><code class="inline-code">l == n</code></td></tr>
+<tr><td>用途</td><td><code class="inline-code">lower_bound</code>、<code class="inline-code">upper_bound</code>、第一个 ≥ x</td></tr>
+</tbody></table></div>
+<h3>二分答案模板</h3>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>目标</th>
+<th>check 为真时</th>
+<th>check 为假时</th>
+<th>mid 取整</th>
+</tr></thead>
+<tbody>
+<tr><td>最小可行值</td><td><code class="inline-code">r = mid</code></td><td><code class="inline-code">l = mid + 1</code></td><td>下取整</td></tr>
+<tr><td>最大可行值</td><td><code class="inline-code">l = mid</code></td><td><code class="inline-code">r = mid - 1</code></td><td>上取整</td></tr>
+<tr><td>配 ans 记录</td><td><code class="inline-code">ans = mid; l = mid + 1</code></td><td><code class="inline-code">r = mid - 1</code></td><td>下取整</td></tr>
+<tr><td>复杂度</td><td>O(n log(范围))，check 单次 O(n)</td><td>答案范围宁可放宽</td><td>判据：check 必须单调</td></tr>
+</tbody></table></div>
+<div class="card danger">
+<div class="card-title">🦸 本章黄金法则</div>
+<ol>
+<li>二分的前提是单调：只有「a[mid] 不满足 ⇒ 某一侧全部不满足」，砍掉一半才不会砍掉答案。</li>
+<li>闭区间写 <code class="inline-code">while(l &lt;= r)</code>，<code class="inline-code">mid</code> 下取整，回缩一律 <code class="inline-code">mid ± 1</code>；适合「找一个确定的值」。</li>
+<li>左闭右开写 <code class="inline-code">while(l &lt; r)</code>，<code class="inline-code">mid</code> 下取整，一分支 <code class="inline-code">r = mid</code>、另一分支 <code class="inline-code">l = mid + 1</code>；适合「找第一个满足条件的位置」。</li>
+<li>谁写 <code class="inline-code">l = mid</code>，<code class="inline-code">mid</code> 就必须上取整 <code class="inline-code">(l + r + 1) / 2</code>，否则区间只剩两个元素时原地打转。</li>
+<li><code class="inline-code">mid</code> 用 <code class="inline-code">l + (r - l) / 2</code> 计算，先减后加，避免 <code class="inline-code">l + r</code> 溢出成负数。</li>
+</ol>
+</div>
+</section>
+</div></main>
+<button class="back-to-top" id="backToTop">↑</button>
+<script>
+const navLinks=document.querySelectorAll('.nav-link');const secs=[];
+navLinks.forEach(l=>{const h=l.getAttribute('href');if(h&&h.startsWith('#')){const e=document.getElementById(h.slice(1));if(e)secs.push({el:e,link:l})}});
+function updateActive(){const sy=window.scrollY+80;let cur=secs[0];for(const s of secs){if(s.el.offsetTop<=sy)cur=s}for(const s of secs)s.link.classList.remove('active');if(cur)cur.link.classList.add('active')}
+window.addEventListener('scroll',updateActive);window.addEventListener('load',updateActive);
+const b=document.getElementById('backToTop');window.addEventListener('scroll',()=>b.classList.toggle('visible',window.scrollY>500));b.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+const mt=document.getElementById('menuToggle'),sb=document.getElementById('sidebar');mt.addEventListener('click',()=>{sb.classList.toggle('open');mt.textContent=sb.classList.contains('open')?'✕':'☰'});navLinks.forEach(l=>{l.addEventListener('click',()=>{if(window.innerWidth<=900){sb.classList.remove('open');mt.textContent='☰'}})});
+function toggleAnswer(b){const c=b.nextElementSibling;const o=c.classList.contains('open');if(o){c.classList.remove('open');b.classList.remove('open');b.innerHTML='<span class=\"arrow\">▶</span> 显示答案'}else{c.classList.add('open');b.classList.add('open');b.innerHTML='<span class=\"arrow\">▶</span> 隐藏答案'}}
+
+// Card Color Cycling
+document.addEventListener('DOMContentLoaded',function(){const colors=['purple','pink','teal','indigo','orange'];const cards=document.querySelectorAll('#step6>.card.success');cards.forEach((card,i)=>{card.classList.remove('success');card.classList.add(colors[i%colors.length])})});
+</script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    document.querySelectorAll('pre code').forEach(function(block) {
+        hljs.highlightElement(block);
+    });
+});
+</script>
+</body></html>

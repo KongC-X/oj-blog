@@ -1,0 +1,883 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>GESP二级培训 · 数据类型、类型转换与 ASCII 编码</title>
+<style>
+:root{--bg:#fafbfc;--surface:#ffffff;--surface-alt:#f8f9fb;--text:#1a1d28;--text-secondary:#5a6072;--text-tertiary:#8b8fa3;--border:#e4e7ed;--border-light:#eef0f4;--primary:#4f6ef7;--primary-light:#eef2ff;--primary-dark:#3b54d4;--accent:#f59e0b;--accent-light:#fffbeb;--accent-dark:#d97706;--success:#10b981;--success-light:#ecfdf5;--danger:#ef4444;--danger-light:#fef2f2;--font-mono:'SF Mono','Cascadia Code','Consolas','Monaco',monospace;--font-sans:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;--purple:#8b5cf6;--purple-light:#f5f3ff;--purple-dark:#6d28d9;--pink:#ec4899;--pink-light:#fdf2f8;--pink-dark:#be185d;--teal:#14b8a6;--teal-light:#f0fdfa;--teal-dark:#0d9488;--orange:#f97316;--orange-light:#fff7ed;--orange-dark:#c2410c;--indigo:#6366f1;--indigo-light:#eef2ff;--indigo-dark:#4338ca;--gray-50:#f8fafc;--gray-100:#f1f5f9;--gray-800:#1e293b;--shadow-sm:0 1px 2px rgba(0,0,0,.05);--shadow-md:0 4px 12px rgba(0,0,0,.08);--shadow-lg:0 8px 24px rgba(0,0,0,.12)}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}body{font-family:var(--font-sans);background:var(--bg);color:var(--text);line-height:1.7;display:flex;flex-direction:row;min-height:100vh}
+nav.sidebar{position:fixed;top:0;left:0;width:236px;height:100vh;overflow-y:auto;background:var(--surface);border-right:1px solid var(--border);padding:20px 0;z-index:100;flex-shrink:0}
+.sidebar-logo{display:flex;align-items:center;gap:10px;padding:0 20px 16px;border-bottom:1px solid var(--border);margin-bottom:12px;font-weight:700;font-size:15px;color:var(--primary)}.sidebar-logo .icon{font-size:22px}
+.nav-section{margin-bottom:8px}.nav-section-title{padding:6px 20px;font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--text-tertiary);font-weight:600}
+.nav-link{display:block;padding:7px 20px 7px 24px;font-size:13.5px;color:var(--text-secondary);text-decoration:none;border-left:3px solid transparent;transition:all .15s;cursor:pointer}
+.nav-link:hover{color:var(--primary);background:var(--surface-alt)}.nav-link.active{color:var(--primary);border-left-color:var(--primary);background:var(--primary-light);font-weight:600}
+main.main-content{margin-left:236px;flex:1;min-width:0}.content-wrapper{max-width:880px;margin:0 auto;padding:40px 48px 80px}
+h1{font-size:2.2rem;font-weight:800;line-height:1.3;margin-bottom:4px;color:var(--text)}h1 .sub{display:block;font-size:1rem;font-weight:400;color:var(--text-secondary);margin-top:6px}
+.subtitle-main{color:var(--text-tertiary);font-size:15px;margin-bottom:32px;padding-bottom:20px;border-bottom:1px solid var(--border)}
+h2.section-num{font-size:1.35rem;font-weight:700;margin:44px 0 16px;color:var(--text);display:flex;align-items:center;gap:10px;background:linear-gradient(to right,var(--primary-light),transparent);padding-left:16px;border-left:4px solid var(--primary);border-bottom:none;padding-bottom:0}
+h2 .num-badge{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:8px;background:var(--primary);color:#fff;font-size:14px;font-weight:700;flex-shrink:0}
+h3{font-size:1.1rem;font-weight:600;margin:28px 0 10px;color:var(--text)}h4{font-size:1rem;font-weight:600;margin:20px 0 8px;color:var(--text-secondary)}
+p{margin-bottom:14px;color:var(--text-secondary)}strong{color:var(--text);font-weight:600}
+ul,ol{margin:8px 0 16px;padding-left:24px;color:var(--text-secondary)}li{margin-bottom:6px}
+.card{border-radius:12px;padding:18px 22px;margin:20px 0;border:1.5px solid}
+.card.accent{background:var(--accent-light);border-color:var(--accent)}.card.accent .card-title{color:var(--accent-dark)}
+.card.primary{background:var(--primary-light);border-color:var(--primary)}.card.primary .card-title{color:var(--primary-dark)}
+.card.success{background:var(--success-light);border-color:var(--success)}.card.success .card-title{color:#047857}
+.card.danger{background:var(--danger-light);border-color:var(--danger)}.card.danger .card-title{color:#b91c1c}
+.card.purple{background:var(--purple-light);border-color:var(--purple)}.card.purple .card-title{color:var(--purple-dark)}
+.card.pink{background:var(--pink-light);border-color:var(--pink)}.card.pink .card-title{color:var(--pink-dark)}
+.card.teal{background:var(--teal-light);border-color:var(--teal)}.card.teal .card-title{color:var(--teal-dark)}
+.card.indigo{background:var(--indigo-light);border-color:var(--indigo)}.card.indigo .card-title{color:var(--indigo-dark)}
+.card.orange{background:var(--orange-light);border-color:var(--orange)}.card.orange .card-title{color:var(--orange-dark)}
+.card.flat{background:var(--surface);border-color:var(--border);box-shadow:var(--shadow-sm)}.card.flat .card-title{color:var(--text-secondary)}
+.highlight-box{border-radius:10px;padding:16px 20px;margin:18px 0;border-left:4px solid;background:linear-gradient(135deg,var(--primary-light),#fff);font-size:14.5px}.highlight-box.green{background:linear-gradient(135deg,var(--success-light),#fff);border-color:var(--success)}.highlight-box.yellow{background:linear-gradient(135deg,var(--accent-light),#fff);border-color:var(--accent)}.highlight-box.purple{background:linear-gradient(135deg,var(--purple-light),#fff);border-color:var(--purple)}.highlight-box.red{background:linear-gradient(135deg,var(--danger-light),#fff);border-color:var(--danger)}.highlight-box .hb-title{font-weight:700;font-size:14px;margin-bottom:6px;display:flex;align-items:center;gap:6px}.highlight-box p:last-child{margin-bottom:0}
+.think-box{background:linear-gradient(135deg,#f0f4ff,#fff);border:1.5px dashed var(--indigo);border-radius:12px;padding:16px 20px;margin:18px 0}.think-box .tb-title{font-weight:700;color:var(--indigo-dark);font-size:14px;margin-bottom:6px;display:flex;align-items:center;gap:6px}.think-box p:last-child{margin-bottom:0}
+.warning-box{background:var(--danger-light);border:1.5px solid var(--danger);border-radius:10px;padding:14px 18px;margin:18px 0;font-size:14px;color:#991b1b}.warning-box .wb-title{font-weight:700;font-size:14px;margin-bottom:4px;display:flex;align-items:center;gap:6px;color:#b91c1c}.warning-box p:last-child{margin-bottom:0}.warning-box .code-block{margin:10px 0}
+.tip-box{background:linear-gradient(135deg,var(--accent-light),#fff);border:1.5px solid var(--accent);border-radius:10px;padding:14px 18px;margin:18px 0;font-size:14px}.tip-box .tip-title{font-weight:700;font-size:14px;margin-bottom:4px;display:flex;align-items:center;gap:6px;color:var(--accent-dark)}.tip-box p:last-child{margin-bottom:0}
+.key-point{display:inline-block;background:linear-gradient(135deg,var(--primary-light),#e0e7ff);color:var(--primary-dark);font-weight:600;padding:1px 10px;border-radius:4px;font-size:inherit}.key-point.success{background:linear-gradient(135deg,var(--success-light),#d1fae5);color:#047857}.key-point.warn{background:linear-gradient(135deg,var(--accent-light),#fef3c7);color:var(--accent-dark)}.key-point.danger{background:linear-gradient(135deg,var(--danger-light),#fee2e2);color:#b91c1c}
+.card-title{font-weight:700;font-size:14px;margin-bottom:8px;text-transform:uppercase;letter-spacing:.3px}.card p:last-child{margin-bottom:0}
+.quote-box{background:var(--accent-light);border-left:4px solid var(--accent);padding:14px 18px;margin:18px 0;border-radius:0 8px 8px 0;font-size:14.5px;color:var(--text-secondary)}
+.table-wrapper{overflow-x:auto;margin:16px 0}table{width:100%;border-collapse:collapse;font-size:14px}
+thead th{background:var(--surface-alt);color:var(--text-secondary);font-weight:600;padding:10px 14px;text-align:left;border-bottom:2px solid var(--border);font-size:13px}
+tbody td{padding:10px 14px;border-bottom:1px solid var(--border-light);color:var(--text-secondary)}tbody tr:hover{background:var(--surface-alt)}
+.mono{font-family:var(--font-mono);color:var(--primary);font-size:13px}
+.code-block{background:#1e293b;border-radius:10px;margin:16px 0;overflow:hidden;position:relative}
+.code-block .lang-tag{position:absolute;top:8px;right:10px;font-size:11px;color:#94a3b8;background:#334155;padding:2px 8px;border-radius:4px;font-family:var(--font-mono)}
+.code-block pre{padding:18px 20px;overflow-x:auto;font-family:var(--font-mono);font-size:13.5px;line-height:1.6;color:#e2e8f0;margin:0}
+
+.inline-code{font-family:var(--font-mono);background:var(--surface-alt);padding:2px 6px;border-radius:4px;font-size:13px;color:var(--primary);border:1px solid var(--border-light)}
+hr.divider{border:none;border-top:1px solid var(--border);margin:32px 0}hr.divider.dashed{border-top-style:dashed}
+.back-to-top{position:fixed;bottom:28px;right:28px;width:44px;height:44px;border-radius:50%;background:var(--surface);border:1px solid var(--border);color:var(--text-secondary);font-size:20px;cursor:pointer;display:none;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.08);z-index:200;transition:all .2s}
+.back-to-top:hover{background:var(--primary);color:#fff;border-color:var(--primary)}.back-to-top.visible{display:flex}
+.goal-box{background:linear-gradient(135deg,var(--primary-light),#fff);border:1.5px solid var(--primary);border-radius:12px;padding:18px 22px;margin:20px 0}
+.goal-box h3{color:var(--primary-dark);margin-top:0;font-size:15px}.goal-box ul{margin-bottom:0}
+.tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:4px;font-weight:600;margin-right:4px}
+.tag-blue{background:var(--primary-light);color:var(--primary)}.tag-green{background:var(--success-light);color:var(--success)}.tag-red{background:var(--danger-light);color:var(--danger)}.tag-yellow{background:var(--accent-light);color:var(--accent-dark)}
+.answer-toggle{display:inline-flex;align-items:center;gap:6px;margin-top:12px;padding:7px 16px;border:1.5px solid var(--primary);border-radius:6px;background:var(--primary-light);color:var(--primary);font-size:13px;font-weight:600;cursor:pointer;transition:all .2s;font-family:var(--font-sans)}
+.answer-toggle:hover{background:var(--primary);color:#fff}.answer-toggle .arrow{display:inline-block;transition:transform .25s;font-size:12px}
+.answer-toggle.open .arrow{transform:rotate(90deg)}.answer-content{max-height:0;overflow:hidden;transition:max-height .35s ease-out,opacity .25s;opacity:0}
+.answer-content.open{max-height:600px;opacity:1}.answer-content .quote-box{margin-top:12px;margin-bottom:0}
+.vis{background:linear-gradient(135deg,#f0f4ff,#fff);border:1.5px dashed var(--primary);border-radius:12px;padding:16px;margin:16px 0;text-align:center}
+.vis svg{max-width:100%;height:auto}.vis-caption{font-size:13px;color:var(--text-tertiary);margin-top:8px}
+@media(max-width:900px){
+nav.sidebar{transform:translateX(-100%);transition:transform .3s}nav.sidebar.open{transform:translateX(0)}
+.menu-toggle{display:flex!important;position:fixed;top:14px;left:14px;z-index:300;width:40px;height:40px;border-radius:8px;background:var(--surface);border:1px solid var(--border);align-items:center;justify-content:center;font-size:20px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+main.main-content{margin-left:0;padding-top:10px}.content-wrapper{padding:24px 20px 60px}h1{font-size:1.7rem}}
+@media(min-width:901px){.menu-toggle{display:none}}
+nav.sidebar::-webkit-scrollbar{width:4px}nav.sidebar::-webkit-scrollbar-track{background:transparent}nav.sidebar::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}.content-wrapper>*{animation:fadeUp .4s ease-out}
+</style>
+<link rel="stylesheet" href="/vendor/highlight/atom-one-dark.min.css">
+<script src="/vendor/highlight/highlight.min.js"></script>
+</head><body>
+<button class="menu-toggle" id="menuToggle">☰</button>
+<nav class="sidebar" id="sidebar">
+<div class="sidebar-logo"><span class="icon">🔢</span> GESP 二级 · 数据类型转换与ASCII编码</div>
+<div class="nav-section"><div class="nav-section-title">教学流程</div>
+<a class="nav-link active" href="#step1">第一步：生活引入</a>
+<a class="nav-link" href="#step2">第二步：核心概念</a>
+<a class="nav-link" href="#step3">第三步：语法详解</a>
+<a class="nav-link" href="#step4">第四步：手工模拟</a>
+<a class="nav-link" href="#step5">第五步：常见陷阱</a>
+<a class="nav-link" href="#step6">第六步：真题实战</a>
+<a class="nav-link" href="#cheatsheet">速查表</a>
+</div>
+<div class="nav-section"><div class="nav-section-title">课程导航</div>
+<a class="nav-link" href="01-计算机的存储与网络.html">01 · 计算机的存储与网络</a>
+<a class="nav-link" href="02-程序设计语言的特点.html">02 · 程序设计语言的特点</a>
+<a class="nav-link" href="03-数据类型转换与ASCII编码.html">03 · 数据类型、类型转换与 ASCII 编码</a>
+<a class="nav-link" href="04-算术运算与数学函数.html">04 · 算术运算、表达式求值与常用数学函数</a>
+<a class="nav-link" href="05-关系逻辑与赋值自增.html">05 · 关系逻辑、赋值自增与运算符常识</a>
+<a class="nav-link" href="06-分支结构与循环语法.html">06 · 分支结构与循环语法</a>
+<a class="nav-link" href="07-循环控制.html">07 · 循环控制：break 与 continue</a>
+<a class="nav-link" href="08-循环累加与求和.html">08 · 循环累加与求和</a>
+<a class="nav-link" href="09-循环进阶嵌套数位枚举.html">09 · 循环进阶：嵌套、数位与枚举</a>
+</div></nav>
+<main class="main-content"><div class="content-wrapper">
+<div class="hero-section" style="text-align:center;padding:40px 20px 28px;background:linear-gradient(135deg,#1a1d28 0%,#2a2d3a 60%,#1e293b 100%);border-radius:16px;margin-bottom:28px;border:1px solid #334155;position:relative;overflow:hidden">
+<div style="position:absolute;top:-40px;right:-40px;width:200px;height:200px;background:radial-gradient(circle,var(--primary) 0%,transparent 70%);opacity:.15;border-radius:50%"></div>
+<div style="position:absolute;bottom:-60px;left:-30px;width:180px;height:180px;background:radial-gradient(circle,var(--accent) 0%,transparent 70%);opacity:.1;border-radius:50%"></div>
+<h1 style="font-size:32px;font-weight:800;color:#fff;margin:0 0 6px;letter-spacing:-.5px;position:relative">🔢 GESP C++ 二级 · 数据类型、类型转换与 ASCII 编码</h1>
+<p style="font-size:16px;color:#94a3b8;margin:0 0 20px;position:relative">六种基本类型、隐式与显式转换、整除截断、字符与 ASCII</p>
+<div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;position:relative">
+<span style="background:rgba(79,110,247,.2);color:#93a5ff;padding:5px 14px;border-radius:20px;font-size:13px;font-weight:600;border:1px solid rgba(79,110,247,.3)">⚡ 选择 22 题 + 判断 32 题</span>
+<span style="background:rgba(245,158,11,.15);color:#fbbf24;padding:5px 14px;border-radius:20px;font-size:13px;font-weight:600;border:1px solid rgba(245,158,11,.25)">📊 16 场考试中 16 场出现</span>
+<span style="background:rgba(16,185,129,.15);color:#34d399;padding:5px 14px;border-radius:20px;font-size:13px;font-weight:600;border:1px solid rgba(16,185,129,.25)">⭐ 本讲占客观题 13.5%</span>
+</div></div>
+<section id="step1">
+<h2 class="section-num"><span class="num-badge">1</span> 一、生活引入</h2>
+<div class="card accent">
+<div class="card-title">🎯 本节学习目标</div>
+<ul>
+<li>说出 int、char、double、bool 各占几字节、取值范围多大</li>
+<li>判断一个表达式的结果类型，并预测整除与截断的方向</li>
+<li>用 <code class="inline-code">a &gt;= 'a' &amp;&amp; a &lt;= 'z'</code> 这类写法判断字符类别</li>
+<li>知道浮点数为什么算不准，未初始化变量为什么会输出随机值</li>
+</ul>
+</div>
+<h3>1.1 数据类型像不同大小的盒子</h3>
+<p>把变量想成盒子：</p>
+<ul>
+<li><code class="inline-code">bool</code> 是最小的盒子，只装「是 / 否」；</li>
+<li><code class="inline-code">char</code> 是小盒子，装一个字符，实际装的是它的 ASCII 编号；</li>
+<li><code class="inline-code">int</code> 是标准盒子，装整数，装不下就会「溢出」；</li>
+<li><code class="inline-code">double</code> 是带刻度的盒子，能装小数，但刻度不是无限细的。</li>
+</ul>
+<p>盒子大小是<strong>固定的</strong>：double 永远 8 字节，不会因为你写 3.14 就变小、写 3.1415926 就变大。</p>
+<div class="highlight-box">
+<div class="hb-title">🔑 一句话记住</div>
+<p><strong>整数相除先砍小数，有小数参与才升级；小数存不准，未初始化是随机值。</strong></p>
+</div>
+<h3>1.2 为什么 <code class="inline-code">7 / 2</code> 得 3</h3>
+<p>7 和 2 都是 int，编译器就按整数除法算：商取整、余数丢掉。要得到 3.5，必须让其中一个变成小数——写 <code class="inline-code">7 / 2.0</code> 或 <code class="inline-code">7.0 / 2</code>。</p>
+</section>
+<section id="step2">
+<h2 class="section-num"><span class="num-badge">2</span> 二、核心概念</h2>
+<h3>2.1 六种基本类型</h3>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>类型</th>
+<th>字节</th>
+<th>范围 / 取值</th>
+</tr></thead>
+<tbody>
+<tr><td>bool</td><td>1</td><td>true / false</td></tr>
+<tr><td>char</td><td>1</td><td>256 种取值（存 ASCII 码）</td></tr>
+<tr><td>short</td><td>2</td><td>-32768 ~ 32767</td></tr>
+<tr><td>int</td><td>4</td><td>约 ±21 亿</td></tr>
+<tr><td>long long</td><td>8</td><td>约 ±9.2×10^18</td></tr>
+<tr><td>float / double</td><td>4 / 8</td><td>有精度限制，小数默认 double</td></tr>
+</tbody></table></div>
+<h3>2.2 转换与截断</h3>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>表达式</th>
+<th>结果</th>
+<th>说明</th>
+</tr></thead>
+<tbody>
+<tr><td><code class="inline-code">7 / 2</code></td><td>3</td><td>整除，向零截断</td></tr>
+<tr><td><code class="inline-code">-7 / 2</code></td><td>-3</td><td>向零截断，不是 -4</td></tr>
+<tr><td><code class="inline-code">7 / 2.0</code></td><td>3.5</td><td>升级为 double</td></tr>
+<tr><td><code class="inline-code">int(3.9)</code></td><td>3</td><td>砍小数，不四舍五入</td></tr>
+<tr><td><code class="inline-code">char(45.6)</code></td><td><code class="inline-code">'-'</code></td><td>先截断成 45</td></tr>
+<tr><td><code class="inline-code">int a=3; a*=3.5</code></td><td>10</td><td>算完 10.5 再转回 int</td></tr>
+</tbody></table></div>
+<h3>2.3 ASCII 速查</h3>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>字符</th>
+<th>码值</th>
+<th>用途</th>
+</tr></thead>
+<tbody>
+<tr><td><code class="inline-code">'0'</code></td><td>48</td><td><code class="inline-code">c - '0'</code> 转数值</td></tr>
+<tr><td><code class="inline-code">'9'</code></td><td>57</td><td>数字字符上界</td></tr>
+<tr><td><code class="inline-code">'A'</code></td><td>65</td><td>大写字母起点</td></tr>
+<tr><td><code class="inline-code">'Z'</code></td><td>90</td><td>大写字母终点</td></tr>
+<tr><td><code class="inline-code">'a'</code></td><td>97</td><td>小写字母起点</td></tr>
+<tr><td><code class="inline-code">'z'</code></td><td>122</td><td>小写字母终点</td></tr>
+</tbody></table></div>
+<h3>2.4 浮点数三条结论</h3>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>现象</th>
+<th>结论</th>
+</tr></thead>
+<tbody>
+<tr><td><code class="inline-code">0.1 + 0.2 == 0.3</code> 为假</td><td>二进制无法精确表示十进制小数</td></tr>
+<tr><td><code class="inline-code">%g</code> 只给 6 位</td><td>格式默认位数，不是精度丢失</td></tr>
+<tr><td><code class="inline-code">sqrt(N)*sqrt(N) == N</code> 不总成立</td><td>开方有误差，比较要用误差范围</td></tr>
+</tbody></table></div>
+</section>
+<section id="step3">
+<h2 class="section-num"><span class="num-badge">3</span> 三、语法详解</h2>
+<h3>3.1 四种转换写法</h3>
+<div class="code-block"><span class="lang-tag">CPP</span>
+<pre><code class="language-cpp">int a = 7, b = 2;
+double x1 = a / b;          // 3.0，先整除再赋值
+double x2 = a / 2.0;        // 3.5，有 double 参与
+double x3 = (double)a / b;  // 3.5，强制把 a 提升
+int    x4 = int(3.9);       // 3，截断小数
+cout &lt;&lt; x1 &lt;&lt; " " &lt;&lt; x2 &lt;&lt; " " &lt;&lt; x3 &lt;&lt; " " &lt;&lt; x4 &lt;&lt; endl;</code></pre></div>
+<h3>3.2 字符与整数互转</h3>
+<div class="code-block"><span class="lang-tag">CPP</span>
+<pre><code class="language-cpp">char c = '7';
+int  v = c - '0';           // 7，数字字符转数值
+char d = v + '0';           // '7'，数值转数字字符
+cout &lt;&lt; c &lt;&lt; " " &lt;&lt; v &lt;&lt; " " &lt;&lt; d &lt;&lt; endl;
+
+char up = 'g' - 'a' + 'A';  // 'G'，小写转大写
+int  idx = 'g' - 'a';       // 6，字母序号
+cout &lt;&lt; up &lt;&lt; " " &lt;&lt; idx &lt;&lt; endl;</code></pre></div>
+<h3>3.3 常见错误对照</h3>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>现象</th>
+<th>原因</th>
+<th>改法</th>
+</tr></thead>
+<tbody>
+<tr><td>平均值比实际小</td><td>四个 int 相加后整除</td><td>除以 <code class="inline-code">4.0</code> 或先转 double</td></tr>
+<tr><td>输出 69 而不是 E</td><td>char 参与算术后变 int</td><td>外面套 <code class="inline-code">char(...)</code></td></tr>
+<tr><td><code class="inline-code">int(12.56)</code> 得 12 却以为该得 13</td><td>强制转换是截断</td><td>要四舍五入写 <code class="inline-code">int(x + 0.5)</code></td></tr>
+<tr><td>大数乘积变成负数</td><td>int 溢出</td><td>改用 <code class="inline-code">long long</code></td></tr>
+<tr><td>判断「是小写字母」总为真</td><td>写成 <code class="inline-code">'a' &lt;= c &lt;= 'z'</code></td><td>改为 <code class="inline-code">c &gt;= 'a' &amp;&amp; c &lt;= 'z'</code></td></tr>
+</tbody></table></div>
+</section>
+<section id="step4">
+<h2 class="section-num"><span class="num-badge">4</span> 四、手工模拟</h2>
+<h3>4.1 推演：<code class="inline-code">a *= b</code> 到底等于几</h3>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>步骤</th>
+<th>计算</th>
+<th>结果</th>
+</tr></thead>
+<tbody>
+<tr><td>1</td><td>a = 3，b = 3.5</td><td>—</td></tr>
+<tr><td>2</td><td>3 × 3.5</td><td>10.5（double）</td></tr>
+<tr><td>3</td><td>转回 int，截断</td><td>10</td></tr>
+<tr><td>4</td><td>输出</td><td>10</td></tr>
+</tbody></table></div>
+<h3>4.2 推演：输入 123 后输出什么</h3>
+<div class="code-block"><span class="lang-tag">CPP</span>
+<pre><code class="language-cpp">int a; cin &gt;&gt; a;        // 123
+while (a) { cout &lt;&lt; 'A' + a % 10; a /= 10; }</code></pre></div>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>轮次</th>
+<th>a</th>
+<th>a % 10</th>
+<th>'A' + 余数</th>
+<th>输出</th>
+</tr></thead>
+<tbody>
+<tr><td>1</td><td>123</td><td>3</td><td>68</td><td><code class="inline-code">68</code></td></tr>
+<tr><td>2</td><td>12</td><td>2</td><td>67</td><td><code class="inline-code">6867</code></td></tr>
+<tr><td>3</td><td>1</td><td>1</td><td>66</td><td><code class="inline-code">686766</code></td></tr>
+<tr><td>4</td><td>0</td><td>—</td><td>循环结束</td><td><code class="inline-code">686766</code></td></tr>
+</tbody></table></div>
+<p>注意：字符参与加法就变成整数，<code class="inline-code">cout</code> 输出的是数字而不是字母。</p>
+</section>
+<section id="step5">
+<h2 class="section-num"><span class="num-badge">5</span> 五、常见陷阱</h2>
+<div class="warning-box">
+<div class="wb-title">🚨 整除向零截断</div>
+<p><code class="inline-code">-7 / 2</code> 是 -3，不是 -4；<code class="inline-code">int(-12.7)</code> 是 -12，不是 -13。C++ 的规则是「砍掉小数」，不是「向下取整」。</p>
+</div>
+<div class="warning-box">
+<div class="wb-title">🚨 复合赋值会转回左类型</div>
+<p><code class="inline-code">int a = 3; a *= 3.5;</code> 之后 a 是 10，不是 10.5。右边算完会隐式转回 int，这一步最容易漏看。</p>
+</div>
+<div class="warning-box">
+<div class="wb-title">🚨 char 参与算术就变整数</div>
+<p><code class="inline-code">cout &lt;&lt; 'C' + 2</code> 输出 69；<code class="inline-code">cout &lt;&lt; '9' + '1'</code> 输出 106。想输出字符必须写 <code class="inline-code">char(...)</code>。</p>
+</div>
+<div class="warning-box">
+<div class="wb-title">🚨 浮点数不能用 == 比较</div>
+<p><code class="inline-code">0.1 + 0.2 == 0.3</code> 为假，<code class="inline-code">sqrt(N)*sqrt(N) == N</code> 不总成立。比较浮点数要写成 <code class="inline-code">fabs(a - b) &lt; 1e-9</code>。</p>
+</div>
+<div class="warning-box">
+<div class="wb-title">🚨 未初始化变量不是 0</div>
+<p><code class="inline-code">int sum; sum += i;</code> 每次运行结果可能都不一样。局部变量不赋初值就是随机值，累加前必须先写 <code class="inline-code">= 0</code>。</p>
+</div>
+</section>
+<section id="step6">
+<h2 class="section-num"><span class="num-badge">6</span> 六、真题实战</h2>
+<div class="card primary">
+<div class="card-title">📊 本讲真题概览</div>
+<p style="margin-bottom:4px">覆盖 2023年3月 ~ 2026年12月 共 <strong>16 场</strong>考试，含 <strong>22 道选择题</strong> + <strong>32 道判断题</strong>，共 54 题。</p>
+<p style="margin:0;font-size:14px;color:var(--text-tertiary)">提示：点击「显示答案」按钮查看答案及解析。建议先自己做一遍再看。</p>
+</div>
+<div class="card flat" style="border-left:4px solid var(--purple);background:var(--purple-light)">
+<div class="card-title" style="color:var(--purple-dark)">🔹 数据类型、取值范围与浮点误差（14 题）</div>
+<p>bool 与 char 各 256 种取值、int 会溢出、double 固定 8 字节、浮点数算不准。</p>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 1（2023年3月第3题）</div>
+<p>下列关于 C++语言的叙述，不正确的是（　　）。</p>
+<p>A. double 类型的变量占用内存的大小是浮动的</p>
+<p>B. bool 类型的变量占用 1 字节内存</p>
+<p>C. int 类型变量的取值范围不是无限的</p>
+<p>D. char 类型的变量有 256 种取值</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：A</strong><br>解析：double 占 8 字节是固定的，与数值大小无关，A 错。bool 占 1 字节、int 有范围上限、char 共 256 种取值，B、C、D 都正确。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 2（2023年6月第3题）</div>
+<p>下列关于 C++语言的叙述，正确的是（　　）。</p>
+<p>A. char 类型变量不能赋值给 int 类型的变量。</p>
+<p>B. 两个 int 类型变量相乘，计算结果还是 int 类型。</p>
+<p>C. 计算两个 int 类型变量相乘时，如果乘积超出了 int 类型的取值范围，程序会报错崩溃。</p>
+<p>D. 计算两个 double 类型变量相除时，如果除数的值为 0.0,程序会报错崩溃。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：两个 int 相乘，结果仍是 int，溢出时不报错、直接回绕，所以 B 对、C 错。char 可以赋给 int（自动提升），除数为 0.0 得 inf 不崩溃，A、D 错。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 3（2023年6月第9题）</div>
+<p>以下哪个循环语句会无限次执行?( )（　　）</p>
+<p>A. for (int a = 0; a; a++) ;</p>
+<p>B. for (bool b = false; b &lt;= true; b++) ;</p>
+<p>C. for (char c = 'A'; c &lt; 'z'; c++) ;</p>
+<p>D. for (double d = 0.0; d &lt; 10.0; d += 0.001) ;</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：<code class="inline-code">bool b</code> 参与 <code class="inline-code">b++</code> 后仍只能是 true(1)，<code class="inline-code">b &lt;= true</code> 永远成立，循环停不下来，选 B。A 的条件 <code class="inline-code">a</code> 一开始就是 0，一次都不执行；C、D 都会正常结束。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 4（2024年3月判断第7题）</div>
+<p>bool() 函数用于将给定参数或表达式转换为布尔类型。语句 bool(-1) 返回的是 false 值。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：bool 转换的规则是非 0 即 true，-1 是非 0，<code class="inline-code">bool(-1)</code> 返回 true。题干说返回 false，错误。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 5（2024年9月判断第7题）</div>
+<p>下面C++代码能求整数N和M之间所有整数之和，包含N和M。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int N, M, Sum;
+
+cin &gt;&gt; N &gt;&gt; M;
+
+if (N &gt; M){
+    int tmp = N;
+    N = M, M = tmp;
+}
+
+for (int i = N; i &lt; M+1; i++)
+    Sum += i;
+
+cout &lt;&lt; Sum;</code></pre></div>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：<code class="inline-code">Sum</code> 只声明没有赋初值，随机初值参与累加，结果不确定，不能保证求出正确和。说法错误。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 6（2024年12月第5题）</div>
+<p>下面C++代码的相关说法中，正确的是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int tnt;
+for (int i=0; i&lt;10; i++)
+    tnt += i;
+cout &lt;&lt; tnt;</code></pre></div>
+<p>A. 上述代码执行后其输出相当于求1-10的和(包含10)</p>
+<p>B. 上述代码执行后其输出相当于求1-10的和(不包含10)</p>
+<p>C. 上述代码执行后其输出相当于求0-10的和(不包含10)</p>
+<p>D. 上述代码执行后将输出不确定的值</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：D</strong><br>解析：<code class="inline-code">tnt</code> 未初始化，<code class="inline-code">tnt += i</code> 是在随机值上加，输出不确定，D 正确。它不是从 0 开始累加，所以 A、B、C 都不成立。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 7（2026年3月判断第3题）</div>
+<p>下面的 C++ 代码段执行时将报错，因为10是整数类型，a 是布尔类型。由于类型不同，不能进行加法运算。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">bool a = true;
+cout &lt;&lt; (10 + a);</code></pre></div>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：bool 会自动提升为 int（true 为 1），<code class="inline-code">10 + a</code> 得 11，类型不同并不会报错。说法错误。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 8（2026年9月第4题）</div>
+<p>执行如下 C++ 代码，其输出是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">cout &lt;&lt; (bool(5) + bool(-5) + bool(5.0));</code></pre></div>
+<p>A. 0</p>
+<p>B. 1</p>
+<p>C. 2</p>
+<p>D. 3</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：D</strong><br>解析：<code class="inline-code">bool(5)</code>、<code class="inline-code">bool(-5)</code>、<code class="inline-code">bool(5.0)</code> 都是非 0，全部为 true 即 1，三者相加为 3，输出 3。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 9（2025年3月判断第4题）</div>
+<p>C++表达式 (sqrt(N) * sqrt(N)) == N 中的N如果为正整数，则表达式的值为true,相当于开平方后平方是本身。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：开平方再平方会引入浮点误差，<code class="inline-code">sqrt(N)*sqrt(N)</code> 可能等于 <code class="inline-code">N - 0.0000001</code>，用 <code class="inline-code">==</code> 比较就不成立。说法错误。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 10（2025年12月第5题）</div>
+<p>某同学执行C++代码时 printf("%g\n", (3 + 3.1415926535)); 输出 6.14159 ,其原因最可能是（　　）。</p>
+<p>A. C++中整数和浮点数相加时，整数会被转换为浮点数，而某些十进制小数无法精确表示为二进制小数，从而产生某些舍入误差。</p>
+<p>B. C++的 printf 函数在输出浮点数时根据格式有默认小数点位数，因此输出了较少的位数。</p>
+<p>C. 3.1415926535 是一个无限循环小数，在计算机中无法精确表示。</p>
+<p>D. 由于计算机CPU的运算错误导致。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：<code class="inline-code">%g</code> 会按有效数字位数输出，默认 6 位，所以 <code class="inline-code">6.1415926535</code> 只显示 <code class="inline-code">6.14159</code>。这是格式控制的默认行为，不是浮点误差，也不是 CPU 出错。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 11（2025年12月判断第3题）</div>
+<p>C++表达式 10 / 0.333333 == 10 / (1 / 3) 的值为 true 。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：<code class="inline-code">1/3</code> 是两个 int 整除，得 0，<code class="inline-code">10/0</code> 直接出错；而 <code class="inline-code">10/0.333333</code> 约等于 30.00003。两边都不可能相等，说法错误。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 12（2026年3月第5题）</div>
+<p>某同学执行C++代码 cout &lt;&lt; ((0.1 + 0.2) == 0.3) 时输出 0 ,下面最可能的原因是（　　）。</p>
+<p>A. C++的 + 运算符在处理小数时存在bug</p>
+<p>B. 0.1 、 0.2 和 0.3 在计算机中无法用二进制浮点数精确表示，导致 0.1 + 0.2 的结果与 0.3 存在微小误差</p>
+<p>C. == 运算符不能用于比较浮点数，只能用于整数</p>
+<p>D. 因为 0.1 + 0.2 的数学结果不等于 0.3</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：十进制 0.1、0.2、0.3 转成二进制都是无限循环小数，只能近似存储，相加后与 0.3 差一点点，<code class="inline-code">==</code> 判为假输出 0。这是精度问题，不是运算符错误。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 13（2026年6月第5题）</div>
+<p>小明在某开发环境中执行 C++ 代码 cout &lt;&lt; (2.5 + 2.25) &lt;&lt; ' ' &lt;&lt; (2.2 + 2.1) 时输出 4.75 4.300000000000001 ,其原因最可能是（　　）。</p>
+<p>A. C++ 的 + 运算符在处理浮点数时有时正确，有时错误</p>
+<p>B. 某些浮点数难以精确表示，导致微小误差</p>
+<p>C. + 运算符不能用于浮点数，只能用于整数</p>
+<p>D. 因为 cout 函数难以输出太长的数值</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：2.5 与 2.25 都能用二进制精确表示，所以得 4.75；2.2 与 2.1 不能，相加后末尾多出 0000001。这是浮点表示的固有误差，不是运算符时对时错。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 54（2026年12月判断第2题）</div>
+<p>执行 C++ 语句 cout &lt;&lt; ( 3.24 - 3.0 == 0.24 ) 将可能输出 0 。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：0.24 的二进制表示是无限循环小数，3.24 - 3.0 实际得到 0.24000000000000021，与字面量 0.24 并不相等，<code class="inline-code">==</code> 比较为假，输出 0。浮点数不能直接用 == 判断相等，就是这个道理。说法正确。</div></div>
+</div>
+<div class="card flat" style="border-left:4px solid var(--purple);background:var(--purple-light)">
+<div class="card-title" style="color:var(--purple-dark)">🔹 类型转换与整除截断（21 题）</div>
+<p>有 double 参与就升级、整除向零截断、强制转换只砍小数、复合赋值转回左类型。</p>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 14（2023年3月第8题）</div>
+<p>如果 a、b、c 和 d 都是 int 类型的变量，则下列哪个表达式能够正确计算它们的平均值?（　　）</p>
+<p>A. (a + b + c + d) / 4</p>
+<p>B. (a + b + c + d) % 4</p>
+<p>C. (a + b + c + d) / 4.0</p>
+<p>D. (a + b + c + d) % 4.0</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：C</strong><br>解析：四个 int 相加仍是 int，除以 4 会整除丢掉小数。要得到平均值必须让除法带上小数：<code class="inline-code">/ 4.0</code> 使结果升级为 double。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 15（2023年3月判断第10题）</div>
+<p>表达式(10.0 / 2)的计算结果为 5.0,且结果类型为 double。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：<code class="inline-code">10.0</code> 是 double，除以 2 后结果升级为 double，值 5.0、类型 double。说法正确。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 16（2023年6月第7题）</div>
+<p>如果 a 为 int 类型的变量，b 为 char 类型的变量，则下列哪个语句不符合 C++语法?( )（　　）</p>
+<p>A. a = a + 1.0;</p>
+<p>B. a = (int)(b - '0');</p>
+<p>C. b = (char)(a + '0');</p>
+<p>D. (int)b = a;</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：D</strong><br>解析：<code class="inline-code">(int)b</code> 是强制转换得到的一个临时值，不是变量，不能被赋值，所以 D 不符合语法。A、B、C 都是合法赋值。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 17（2023年6月第8题）</div>
+<p>如果用两个 int 类型的变量 a 和 b 分别表达平行四边形的两条边长，用 int 类型的变量 h 表达 a 边对应的高，则下列哪个表达式不能用来计算 b 边对应的高?( )（　　）</p>
+<p>A. a / b * (0.0 + h)</p>
+<p>B. (0.0 + a * h) / b</p>
+<p>C. a * h / (b + 0.0)</p>
+<p>D. (a + 0.0) * h / b</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：A</strong><br>解析：求 b 边的高是 <code class="inline-code">a*h/b</code>，必须保证除法是浮点除法。A 先算 <code class="inline-code">a/b</code>，两个 int 整除已经丢掉小数，再乘也补不回来，所以它算不对。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 18（2023年6月判断第5题）</div>
+<p>如果 a 是 double 类型的变量，而且值为 3.5,则表达式 a * 10 的计算结果为 35,且结果类型为 int。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：<code class="inline-code">a</code> 是 double，<code class="inline-code">a * 10</code> 结果仍是 double，值为 35.0 不是 int 的 35。说法错误。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 19（2023年9月第5题）</div>
+<p>C++表达式 int(-123.123 / 10) 的值是（　　）。</p>
+<p>A. -124</p>
+<p>B. -123</p>
+<p>C. -13</p>
+<p>D. -12</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：D</strong><br>解析：先算 <code class="inline-code">-123.123 / 10 = -12.3123</code>，再取 int 截断小数部分得 -12。注意是向零截断，不是向下取整成 -13。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 20（2023年9月判断第3题）</div>
+<p>C++表达式 7.8 / 2 的值为 3.9 ,类型为 float 。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：<code class="inline-code">7.8</code> 是 double，除以 2 结果仍是 double，类型是 double 而不是 float。说法错误。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 21（2023年12月判断第1题）</div>
+<p>C++表达式 -7/2 的值为整数-3。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：C++ 整除向零取整，-7/2 = -3.5 砍掉小数得 -3。说值为整数 -3，正确。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 22（2023年12月判断第7题）</div>
+<p>在C++代码中，运算符只能处理相同的数据类型，不同类型之间必须转换为相同的数据类型。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：运算符可以处理不同类型：<code class="inline-code">3 + 4.5</code> 会自动把 int 提升为 double，不需要程序员手动转换。说法错误。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 23（2023年12月判断第8题）</div>
+<p>在C++代码中，虽然变量都有数据类型，但同一个变量也可以先后用不同类型的值赋值。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：变量有固定类型，但可以先后赋不同类型的值，赋值时自动转换（如 int 变量赋 3.9 得 3）。说法正确。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 24（2024年3月判断第1题）</div>
+<p>如果有以下C++代码：那么 cout &lt;&lt; t 的结果为 28.5 。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">double s;
+int t;
+s = 18.5;
+t = int(s) + 10;</code></pre></div>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：<code class="inline-code">int(s) + 10 = 18 + 10 = 28</code>，t 是 int，输出 28 而不是 28.5。说法错误。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 25（2024年6月判断第3题）</div>
+<p>C++表达式 int(12.56) 的值为13。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：<code class="inline-code">int(12.56)</code> 只截断小数部分，得 12；四舍五入才会是 13。说法错误。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 26（2024年9月第6题）</div>
+<p>假定变量a和b可能是整型、字符型或浮点型，则下面C++代码执行时先后输入 -2 和 3.14 后，其输出不可能是（　　）。[已知字符 '+'、'-'、'=' 的ASCII码值分别是43、45和61]</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">cin &gt;&gt; a;
+cin &gt;&gt; b;
+cout &lt;&lt; (a + b);</code></pre></div>
+<p>A. 1</p>
+<p>B. 1.14</p>
+<p>C. 47</p>
+<p>D. 将触发异常</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：D</strong><br>解析：a 为 char 时读入 <code class="inline-code">'-'</code>（45），剩下的 <code class="inline-code">2</code> 被 b 读走，45 + 2 = 47，所以 47 可能出现；a、b 为 int 得 1，b 为 double 得 1.14。任何组合都不抛异常，D 不可能。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 27（2025年6月第3题）</div>
+<p>下面C++代码执行后的输出是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int a=3;
+float b = 3.5;
+cout &lt;&lt; (a *= b);</code></pre></div>
+<p>A. 3</p>
+<p>B. 3.5</p>
+<p>C. 10</p>
+<p>D. 11</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：C</strong><br>解析：<code class="inline-code">a *= b</code> 等价于 <code class="inline-code">a = a * b</code>，先算 3 × 3.5 = 10.5，再转回 int 截断得 10，输出 10。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 28（2025年6月判断第5题）</div>
+<p>下面C++代码编译时将报错，因为字符变量 a 被赋值了浮点值。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">char a = '1';
+a = 45.6;
+cout &lt;&lt; a;</code></pre></div>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：char 变量赋浮点值只做隐式转换（45.6 → 45），编译器最多给警告，不会报错。说法错误。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 29（2025年6月判断第6题）</div>
+<p>下面C++代码执行时如输入59.99,将输出及格两个汉字。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int score;
+cout &lt;&lt; "请输入学生成绩: ";
+cin &gt;&gt; score;
+if (score &lt; 60)
+    cout &lt;&lt; "不及格";
+else
+    cout &lt;&lt; "及格";</code></pre></div>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：<code class="inline-code">cin &gt;&gt; score</code> 读 int，遇到小数点就停，score 得 59；59 &lt; 60 输出「不及格」。说法错误。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 30（2025年9月判断第2题）</div>
+<p>在C++代码中，假设N为正整数且大于100,则 N / 100 将舍弃个位和十位，如N为1234则 cout &lt;&lt; (N / 100) 将输出 12 。如果N小于100,则其值为 0 。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：1234/100 = 12，确实舍弃了个位与十位；N 小于 100 时整除得 0。说法正确。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 31（2025年9月判断第5题）</div>
+<p>下面C++代码执行时如输入 99.99 ,将输出及格两个汉字。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int score;
+cout &lt;&lt; "请输入学生成绩：";
+cin &gt;&gt; score;
+if (score &gt;= 60)
+    printf("及格");
+else
+    printf("不及格");</code></pre></div>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：<code class="inline-code">cin &gt;&gt; score</code> 读 int 时只取 99，99 &gt;= 60 输出「及格」。说法正确。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 32（2026年6月第3题）</div>
+<p>有关如下 C++ 代码的说法，正确的是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">float a = 3 + 3.5;
+cout &lt;&lt; a;</code></pre></div>
+<p>A. 代码执行将报错。如果将 a = 3 + 3.5 改为 a = float(3) + 3.5 将能正常执行。</p>
+<p>B. 代码执行将报错。如果将 a = 3 + 3.5 改为 a = 3.0 + 3.5 将能正常执行。</p>
+<p>C. 代码能正常执行，将输出 6 。</p>
+<p>D. 代码能正常执行，将输出 6.5 。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：D</strong><br>解析：<code class="inline-code">3 + 3.5</code> 中 int 自动提升为 double，结果 6.5，赋给 float 仍是 6.5，程序正常。不会报错，也不会截断成 6。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 33（2026年6月判断第3题）</div>
+<p>执行 C++ 语句 cout &lt;&lt; (int(3.5) * 2) 将输出 6 。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：<code class="inline-code">int(3.5)</code> 得 3，再乘 2 得 6，输出 6。说法正确。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 34（2026年9月第3题）</div>
+<p>执行如下 C++ 代码，其输出是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">cout &lt;&lt; (3 == 3.0);</code></pre></div>
+<p>A. 1</p>
+<p>B. 1.0</p>
+<p>C. 0</p>
+<p>D. -1</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：A</strong><br>解析：比较时 int 3 自动提升为 double，<code class="inline-code">3 == 3.0</code> 成立，结果为 true，<code class="inline-code">cout</code> 输出 1。</div></div>
+</div>
+<div class="card flat" style="border-left:4px solid var(--purple);background:var(--purple-light)">
+<div class="card-title" style="color:var(--purple-dark)">🔹 ASCII 与字符运算（19 题）</div>
+<p>数字字符减 '0' 转数值、字母区间用两个比较连接、char 参与算术就变整数。</p>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 35（2023年3月第12题）</div>
+<p>如果 a 为 char 类型的变量，下列哪个表达式可以正确判断“a 是小写字母”?（　　）</p>
+<p>A. a &lt;= a &lt;= z</p>
+<p>B. a - 'a' &lt;= 'z' - 'a'</p>
+<p>C. 'a' &lt;= a &lt;= 'z'</p>
+<p>D. a &gt;= 'a' &amp;&amp; a &lt;= 'z'</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：D</strong><br>解析：判断区间必须写成两个比较再用 <code class="inline-code">&amp;&amp;</code> 连接。A、C 是连写比较，先算左边得 0/1 再比右边，逻辑错；B 少了左边界。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 36（2023年3月判断第5题）</div>
+<p>如果 a 是 int 类型的变量，而且值为 1,则表达式'a'的值为'1'。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：<code class="inline-code">'a'</code> 是字符常量，值为 97，与 int 变量的值 1 无关，更不可能等于字符 <code class="inline-code">'1'</code>（49）。说法错误。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 37（2023年3月判断第9题）</div>
+<p>如果 a 为 char 类型的变量，且取值为小写字母，则执行语句 a = a - 'a' + 'A';后，a 的值会变为与原值对应的大写字母。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：小写字母在 ASCII 表中比对应大写字母大 32，<code class="inline-code">a - 'a' + 'A'</code> 正好减去这个差值，得到对应大写字母。说法正确。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 38（2023年6月第10题）</div>
+<p>如果 a 为 char 类型的变量，且 a 的值为'C'(已知'C'的 ASCII 码为 67), 则执行 cout &lt;&lt; (a + 2);会输出（　　）。</p>
+<p>A. E</p>
+<p>B. C+2</p>
+<p>C. C2</p>
+<p>D. 69</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：D</strong><br>解析：<code class="inline-code">a + 2</code> 中 char 自动提升为 int，67 + 2 = 69，<code class="inline-code">cout</code> 输出整数 69。要输出 E 需要写 <code class="inline-code">char(a + 2)</code>。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 39（2023年6月第12题）</div>
+<p>如果 a 为 char 类型的变量，下列哪个表达式可以正确判断“a 是数字”? ( )（　　）</p>
+<p>A. '0' &lt;= a &amp;&amp; a &lt;= '9'</p>
+<p>B. '1' &lt;= a &amp;&amp; a &lt;= '0'</p>
+<p>C. '0' &lt;= a &lt;= '9'</p>
+<p>D. '1' &lt;= a &lt;= '0'</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：A</strong><br>解析：数字字符 <code class="inline-code">'0'</code>~<code class="inline-code">'9'</code> 连续排列，判断必须写 <code class="inline-code">'0' &lt;= a &amp;&amp; a &lt;= '9'</code>。C、D 是连写比较，B 的区间反了。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 40（2023年6月第13题）</div>
+<p>在下列代码的横线处填写（　　）,使得输出是 9。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+int main() {
+    char a = '3', b = '6';
+    cout &lt;&lt; ________; // 在此处填入代码
+    return 0;
+}</code></pre></div>
+<p>A. (a + b)</p>
+<p>B. (a + b - '0')</p>
+<p>C. (char)(a + b)</p>
+<p>D. (char)(a + b - '0')</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：D</strong><br>解析：<code class="inline-code">a + b</code> 得 105（'3' 的 51 加 '6' 的 54），减去 <code class="inline-code">'0'</code> 的 48 得 57，正好是字符 <code class="inline-code">'9'</code>；不加强制转换会输出整数 57。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 41（2023年6月判断第9题）</div>
+<p>如果 a 为 char 类型的变量，且取值为大写字母'F',则执行语句 a = a + 1; 后，a 的值会变为大写字母'G'。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：<code class="inline-code">'F'</code> 的 ASCII 是 70，加 1 得 71，对应 <code class="inline-code">'G'</code>，赋回 char 变量后就是 G。说法正确。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 42（2023年9月第13题）</div>
+<p>下面图形每一行从字母A开始，以ABC方式重复。行数为输入的整数。请在C++代码段横线处填入合适代码（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int N = 0;
+cout &lt;&lt; "请输入行列数量：";
+cin &gt;&gt; N;
+for (int i = 1; i &lt; N + 1; i++) {
+    for (int j = 0; j &lt; i; j++)
+        cout &lt;&lt; ________; // 此处填写代码
+    cout &lt;&lt; endl;
+}</code></pre></div>
+<p>A. 'A' + j / 3</p>
+<p>B. (char)('A' + j / 3)</p>
+<p>C. 'A' + j % 3</p>
+<p>D. (char)('A' + j % 3)</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：D</strong><br>解析：要输出字符必须强制转成 char，且每行从 A 开始循环要用 <code class="inline-code">j % 3</code>。<code class="inline-code">j / 3</code> 每三个才变一次，输出会变成 AAA BBB。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 43（2023年12月判断第2题）</div>
+<p>C++表达式 2*int('9')*2 的值为36。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：<code class="inline-code">'9'</code> 的 ASCII 是 57，<code class="inline-code">2 * 57 * 2 = 228</code>，不是 36。说法错误。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 44（2024年3月判断第5题）</div>
+<p>C++中 cout &lt;&lt; float(2022) 与 cout &lt;&lt; float('2022') 运行后的输出结果均为2022。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：<code class="inline-code">float('2022')</code> 里的 <code class="inline-code">'2022'</code> 是多字符常量，本身不合法，两段输出不可能都是 2022。说法错误。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 45（2024年3月判断第6题）</div>
+<p>已知 A 的ASCII码值为65,表达式 int('C')+abs(-5.8) 的值为72.8。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：<code class="inline-code">int('C') = 67</code>，<code class="inline-code">abs(-5.8) = 5.8</code>，67 + 5.8 = 72.8，结果类型是 double。说法正确。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 46（2024年6月判断第1题）</div>
+<p>执行C++代码 cout &lt;&lt; '9'+'1'; 的输出为10。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：<code class="inline-code">'9' + '1'</code> 是 57 + 49 = 106，输出 106 而不是 10。要输出 10 得写 <code class="inline-code">'9' - '0' + ('1' - '0')</code>。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 47（2024年9月判断第5题）</div>
+<p>定义C++的 int 类型的变量 ch ,而且值为 '1' ,则语句 cout &lt;&lt; int(ch); 的输出为 1 。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：<code class="inline-code">int ch = '1'</code> 存的是 49，<code class="inline-code">int(ch)</code> 输出 49 而不是 1。要得到 1 应写 <code class="inline-code">ch - '0'</code>。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 48（2025年9月第14题）</div>
+<p>下面C++代码执行，其输出是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int a=9, b=27;
+a = 'a' + 'b';
+b = 'a' - 'b';
+a = a - b;
+cout &lt;&lt; a &lt;&lt; ' ' &lt;&lt; b &lt;&lt; endl;</code></pre></div>
+<p>A. 196 -1</p>
+<p>B. 27 9</p>
+<p>C. 98 97</p>
+<p>D. 不确定</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：A</strong><br>解析：<code class="inline-code">a = 'a'+'b' = 195</code>，<code class="inline-code">b = 'a'-'b' = -1</code>，<code class="inline-code">a = a - b = 195 + 1 = 196</code>，输出 <code class="inline-code">196 -1</code>。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 49（2025年9月判断第6题）</div>
+<p>执行下面的C++代码时输入 123 ,则输出是 DCB 。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int a;
+cin &gt;&gt; a;
+while(a){
+    cout &lt;&lt; 'A'+a%10;
+    a /= 10;
+}</code></pre></div>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：<code class="inline-code">'A' + a % 10</code> 是整数运算，输出的是 68、67、66 这样的数字，不会显示成字母 DCB。说法错误。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 50（2025年9月判断第10题）</div>
+<p>C++代码 cout &lt;&lt; ('5'+4); 执行后的输出为 9 。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：<code class="inline-code">'5'</code> 是 53，加 4 得 57，<code class="inline-code">cout</code> 输出 57 而不是 9。说法错误。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 51（2025年12月判断第6题）</div>
+<p>C++代码中对表达式 ('Z' - 'A') &lt; ('z' - 'A') 的结果输出为 0 。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：<code class="inline-code">'Z'-'A' = 25</code>，<code class="inline-code">'z'-'A' = 57</code>，25 &lt; 57 成立，结果为 1，输出 1 而不是 0。说法错误。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 52（2026年3月判断第2题）</div>
+<p>C++ 语句 cout &lt;&lt; ('4' % '2' == '2' * '2' % 2); 执行后的输出是1。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：<code class="inline-code">'4'%'2' = 52%50 = 2</code>，<code class="inline-code">'2'*'2'%2 = 2500%2 = 0</code>，2 == 0 为假，输出 0 而不是 1。说法错误。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 53（2026年9月判断第3题）</div>
+<p>C++ 表达式 2 * - '2' / 4 的值是 -1 。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：<code class="inline-code">'2'</code> 是 50，<code class="inline-code">2 * (-50) / 4 = -100/4 = -25</code>，不是 -1。说法错误。</div></div>
+</div>
+</section>
+<section id="cheatsheet"><hr class="divider">
+<h2 class="section-num"><span class="num-badge">📋</span> 知识速查卡</h2>
+<h3>类型速查</h3>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>类型</th>
+<th>字节</th>
+<th>关键点</th>
+</tr></thead>
+<tbody>
+<tr><td>bool</td><td>1</td><td>非 0 即 true</td></tr>
+<tr><td>char</td><td>1</td><td>256 种取值，存 ASCII</td></tr>
+<tr><td>int</td><td>4</td><td>会溢出，溢出报错不提示</td></tr>
+<tr><td>double</td><td>8</td><td>固定大小，有精度误差</td></tr>
+</tbody></table></div>
+<h3>转换速查</h3>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>写法</th>
+<th>结果</th>
+</tr></thead>
+<tbody>
+<tr><td><code class="inline-code">7 / 2</code></td><td>3</td></tr>
+<tr><td><code class="inline-code">7 / 2.0</code></td><td>3.5</td></tr>
+<tr><td><code class="inline-code">int(3.9)</code></td><td>3</td></tr>
+<tr><td><code class="inline-code">int(-3.9)</code></td><td>-3</td></tr>
+<tr><td><code class="inline-code">char(45)</code></td><td><code class="inline-code">'-'</code></td></tr>
+<tr><td><code class="inline-code">a *= 1.5</code>（a 为 int）</td><td>结果转回 int</td></tr>
+</tbody></table></div>
+<h3>ASCII 速查</h3>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>需求</th>
+<th>写法</th>
+</tr></thead>
+<tbody>
+<tr><td>数字字符转数值</td><td><code class="inline-code">c - '0'</code></td></tr>
+<tr><td>数值转数字字符</td><td><code class="inline-code">char(v + '0')</code></td></tr>
+<tr><td>小写转大写</td><td><code class="inline-code">c - 'a' + 'A'</code></td></tr>
+<tr><td>大写转小写</td><td><code class="inline-code">c - 'A' + 'a'</code></td></tr>
+<tr><td>判断小写字母</td><td><code class="inline-code">c &gt;= 'a' &amp;&amp; c &lt;= 'z'</code></td></tr>
+<tr><td>判断数字字符</td><td><code class="inline-code">c &gt;= '0' &amp;&amp; c &lt;= '9'</code></td></tr>
+</tbody></table></div>
+<div class="card danger">
+<div class="card-title">🦸 本章黄金法则</div>
+<ol>
+<li>两个整数相除结果还是整数，向零截断；要小数必须让其中一个变成浮点数。</li>
+<li>强制转换只砍小数，不四舍五入；复合赋值算完会转回左边的类型。</li>
+<li>char 存的是 ASCII 码，参与算术就变成整数，输出字符要套 char()。</li>
+<li>判断字符区间必须写两个比较用 &amp;&amp; 连接，连写比较一定错。</li>
+<li>浮点数不能用 == 比较，未初始化变量不是 0 而是随机值。</li>
+</ol>
+</div>
+</section>
+</div></main>
+<button class="back-to-top" id="backToTop">↑</button>
+<script>
+const navLinks=document.querySelectorAll('.nav-link');const secs=[];
+navLinks.forEach(l=>{const h=l.getAttribute('href');if(h&&h.startsWith('#')){const e=document.getElementById(h.slice(1));if(e)secs.push({el:e,link:l})}});
+function updateActive(){const sy=window.scrollY+80;let cur=secs[0];for(const s of secs){if(s.el.offsetTop<=sy)cur=s}for(const s of secs)s.link.classList.remove('active');if(cur)cur.link.classList.add('active')}
+window.addEventListener('scroll',updateActive);window.addEventListener('load',updateActive);
+const b=document.getElementById('backToTop');window.addEventListener('scroll',()=>b.classList.toggle('visible',window.scrollY>500));b.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+const mt=document.getElementById('menuToggle'),sb=document.getElementById('sidebar');mt.addEventListener('click',()=>{sb.classList.toggle('open');mt.textContent=sb.classList.contains('open')?'✕':'☰'});navLinks.forEach(l=>{l.addEventListener('click',()=>{if(window.innerWidth<=900){sb.classList.remove('open');mt.textContent='☰'}})});
+function toggleAnswer(b){const c=b.nextElementSibling;const o=c.classList.contains('open');if(o){c.classList.remove('open');b.classList.remove('open');b.innerHTML='<span class=\"arrow\">▶</span> 显示答案'}else{c.classList.add('open');b.classList.add('open');b.innerHTML='<span class=\"arrow\">▶</span> 隐藏答案'}}
+
+// Card Color Cycling
+document.addEventListener('DOMContentLoaded',function(){const colors=['purple','pink','teal','indigo','orange'];const cards=document.querySelectorAll('#step6>.card.success');cards.forEach((card,i)=>{card.classList.remove('success');card.classList.add(colors[i%colors.length])})});
+</script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    document.querySelectorAll('pre code').forEach(function(block) {
+        hljs.highlightElement(block);
+    });
+});
+</script>
+</body></html>

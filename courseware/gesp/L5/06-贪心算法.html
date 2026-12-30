@@ -1,769 +1,832 @@
-<!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-<meta charset="UTF-8">
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>GESP五级培训 · 贪心算法</title>
-<link rel="stylesheet" href="/vendor/highlight/atom-one-dark.min.css">
 <style>
-:root {
-    --bg: #fafbfc;
-    --surface: #ffffff;
-    --surface-alt: #f8f9fb;
-    --text: #1a1d28;
-    --text-secondary: #5a6072;
-    --text-tertiary: #8b8fa3;
-    --border: #e4e7ed;
-    --border-light: #eef0f4;
-    --primary: #4f6ef7;
-    --primary-light: #eef2ff;
-    --primary-dark: #3b54d4;
-    --accent: #f59e0b;
-    --accent-light: #fffbeb;
-    --accent-dark: #d97706;
-    --success: #10b981;
-    --success-light: #ecfdf5;
-    --danger: #ef4444;
-    --danger-light: #fef2f2;
-    --font-mono: 'SF Mono','Cascadia Code','Consolas','Monaco',monospace;
-    --font-sans: -apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;
-    --purple: #8b5cf6;
-    --purple-light: #f5f3ff;
-    --purple-dark: #6d28d9;
-    --pink: #ec4899;
-    --pink-light: #fdf2f8;
-    --pink-dark: #be185d;
-    --teal: #14b8a6;
-    --teal-light: #f0fdfa;
-    --teal-dark: #0d9488;
-    --orange: #f97316;
-    --orange-light: #fff7ed;
-    --orange-dark: #c2410c;
-    --indigo: #6366f1;
-    --indigo-light: #eef2ff;
-    --indigo-dark: #4338ca;
-    --gray-50: #f8fafc;
-    --gray-100: #f1f5f9;
-    --gray-200: #e2e8f0;
-    --gray-700: #334155;
-    --gray-800: #1e293b;
-    --shadow-sm: 0 1px 2px rgba(0,0,0,.05);
-    --shadow-md: 0 4px 12px rgba(0,0,0,.08);
-    --shadow-lg: 0 8px 24px rgba(0,0,0,.12);
-}
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:var(--font-sans);background:var(--bg);color:var(--text);line-height:1.7;display:flex;flex-direction:row;min-height:100vh}
-
+:root{--bg:#fafbfc;--surface:#ffffff;--surface-alt:#f8f9fb;--text:#1a1d28;--text-secondary:#5a6072;--text-tertiary:#8b8fa3;--border:#e4e7ed;--border-light:#eef0f4;--primary:#4f6ef7;--primary-light:#eef2ff;--primary-dark:#3b54d4;--accent:#f59e0b;--accent-light:#fffbeb;--accent-dark:#d97706;--success:#10b981;--success-light:#ecfdf5;--danger:#ef4444;--danger-light:#fef2f2;--font-mono:'SF Mono','Cascadia Code','Consolas','Monaco',monospace;--font-sans:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;--purple:#8b5cf6;--purple-light:#f5f3ff;--purple-dark:#6d28d9;--pink:#ec4899;--pink-light:#fdf2f8;--pink-dark:#be185d;--teal:#14b8a6;--teal-light:#f0fdfa;--teal-dark:#0d9488;--orange:#f97316;--orange-light:#fff7ed;--orange-dark:#c2410c;--indigo:#6366f1;--indigo-light:#eef2ff;--indigo-dark:#4338ca;--gray-50:#f8fafc;--gray-100:#f1f5f9;--gray-800:#1e293b;--shadow-sm:0 1px 2px rgba(0,0,0,.05);--shadow-md:0 4px 12px rgba(0,0,0,.08);--shadow-lg:0 8px 24px rgba(0,0,0,.12)}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}body{font-family:var(--font-sans);background:var(--bg);color:var(--text);line-height:1.7;display:flex;flex-direction:row;min-height:100vh}
 nav.sidebar{position:fixed;top:0;left:0;width:236px;height:100vh;overflow-y:auto;background:var(--surface);border-right:1px solid var(--border);padding:20px 0;z-index:100;flex-shrink:0}
-.sidebar-logo{display:flex;align-items:center;gap:10px;padding:0 20px 16px;border-bottom:1px solid var(--border);margin-bottom:12px;font-weight:700;font-size:15px;color:var(--primary)}
-.sidebar-logo .icon{font-size:22px}
-.nav-section{margin-bottom:8px}
-.nav-section-title{padding:6px 20px;font-size:11px;text-transform:uppercase;letter-spacing:0.5px;color:var(--text-tertiary);font-weight:600}
+.sidebar-logo{display:flex;align-items:center;gap:10px;padding:0 20px 16px;border-bottom:1px solid var(--border);margin-bottom:12px;font-weight:700;font-size:15px;color:var(--primary)}.sidebar-logo .icon{font-size:22px}
+.nav-section{margin-bottom:8px}.nav-section-title{padding:6px 20px;font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--text-tertiary);font-weight:600}
 .nav-link{display:block;padding:7px 20px 7px 24px;font-size:13.5px;color:var(--text-secondary);text-decoration:none;border-left:3px solid transparent;transition:all .15s;cursor:pointer}
-.nav-link:hover{color:var(--primary);background:var(--surface-alt)}
-.nav-link.active{color:var(--primary);border-left-color:var(--primary);background:var(--primary-light);font-weight:600}
-
-main.main-content{margin-left:236px;flex:1;min-width:0}
-.content-wrapper{max-width:880px;margin:0 auto;padding:40px 48px 80px}
-
-h1{font-size:2.2rem;font-weight:800;line-height:1.3;margin-bottom:4px;color:var(--text)}
-h2.section-num{font-size:1.35rem;font-weight:700;margin:44px 0 16px;padding:12px 0 10px 16px;color:var(--text);display:flex;align-items:center;gap:10px;position:relative;background:linear-gradient(to right,var(--primary-light),transparent);border-left:4px solid var(--primary);border-bottom:none;border-radius:0 8px 8px 0}
+.nav-link:hover{color:var(--primary);background:var(--surface-alt)}.nav-link.active{color:var(--primary);border-left-color:var(--primary);background:var(--primary-light);font-weight:600}
+main.main-content{margin-left:236px;flex:1;min-width:0}.content-wrapper{max-width:880px;margin:0 auto;padding:40px 48px 80px}
+h1{font-size:2.2rem;font-weight:800;line-height:1.3;margin-bottom:4px;color:var(--text)}h1 .sub{display:block;font-size:1rem;font-weight:400;color:var(--text-secondary);margin-top:6px}
+.subtitle-main{color:var(--text-tertiary);font-size:15px;margin-bottom:32px;padding-bottom:20px;border-bottom:1px solid var(--border)}
+h2.section-num{font-size:1.35rem;font-weight:700;margin:44px 0 16px;color:var(--text);display:flex;align-items:center;gap:10px;background:linear-gradient(to right,var(--primary-light),transparent);padding-left:16px;border-left:4px solid var(--primary);border-bottom:none;padding-bottom:0}
 h2 .num-badge{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:8px;background:var(--primary);color:#fff;font-size:14px;font-weight:700;flex-shrink:0}
-h3{font-size:1.1rem;font-weight:600;margin:28px 0 10px;color:var(--text)}
-h4{font-size:1rem;font-weight:600;margin:20px 0 8px;color:var(--text-secondary)}
-p{margin-bottom:14px;color:var(--text-secondary)}
-strong{color:var(--text);font-weight:600}
-ul,ol{margin:8px 0 16px;padding-left:24px;color:var(--text-secondary)}
-li{margin-bottom:6px}
-
+h3{font-size:1.1rem;font-weight:600;margin:28px 0 10px;color:var(--text)}h4{font-size:1rem;font-weight:600;margin:20px 0 8px;color:var(--text-secondary)}
+p{margin-bottom:14px;color:var(--text-secondary)}strong{color:var(--text);font-weight:600}
+ul,ol{margin:8px 0 16px;padding-left:24px;color:var(--text-secondary)}li{margin-bottom:6px}
 .card{border-radius:12px;padding:18px 22px;margin:20px 0;border:1.5px solid}
-.card.accent{background:var(--accent-light);border-color:var(--accent)}
-.card.accent .card-title{color:var(--accent-dark)}
-.card.primary{background:var(--primary-light);border-color:var(--primary)}
-.card.primary .card-title{color:var(--primary-dark)}
-.card.success{background:var(--success-light);border-color:var(--success)}
-.card.success .card-title{color:#047857}
-.card.danger{background:var(--danger-light);border-color:var(--danger)}
-.card.danger .card-title{color:#b91c1c}
-.card.purple{background:var(--purple-light);border-color:var(--purple)}
-.card.purple .card-title{color:var(--purple-dark)}
-.card.pink{background:var(--pink-light);border-color:var(--pink)}
-.card.pink .card-title{color:var(--pink-dark)}
-.card.teal{background:var(--teal-light);border-color:var(--teal)}
-.card.teal .card-title{color:var(--teal-dark)}
-.card.indigo{background:var(--indigo-light);border-color:var(--indigo)}
-.card.indigo .card-title{color:var(--indigo-dark)}
-.card.orange{background:var(--orange-light);border-color:var(--orange)}
-.card.orange .card-title{color:var(--orange-dark)}
-.card.flat{background:var(--surface);border-color:var(--border);box-shadow:var(--shadow-sm)}
-.card.flat .card-title{color:var(--text-secondary)}
-.card-title{font-weight:700;font-size:14px;margin-bottom:8px;text-transform:uppercase;letter-spacing:0.3px}
-.card p:last-child{margin-bottom:0}
-
+.card.accent{background:var(--accent-light);border-color:var(--accent)}.card.accent .card-title{color:var(--accent-dark)}
+.card.primary{background:var(--primary-light);border-color:var(--primary)}.card.primary .card-title{color:var(--primary-dark)}
+.card.success{background:var(--success-light);border-color:var(--success)}.card.success .card-title{color:#047857}
+.card.danger{background:var(--danger-light);border-color:var(--danger)}.card.danger .card-title{color:#b91c1c}
+.card.purple{background:var(--purple-light);border-color:var(--purple)}.card.purple .card-title{color:var(--purple-dark)}
+.card.pink{background:var(--pink-light);border-color:var(--pink)}.card.pink .card-title{color:var(--pink-dark)}
+.card.teal{background:var(--teal-light);border-color:var(--teal)}.card.teal .card-title{color:var(--teal-dark)}
+.card.indigo{background:var(--indigo-light);border-color:var(--indigo)}.card.indigo .card-title{color:var(--indigo-dark)}
+.card.orange{background:var(--orange-light);border-color:var(--orange)}.card.orange .card-title{color:var(--orange-dark)}
+.card.flat{background:var(--surface);border-color:var(--border);box-shadow:var(--shadow-sm)}.card.flat .card-title{color:var(--text-secondary)}
+.highlight-box{border-radius:10px;padding:16px 20px;margin:18px 0;border-left:4px solid;background:linear-gradient(135deg,var(--primary-light),#fff);font-size:14.5px}.highlight-box.green{background:linear-gradient(135deg,var(--success-light),#fff);border-color:var(--success)}.highlight-box.yellow{background:linear-gradient(135deg,var(--accent-light),#fff);border-color:var(--accent)}.highlight-box.purple{background:linear-gradient(135deg,var(--purple-light),#fff);border-color:var(--purple)}.highlight-box.red{background:linear-gradient(135deg,var(--danger-light),#fff);border-color:var(--danger)}.highlight-box .hb-title{font-weight:700;font-size:14px;margin-bottom:6px;display:flex;align-items:center;gap:6px}.highlight-box p:last-child{margin-bottom:0}
+.think-box{background:linear-gradient(135deg,#f0f4ff,#fff);border:1.5px dashed var(--indigo);border-radius:12px;padding:16px 20px;margin:18px 0}.think-box .tb-title{font-weight:700;color:var(--indigo-dark);font-size:14px;margin-bottom:6px;display:flex;align-items:center;gap:6px}.think-box p:last-child{margin-bottom:0}
+.warning-box{background:var(--danger-light);border:1.5px solid var(--danger);border-radius:10px;padding:14px 18px;margin:18px 0;font-size:14px;color:#991b1b}.warning-box .wb-title{font-weight:700;font-size:14px;margin-bottom:4px;display:flex;align-items:center;gap:6px;color:#b91c1c}.warning-box p:last-child{margin-bottom:0}.warning-box .code-block{margin:10px 0}
+.tip-box{background:linear-gradient(135deg,var(--accent-light),#fff);border:1.5px solid var(--accent);border-radius:10px;padding:14px 18px;margin:18px 0;font-size:14px}.tip-box .tip-title{font-weight:700;font-size:14px;margin-bottom:4px;display:flex;align-items:center;gap:6px;color:var(--accent-dark)}.tip-box p:last-child{margin-bottom:0}
+.key-point{display:inline-block;background:linear-gradient(135deg,var(--primary-light),#e0e7ff);color:var(--primary-dark);font-weight:600;padding:1px 10px;border-radius:4px;font-size:inherit}.key-point.success{background:linear-gradient(135deg,var(--success-light),#d1fae5);color:#047857}.key-point.warn{background:linear-gradient(135deg,var(--accent-light),#fef3c7);color:var(--accent-dark)}.key-point.danger{background:linear-gradient(135deg,var(--danger-light),#fee2e2);color:#b91c1c}
+.card-title{font-weight:700;font-size:14px;margin-bottom:8px;text-transform:uppercase;letter-spacing:.3px}.card p:last-child{margin-bottom:0}
 .quote-box{background:var(--accent-light);border-left:4px solid var(--accent);padding:14px 18px;margin:18px 0;border-radius:0 8px 8px 0;font-size:14.5px;color:var(--text-secondary)}
-
-.highlight-box{border-radius:10px;padding:16px 20px;margin:18px 0;border-left:4px solid;font-size:14.5px}
-.highlight-box.blue{background:linear-gradient(135deg,var(--primary-light),#fff);border-color:var(--primary)}
-.highlight-box.green{background:linear-gradient(135deg,var(--success-light),#fff);border-color:var(--success)}
-.highlight-box.yellow{background:linear-gradient(135deg,var(--accent-light),#fff);border-color:var(--accent)}
-.highlight-box.purple{background:linear-gradient(135deg,var(--purple-light),#fff);border-color:var(--purple)}
-.highlight-box.red{background:linear-gradient(135deg,var(--danger-light),#fff);border-color:var(--danger)}
-.highlight-box .hb-title{font-weight:700;font-size:14px;margin-bottom:6px;display:flex;align-items:center;gap:6px}
-.highlight-box p:last-child{margin-bottom:0}
-
-.think-box{background:linear-gradient(135deg,#f0f4ff,#fff);border:1.5px dashed var(--indigo);border-radius:12px;padding:16px 20px;margin:18px 0}
-.think-box .tb-title{font-weight:700;color:var(--indigo-dark);font-size:14px;margin-bottom:6px;display:flex;align-items:center;gap:6px}
-
-.warning-box{background:var(--danger-light);border:1.5px solid var(--danger);border-radius:10px;padding:14px 18px;margin:18px 0;font-size:14px;color:#991b1b}
-.warning-box .wb-title{font-weight:700;font-size:14px;margin-bottom:4px;display:flex;align-items:center;gap:6px;color:#b91c1c}
-.warning-box p:last-child{margin-bottom:0}
-
-.tip-box{background:linear-gradient(135deg,var(--accent-light),#fff);border:1.5px solid var(--accent);border-radius:10px;padding:14px 18px;margin:18px 0;font-size:14px}
-.tip-box .tip-title{font-weight:700;font-size:14px;margin-bottom:4px;display:flex;align-items:center;gap:6px;color:var(--accent-dark)}
-
-.key-point{display:inline-block;background:linear-gradient(135deg,var(--primary-light),#e0e7ff);color:var(--primary-dark);font-weight:600;padding:1px 10px;border-radius:4px;font-size:inherit}
-.key-point.success{background:linear-gradient(135deg,var(--success-light),#d1fae5);color:#047857}
-.key-point.warn{background:linear-gradient(135deg,var(--accent-light),#fef3c7);color:var(--accent-dark)}
-.key-point.danger{background:linear-gradient(135deg,var(--danger-light),#fee2e2);color:#b91c1c}
-
-.formula-box{background:var(--gray-800);color:#e2e8f0;border-radius:8px;padding:14px 18px;margin:14px 0;font-family:var(--font-mono);font-size:14px;text-align:center;letter-spacing:0.5px}
-
-.table-wrapper{overflow-x:auto;margin:16px 0}
-table{width:100%;border-collapse:collapse;font-size:14px}
+.table-wrapper{overflow-x:auto;margin:16px 0}table{width:100%;border-collapse:collapse;font-size:14px}
 thead th{background:var(--surface-alt);color:var(--text-secondary);font-weight:600;padding:10px 14px;text-align:left;border-bottom:2px solid var(--border);font-size:13px}
-tbody td{padding:10px 14px;border-bottom:1px solid var(--border-light);color:var(--text-secondary)}
-tbody tr:hover{background:var(--surface-alt)}
+tbody td{padding:10px 14px;border-bottom:1px solid var(--border-light);color:var(--text-secondary)}tbody tr:hover{background:var(--surface-alt)}
 .mono{font-family:var(--font-mono);color:var(--primary);font-size:13px}
-
 .code-block{background:#1e293b;border-radius:10px;margin:16px 0;overflow:hidden;position:relative}
 .code-block .lang-tag{position:absolute;top:8px;right:10px;font-size:11px;color:#94a3b8;background:#334155;padding:2px 8px;border-radius:4px;font-family:var(--font-mono)}
 .code-block pre{padding:18px 20px;overflow-x:auto;font-family:var(--font-mono);font-size:13.5px;line-height:1.6;color:#e2e8f0;margin:0}
 
-.answer-toggle{display:inline-flex;align-items:center;gap:6px;margin-top:12px;padding:7px 16px;border:1.5px solid var(--primary);border-radius:6px;background:var(--primary-light);color:var(--primary);font-size:13px;font-weight:600;cursor:pointer;transition:all .2s;font-family:var(--font-sans)}
-.answer-toggle:hover{background:var(--primary);color:#fff}
-.answer-toggle .arrow{display:inline-block;transition:transform .25s;font-size:12px}
-.answer-toggle.open .arrow{transform:rotate(90deg)}
-.answer-content{max-height:0;overflow:hidden;transition:max-height .35s ease-out,opacity .25s;opacity:0}
-.answer-content.open{max-height:800px;opacity:1}
-.answer-content .quote-box{margin-top:12px;margin-bottom:0}
-
-hr.divider{border:none;border-top:1px solid var(--border);margin:32px 0}
-
+.inline-code{font-family:var(--font-mono);background:var(--surface-alt);padding:2px 6px;border-radius:4px;font-size:13px;color:var(--primary);border:1px solid var(--border-light)}
+hr.divider{border:none;border-top:1px solid var(--border);margin:32px 0}hr.divider.dashed{border-top-style:dashed}
 .back-to-top{position:fixed;bottom:28px;right:28px;width:44px;height:44px;border-radius:50%;background:var(--surface);border:1px solid var(--border);color:var(--text-secondary);font-size:20px;cursor:pointer;display:none;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.08);z-index:200;transition:all .2s}
-.back-to-top:hover{background:var(--primary);color:#fff;border-color:var(--primary)}
-.back-to-top.visible{display:flex}
-
+.back-to-top:hover{background:var(--primary);color:#fff;border-color:var(--primary)}.back-to-top.visible{display:flex}
+.goal-box{background:linear-gradient(135deg,var(--primary-light),#fff);border:1.5px solid var(--primary);border-radius:12px;padding:18px 22px;margin:20px 0}
+.goal-box h3{color:var(--primary-dark);margin-top:0;font-size:15px}.goal-box ul{margin-bottom:0}
+.tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:4px;font-weight:600;margin-right:4px}
+.tag-blue{background:var(--primary-light);color:var(--primary)}.tag-green{background:var(--success-light);color:var(--success)}.tag-red{background:var(--danger-light);color:var(--danger)}.tag-yellow{background:var(--accent-light);color:var(--accent-dark)}
+.answer-toggle{display:inline-flex;align-items:center;gap:6px;margin-top:12px;padding:7px 16px;border:1.5px solid var(--primary);border-radius:6px;background:var(--primary-light);color:var(--primary);font-size:13px;font-weight:600;cursor:pointer;transition:all .2s;font-family:var(--font-sans)}
+.answer-toggle:hover{background:var(--primary);color:#fff}.answer-toggle .arrow{display:inline-block;transition:transform .25s;font-size:12px}
+.answer-toggle.open .arrow{transform:rotate(90deg)}.answer-content{max-height:0;overflow:hidden;transition:max-height .35s ease-out,opacity .25s;opacity:0}
+.answer-content.open{max-height:600px;opacity:1}.answer-content .quote-box{margin-top:12px;margin-bottom:0}
+.vis{background:linear-gradient(135deg,#f0f4ff,#fff);border:1.5px dashed var(--primary);border-radius:12px;padding:16px;margin:16px 0;text-align:center}
+.vis svg{max-width:100%;height:auto}.vis-caption{font-size:13px;color:var(--text-tertiary);margin-top:8px}
 @media(max-width:900px){
-    nav.sidebar{transform:translateX(-100%);transition:transform .3s}
-    nav.sidebar.open{transform:translateX(0)}
-    .menu-toggle{display:flex!important;position:fixed;top:14px;left:14px;z-index:300;width:40px;height:40px;border-radius:8px;background:var(--surface);border:1px solid var(--border);align-items:center;justify-content:center;font-size:20px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.06)}
-    main.main-content{margin-left:0;padding-top:10px}
-    .content-wrapper{padding:24px 20px 60px}
-    h1{font-size:1.7rem}
-}
+nav.sidebar{transform:translateX(-100%);transition:transform .3s}nav.sidebar.open{transform:translateX(0)}
+.menu-toggle{display:flex!important;position:fixed;top:14px;left:14px;z-index:300;width:40px;height:40px;border-radius:8px;background:var(--surface);border:1px solid var(--border);align-items:center;justify-content:center;font-size:20px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+main.main-content{margin-left:0;padding-top:10px}.content-wrapper{padding:24px 20px 60px}h1{font-size:1.7rem}}
 @media(min-width:901px){.menu-toggle{display:none}}
-
-nav.sidebar::-webkit-scrollbar{width:4px}
-nav.sidebar::-webkit-scrollbar-track{background:transparent}
-nav.sidebar::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px}
+nav.sidebar::-webkit-scrollbar{width:4px}nav.sidebar::-webkit-scrollbar-track{background:transparent}nav.sidebar::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}.content-wrapper>*{animation:fadeUp .4s ease-out}
 </style>
-</head>
-<body>
-
-<button class="menu-toggle" onclick="document.querySelector('.sidebar').classList.toggle('open')">☰</button>
-
-<nav class="sidebar">
-    <div class="sidebar-logo"><span class="icon">💎</span> GESP C++ · 五级</div>
-    <div class="nav-section">
-        <div class="nav-section-title">教学步骤</div>
-        <a class="nav-link" href="#hero">🏠 课程概览</a>
-        <a class="nav-link" href="#step1">第一步 生活引入</a>
-        <a class="nav-link" href="#step2">第二步 核心概念</a>
-        <a class="nav-link" href="#step3">第三步 代码详解</a>
-        <a class="nav-link" href="#step4">第四步 手工模拟</a>
-        <a class="nav-link" href="#step5">第五步 常见陷阱</a>
-        <a class="nav-link" href="#step6">第六步 真题实战</a>
-        <a class="nav-link" href="#cheatsheet">📋 知识速查卡</a>
-    </div>
-    <div class="nav-section">
-        <div class="nav-section-title">更多课件</div>
-        <a class="nav-link" href="01-唯一分解定理与辗转相除法.html">唯一分解定理 →</a>
-        <a class="nav-link" href="07-分治算法与排序.html">分治算法与排序 →</a>
-        <a class="nav-link" href="08-递归.html">递归 →</a>
-    </div>
-</nav>
-
-<main class="main-content">
-<div class="content-wrapper">
-
-<div id="hero">
+<link rel="stylesheet" href="/vendor/highlight/atom-one-dark.min.css">
+<script src="/vendor/highlight/highlight.min.js"></script>
+</head><body>
+<button class="menu-toggle" id="menuToggle">☰</button>
+<nav class="sidebar" id="sidebar">
+<div class="sidebar-logo"><span class="icon">🍬</span> GESP 五级 · 贪心算法</div>
+<div class="nav-section"><div class="nav-section-title">教学流程</div>
+<a class="nav-link active" href="#step1">第一步：生活引入</a>
+<a class="nav-link" href="#step2">第二步：核心概念</a>
+<a class="nav-link" href="#step3">第三步：语法详解</a>
+<a class="nav-link" href="#step4">第四步：手工模拟</a>
+<a class="nav-link" href="#step5">第五步：常见陷阱</a>
+<a class="nav-link" href="#step6">第六步：真题实战</a>
+<a class="nav-link" href="#cheatsheet">速查表</a>
+</div>
+<div class="nav-section"><div class="nav-section-title">课程导航</div>
+<a class="nav-link" href="01-初等数论与辗转相除.html">01 · 初等数论与辗转相除法</a>
+<a class="nav-link" href="02-素数筛.html">02 · 素数筛</a>
+<a class="nav-link" href="03-高精度运算.html">03 · 高精度运算</a>
+<a class="nav-link" href="04-链表.html">04 · 链表</a>
+<a class="nav-link" href="05-二分查找与二分答案.html">05 · 二分查找与二分答案</a>
+<a class="nav-link" href="06-贪心算法.html">06 · 贪心算法</a>
+<a class="nav-link" href="07-分治与排序.html">07 · 分治与排序</a>
+<a class="nav-link" href="08-递归.html">08 · 递归</a>
+<a class="nav-link" href="09-复杂度估算.html">09 · 复杂度估算</a>
+</div></nav>
+<main class="main-content"><div class="content-wrapper">
 <div class="hero-section" style="text-align:center;padding:40px 20px 28px;background:linear-gradient(135deg,#1a1d28 0%,#2a2d3a 60%,#1e293b 100%);border-radius:16px;margin-bottom:28px;border:1px solid #334155;position:relative;overflow:hidden">
-<div style="position:absolute;top:-40px;right:-40px;width:200px;height:200px;background:radial-gradient(circle,var(--accent) 0%,transparent 70%);opacity:.15;border-radius:50%"></div>
-<div style="position:absolute;bottom:-60px;left:-30px;width:180px;height:180px;background:radial-gradient(circle,var(--primary) 0%,transparent 70%);opacity:.1;border-radius:50%"></div>
-<h1 style="font-size:32px;font-weight:800;color:#fff;margin:0 0 6px;letter-spacing:-.5px">🎯 GESP C++ 五级 · 贪心算法</h1>
-<p style="font-size:16px;color:#94a3b8;margin:0 0 20px">Greedy Algorithm</p>
-<div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center">
-<span style="background:rgba(79,110,247,.2);color:#93a5ff;padding:5px 14px;border-radius:20px;font-size:13px;font-weight:600;border:1px solid rgba(79,110,247,.3)">⚡ 7 道选择题 + 8 道判断题</span>
-<span style="background:rgba(245,158,11,.15);color:#fbbf24;padding:5px 14px;border-radius:20px;font-size:13px;font-weight:600;border:1px solid rgba(245,158,11,.25)">📊 每场约 1 道</span>
-<span style="background:rgba(16,185,129,.15);color:#34d399;padding:5px 14px;border-radius:20px;font-size:13px;font-weight:600;border:1px solid rgba(16,185,129,.25)">⭐ 占选择判断分 ≈ 6%</span>
-</div></div></div>
-
-<!-- ========== STEP 1 ========== -->
+<div style="position:absolute;top:-40px;right:-40px;width:200px;height:200px;background:radial-gradient(circle,var(--primary) 0%,transparent 70%);opacity:.15;border-radius:50%"></div>
+<div style="position:absolute;bottom:-60px;left:-30px;width:180px;height:180px;background:radial-gradient(circle,var(--accent) 0%,transparent 70%);opacity:.1;border-radius:50%"></div>
+<h1 style="font-size:32px;font-weight:800;color:#fff;margin:0 0 6px;letter-spacing:-.5px;position:relative">🍬 GESP C++ 五级 · 贪心算法</h1>
+<p style="font-size:16px;color:#94a3b8;margin:0 0 20px;position:relative">局部最优、排序后选择与反例意识</p>
+<div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;position:relative">
+<span style="background:rgba(79,110,247,.2);color:#93a5ff;padding:5px 14px;border-radius:20px;font-size:13px;font-weight:600;border:1px solid rgba(79,110,247,.3)">⚡ 选择 11 题 + 判断 18 题</span>
+<span style="background:rgba(245,158,11,.15);color:#fbbf24;padding:5px 14px;border-radius:20px;font-size:13px;font-weight:600;border:1px solid rgba(245,158,11,.25)">📊 14 场考试中 14 场出现</span>
+<span style="background:rgba(16,185,129,.15);color:#34d399;padding:5px 14px;border-radius:20px;font-size:13px;font-weight:600;border:1px solid rgba(16,185,129,.25)">⭐ 本讲占客观题 8.5%</span>
+</div></div>
 <section id="step1">
-<h2 class="section-num"><span class="num-badge">1</span> 生活引入：找零钱的智慧</h2>
-
+<h2 class="section-num"><span class="num-badge">1</span> 一、生活引入</h2>
 <div class="card accent">
-<div class="card-title">💰 场景一：收银员找零</div>
-<p>你掏出 <strong>100 元</strong> 买了一个 <strong>36 元</strong> 的东西，收银员需要找你 <strong>64 元</strong>。他手上有 50 元、20 元、10 元、5 元、1 元面额的钞票，怎么找最省事？</p>
-<p>收银员的做法是：<strong>先用 50 元（最大面额）</strong>，剩 14 元；再用 10 元，剩 4 元；再用 4 张 1 元。全程 <strong>每次都拿能用的最大面额</strong>，这就是 <span class="key-point">贪心算法</span>！</p>
-</div>
-
-<div class="card accent">
-<div class="card-title">📺 场景二：安排电视频道</div>
-<p>周末有 5 部电影想录下来：9:00-11:00、10:00-12:00、11:30-13:00、14:00-16:00、15:30-17:00。只有一台录像机，怎么安排才能录最多部？</p>
-<p>策略：<strong>每次选结束时间最早且不冲突的电影</strong>——这就是 <span class="key-point">区间调度</span>，贪心算法的经典应用。</p>
-</div>
-
-<div class="goal-box" style="background:linear-gradient(135deg,var(--primary-light),#fff);border:1.5px solid var(--primary);border-radius:12px;padding:18px 22px;margin:20px 0">
-<h3 style="color:var(--primary-dark);margin-top:0;font-size:15px">🎯 本节学习目标</h3>
-<ul style="margin-bottom:0">
-    <li>理解贪心算法"每步选当前最优"的核心思想</li>
-    <li>掌握区间调度、硬币找零、饼干分配、过河问题的贪心策略</li>
-    <li>牢记贪心算法不一定保证全局最优（高频判断题考点）</li>
-    <li>能区分贪心、分治、动态规划的适用场景</li>
+<div class="card-title">🎯 本节学习目标</div>
+<ul>
+<li>用「每步取当前最优、选定不回溯」两个特征，判断一段代码是不是贪心</li>
+<li>分清最优子结构与贪心选择性质，说清 0-1 背包为什么不能贪心</li>
+<li>为活动安排、找零、两两配对分别选对排序键，并写出扫描条件</li>
+<li>能用 2 到 4 个元素的小数据构造反例，推翻一个看似合理的贪心策略</li>
 </ul>
 </div>
+<h3>1.1 自助餐的第一盘</h3>
+<div class="highlight-box">
+<div class="hb-title">🔑 🎯 本节学习目标</div>
+<ul>
+<li>说清贪心「每步取当前最优、选定不回溯」这两个特征</li>
+<li>分清最优子结构与贪心选择性质，知道哪一条才是贪心的门槛</li>
+<li>为活动安排、找零、两两配对写出正确的排序键与每步动作</li>
+<li>会用 2 到 4 个元素的小反例，推翻一个看起来合理的贪心策略</li>
+</ul>
+</div>
+<p>自助餐台上摆着几十道菜，盘子只有一个。大多数人的取法是：先夹最贵的那道，再夹次贵的，直到盘子装满。没有人会先算「这盘菜总共能值多少钱」——那要把所有组合都试一遍。</p>
+<p>这个直觉在生活里通常没错：菜可以只夹一勺，盘子装满了就停，最后这一盘的总价值确实最高。<strong>因为它允许「取一部分」，所以每一步取最贵的不会浪费任何空间。</strong></p>
+<p>换一个场景，直觉就不灵了。你手里有 6 角钱要找零，硬币面值是 1 角、3 角、4 角。按「先给最大的」这个习惯：先给 4 角，剩 2 角，只能给两个 1 角，一共 3 枚。可如果给两个 3 角，只要 2 枚。<strong>同样是每步都取最大，这次多给了一枚。</strong></p>
+<p>差别在哪？4 角这枚硬币占掉了额度，剩下的 2 角凑不出一个 3 角——空间被浪费了。自助餐不会浪费，因为菜可以切；硬币不能切，所以会浪费。</p>
+<h3>1.2 这一章到底在考什么</h3>
+<p>29 道真题，14 场考试场场都有，其中 18 道是判断题。这些判断题翻来覆去就在问一句话：<strong>每一步都选当前最好，最后是不是一定最好？</strong></p>
+<p>答案取决于问题本身。所以本章不教你背「贪心」这个名词，而是教你两件事：什么样的题能贪，以及怎么用一个小反例证明某道题不能贪。</p>
+<h3>1.3 一条判断路线</h3>
+<p>看到「让数量最多」「让花费最少」，先别写代码。先在心里说出一句完整的策略：<strong>按什么排序、每一步做什么</strong>。说不出这一句，说明还没想清楚；说得出来，再问它凭什么对。这一问，就是本章全部的内容。</p>
 </section>
-
-<hr class="divider">
-
-<!-- ========== STEP 2 ========== -->
 <section id="step2">
-<h2 class="section-num"><span class="num-badge">2</span> 核心概念</h2>
-
-<h3>📐 什么是贪心算法？</h3>
-
-<div class="card primary">
-<div class="card-title">🔵 定义</div>
-<p><strong>贪心算法（Greedy Algorithm）：在每一步选择中都采取当前状态下最优（最有利）的选择，从而希望导致结果是全局最优的算法。</strong></p>
-</div>
-
-<div class="highlight-box blue">
-<div class="hb-title">📌 关键词解析</div>
-<p>「<strong>当前最优</strong>」——不回溯，不重新考虑之前的选择。<br>
-「<strong>局部最优</strong>」——只看眼前，不考虑长远影响。<br>
-「<strong>希望全局最优</strong>」——不保证！贪心算法<strong>不一定</strong>得到全局最优解。</p>
-</div>
-
-<div class="highlight-box yellow">
-<div class="hb-title">⚠️ 最重要的结论</div>
-<p><strong>"贪心算法通过每一步选择当前最优解，从而一定能获得全局最优解"——这句话是 ❌ 错的！</strong></p>
-<p>贪心只保证局部最优，全局最优需要额外条件（贪心选择性质 + 最优子结构）。</p>
-</div>
-
-<h3>📊 贪心 vs 分治 vs 动态规划</h3>
-
-<div class="table-wrapper">
-<table>
-<thead><tr><th>算法</th><th>核心思想</th><th>是否回溯</th><th>典型应用</th></tr></thead>
+<h2 class="section-num"><span class="num-badge">2</span> 二、核心概念</h2>
+<h3>2.1 三种策略的分工</h3>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>对比项</th>
+<th>暴力枚举</th>
+<th>动态规划</th>
+<th>贪心</th>
+</tr></thead>
 <tbody>
-<tr><td><strong>贪心</strong></td><td>每步选最优，不回头</td><td>❌ 不回溯</td><td>硬币找零、区间调度</td></tr>
-<tr><td><strong>分治</strong></td><td>分解子问题，分别求解后合并</td><td>—</td><td>归并排序、快速排序</td></tr>
-<tr><td><strong>动态规划</strong></td><td>记录子问题解，利用最优子结构</td><td>—</td><td>背包问题、最长公共子序列</td></tr>
-</tbody>
-</table>
-</div>
-
-<h3>🎯 贪心经典题型表</h3>
-
-<div class="table-wrapper">
-<table>
-<thead><tr><th>题型</th><th>贪心策略</th><th>常考模式</th></tr></thead>
+<tr><td>决策方式</td><td>试遍所有方案</td><td>按阶段求每个子问题的最优值</td><td>每步只取当前最优</td></tr>
+<tr><td>是否回溯</td><td>不需要，全部试过</td><td>不回溯，但要比较所有子问题的结果</td><td>不回溯，选定即定稿</td></tr>
+<tr><td>时间复杂度</td><td>O(2ⁿ)、O(n!)</td><td>O(状态数 × 转移数)</td><td>排序 O(n log n) 加扫描 O(n)</td></tr>
+<tr><td>是否保证最优</td><td>保证</td><td>保证（需最优子结构）</td><td>只在满足贪心选择性质时保证</td></tr>
+<tr><td>典型问题</td><td>小规模搜索、对拍</td><td>0-1 背包、最长公共子序列</td><td>活动安排、区间覆盖、面值成倍数的找零</td></tr>
+</tbody></table></div>
+<p>三者的关系不是难度高低，而是<strong>用多少信息换多少速度</strong>。暴力什么都不知道，所以全试；动态规划把所有子问题的答案都算出来，所以能从中挑最好的；贪心只知道眼前，所以最快，也最容易错。</p>
+<h3>2.2 两个背包：为什么一个能贪，一个不能</h3>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>对比项</th>
+<th>分数背包</th>
+<th>0-1 背包</th>
+</tr></thead>
 <tbody>
-<tr><td><strong>硬币找零</strong></td><td>每次用最大面额尽量多找</td><td>代码填空 / 判断题</td></tr>
-<tr><td><strong>区间调度</strong></td><td>按结束时间升序，选最早结束的不冲突区间</td><td>选择题 / 排序填空</td></tr>
-<tr><td><strong>饼干分配</strong></td><td>排序后大饼干满足大胃口（双指针）</td><td>填空题</td></tr>
-<tr><td><strong>过河问题</strong></td><td>最重 + 最轻配对</td><td>思想判断题</td></tr>
-<tr><td><strong>Dijkstra</strong></td><td>每次选距离起点最近的节点</td><td>判断题（常考"是贪心"）</td></tr>
-</tbody>
-</table>
-</div>
-
-<div class="tip-box">
-<div class="tip-title">💡 Dijkstra 是贪心算法吗？</div>
-<p><strong>是的！</strong> Dijkstra 算法每次选择距离起点最近的未访问节点作为当前节点，体现的正是贪心策略——这是一个高频判断题考点。</p>
-</div>
+<tr><td>物品能否拆分</td><td>能，可取一部分</td><td>不能，整件拿或整件不拿</td></tr>
+<tr><td>贪心策略</td><td>按单位价值降序装</td><td>按单位价值降序装</td></tr>
+<tr><td>贪心是否最优</td><td>是</td><td>否</td></tr>
+<tr><td>同一组数据（容量 10，物品重 6 值 7、重 5 值 5、重 5 值 5）</td><td>先装重 6 那件，余下 4 装单价 1 的零头，得 11</td><td>先拿重 6 那件得 7，剩 4 装不下；拿两个 5 才得 10</td></tr>
+<tr><td>正确解法</td><td>排序加贪心 O(n log n)</td><td>动态规划 O(nW)</td></tr>
+</tbody></table></div>
+<p>同一套「按单价从高到低」的规则，在分数背包里是对的，在 0-1 背包里是错的。原因只有一句：<strong>分数背包不会浪费容量，0-1 背包会</strong>。贪心能不能用，看的不是规则像不像，而是这个规则会不会把后面的机会堵死。</p>
+<h3>2.3 成立的两个条件</h3>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>条件</th>
+<th>含义</th>
+<th>谁需要它</th>
+<th>怎么验</th>
+</tr></thead>
+<tbody>
+<tr><td>最优子结构</td><td>大问题的最优解包含子问题的最优解</td><td>贪心与动态规划都要</td><td>把最优解去掉一步，剩下仍是最优</td></tr>
+<tr><td>贪心选择性质</td><td>存在一个最优解，包含当前这一步的贪心选择</td><td>只有贪心额外要</td><td>交换论证：换成贪心选择后解不变差</td></tr>
+</tbody></table></div>
+<p>只满足第一条，只能说明「可以拆开算」，动态规划就够了；两条都满足，才能不看未来、直接定稿。2026年3月那道判断题「满足最优子结构就一定能用贪心」，错就错在把第一条当成了充分条件。</p>
 </section>
-
-<hr class="divider">
-
-<!-- ========== STEP 3 ========== -->
 <section id="step3">
-<h2 class="section-num"><span class="num-badge">3</span> 代码详解</h2>
+<h2 class="section-num"><span class="num-badge">3</span> 三、语法详解</h2>
+<h3>3.1 活动安排的完整贪心</h3>
+<div class="code-block"><span class="lang-tag">CPP</span>
+<pre><code class="language-cpp">struct Act { int l, r; };                 // 活动的开始时间与结束时间
 
-<h3>📺 区间调度（安排最多不冲突活动）</h3>
-
-<div class="highlight-box blue">
-<div class="hb-title">🔑 核心策略：按结束时间升序排序</div>
-</div>
-
-<div class="code-block">
-<span class="lang-tag">C++</span>
-<pre><code class="language-cpp">// 区间调度：安排最多不重叠的活动
-// movies[i] = {开始时间, 结束时间}
-int maxMovies(vector&lt;vector&lt;int&gt;&gt;&amp; movies) {
-    // 关键：按结束时间升序排序
-    sort(movies.begin(), movies.end(), [](const vector&lt;int&gt;&amp; a, const vector&lt;int&gt;&amp; b) {
-        return a[1] &lt; b[1];    // ← 按结束时间排序！
+int maxActs(vector&lt;Act&gt;&amp; a) {
+    // 按结束时间升序；结束相同再按开始升序，保证比较器满足严格弱序
+    sort(a.begin(), a.end(), [](const Act&amp; x, const Act&amp; y) {
+        if (x.r != y.r) return x.r &lt; y.r;
+        return x.l &lt; y.l;
     });
-    int count = 1;  // 至少可以选第一场
-    int lastEnd = movies[0][1];
-    for (int i = 1; i &lt; movies.size(); i++) {
-        if (movies[i][0] &gt;= lastEnd) {  // 开始时间 ≥ 上一场结束时间
-            count++;
-            lastEnd = movies[i][1];     // 更新结束时间
+
+    int cnt = 0;
+    int lastEnd = -1;                    // 上一个被选中活动的结束时间
+    for (const Act&amp; x : a) {
+        if (x.l &gt;= lastEnd) {            // 端点相接（4 结束、4 开始）不算冲突
+            cnt++;                       // 选中这一场
+            lastEnd = x.r;               // 状态前移，之后不再修改
         }
     }
-    return count;
-}</code></pre>
-</div>
-
-<div class="tip-box">
-<div class="tip-title">💡 为什么按结束时间排序，而不是按开始时间？</div>
-<p>选结束最早的活动，能为后面的活动留出最多时间。如果按开始时间排序，可能选了一个很长但开始早的活动，反而挤掉了更多可以安排的活动。</p>
-</div>
-
-<h3>💰 硬币找零</h3>
-
-<div class="highlight-box blue">
-<div class="hb-title">🔑 核心策略：从大到小贪心</div>
-</div>
-
-<div class="code-block">
-<span class="lang-tag">C++</span>
-<pre><code class="language-cpp">// 硬币找零：给定面额数组和总金额，求最少硬币数
-int coinChange(vector&lt;int&gt;&amp; coins, int amount) {
-    // 面额从大到小排序
-    sort(coins.begin(), coins.end(), greater&lt;int&gt;());
-    int count = 0;
-    for (int coin : coins) {
-        if (amount == 0) break;
-        count += amount / coin;    // 尽量用当前最大面额
-        amount %= coin;            // 剩余金额
-    }
-    return count;
+    return cnt;
+}</code></pre></div>
+<p>三处细节决定对错：排序键是 <code class="inline-code">r</code> 而不是 <code class="inline-code">l</code>；判断用 <code class="inline-code">&gt;=</code> 而不是 <code class="inline-code">&gt;</code>；选中后必须把 <code class="inline-code">lastEnd</code> 更新成新的结束时间。</p>
+<h3>3.2 写错会怎样</h3>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>写法</th>
+<th>现象</th>
+<th>原因</th>
+</tr></thead>
+<tbody>
+<tr><td>按开始时间升序</td><td>结果偏小</td><td>先选 C[0,6]，A[1,4]、B[3,5]、D[5,7] 全被挡住</td></tr>
+<tr><td>按持续时间升序</td><td>结果偏小</td><td>短活动可能横跨两个可选时段，一样挡住两场</td></tr>
+<tr><td>忘记更新 <code class="inline-code">lastEnd</code></td><td>结果偏大</td><td>一直拿第一场的结束时间比较，冲突判断失效</td></tr>
+<tr><td>判断写成 <code class="inline-code">x.l &gt; lastEnd</code></td><td>结果偏小</td><td>端点相接的两场被误判为冲突，白白少排一场</td></tr>
+<tr><td>比较器写 <code class="inline-code">x.r &lt;= y.r</code></td><td>结果乱或运行错误</td><td>破坏严格弱序，<code class="inline-code">sort</code> 的行为未定义</td></tr>
+</tbody></table></div>
+<h3>3.3 另外两个骨架</h3>
+<div class="code-block"><span class="lang-tag">CPP</span>
+<pre><code class="language-cpp">// 找零：面值降序，尽量多取（仅当面值成倍数时最优）
+sort(coins.rbegin(), coins.rend());
+for (int c : coins) {
+    used.push_back(money / c);   // 当前面额能取几枚
+    money %= c;                  // 余数交给下一档
 }
-// 注意：贪心是否得到最优解取决于硬币面额设计！
-// 人民币 {1,2,5,10,20,50,100} 的贪心解 = 最优解
-// 但面额为 {1,3,4} 找 6 元时，贪心得 {4,1,1}=3枚，最优是 {3,3}=2枚</code></pre>
-</div>
 
+// 两两配对：重量升序，最轻配最重
+sort(w.begin(), w.end());
+int l = 0, r = n - 1, boxes = 0;
+while (l &lt;= r) {
+    if (w[l] + w[r] &lt;= limit) l++;   // 能同盒，两端都消耗
+    r--;                             // 最重的这一个一定被装走
+    boxes++;
+}</code></pre></div>
+</section>
+<section id="step4">
+<h2 class="section-num"><span class="num-badge">4</span> 四、手工模拟</h2>
+<h3>4.1 五个活动，三轮选完</h3>
+<p>设有五个活动：A[1,4]、B[3,5]、C[0,6]、D[5,7]、E[8,9]。按结束时间升序排好正好是 A、B、C、D、E。</p>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>轮次</th>
+<th>当前选中</th>
+<th>结束时间</th>
+<th>下一个可选</th>
+</tr></thead>
+<tbody>
+<tr><td>1</td><td>A[1,4]</td><td>4</td><td>D[5,7]；B[3,5] 与 C[0,6] 的起点都早于 4，冲突跳过</td></tr>
+<tr><td>2</td><td>D[5,7]</td><td>7</td><td>E[8,9]；起点 8 不早于 7，可以接上</td></tr>
+<tr><td>3</td><td>E[8,9]</td><td>9</td><td>无，扫描结束</td></tr>
+<tr><td>合计</td><td>3 场</td><td>—</td><td>—</td></tr>
+</tbody></table></div>
+<p>注意第 1 轮：B 的结束时间是 5，比 D 的 7 更早，但它的起点 3 落在 A 的区间里，所以先被跳过。<strong>排序只决定扫描顺序，能不能选还要看冲突判断。</strong></p>
+<h3>4.2 画在时间轴上</h3>
+<div class="vis">
+<svg viewBox="0 0 680 250" width="680" height="250" role="img" aria-label="五个活动在时间轴上的位置，A、D、E 被选中，B、C 与已选活动冲突">
+<rect x="0" y="0" width="680" height="250" fill="#f8fafc"/>
+<text x="340" y="18" text-anchor="middle" font-size="13" fill="#1e293b">按结束时间升序扫描：选中 A、D、E，跳过 B、C</text>
+
+<line x1="304" y1="40" x2="304" y2="205" stroke="#10b981" stroke-width="1" stroke-dasharray="4 3" opacity="0.55"/>
+<line x1="472" y1="40" x2="472" y2="205" stroke="#10b981" stroke-width="1" stroke-dasharray="4 3" opacity="0.55"/>
+<line x1="584" y1="40" x2="584" y2="205" stroke="#10b981" stroke-width="1" stroke-dasharray="4 3" opacity="0.55"/>
+
+<text x="12" y="57" font-size="10" fill="#64748b">A [1,4]</text>
+<rect x="136" y="44" width="168" height="18" rx="4" fill="#d1fae5" stroke="#10b981"/>
+<text x="220" y="57" text-anchor="middle" font-size="11" fill="#047857">选中</text>
+
+<text x="12" y="87" font-size="10" fill="#64748b">B [3,5]</text>
+<rect x="248" y="74" width="112" height="18" rx="4" fill="#fee2e2" stroke="#ef4444"/>
+<text x="304" y="87" text-anchor="middle" font-size="11" fill="#b91c1c">冲突</text>
+
+<text x="12" y="117" font-size="10" fill="#64748b">C [0,6]</text>
+<rect x="80" y="104" width="336" height="18" rx="4" fill="#fee2e2" stroke="#ef4444"/>
+<text x="248" y="117" text-anchor="middle" font-size="11" fill="#b91c1c">冲突：起点 0 早于 A 的结束 4</text>
+
+<text x="12" y="147" font-size="10" fill="#64748b">D [5,7]</text>
+<rect x="360" y="134" width="112" height="18" rx="4" fill="#d1fae5" stroke="#10b981"/>
+<text x="416" y="147" text-anchor="middle" font-size="11" fill="#047857">选中</text>
+
+<text x="12" y="177" font-size="10" fill="#64748b">E [8,9]</text>
+<rect x="528" y="164" width="56" height="18" rx="4" fill="#d1fae5" stroke="#10b981"/>
+<text x="596" y="177" font-size="11" fill="#047857">选中</text>
+
+<line x1="80" y1="205" x2="648" y2="205" stroke="#94a3b8" stroke-width="1.5"/>
+<line x1="80" y1="205" x2="80" y2="209" stroke="#94a3b8"/>
+<text x="80" y="222" text-anchor="middle" font-size="10" fill="#64748b">0</text>
+<line x1="136" y1="205" x2="136" y2="209" stroke="#94a3b8"/>
+<text x="136" y="222" text-anchor="middle" font-size="10" fill="#64748b">1</text>
+<line x1="248" y1="205" x2="248" y2="209" stroke="#94a3b8"/>
+<text x="248" y="222" text-anchor="middle" font-size="10" fill="#64748b">3</text>
+<line x1="304" y1="205" x2="304" y2="209" stroke="#94a3b8"/>
+<text x="304" y="222" text-anchor="middle" font-size="10" fill="#64748b">4</text>
+<line x1="360" y1="205" x2="360" y2="209" stroke="#94a3b8"/>
+<text x="360" y="222" text-anchor="middle" font-size="10" fill="#64748b">5</text>
+<line x1="472" y1="205" x2="472" y2="209" stroke="#94a3b8"/>
+<text x="472" y="222" text-anchor="middle" font-size="10" fill="#64748b">7</text>
+<line x1="584" y1="205" x2="584" y2="209" stroke="#94a3b8"/>
+<text x="584" y="222" text-anchor="middle" font-size="10" fill="#64748b">9</text>
+<line x1="640" y1="205" x2="640" y2="209" stroke="#94a3b8"/>
+<text x="640" y="222" text-anchor="middle" font-size="10" fill="#64748b">10</text>
+<text x="340" y="242" text-anchor="middle" font-size="10" fill="#64748b">绿色为入选活动，红色为被前面已选活动挡住的候选</text>
+</svg>
+<div class="vis-caption">每选一场就把基准推到它的结束时刻（虚线），下一场必须从那条线之后开始</div>
+</div>
+<h3>4.3 换成按开始时间排，会怎样</h3>
+<p>同样五个活动，按开始时间排序是 C[0,6]、A[1,4]、B[3,5]、D[5,7]、E[8,9]。第一轮选中 C，结束时间是 6，于是 A、B、D 的起点都早于 6，全部跳过，最后只能排 C 和 E 两场。<strong>同一组数据，排序键换一下，答案从 3 掉到 2。</strong> 这就是 2026年9月那道选择题的核心。</p>
+</section>
+<section id="step5">
+<h2 class="section-num"><span class="num-badge">5</span> 五、常见陷阱</h2>
 <div class="warning-box">
-<div class="wb-title">🚨 硬币找零的陷阱</div>
-<p>贪心算法求解硬币找零<strong>不一定能得到最优解</strong>！只有在硬币面额满足特定条件（如人民币的 1,2,5 体系）时，贪心才 = 最优解。</p>
-<p>反例：面额 {1, 3, 4}，找 6 元。贪心：4+1+1 = 3 枚；最优：3+3 = 2 枚。</p>
+<div class="wb-title">🚨 陷阱一：不排序就直接贪</div>
+<p>按输入顺序扫描、看到能选就选，结果会随数据给出的顺序变化，同一组活动换个输入次序就换一个答案。贪心的「当前最优」必须由排序保证：先按正确的键排好，第一个满足条件的才是当前最好的。</p>
 </div>
-
-<h3>🍪 饼干分配</h3>
-
-<div class="highlight-box blue">
-<div class="hb-title">🔑 核心策略：排序 + 双指针（大饼干满足大胃口）</div>
+<div class="warning-box">
+<div class="wb-title">🚨 陷阱二：把局部最优当成全局最优</div>
+<p>「每一步都取最好」只是做法，不是保证。要问的是：这一步的选择会不会把后面更值钱的机会堵死？0-1 背包先拿重量 6 的那件，剩下的 4 就再也装不进 5，全局最优被这一步毁掉了。证明不了贪心选择性质，就别下结论。</p>
 </div>
-
-<div class="code-block">
-<span class="lang-tag">C++</span>
-<pre><code class="language-cpp">// 饼干分配：每个孩子最多一块饼干，求最多满足多少人
-// g[] 是孩子的胃口，s[] 是饼干尺寸
-int findContentChildren(vector&lt;int&gt;&amp; g, vector&lt;int&gt;&amp; s) {
+<div class="warning-box">
+<div class="wb-title">🚨 陷阱三：贪心拿不出最优时硬套</div>
+<p>0-1 背包、面值不成倍数的找零、需要撤回的排班，都属于「局部最优推不到全局」的题型。这时应换动态规划或搜索，而不是给贪心打补丁。判断题里凡是说「任意面值都一定能求最少硬币」的，都是这一类。</p>
+</div>
+<div class="warning-box">
+<div class="wb-title">🚨 陷阱四：忘记处理相等情况</div>
+<p>两道活动结束时间相同，比较器只写 <code class="inline-code">a.r &lt; b.r</code> 会让顺序不确定；题面若要求「结束相同按开始排」，就必须补第二关键字。更危险的是把比较器写成 <code class="inline-code">&lt;=</code>：它破坏严格弱序，<code class="inline-code">sort</code> 的行为未定义，可能直接运行时崩溃。</p>
+</div>
+<div class="warning-box">
+<div class="wb-title">🚨 陷阱五：浮点比较的精度</div>
+<p>按单位价值排序时，若写成 <code class="inline-code">a.v / a.w &gt; b.v / b.w</code>，两个接近的比值可能因精度被判成相等或反向，顺序就乱了。改用交叉相乘 <code class="inline-code">a.v * b.w &gt; b.v * a.w</code>，全程整数运算，既准确又快。找零金额是整数时，也不要用 <code class="inline-code">double</code> 存。</p>
+</div>
+</section>
+<section id="step6">
+<h2 class="section-num"><span class="num-badge">6</span> 六、真题实战</h2>
+<div class="card primary">
+<div class="card-title">📊 本讲真题概览</div>
+<p style="margin-bottom:4px">覆盖 2023年9月 ~ 2026年12月 共 <strong>14 场</strong>考试，含 <strong>11 道选择题</strong> + <strong>18 道判断题</strong>，共 29 题。</p>
+<p style="margin:0;font-size:14px;color:var(--text-tertiary)">提示：点击「显示答案」按钮查看答案及解析。建议先自己做一遍再看。</p>
+</div>
+<div class="card flat" style="border-left:4px solid var(--purple);background:var(--purple-light)">
+<div class="card-title" style="color:var(--purple-dark)">🔹 贪心的定义与适用条件（7 题）</div>
+<p>先看这句话说的是「可能」还是「一定」，再看它有没有把适用范围说成所有问题。</p>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 1（2023年9月判断第6题）</div>
+<p>贪心算法的解可能不是最优解。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：这句话对，关键词是「可能」。贪心每步只取当前最优、不做回溯，局部选择不一定能拼成全局最优。面值 1、3、4 凑 6 时，贪心给 4+1+1 共三枚，而 3+3 只要两枚，就是一个具体反例。若把「可能」改成「一定」，这句话就错了。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 2（2023年12月判断第4题）</div>
+<p>贪心算法可以达到局部最优，但可能不是全局最优解。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：正确。贪心每一步都在当前状态下挑最好的一项，所以每一步得到的都是局部最优；但这些局部最优按顺序拼起来，未必等于全局最优。题干用的是「可能不是」，只要存在一个反例就成立。真正会错的说法是「局部最优一定导致全局最优」。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 3（2024年3月第2题）</div>
+<p>贪心算法的核心思想是（　　）?</p>
+<p>A. 在每一步选择中都做当前状态下的最优选择</p>
+<p>B. 在每一步选择中都选择局部最优解</p>
+<p>C. 在每一步选择中都选择全局最优解</p>
+<p>D. 以上都对</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：A</strong><br>解析：A 与标准定义逐字对应：每一步都做当前状态下的最优选择。B 把一步的「选择」说成了「局部最优解」，而一个解是完整方案，不是一步的动作，措辞不准确；C 的全局最优要看到全部选择之后才能确定，过程中根本无从选起，因此 D 也不成立。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 4（2024年3月判断第4题）</div>
+<p>使用贪心算法解决问题时，每一步的局部最优解一定会导致全局最优解。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：错在「一定」。局部最优推成全局最优，需要最优子结构与贪心选择性质同时成立，多数问题不满足。容量 10，物品（重 6，值 7）、（重 5，值 5）、（重 5，值 5）时，贪心先拿重 6 那件，只剩 4 的容量，得 7；拿两个 5 能得 10。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 5（2024年3月判断第8题）</div>
+<p>贪心算法是一种可以应用于所有问题的通用解决方案。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：错在「所有问题」。贪心只对满足贪心选择性质的问题有效，例如活动安排、面值成倍数的找零、区间覆盖；0-1 背包、任意面值找零、需要全局比较的旅行商问题都会给出次优解，只能改用动态规划或搜索。说它是通用方案，把适用范围放大了。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 6（2025年3月第13题）</div>
+<p>贪心算法的核心特征是（　　）。</p>
+<p>A. 总是选择当前最优解</p>
+<p>B. 回溯尝试所有可能</p>
+<p>C. 分阶段解决子问题</p>
+<p>D. 总能找到最优解</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：A</strong><br>解析：贪心的标志就是「当前最优、选完不回头」，A 对。B 的回溯尝试所有可能是搜索；C 的分阶段解决子问题只说明问题被拆开，动态规划也这样，不足以区分；D 说「总能找到最优解」恰恰是贪心的短板，活动安排能保证，0-1 背包不能。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 7（2025年3月判断第4题）</div>
+<p>贪心算法通过每一步选择当前最优解，从而一定能获得全局最优解。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：错在「一定能」。每一步选当前最优只保证局部最优，要推到全局最优还需要问题本身满足贪心选择性质。找零面值为 1、3、4 时凑 6 角，贪心每步都取不超过余数的最大面额，得到 4+1+1 三枚，最优却是 3+3 两枚。</div></div>
+</div>
+<div class="card flat" style="border-left:4px solid var(--purple);background:var(--purple-light)">
+<div class="card-title" style="color:var(--purple-dark)">🔹 排序后的贪心：配对与区间（6 题）</div>
+<p>先确认数组排的是哪个键，再看扫描时指针该动哪一端、状态该更新成什么。</p>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 8（2024年9月第11题）</div>
+<p>现在有 n 个人要过河，每只船最多载2人，船的承重为100kg。下列代码中，数组 weight 中保存有 n 个人的体重(单位为kg),已经按从小到大排好序，代码输出过河所需要的船的数目，采用的思想为（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int i, j;
+int count = 0;
+for (i = 0, j = n - 1; i &lt; j; j--) {
+    if (weight[i] + weight[j] &lt;= 100) {
+        i++;
+    }
+count++;
+}
+printf("过河的船数：%d\n", count);</code></pre></div>
+<p>A. 枚举算法</p>
+<p>B. 贪心算法</p>
+<p>C. 迭代算法</p>
+<p>D. 递归算法</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：体重已按从小到大排好，代码让最重的 j 与最轻的 i 尝试同船：能同船就 i++ 一起走，不能就让 j 单独走。每次都用掉当前最重的人，是最典型的「每步取当前最优」，既没有枚举全部组合，也没有递归调用，所以是贪心。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 9（2024年12月第13题）</div>
+<p>假设有多个孩子，数组 g 保存所有孩子的胃口值。有多块饼干，数组 s 保存所有饼干的尺寸。小杨给孩子们发饼干，每个孩子最多只能给一块饼干。饼干的尺寸大于等于孩子的胃口时，孩子才能得到满足。小杨的目标是尽可能满足越多数量的孩子，因此打算采用贪心算法来找出能满足的孩子的数目，则横线上应填写的代码为（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int cooki4children(vector&lt;int&gt;&amp; g, vector&lt;int&gt;&amp; s) {
     sort(g.begin(), g.end());
     sort(s.begin(), s.end());
-    int index = s.size() - 1;      // 从最大饼干开始
+
+    int index = s.size() - 1; // 饼干数组下标
     int result = 0;
-    for (int i = g.size() - 1; i &gt;= 0; i--) {  // 从最大胃口开始
+    for (int i = g.size() - 1; i &gt;= 0; i--) {
         if (index &gt;= 0 &amp;&amp; s[index] &gt;= g[i]) {
-            result++;                // ← 经常填空：result++
-            index--;                 // ← 经常填空：index--
+            ________________________________ // 在此处填入代码
         }
-    }
-    return result;
-}</code></pre>
-</div>
-
-<h3>🚣 过河问题</h3>
-
-<div class="highlight-box blue">
-<div class="hb-title">🔑 核心策略：最轻 + 最重配对</div>
-</div>
-
-<div class="code-block">
-<span class="lang-tag">C++</span>
-<pre><code class="language-cpp">// 过河问题：船最多载2人、承重100，求最少船数
-int minBoats(vector&lt;int&gt;&amp; weight) {
-    sort(weight.begin(), weight.end());
-    int i = 0, j = weight.size() - 1;
-    int count = 0;
-    while (i &lt;= j) {
-        if (weight[i] + weight[j] &lt;= 100) {
-            i++;  // 最轻的上船
-        }
-        j--;      // 最重的肯定上船
-        count++;  // 一艘船
-    }
-    return count;
-}</code></pre>
-</div>
-</section>
-
-<hr class="divider">
-
-<!-- ========== STEP 4 ========== -->
-<section id="step4">
-<h2 class="section-num"><span class="num-badge">4</span> 手工模拟</h2>
-
-<h3>🎬 模拟区间调度：贪心选电影</h3>
-
-<p>给定 5 场电影的起止时间：</p>
-<div style="display:flex;flex-wrap:wrap;gap:8px;margin:16px 0">
-<span style="background:var(--primary-light);padding:6px 14px;border-radius:6px;font-family:var(--font-mono);font-size:14px">A: [1, 3]</span>
-<span style="background:var(--accent-light);padding:6px 14px;border-radius:6px;font-family:var(--font-mono);font-size:14px">B: [2, 5]</span>
-<span style="background:var(--success-light);padding:6px 14px;border-radius:6px;font-family:var(--font-mono);font-size:14px">C: [4, 6]</span>
-<span style="background:var(--purple-light);padding:6px 14px;border-radius:6px;font-family:var(--font-mono);font-size:14px">D: [3, 8]</span>
-<span style="background:var(--pink-light);padding:6px 14px;border-radius:6px;font-family:var(--font-mono);font-size:14px">E: [7, 9]</span>
-</div>
-
-<div class="table-wrapper">
-<table>
-<thead><tr><th>步骤</th><th>操作</th><th>已选</th><th>lastEnd</th><th>说明</th></tr></thead>
-<tbody>
-<tr>
-    <td><strong>排序</strong></td>
-    <td>按结束时间升序</td>
-    <td>—</td>
-    <td>—</td>
-    <td>A[1,3] B[2,5] C[4,6] D[3,8] E[7,9]</td>
-</tr>
-<tr style="background:var(--success-light)">
-    <td><strong>第1步</strong></td>
-    <td>选 A [1,3]</td>
-    <td>{A}</td>
-    <td class="mono">3</td>
-    <td>A 结束最早，必选！</td>
-</tr>
-<tr>
-    <td><strong>检查</strong></td>
-    <td>B [2,5]</td>
-    <td>{A}</td>
-    <td class="mono">3</td>
-    <td>2 &lt; 3 → 冲突，跳过</td>
-</tr>
-<tr style="background:var(--success-light)">
-    <td><strong>第2步</strong></td>
-    <td>选 C [4,6]</td>
-    <td>{A, C}</td>
-    <td class="mono">6</td>
-    <td>4 ≥ 3 → 不冲突，选！</td>
-</tr>
-<tr>
-    <td><strong>检查</strong></td>
-    <td>D [3,8]</td>
-    <td>{A, C}</td>
-    <td class="mono">6</td>
-    <td>3 &lt; 6 → 冲突，跳过</td>
-</tr>
-<tr style="background:var(--success-light)">
-    <td><strong>第3步</strong></td>
-    <td>选 E [7,9]</td>
-    <td>{A, C, E}</td>
-    <td class="mono">9</td>
-    <td>7 ≥ 6 → 不冲突，选！</td>
-</tr>
-<tr style="background:var(--accent-light)">
-    <td colspan="5"><strong>✅ 结果：最多可选 3 场电影 → A[1,3]、C[4,6]、E[7,9]</strong></td>
-</tr>
-</tbody>
-</table>
-</div>
-
-<div class="think-box">
-<div class="tb-title">🤔 想一想</div>
-<p><strong>如果按开始时间排序</strong>会怎样？顺序为 A[1,3] → B[2,5] → D[3,8] → C[4,6] → E[7,9]。</p>
-<p>先选 A，然后 B 冲突跳过，D（3≥3→不冲突）选上，但 D 很长覆盖到 8，导致 C 和 E 都被排除。结果只选了 2 场（A+D），<strong>比贪心策略少选 1 场</strong>。</p>
-</div>
-</section>
-
-<hr class="divider">
-
-<!-- ========== STEP 5 ========== -->
-<section id="step5">
-<h2 class="section-num"><span class="num-badge">5</span> 常见陷阱</h2>
-
-<div class="warning-box">
-<div class="wb-title">🚨 陷阱 1：贪心算法总能得到全局最优解？</div>
-<p>"贪心算法通过每一步选择当前最优解，从而一定能获得全局最优解"——这句话是 <strong>❌ 错的</strong>。</p>
-<p>贪心算法<strong>不一定</strong>得到全局最优解，它只保证每一步是局部最优。这是 GESP 五级最常考的判断题之一。</p>
-</div>
-
-<div class="warning-box">
-<div class="wb-title">🚨 陷阱 2：最优子结构 = 贪心算法的充分条件？</div>
-<p>"若一个问题满足最优子结构性质，则一定可以用贪心算法得到最优解"——这句话是 <strong>❌ 错的</strong>。</p>
-<p><strong>最优子结构是动态规划的条件</strong>，不是贪心算法的充分条件。贪心还需要额外的"贪心选择性质"。</p>
-</div>
-
-<div class="warning-box">
-<div class="wb-title">🚨 陷阱 3：贪心 vs 分治——概念混淆</div>
-<p>"小杨有100元去买东西，目标是买最多数量的商品，策略是每次挑最便宜的买，这体现了分治思想"——<strong>❌ 错的</strong>。</p>
-<p>每次挑最便宜的买 = <strong>贪心策略</strong>（每步局部最优），不是分治（分治需要分解+合并）。</p>
-</div>
-
-<div class="warning-box">
-<div class="wb-title">🚨 陷阱 4：Dijkstra 是贪心算法</div>
-<p>Dijkstra 最短路径算法每次选择距离起点最近的节点，体现了贪心策略。这是一道 <strong>✅ 判断题考点</strong>，但很多人会误判为 ❌。</p>
-<p>记住：<strong>Dijkstra = 贪心算法</strong>。</p>
-</div>
-</section>
-
-<hr class="divider">
-
-<!-- ========== STEP 6 ========== -->
-<section id="step6">
-<h2 class="section-num"><span class="num-badge">6</span> 真题实战</h2>
-
-<!-- 贪心概念 真题 -->
-<div class="card flat" style="margin:32px 0 12px;border-left:4px solid var(--primary)">
-<div class="card-title" style="color:var(--primary)">📌 考点一：贪心算法概念</div>
-</div>
-
-<div class="card success">
-<div class="card-title">📝 真题 1（2025/03 第13题）</div>
-<p>贪心算法的核心特征是什么？</p>
-<p><strong>A.</strong> 总是选择当前最优解<br>
-<strong>B.</strong> 回溯尝试所有可能<br>
-<strong>C.</strong> 分阶段解决子问题<br>
-<strong>D.</strong> 总能找到最优解</p>
-<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
-<div class="answer-content"><div class="quote-box"><strong>答案：A</strong> · 贪心算法的核心是在每一步选择中都做当前状态下的最优选择。B 是回溯，C 是分治/DP，D 是错的（贪心不一定得全局最优）。</div></div>
-</div>
-
-<div class="card success">
-<div class="card-title">📝 真题 2（2024/03 第2题）</div>
-<p>贪心算法的核心思想是什么？</p>
-<p><strong>A.</strong> 在每一步选择中都做当前状态下的最优选择<br>
-<strong>B.</strong> 在每一步选择中都选择局部最优解<br>
-<strong>C.</strong> 每一步选择全局最优解<br>
-<strong>D.</strong> 以上都对</p>
-<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
-<div class="answer-content"><div class="quote-box"><strong>答案：A</strong> · A 的表述最准确——"当前状态下"体现了贪心的本质（只看眼前，不保证全局）。</div></div>
-</div>
-
-<!-- 区间调度 真题 -->
-<div class="card flat" style="margin:32px 0 12px;border-left:4px solid var(--accent)">
-<div class="card-title" style="color:var(--accent-dark)">📌 考点二：区间调度（安排最多电影）</div>
-</div>
-
-<div class="card success">
-<div class="card-title">📝 真题 3（2025/09 第13题）</div>
-<p>安排最多不重叠电影（区间调度），排序应填入什么？</p>
-<div class="code-block"><pre><code class="language-cpp">sort(movies.begin(), movies.end(), [](const vector&lt;int&gt;&amp; a, const vector&lt;int&gt;&amp; b) {
-    return ______;  // 按结束时间升序
-});
-// ...
-if (movies[i][0] &gt;= lastEnd) {
-    count++;
-    ______ = movies[i][1];  // 更新 lastEnd
+}
+return result;
 }</code></pre></div>
-<p><strong>A.</strong> <span class="mono">a[0] < b[0]</span> 和 <span class="mono">lastEnd</span><br>
-<strong>B.</strong> <span class="mono">a[1] < b[1]</span> 和 <span class="mono">lastEnd</span><br>
-<strong>C.</strong> <span class="mono">a[0] < b[0]</span> 和 <span class="mono">movies[i][0]</span><br>
-<strong>D.</strong> <span class="mono">a[1] < b[1]</span> 和 <span class="mono">movies[i][0]</span></p>
+<p>A. result++; index--;</p>
+<p>B. result--; index--;</p>
+<p>C. result--; index++;</p>
+<p>D. result++; index++;</p>
 <button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
-<div class="answer-content"><div class="quote-box"><strong>答案：B</strong> · 区间调度按结束时间升序排序 → a[1] < b[1]；lastEnd 记录上一场结束时间需更新为当前选择的结束时间。</div></div>
+<div class="answer-content"><div class="quote-box"><strong>答案：A</strong><br>解析：两数组都已升序，从最大的饼干与最大的胃口比起。s[index] &gt;= g[i] 说明这块能喂饱该孩子：满足数加一，饼干被用掉，指针须左移，故填 result++; index--;。index++ 会越界，result-- 与计数方向相反。</div></div>
 </div>
-
-<!-- 饼干分配 真题 -->
-<div class="card flat" style="margin:32px 0 12px;border-left:4px solid var(--teal)">
-<div class="card-title" style="color:var(--teal-dark)">📌 考点三：饼干分配</div>
-</div>
-
 <div class="card success">
-<div class="card-title">📝 真题 4（2024/12 第13题）</div>
-<p>饼干分配问题，横线上应填入什么？</p>
-<div class="code-block"><pre><code class="language-cpp">int cooki4children(vector&lt;int&gt;&amp; g, vector&lt;int&gt;&amp; s) {
-    sort(g.begin(), g.end()); sort(s.begin(), s.end());
-    int index = s.size() - 1;
-    int result = 0;
-    for (int i = g.size() - 1; i >= 0; i--) {
-        if (index >= 0 && s[index] >= g[i]) {
-            ________________________________
-        }
-    }
-    return result;
-}</code></pre></div>
-<p><strong>A.</strong> <span class="mono">result++; index--;</span><br>
-<strong>B.</strong> <span class="mono">result--; index--;</span><br>
-<strong>C.</strong> <span class="mono">result--; index++;</span><br>
-<strong>D.</strong> <span class="mono">result++; index++;</span></p>
-<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
-<div class="answer-content"><div class="quote-box"><strong>答案：A</strong> · 用大饼干满足大胃口，满足一个孩子就 result++，饼干指针 index--。</div></div>
-</div>
+<div class="card-title">📝 真题 10（2025年9月第13题）</div>
+<p>假设你是一家电影院的排片经理，只有一个放映厅。你有一个电影列表 movies ,其中 movies[i] = [start_i, end_i] 表示第 i 部电影的开始和结束时间。请你找出最多能安排多少部不重叠的电影，则横线上应分别填写的代码为（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int maxMovies(vector&lt;vector&lt;int&gt;&gt;&amp; movies) {
+    if (movies.empty()) return 0;
 
-<!-- 硬币找零 真题 -->
-<div class="card flat" style="margin:32px 0 12px;border-left:4px solid var(--purple)">
-<div class="card-title" style="color:var(--purple-dark)">📌 考点四：硬币找零</div>
-</div>
+    sort(movies.begin(), movies.end(), [](const vector&lt;int&gt;&amp; a, const vector&lt;int&gt;&amp; b) {
+        return ______; // 在此处填入代码
+    });
 
-<div class="card success">
-<div class="card-title">📝 真题 5（2024/06 第2题）</div>
-<p>硬币找零问题（面额 100, 50, 20, 10, 5, 2, 1）的实现算法是什么？</p>
-<p><strong>A.</strong> 枚举算法<br>
-<strong>B.</strong> 贪心算法<br>
-<strong>C.</strong> 迭代算法<br>
-<strong>D.</strong> 递归算法</p>
-<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
-<div class="answer-content"><div class="quote-box"><strong>答案：B</strong> · 人民币面额设计满足贪心选择性质，贪心能得到最优解。</div></div>
-</div>
+int count = 1;
+int lastEnd = movies[0][1];
 
-<div class="card success">
-<div class="card-title">📝 真题 6（2025/06 第13题）</div>
-<p>找零问题代码（面额都小于 10 角且有 1 角），下列说法正确的是哪一个？</p>
-<p><strong>A.</strong> 上述代码采用贪心算法实现<br>
-<strong>B.</strong> 针对本题要求，上述代码总能找到最优解<br>
-<strong>C.</strong> 采用枚举算法<br>
-<strong>D.</strong> 采用分治算法</p>
-<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
-<div class="answer-content"><div class="quote-box"><strong>答案：A</strong> · 找零从大到小选面额是典型的贪心算法思想。</div></div>
-</div>
-
-<!-- 过河问题 真题 -->
-<div class="card flat" style="margin:32px 0 12px;border-left:4px solid var(--pink)">
-<div class="card-title" style="color:var(--pink-dark)">📌 考点五：过河问题</div>
-</div>
-
-<div class="card success">
-<div class="card-title">📝 真题 7（2024/09 第11题）</div>
-<p>过河问题（船最多载 2 人、承重 100kg），采用的思想是什么？</p>
-<div class="code-block"><pre><code class="language-cpp">for (i = 0, j = n - 1; i &lt; j; j--) {
-    if (weight[i] + weight[j] &lt;= 100) i++;
-    count++;
-}</code></pre></div>
-<p><strong>A.</strong> 枚举算法<br>
-<strong>B.</strong> 贪心算法<br>
-<strong>C.</strong> 迭代算法<br>
-<strong>D.</strong> 递归算法</p>
-<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
-<div class="answer-content"><div class="quote-box"><strong>答案：B</strong> · 最重+最轻双指针配对是贪心思想——每次用最重的去匹配，尽量让更多人过河。</div></div>
-</div>
-
-</section>
-
-<hr class="divider">
-
-<!-- ========== CHEATSHEET ========== -->
-<section id="cheatsheet">
-<h2 class="section-num"><span class="num-badge">📋</span> 知识速查卡</h2>
-
-<div class="table-wrapper">
-<table>
-<thead><tr><th style="width:20%">题型</th><th style="width:28%">贪心策略</th><th style="width:25%">关键排序</th><th>易错提醒</th></tr></thead>
-<tbody>
-<tr>
-    <td><strong>区间调度</strong></td>
-    <td class="mono">按结束时间排序，选最早结束不冲突的</td>
-    <td>按 <span class="mono">a[1]</span> 升序</td>
-    <td>不是按开始时间排序！</td>
-</tr>
-<tr>
-    <td><strong>硬币找零</strong></td>
-    <td class="mono">从最大面额开始尽量用</td>
-    <td>从大到小</td>
-    <td>贪心不一定得最优解（取决于面额）</td>
-</tr>
-<tr>
-    <td><strong>饼干分配</strong></td>
-    <td class="mono">大饼干满足大胃口</td>
-    <td>都升序</td>
-    <td><span class="mono">result++; index--;</span></td>
-</tr>
-<tr>
-    <td><strong>过河问题</strong></td>
-    <td class="mono">最重 + 最轻配对</td>
-    <td>体重升序</td>
-    <td>i=0, j=n-1 双指针</td>
-</tr>
-<tr>
-    <td><strong>Dijkstra</strong></td>
-    <td class="mono">每次选距离起点最近的节点</td>
-    <td>优先队列</td>
-    <td>Dijkstra 是贪心算法！</td>
-</tr>
-</tbody>
-</table>
-</div>
-
-<div class="highlight-box yellow" style="margin-top:28px">
-<div class="hb-title">💡 一句话记住</div>
-<p><strong>"贪心不保证全局最优，区间按结束排序，找零从大到小，Dijkstra 是贪心"</strong></p>
-</div>
-</section>
-
-</div><!-- .content-wrapper -->
-</main>
-
-<button class="back-to-top" id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
-
-<script src="/vendor/highlight/highlight.min.js"></script>
-<script>
-// 代码高亮
-hljs.highlightAll();
-
-// 答案展开/折叠
-function toggleAnswer(b){
-    const c = b.nextElementSibling;
-    const o = c.classList.contains('open');
-    if(o){
-        c.classList.remove('open'); b.classList.remove('open');
-        b.innerHTML='<span class="arrow">▶</span> 显示答案'
-    }else{
-        c.classList.add('open'); b.classList.add('open');
-        b.innerHTML='<span class="arrow">▶</span> 隐藏答案'
+for (int i = 1; i &lt; movies.size(); i++) {
+    if (movies[i][0] &gt;= lastEnd) {
+        count++;
+        ______ = movies[i][1]; // 在此处填入代码
     }
 }
 
-// 真题卡片颜色多样化
+return count;
+}</code></pre></div>
+<p>A. a[0] &lt; b[0] 和 lastEnd</p>
+<p>B. a[1] &lt; b[1] 和 lastEnd</p>
+<p>C. a[0] &lt; b[0] 和 movies[i][0]</p>
+<p>D. a[1] &lt; b[1] 和 movies[i][0]</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：按结束时间升序排，才能让选中的电影尽早散场、给后面留最多空档，故比较 a[1] 与 b[1]。选中一部后，冲突判断的基准要换成它的结束时间，即 lastEnd = movies[i][1]。按开始时间排会挑中早开始、晚结束的长片，挡住后面。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 11（2026年6月第14题）</div>
+<p>小杨在学校义卖会上负责打包“零食盲盒”。每个盲盒重量不同，快递盒最多承重 limit 克，每个快递盒最多装两个盲盒。为了尽量少用快递盒，他采用如下策略：(1)每次把最轻的盲盒和最重的盲盒尝试放在一起；(2)如果两者重量之和不超过 limit ,就一起装；(3)否则，只能让最重的盲盒单独装一盒。 下面代码用于计算最少需要多少个快递盒，则横线处应填入的是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int minBoxes(vector&lt;int&gt;&amp; w, int limit) {
+    sort(w.begin(), w.end());
+
+    int l = 0, r = w.size() - 1;
+    int boxes = 0;
+
+    while (l &lt;= r) {
+        if (w[l] + w[r] &lt;= limit) {
+            __________; // 在此处填入代码
+        } else {
+        r--;
+    }
+boxes++;
+}
+
+return boxes;
+}</code></pre></div>
+<p>A. l++;</p>
+<p>B. r--;</p>
+<p>C. l++;<br>r--;</p>
+<p>D. boxes--;</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：C</strong><br>解析：w[l] + w[r] &lt;= limit 时最轻与最重同装一盒，两端各消耗一个，指针必须同时内收，故填 l++; r--;。只写 l++ 会让最重的盲盒被重复使用，只写 r-- 会把最轻的那个白白丢掉，两种写法都会多算盒子。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 12（2026年9月第13题）</div>
+<p>小杨要在一个教室安排尽可能多场活动，每场活动具有开始时间 start 和结束时间 end 。采用贪心算法时，正确的选择策略是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">struct Activity {
+    int start;
+    int end;
+};</code></pre></div>
+<p>A. 每次选择开始时间最早的活动</p>
+<p>B. 每次选择持续时间最短的活动</p>
+<p>C. 每次选择参与人数最少的活动</p>
+<p>D. 按结束时间从早到晚排序，依次选择与已选活动不冲突的活动</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：D</strong><br>解析：按结束时间从早到晚排序，依次挑选与已选活动不冲突的，是活动安排的标准贪心，可用交换论证证明最优。A 按开始时间最早，会挑中一个从早占到晚的活动，把后面的全挡掉；B 按持续时间最短也不成立，短活动可能横跨两个时段，一样会挡住两场。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 28（2026年12月判断第1题）</div>
+<p>下面代码可以实现从若干活动中选择尽可能多的互不重叠的活动，活动可以在前一个活动结束的时刻立即开始。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">struct Activity {
+    int start, end;
+};
+bool cmp(Activity a, Activity b) {
+    return a.end &lt; b.end;
+}
+int main() {
+    Activity a[6] = {
+        {1, 4}, {3, 5}, {0, 6},
+        {5, 7}, {3, 9}, {8, 10}
+    };
+    sort(a, a + 6, cmp);
+    int cnt = 0;
+    int last = 0;
+    for (int i = 0; i &lt; 6; i++) {
+        if (a[i].start &gt;= last) {
+            cnt++;
+            last = a[i].end;
+        }
+    }
+    cout &lt;&lt; cnt &lt;&lt; " " &lt;&lt; last;
+    return 0;
+}</code></pre></div>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：按结束时间从早到晚排序后，每次选与已选活动不冲突（start &gt;= last）的最早结束活动，是活动安排问题的标准贪心。6 个活动排序后依次为 {1,4}、{3,5}、{0,6}、{5,7}、{3,9}、{8,10}，实际选中 {1,4}、{5,7}、{8,10} 共 3 个，已是最大数量。条件取 &gt;= 允许前一个结束时刻立即开始下一个，符合题意，判断正确。</div></div>
+</div>
+<div class="card flat" style="border-left:4px solid var(--purple);background:var(--purple-light)">
+<div class="card-title" style="color:var(--purple-dark)">🔹 经典模型与算法归属（7 题）</div>
+<p>认出「排序加一次扫描」的骨架，再判断它属于贪心、分治还是搜索。</p>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 13（2024年6月第2题）</div>
+<p>下面C++代码用于将输入金额换成最少币种组合方案，其实现算法是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+
+#define N_COINS 7
+int coins[N_COINS] = {100, 50, 20, 10, 5, 2, 1}; //货币面值，单位相同
+int coins_used[N_COINS];
+
+void find_coins(int money) {
+    for (int i = 0; i &lt; N_COINS; i++) {
+        coins_used[i] = money / coins[i];
+        money = money % coins[i];
+    }
+return;
+}
+int main() {
+    int money;
+    cin &gt;&gt; money; //输入要换算的金额
+
+    find_coins(money);
+    for (int i = 0; i &lt; N_COINS; i++)
+        cout &lt;&lt; coins_used[i] &lt;&lt; endl;
+
+    return 0;
+}</code></pre></div>
+<p>A. 枚举算法</p>
+<p>B. 贪心算法</p>
+<p>C. 迭代算法</p>
+<p>D. 递归算法</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：代码从最大面值开始，能取多少取多少，把余数交给下一档。每一次都在当前金额下取最大面额，一步不让、不回头，是标准贪心。枚举要列举所有组合，递归必须有自我调用，迭代只是循环的写法，都没有描述「取最大面额」这个决策。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 14（2025年3月判断第9题）</div>
+<p>小杨有100元去超市买东西，每个商品有各自的价格，每种商品只能买1个，小杨的目标是买到最多数量的商品。小杨采用的策略是每次挑价格最低的商品买，这体现了分治思想。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：错在「分治」。每次挑当前最便宜的商品买，是在每一步做当前最优选择，属于贪心；分治要把问题拆成若干独立子问题分别求解再合并，这里既不拆也不合并。策略本身没错，说的是算法归属错了。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 15（2025年6月第13题）</div>
+<p>13.硬币找零问题中要求找给客户最少的硬币。 coins 存储可用硬币规格，单位为角，假设规格都小于10 角，且一定有1角规格。 amount 为要找零的金额，约定必须为1角的整数倍。输出为每种规格及其数量，按规格从大到小输出，如果某种规格不必要，则输出为0。下面是其实现代码，相关说法正确的是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">const int MAX_COINS = 10;
+int result[MAX_COINS] = {0}; // 假设最多10种面额
+
+int find_coins(const vector&lt;int&gt;&amp; coins, int amount) {
+    sort(coins.begin(), coins.end(), greater&lt;int&gt;());
+
+    int n = coins.size();
+
+    for (int i = 0; i &lt; n; ++i) {
+        int coin = coins[i];
+        int num = amount / coin;
+        result[i] = num;
+        amount -= num * coin;
+        if (amount == 0) break;
+    }
+
+cout &lt;&lt; "找零方案如下：" &lt;&lt; endl;
+for (int i = 0; i &lt; n; ++i) {
+    cout &lt;&lt; sorted_coins[i] &lt;&lt; "角需要" &lt;&lt; result[i] &lt;&lt; "枚" &lt;&lt; endl;
+}
+
+return 0;
+}</code></pre></div>
+<p>A. 上述代码采用贪心算法实现</p>
+<p>B. 针对本题具体要求，上述代码总能找到最优解</p>
+<p>C. 上述代码采用枚举算法</p>
+<p>D. 上述代码采用分治算法</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：A</strong><br>解析：面值从大到小排序后逐个用 amount / coin 尽量多取，余下的交给下一档，是贪心，A 对。B 不成立：题目只说有 1 角兜底，没保证面值成倍数，面值 1、3、4 凑 6 角时贪心给三枚，最优是 3+3 两枚。C、D 与代码结构不符。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 16（2025年12月第14题）</div>
+<p>给定有 n 个任务，每个任务有截止时间和利润，每个任务耗时 1 个时间单位、必须在截止时间前完成，且每个时间槽最多做 1 个任务。为了在规定时间内获得最大利润，可以采用贪心策略，即按利润从高到低排序，尽量安排，则横线处应填写（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">struct Task {
+    int deadline; //截止时间
+    int profit; //利润
+};
+
+void sortByProfit(vector&lt;Task&gt;&amp; tasks) {
+    sort(tasks.begin(), tasks.end(),
+    [](const Task&amp; a, const Task&amp; b) {
+        return a.profit &gt; b.profit;
+    });
+}
+
+int maxProfit(vector&lt;Task&gt;&amp; tasks) {
+    sortByProfit(tasks);
+
+    int maxTime = 0;
+    for (auto&amp; t : tasks) {
+        maxTime = max(maxTime, t.deadline);
+    }
+
+vector&lt;bool&gt; slot(maxTime + 1, false);
+int totalProfit = 0;
+
+for (auto&amp; task : tasks) {
+    for (int t = task.deadline; t &gt;= 1; t--) {
+        if (!slot[t]) {
+
+            _______________________ //在此处填入代码
+            break;
+        }
+}
+}
+
+return totalProfit;
+}</code></pre></div>
+<p>A. slot[t] = true;<br>totalProfit += task.profit;</p>
+<p>B. slot[t] = false;<br>totalProfit += task.profit;</p>
+<p>C. slot[t] = true;<br>totalProfit = task.profit;</p>
+<p>D. slot[t] = false;<br>totalProfit = task.profit;</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：A</strong><br>解析：按利润从高到低排好后，每个任务从自己的截止时间往前找第一个空槽，找到就占用并累加利润。占槽要写 slot[t] = true，利润要累加而不是覆盖，否则前面赚到的会被最后一个任务冲掉，故为 A。B 把槽标成未占用，同一时段会被重复排班。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 17（2025年6月判断第7题）</div>
+<p>求解下图中A点到D点最短路径，其中A到B之间的12可以理解为距离。求解这样的问题常用Dijkstra算法，其思路是通过逐步选择当前距离起点最近的节点来求解非负权重图(如距离不能为负值)单源最短路径的算法。从该算法的描述可以看出，Dijkstra算法是贪心算法。(图：节点 A、B、C、D、E、F、G;无向边及权重：A-B 12、A-F 16、A-G 14、B-C 10、B-F 7、C-D 3、C-F 6、C-E 5、D-E 4、E-F 2、E-G 8、F-G 9)</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：Dijkstra 每轮从未确定的点里挑当前距起点最近的那个，确定后不再修改，正是「每步取当前最优、选中不回溯」，所以属于贪心。它能成立的前提是边权非负，一旦出现负权边，已确定的距离就可能被推翻。这句话描述准确。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 18（2025年12月判断第7题）</div>
+<p>贪心算法在每一步都做出当前看来最优的局部选择，并且一旦做出选择就不再回溯；而分治算法将问题分解为若干子问题分别求解，再将子问题的解合并得到原问题的解。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：前半句说贪心每步取当前最优且不回溯，后半句说分治把问题分解、分别求解再合并，两个定义都对，也没有互相混淆。两者的分界就在「不回溯」与「分解合并」：贪心只走一条路，分治要开多条路再合起来。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 27（2026年12月第13题）</div>
+<p>小杨有一个最多能装 10 千克物品的背包，现有三件物品，每件物品的（重量，价值）分别为 (7,35)、(5,26)、(4,24)，重量单位为千克。每件物品都可以任意分割，取用部分的价值与其重量成正比。采用单位重量价值最高者优先的贪心策略，最多可以获得多少价值（　　）。</p>
+<p>A. 49</p>
+<p>B. 54</p>
+<p>C. 55</p>
+<p>D. 50</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：C</strong><br>解析：三件物品的单位重量价值分别为 35/7 = 5、26/5 = 5.2、24/4 = 6，优先顺序是 (4,24)、(5,26)、(7,35)。先整件装入 4 kg 得 24，容量剩 6 kg；再整件装入 5 kg 得 26，容量剩 1 kg；最后从 7 kg 物品中切 1 kg，按比例得 5。总价值 24 + 26 + 5 = 55。可分背包按单位价值从高到低贪心一定最优，其余选项的值都不是该策略的结果。</div></div>
+</div>
+<div class="card flat" style="border-left:4px solid var(--purple);background:var(--purple-light)">
+<div class="card-title" style="color:var(--purple-dark)">🔹 反例与辨析：什么时候贪心会错（9 题）</div>
+<p>盯住「一定」「总能」「任意」这类绝对词，再用一个最小反例把它推翻。</p>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 19（2024年6月判断第6题）</div>
+<p>贪心算法通过每一步选择局部最优解来获得全局最优解，但并不一定能找到最优解。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：这句话把两半都说对了：前半句是贪心的做法，每一步取局部最优；后半句是它的局限，不保证得到最优解。转折词「但并不一定」是关键，去掉它就成了错句。判断题里这类带转折的表述，要分开看前后两个分句。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 20（2024年9月判断第4题）</div>
+<p>贪心算法通过每一步选择局部最优解，从而一定能获得最优解。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：错在「一定能」。每步取局部最优只是贪心的做法，不是正确性的保证；只有满足贪心选择性质，局部最优才能拼成全局最优。容量 10，物品（重 6，值 7）、（重 5，值 5）、（重 5，值 5）时，贪心拿重 6 那件得 7，拿两个 5 得 10。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 21（2024年12月判断第4题）</div>
+<p>贪心算法通过每一步选择当前最优解，从而一定能获得全局最优解。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：错在「一定能」。贪心不回溯，某一步选错就没有机会改；局部最优只是当前状态下的最好，不等于全局最好。找零面值 1、3、4 凑 6 角是经典反例：贪心得到 4+1+1 三枚，而 3+3 只要两枚，少一枚。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 22（2025年9月判断第10题）</div>
+<p>贪心算法总能得到全局最优解。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：错在「总能」。贪心只在满足贪心选择性质的问题上最优。看活动安排：若先选 0 到 10 这一场，1 到 2、3 到 4 两场就全被挡住，只能排一场；改成按结束时间排序，则能排下那两场。同一问题换个选法，结果差一倍。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 23（2025年12月判断第10题）</div>
+<p>使用贪心算法解决问题时，通过对每一步求局部最优解，最终一定能找到全局最优解。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：错在「一定能」。局部最优相加不等于全局最优，中间缺的一环是贪心选择性质：要能证明「存在一个最优解包含当前这一步的选择」。证不出来就只能换动态规划或搜索，不能因为每步都取了最好，就认定整体最好。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 24（2026年3月判断第8题）</div>
+<p>若一个问题满足最优子结构性质，则一定可以用贪心算法得到最优解。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：错在把必要条件当成了充分条件。最优子结构只说明大问题的最优解由子问题的最优解拼成，动态规划同样需要它；贪心还要额外的贪心选择性质。0-1 背包满足最优子结构，但按单价贪心会错，只能动态规划。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 25（2026年6月判断第6题）</div>
+<p>贪心算法只要每一步选择当前最优解，就一定能得到全局最优解。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：错在「只要……就一定」。每步取当前最优是贪心的形式，不是正确性的证明。面值 1、3、4 凑 6 角时，每一步都取不超过余数的最大面额，得到 4+1+1 共三枚，最优却是 3+3 两枚。形式满足，结果仍不是最优。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 26（2026年9月判断第9题）</div>
+<p>下面的贪心代码一定能对任意硬币面值集合 coins 求出 money 所需的最少硬币数。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int count = 0;
+for (int coin : coins) { // coins 按面值从大到小排列
+    count += money / coin;
+    money %= coin;
+}</code></pre></div>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：错在「任意面值集合」。这段代码只对「每个面值都是下一档的倍数」的币制成立，例如 1、2、5、10。面值 1、3、4 凑 6 时，从大到小取 4+1+1 共三枚，而 3+3 只要两枚，贪心给出的不是最少，必须改用动态规划。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 29（2026年12月判断第9题）</div>
+<p>有面值为 1、3、4 的三种硬币，每种数量不限。凑出金额 6 时，优先选择不超过剩余金额的最大面值硬币，可以得到最少的硬币数。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：按「不超过剩余金额的最大面值」贪心：先取 4，剩 2；再取 1、1，共 3 枚。但直接取 3 + 3 只要 2 枚，更少。面值 1、3、4 不满足「每个面值是下一档的倍数」，贪心不保证最优，这组面值正是经典反例，判断错误。</div></div>
+</div>
+</section>
+<section id="cheatsheet"><hr class="divider">
+<h2 class="section-num"><span class="num-badge">📋</span> 知识速查卡</h2>
+<h3>贪心四步流程</h3>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>步骤</th>
+<th>动作</th>
+<th>产出</th>
+</tr></thead>
+<tbody>
+<tr><td>1 定策略</td><td>想清排序键与每步动作</td><td>一句能说完整的规则</td></tr>
+<tr><td>2 证性质</td><td>交换论证：把最优解里的选择换成贪心选择</td><td>解不劣于原最优解</td></tr>
+<tr><td>3 找反例</td><td>用 2 到 4 个元素制造资源浪费</td><td>找到即推翻，改动态规划</td></tr>
+<tr><td>4 对拍</td><td>n ≤ 8 时枚举子集或全排列</td><td>逐组一致才敢写进代码</td></tr>
+</tbody></table></div>
+<h3>三个经典模型模板</h3>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>模型</th>
+<th>排序键</th>
+<th>每步动作</th>
+<th>收尾</th>
+</tr></thead>
+<tbody>
+<tr><td>活动安排</td><td>结束时间升序</td><td><code class="inline-code">l &gt;= lastEnd</code> 就选，并把 <code class="inline-code">lastEnd</code> 更新为 <code class="inline-code">r</code></td><td>计数</td></tr>
+<tr><td>找零</td><td>面值降序</td><td><code class="inline-code">num = money / coin; money %= coin</code></td><td>面值需成倍数</td></tr>
+<tr><td>两两配对</td><td>重量升序</td><td>最轻加最重不超限则 <code class="inline-code">l++; r--</code>，否则只 <code class="inline-code">r--</code></td><td>每轮 <code class="inline-code">boxes++</code></td></tr>
+</tbody></table></div>
+<h3>常见反例清单</h3>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>问题</th>
+<th>贪心做法</th>
+<th>反例</th>
+<th>正解</th>
+</tr></thead>
+<tbody>
+<tr><td>0-1 背包</td><td>按单价降序整件装</td><td>容量 10，物品 (6,7)、(5,5)、(5,5)，贪心得 7，最优 10</td><td>动态规划</td></tr>
+<tr><td>找零</td><td>面值降序尽量多取</td><td>面值 1、3、4 凑 6，贪心 3 枚，最优 2 枚</td><td>动态规划</td></tr>
+<tr><td>活动安排</td><td>按开始时间最早选</td><td>0 到 10 挡住 1 到 2 与 3 到 4</td><td>改按结束时间排</td></tr>
+<tr><td>活动安排</td><td>按持续时长最短选</td><td>短活动横跨两个时段，一样挡住两场</td><td>改按结束时间排</td></tr>
+</tbody></table></div>
+<div class="card danger">
+<div class="card-title">🦸 本章黄金法则</div>
+<ol>
+<li>贪心每一步只依据当前状态取最优，选定即定稿，不回溯、不撤销。</li>
+<li>局部最优拼成全局最优需要两条：最优子结构与贪心选择性质；前者动态规划也要，后者才是贪心的门槛。</li>
+<li>排序键就是「你想优先保证的那个量」：活动安排按结束时间，找零按面值降序，配对按重量升序。</li>
+<li>面值不成倍数时贪心找零会错，1、3、4 凑 6 是最小反例，这种情况必须换动态规划。</li>
+<li>判断贪心是否成立按四步走：写策略、试交换论证、造反例、与暴力对拍。</li>
+</ol>
+</div>
+</section>
+</div></main>
+<button class="back-to-top" id="backToTop">↑</button>
+<script>
+const navLinks=document.querySelectorAll('.nav-link');const secs=[];
+navLinks.forEach(l=>{const h=l.getAttribute('href');if(h&&h.startsWith('#')){const e=document.getElementById(h.slice(1));if(e)secs.push({el:e,link:l})}});
+function updateActive(){const sy=window.scrollY+80;let cur=secs[0];for(const s of secs){if(s.el.offsetTop<=sy)cur=s}for(const s of secs)s.link.classList.remove('active');if(cur)cur.link.classList.add('active')}
+window.addEventListener('scroll',updateActive);window.addEventListener('load',updateActive);
+const b=document.getElementById('backToTop');window.addEventListener('scroll',()=>b.classList.toggle('visible',window.scrollY>500));b.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+const mt=document.getElementById('menuToggle'),sb=document.getElementById('sidebar');mt.addEventListener('click',()=>{sb.classList.toggle('open');mt.textContent=sb.classList.contains('open')?'✕':'☰'});navLinks.forEach(l=>{l.addEventListener('click',()=>{if(window.innerWidth<=900){sb.classList.remove('open');mt.textContent='☰'}})});
+function toggleAnswer(b){const c=b.nextElementSibling;const o=c.classList.contains('open');if(o){c.classList.remove('open');b.classList.remove('open');b.innerHTML='<span class=\"arrow\">▶</span> 显示答案'}else{c.classList.add('open');b.classList.add('open');b.innerHTML='<span class=\"arrow\">▶</span> 隐藏答案'}}
+
+// Card Color Cycling
+document.addEventListener('DOMContentLoaded',function(){const colors=['purple','pink','teal','indigo','orange'];const cards=document.querySelectorAll('#step6>.card.success');cards.forEach((card,i)=>{card.classList.remove('success');card.classList.add(colors[i%colors.length])})});
+</script>
+<script>
 document.addEventListener('DOMContentLoaded', function() {
-    const colors = ['purple', 'pink', 'teal', 'indigo', 'orange'];
-    const cards = document.querySelectorAll('#step6 > .card.success');
-    cards.forEach((card, i) => {
-        card.classList.remove('success');
-        card.classList.add(colors[i % colors.length]);
+    document.querySelectorAll('pre code').forEach(function(block) {
+        hljs.highlightElement(block);
     });
 });
-
-// ScrollSpy：滚动时侧边栏高亮
-(function(){
-    const sections = document.querySelectorAll('section[id], div[id="hero"]');
-    const navLinks = document.querySelectorAll('.nav-link');
-    window.addEventListener('scroll',()=>{
-        let current = '';
-        sections.forEach(s=>{
-            const top = s.offsetTop - 100;
-            if(window.scrollY >= top) current = s.getAttribute('id');
-        });
-        navLinks.forEach(l=>{
-            l.classList.remove('active');
-            if(l.getAttribute('href') === '#'+current) l.classList.add('active');
-        });
-    });
-})();
-
-// 回到顶部按钮
-(function(){
-    const btn = document.getElementById('backTop');
-    window.addEventListener('scroll',()=>{
-        btn.classList.toggle('visible', window.scrollY > 500);
-    });
-})();
 </script>
-
-</body>
-</html>
+</body></html>

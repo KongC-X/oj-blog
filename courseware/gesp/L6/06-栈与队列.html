@@ -1,0 +1,1150 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>GESP六级培训 · 栈、队列与循环队列</title>
+<style>
+:root{--bg:#fafbfc;--surface:#ffffff;--surface-alt:#f8f9fb;--text:#1a1d28;--text-secondary:#5a6072;--text-tertiary:#8b8fa3;--border:#e4e7ed;--border-light:#eef0f4;--primary:#4f6ef7;--primary-light:#eef2ff;--primary-dark:#3b54d4;--accent:#f59e0b;--accent-light:#fffbeb;--accent-dark:#d97706;--success:#10b981;--success-light:#ecfdf5;--danger:#ef4444;--danger-light:#fef2f2;--font-mono:'SF Mono','Cascadia Code','Consolas','Monaco',monospace;--font-sans:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;--purple:#8b5cf6;--purple-light:#f5f3ff;--purple-dark:#6d28d9;--pink:#ec4899;--pink-light:#fdf2f8;--pink-dark:#be185d;--teal:#14b8a6;--teal-light:#f0fdfa;--teal-dark:#0d9488;--orange:#f97316;--orange-light:#fff7ed;--orange-dark:#c2410c;--indigo:#6366f1;--indigo-light:#eef2ff;--indigo-dark:#4338ca;--gray-50:#f8fafc;--gray-100:#f1f5f9;--gray-800:#1e293b;--shadow-sm:0 1px 2px rgba(0,0,0,.05);--shadow-md:0 4px 12px rgba(0,0,0,.08);--shadow-lg:0 8px 24px rgba(0,0,0,.12)}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}body{font-family:var(--font-sans);background:var(--bg);color:var(--text);line-height:1.7;display:flex;flex-direction:row;min-height:100vh}
+nav.sidebar{position:fixed;top:0;left:0;width:236px;height:100vh;overflow-y:auto;background:var(--surface);border-right:1px solid var(--border);padding:20px 0;z-index:100;flex-shrink:0}
+.sidebar-logo{display:flex;align-items:center;gap:10px;padding:0 20px 16px;border-bottom:1px solid var(--border);margin-bottom:12px;font-weight:700;font-size:15px;color:var(--primary)}.sidebar-logo .icon{font-size:22px}
+.nav-section{margin-bottom:8px}.nav-section-title{padding:6px 20px;font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--text-tertiary);font-weight:600}
+.nav-link{display:block;padding:7px 20px 7px 24px;font-size:13.5px;color:var(--text-secondary);text-decoration:none;border-left:3px solid transparent;transition:all .15s;cursor:pointer}
+.nav-link:hover{color:var(--primary);background:var(--surface-alt)}.nav-link.active{color:var(--primary);border-left-color:var(--primary);background:var(--primary-light);font-weight:600}
+main.main-content{margin-left:236px;flex:1;min-width:0}.content-wrapper{max-width:880px;margin:0 auto;padding:40px 48px 80px}
+h1{font-size:2.2rem;font-weight:800;line-height:1.3;margin-bottom:4px;color:var(--text)}h1 .sub{display:block;font-size:1rem;font-weight:400;color:var(--text-secondary);margin-top:6px}
+.subtitle-main{color:var(--text-tertiary);font-size:15px;margin-bottom:32px;padding-bottom:20px;border-bottom:1px solid var(--border)}
+h2.section-num{font-size:1.35rem;font-weight:700;margin:44px 0 16px;color:var(--text);display:flex;align-items:center;gap:10px;background:linear-gradient(to right,var(--primary-light),transparent);padding-left:16px;border-left:4px solid var(--primary);border-bottom:none;padding-bottom:0}
+h2 .num-badge{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:8px;background:var(--primary);color:#fff;font-size:14px;font-weight:700;flex-shrink:0}
+h3{font-size:1.1rem;font-weight:600;margin:28px 0 10px;color:var(--text)}h4{font-size:1rem;font-weight:600;margin:20px 0 8px;color:var(--text-secondary)}
+p{margin-bottom:14px;color:var(--text-secondary)}strong{color:var(--text);font-weight:600}
+ul,ol{margin:8px 0 16px;padding-left:24px;color:var(--text-secondary)}li{margin-bottom:6px}
+.card{border-radius:12px;padding:18px 22px;margin:20px 0;border:1.5px solid}
+.card.accent{background:var(--accent-light);border-color:var(--accent)}.card.accent .card-title{color:var(--accent-dark)}
+.card.primary{background:var(--primary-light);border-color:var(--primary)}.card.primary .card-title{color:var(--primary-dark)}
+.card.success{background:var(--success-light);border-color:var(--success)}.card.success .card-title{color:#047857}
+.card.danger{background:var(--danger-light);border-color:var(--danger)}.card.danger .card-title{color:#b91c1c}
+.card.purple{background:var(--purple-light);border-color:var(--purple)}.card.purple .card-title{color:var(--purple-dark)}
+.card.pink{background:var(--pink-light);border-color:var(--pink)}.card.pink .card-title{color:var(--pink-dark)}
+.card.teal{background:var(--teal-light);border-color:var(--teal)}.card.teal .card-title{color:var(--teal-dark)}
+.card.indigo{background:var(--indigo-light);border-color:var(--indigo)}.card.indigo .card-title{color:var(--indigo-dark)}
+.card.orange{background:var(--orange-light);border-color:var(--orange)}.card.orange .card-title{color:var(--orange-dark)}
+.card.flat{background:var(--surface);border-color:var(--border);box-shadow:var(--shadow-sm)}.card.flat .card-title{color:var(--text-secondary)}
+.highlight-box{border-radius:10px;padding:16px 20px;margin:18px 0;border-left:4px solid;background:linear-gradient(135deg,var(--primary-light),#fff);font-size:14.5px}.highlight-box.green{background:linear-gradient(135deg,var(--success-light),#fff);border-color:var(--success)}.highlight-box.yellow{background:linear-gradient(135deg,var(--accent-light),#fff);border-color:var(--accent)}.highlight-box.purple{background:linear-gradient(135deg,var(--purple-light),#fff);border-color:var(--purple)}.highlight-box.red{background:linear-gradient(135deg,var(--danger-light),#fff);border-color:var(--danger)}.highlight-box .hb-title{font-weight:700;font-size:14px;margin-bottom:6px;display:flex;align-items:center;gap:6px}.highlight-box p:last-child{margin-bottom:0}
+.think-box{background:linear-gradient(135deg,#f0f4ff,#fff);border:1.5px dashed var(--indigo);border-radius:12px;padding:16px 20px;margin:18px 0}.think-box .tb-title{font-weight:700;color:var(--indigo-dark);font-size:14px;margin-bottom:6px;display:flex;align-items:center;gap:6px}.think-box p:last-child{margin-bottom:0}
+.warning-box{background:var(--danger-light);border:1.5px solid var(--danger);border-radius:10px;padding:14px 18px;margin:18px 0;font-size:14px;color:#991b1b}.warning-box .wb-title{font-weight:700;font-size:14px;margin-bottom:4px;display:flex;align-items:center;gap:6px;color:#b91c1c}.warning-box p:last-child{margin-bottom:0}.warning-box .code-block{margin:10px 0}
+.tip-box{background:linear-gradient(135deg,var(--accent-light),#fff);border:1.5px solid var(--accent);border-radius:10px;padding:14px 18px;margin:18px 0;font-size:14px}.tip-box .tip-title{font-weight:700;font-size:14px;margin-bottom:4px;display:flex;align-items:center;gap:6px;color:var(--accent-dark)}.tip-box p:last-child{margin-bottom:0}
+.key-point{display:inline-block;background:linear-gradient(135deg,var(--primary-light),#e0e7ff);color:var(--primary-dark);font-weight:600;padding:1px 10px;border-radius:4px;font-size:inherit}.key-point.success{background:linear-gradient(135deg,var(--success-light),#d1fae5);color:#047857}.key-point.warn{background:linear-gradient(135deg,var(--accent-light),#fef3c7);color:var(--accent-dark)}.key-point.danger{background:linear-gradient(135deg,var(--danger-light),#fee2e2);color:#b91c1c}
+.card-title{font-weight:700;font-size:14px;margin-bottom:8px;text-transform:uppercase;letter-spacing:.3px}.card p:last-child{margin-bottom:0}
+.quote-box{background:var(--accent-light);border-left:4px solid var(--accent);padding:14px 18px;margin:18px 0;border-radius:0 8px 8px 0;font-size:14.5px;color:var(--text-secondary)}
+.table-wrapper{overflow-x:auto;margin:16px 0}table{width:100%;border-collapse:collapse;font-size:14px}
+thead th{background:var(--surface-alt);color:var(--text-secondary);font-weight:600;padding:10px 14px;text-align:left;border-bottom:2px solid var(--border);font-size:13px}
+tbody td{padding:10px 14px;border-bottom:1px solid var(--border-light);color:var(--text-secondary)}tbody tr:hover{background:var(--surface-alt)}
+.mono{font-family:var(--font-mono);color:var(--primary);font-size:13px}
+.code-block{background:#1e293b;border-radius:10px;margin:16px 0;overflow:hidden;position:relative}
+.code-block .lang-tag{position:absolute;top:8px;right:10px;font-size:11px;color:#94a3b8;background:#334155;padding:2px 8px;border-radius:4px;font-family:var(--font-mono)}
+.code-block pre{padding:18px 20px;overflow-x:auto;font-family:var(--font-mono);font-size:13.5px;line-height:1.6;color:#e2e8f0;margin:0}
+
+.inline-code{font-family:var(--font-mono);background:var(--surface-alt);padding:2px 6px;border-radius:4px;font-size:13px;color:var(--primary);border:1px solid var(--border-light)}
+hr.divider{border:none;border-top:1px solid var(--border);margin:32px 0}hr.divider.dashed{border-top-style:dashed}
+.back-to-top{position:fixed;bottom:28px;right:28px;width:44px;height:44px;border-radius:50%;background:var(--surface);border:1px solid var(--border);color:var(--text-secondary);font-size:20px;cursor:pointer;display:none;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.08);z-index:200;transition:all .2s}
+.back-to-top:hover{background:var(--primary);color:#fff;border-color:var(--primary)}.back-to-top.visible{display:flex}
+.goal-box{background:linear-gradient(135deg,var(--primary-light),#fff);border:1.5px solid var(--primary);border-radius:12px;padding:18px 22px;margin:20px 0}
+.goal-box h3{color:var(--primary-dark);margin-top:0;font-size:15px}.goal-box ul{margin-bottom:0}
+.tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:4px;font-weight:600;margin-right:4px}
+.tag-blue{background:var(--primary-light);color:var(--primary)}.tag-green{background:var(--success-light);color:var(--success)}.tag-red{background:var(--danger-light);color:var(--danger)}.tag-yellow{background:var(--accent-light);color:var(--accent-dark)}
+.answer-toggle{display:inline-flex;align-items:center;gap:6px;margin-top:12px;padding:7px 16px;border:1.5px solid var(--primary);border-radius:6px;background:var(--primary-light);color:var(--primary);font-size:13px;font-weight:600;cursor:pointer;transition:all .2s;font-family:var(--font-sans)}
+.answer-toggle:hover{background:var(--primary);color:#fff}.answer-toggle .arrow{display:inline-block;transition:transform .25s;font-size:12px}
+.answer-toggle.open .arrow{transform:rotate(90deg)}.answer-content{max-height:0;overflow:hidden;transition:max-height .35s ease-out,opacity .25s;opacity:0}
+.answer-content.open{max-height:600px;opacity:1}.answer-content .quote-box{margin-top:12px;margin-bottom:0}
+.vis{background:linear-gradient(135deg,#f0f4ff,#fff);border:1.5px dashed var(--primary);border-radius:12px;padding:16px;margin:16px 0;text-align:center}
+.vis svg{max-width:100%;height:auto}.vis-caption{font-size:13px;color:var(--text-tertiary);margin-top:8px}
+@media(max-width:900px){
+nav.sidebar{transform:translateX(-100%);transition:transform .3s}nav.sidebar.open{transform:translateX(0)}
+.menu-toggle{display:flex!important;position:fixed;top:14px;left:14px;z-index:300;width:40px;height:40px;border-radius:8px;background:var(--surface);border:1px solid var(--border);align-items:center;justify-content:center;font-size:20px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+main.main-content{margin-left:0;padding-top:10px}.content-wrapper{padding:24px 20px 60px}h1{font-size:1.7rem}}
+@media(min-width:901px){.menu-toggle{display:none}}
+nav.sidebar::-webkit-scrollbar{width:4px}nav.sidebar::-webkit-scrollbar-track{background:transparent}nav.sidebar::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}.content-wrapper>*{animation:fadeUp .4s ease-out}
+</style>
+<link rel="stylesheet" href="/vendor/highlight/atom-one-dark.min.css">
+<script src="/vendor/highlight/highlight.min.js"></script>
+</head><body>
+<button class="menu-toggle" id="menuToggle">☰</button>
+<nav class="sidebar" id="sidebar">
+<div class="sidebar-logo"><span class="icon">📚</span> GESP 六级 · 栈与队列</div>
+<div class="nav-section"><div class="nav-section-title">教学流程</div>
+<a class="nav-link active" href="#step1">第一步：生活引入</a>
+<a class="nav-link" href="#step2">第二步：核心概念</a>
+<a class="nav-link" href="#step3">第三步：语法详解</a>
+<a class="nav-link" href="#step4">第四步：手工模拟</a>
+<a class="nav-link" href="#step5">第五步：常见陷阱</a>
+<a class="nav-link" href="#step6">第六步：真题实战</a>
+<a class="nav-link" href="#cheatsheet">速查表</a>
+</div>
+<div class="nav-section"><div class="nav-section-title">课程导航</div>
+<a class="nav-link" href="01-树与二叉树.html">01 · 树与二叉树</a>
+<a class="nav-link" href="02-哈夫曼与编码.html">02 · 哈夫曼树与编码</a>
+<a class="nav-link" href="03-DFS与BFS.html">03 · 搜索算法：DFS 与 BFS</a>
+<a class="nav-link" href="04-动态规划与背包.html">04 · 动态规划与 0/1 背包</a>
+<a class="nav-link" href="05-面向对象与类.html">05 · 面向对象与类</a>
+<a class="nav-link" href="06-栈与队列.html">06 · 栈、队列与循环队列</a>
+</div></nav>
+<main class="main-content"><div class="content-wrapper">
+<div class="hero-section" style="text-align:center;padding:40px 20px 28px;background:linear-gradient(135deg,#1a1d28 0%,#2a2d3a 60%,#1e293b 100%);border-radius:16px;margin-bottom:28px;border:1px solid #334155;position:relative;overflow:hidden">
+<div style="position:absolute;top:-40px;right:-40px;width:200px;height:200px;background:radial-gradient(circle,var(--primary) 0%,transparent 70%);opacity:.15;border-radius:50%"></div>
+<div style="position:absolute;bottom:-60px;left:-30px;width:180px;height:180px;background:radial-gradient(circle,var(--accent) 0%,transparent 70%);opacity:.1;border-radius:50%"></div>
+<h1 style="font-size:32px;font-weight:800;color:#fff;margin:0 0 6px;letter-spacing:-.5px;position:relative">📚 GESP C++ 六级 · 栈、队列与循环队列</h1>
+<p style="font-size:16px;color:#94a3b8;margin:0 0 20px;position:relative">后进先出、先进先出、循环队列判空判满、指针移动</p>
+<div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;position:relative">
+<span style="background:rgba(79,110,247,.2);color:#93a5ff;padding:5px 14px;border-radius:20px;font-size:13px;font-weight:600;border:1px solid rgba(79,110,247,.3)">⚡ 选择 26 题 + 判断 14 题</span>
+<span style="background:rgba(245,158,11,.15);color:#fbbf24;padding:5px 14px;border-radius:20px;font-size:13px;font-weight:600;border:1px solid rgba(245,158,11,.25)">📊 12 场考试中 12 场出现</span>
+<span style="background:rgba(16,185,129,.15);color:#34d399;padding:5px 14px;border-radius:20px;font-size:13px;font-weight:600;border:1px solid rgba(16,185,129,.25)">⭐ 本讲占客观题 13.6%</span>
+</div></div>
+<section id="step1">
+<h2 class="section-num"><span class="num-badge">1</span> 一、生活引入</h2>
+<div class="card accent">
+<div class="card-title">🎯 本节学习目标</div>
+<ul>
+<li>说清栈与队列各自「允许在哪一端增删」，一眼分辨后进先出与先进先出</li>
+<li>写出顺序栈、链栈与 STL <code class="inline-code">stack</code>、<code class="inline-code">queue</code> 的最小可用代码，知道 <code class="inline-code">pop()</code> 不返回值</li>
+<li>用循环队列的三条公式判空、判满、算元素个数，理解「空一格」换来的是什么</li>
+<li>给定入栈顺序，用模拟法判断某个出栈序列是否可能出现</li>
+<li>对任意入队出队序列，逐条推出 <code class="inline-code">front</code>、<code class="inline-code">rear</code> 的最终取值</li>
+</ul>
+</div>
+<h3>1.1 撤销键与食堂窗口</h3>
+<div class="highlight-box">
+<div class="hb-title">🔑 🎯 本节学习目标</div>
+<ul>
+<li>一眼分出栈和队列：谁只开一个口，谁两头各管一边</li>
+<li>会写顺序栈、链栈、<code class="inline-code">stack</code>/<code class="inline-code">queue</code> 的最小可用代码</li>
+<li>把循环队列的三条公式背下来，判空、判满、数元素个数</li>
+<li>操作序列题能手画表格推到底，不靠脑补</li>
+</ul>
+</div>
+<p>生活里这两件事每天都在发生。</p>
+<p>第一件是撤销。你在编辑器里敲了 A、B、C 三个字，按下两次 Ctrl+Z，屏幕上剩下的是 A，而不是 C。因为系统把每次输入压在<strong>最上面</strong>，撤销永远从最上面拿走——最后进来的最先出去。浏览器的「后退」按钮同理，一路退回去的顺序和访问顺序正好相反。</p>
+<p>第二件是排队。食堂只有一个窗口，先到的人先打饭，后到的站在队尾，谁也不能插队。打饭的人从队头离开，新来的人从队尾加入，中间的人一步不动——最早进来的最先出去。</p>
+<p>一个从同一端进出，一个从两端进出。前者的限制更强，反而更容易算：你只要记住「最后进来的先走」，所有问题都能推。后者要在两头分别记账，于是就出现了 <code class="inline-code">front</code> 和 <code class="inline-code">rear</code> 两个指针，以及后面那一堆判空判满的公式。</p>
+<h3>1.2 为什么这两者必须放在一章</h3>
+<p>因为它们的分歧只有一句话：<strong>允许动手的位置有几个</strong>。</p>
+<p>栈只开放一个口，插入和删除都发生在这里，于是「进来的顺序」和「出去的顺序」互为逆序。队列开放两个口，一头只进、一头只出，于是出去的顺序和进来的顺序完全相同。</p>
+<p>循环队列不是第三种结构，它是队列的一种存储方案。普通数组队列用久了，前面的空位再也用不上，<code class="inline-code">rear</code> 走到末尾就以为满了，这就是假溢出。把数组首尾接成一个圈、让下标取模回绕，问题就解决了——代价是多出一条判满公式。</p>
+<h3>1.3 这一章的题目长什么样</h3>
+<p>四种面孔，全是小题。</p>
+<p>第一种是概念判断：「栈的操作特点是（　　）」「栈的基本操作包括 push 和 pop」。这类题考的是术语准不准，看清「先进后出」还是「先进先出」。</p>
+<p>第二种是代码填空：括号匹配里横线上填 <code class="inline-code">top = st.top(); st.pop();</code>，循环队列的判满函数里填 <code class="inline-code">(rear + 1) % capacity == front</code>。填错一个词就全错。</p>
+<p>第三种是序列模拟：给一串 push/pop 问最后剩什么，给一串入队出队问队首是谁。</p>
+<p>第四种是指针推演：给定 <code class="inline-code">N</code>、初始 <code class="inline-code">front</code>、<code class="inline-code">rear</code> 和六步操作，问最终的 <code class="inline-code">(front, rear)</code>。这种题唯一的解法是画表。</p>
+</section>
+<section id="step2">
+<h2 class="section-num"><span class="num-badge">2</span> 二、核心概念</h2>
+<h3>2.1 一张表分清两种次序</h3>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>对比项</th>
+<th>栈 stack</th>
+<th>队列 queue</th>
+</tr></thead>
+<tbody>
+<tr><td>插入位置</td><td>栈顶</td><td>队尾</td></tr>
+<tr><td>删除位置</td><td>栈顶（同一端）</td><td>队头（另一端）</td></tr>
+<tr><td>元素次序</td><td>后进先出 LIFO</td><td>先进先出 FIFO</td></tr>
+<tr><td>读元素</td><td><code class="inline-code">top()</code></td><td><code class="inline-code">front()</code> / <code class="inline-code">back()</code></td></tr>
+<tr><td>生活类比</td><td>摞盘子、叠书</td><td>排队打饭、打印机缓冲</td></tr>
+<tr><td>典型用途</td><td>撤销、括号匹配、递归、进制转换</td><td>BFS、任务调度、缓冲区</td></tr>
+</tbody></table></div>
+<p>两者都是线性表，都只用 O(1) 完成增删，区别仅在「口开在哪」。栈的入口和出口是同一个，所以顺序被翻过来；队列一进一出分居两端，所以顺序保持原样。</p>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>操作</th>
+<th><code class="inline-code">stack</code></th>
+<th><code class="inline-code">queue</code></th>
+<th>有无返回值</th>
+</tr></thead>
+<tbody>
+<tr><td>插入</td><td><code class="inline-code">push(x)</code></td><td><code class="inline-code">push(x)</code></td><td>无</td></tr>
+<tr><td>删除</td><td><code class="inline-code">pop()</code></td><td><code class="inline-code">pop()</code></td><td>无</td></tr>
+<tr><td>读端头</td><td><code class="inline-code">top()</code></td><td><code class="inline-code">front()</code>、<code class="inline-code">back()</code></td><td>有</td></tr>
+<tr><td>判空</td><td><code class="inline-code">empty()</code></td><td><code class="inline-code">empty()</code></td><td>有</td></tr>
+<tr><td>元素个数</td><td><code class="inline-code">size()</code></td><td><code class="inline-code">size()</code></td><td>有</td></tr>
+</tbody></table></div>
+<p>注意第三行：<code class="inline-code">stack</code> 只有一个 <code class="inline-code">top()</code>，<code class="inline-code">queue</code> 有 <code class="inline-code">front()</code> 和 <code class="inline-code">back()</code>。写 <code class="inline-code">q.top()</code> 或 <code class="inline-code">st.front()</code> 都编译不过，这类「成员函数错配」是选择题的常见干扰项。</p>
+<div class="vis">
+<svg viewBox="0 0 680 260" width="680" height="260" role="img" aria-label="栈的压入与弹出示意">
+<rect x="0" y="0" width="680" height="260" fill="#f8fafc"/>
+<text x="340" y="20" text-anchor="middle" font-size="13" fill="#1e293b">栈只开一个口：push 从栈顶进，pop 从栈顶出</text>
+<rect x="230" y="56" width="110" height="176" fill="none" stroke="#94a3b8" stroke-width="1.6"/>
+<rect x="232" y="194" width="106" height="34" fill="#eef2ff" stroke="#4f6ef7"/>
+<text x="285" y="216" text-anchor="middle" font-size="13" fill="#1e293b">1</text>
+<rect x="232" y="160" width="106" height="34" fill="#eef2ff" stroke="#4f6ef7"/>
+<text x="285" y="182" text-anchor="middle" font-size="13" fill="#1e293b">2</text>
+<rect x="232" y="126" width="106" height="34" fill="#eef2ff" stroke="#4f6ef7"/>
+<text x="285" y="148" text-anchor="middle" font-size="13" fill="#1e293b">3</text>
+<rect x="232" y="92" width="106" height="34" fill="#f8fafc" stroke="#f59e0b" stroke-dasharray="4 3"/>
+<text x="285" y="114" text-anchor="middle" font-size="12" fill="#b45309">4（待压入）</text>
+<line x1="285" y1="34" x2="285" y2="86" stroke="#10b981" stroke-width="1.8"/>
+<polygon points="285,92 279,80 291,80" fill="#10b981"/>
+<text x="300" y="46" font-size="12" fill="#047857">push(4) 压到栈顶</text>
+<line x1="340" y1="143" x2="404" y2="143" stroke="#4f6ef7" stroke-width="1.8"/>
+<polygon points="410,143 398,137 398,149" fill="#4f6ef7"/>
+<text x="346" y="134" font-size="12" fill="#3730a3">pop()</text>
+<text x="205" y="246" font-size="11" fill="#64748b">栈底永不动</text>
+<text x="345" y="108" font-size="11" fill="#b91c1c">栈顶 top</text>
+<rect x="420" y="150" width="236" height="96" rx="8" fill="#eef2ff" stroke="#4f6ef7"/>
+<text x="436" y="172" font-size="12" fill="#3730a3">top()：读栈顶，不删除</text>
+<text x="436" y="194" font-size="12" fill="#3730a3">pop()：删栈顶，不返回</text>
+<text x="436" y="216" font-size="12" fill="#3730a3">两者都只碰栈顶这一端</text>
+<text x="436" y="238" font-size="11" fill="#64748b">先 top() 再 pop() 才能安全取值</text>
+</svg>
+<div class="vis-caption">压入只能落在栈顶，弹出也只能从栈顶取走，栈底的元素要等上面全清空才轮得到</div>
+</div>
+<h3>2.2 存储方式：数组与链表</h3>
+<p>栈和队列都可以用数组或链表实现，但「合适」不等于「更快」：</p>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>对比项</th>
+<th>顺序存储（数组）</th>
+<th>链式存储（链表）</th>
+</tr></thead>
+<tbody>
+<tr><td>空间分配</td><td>一次开 MAXN 个，可能浪费或不够</td><td>按需 <code class="inline-code">new</code>，每个结点多一个指针域</td></tr>
+<tr><td>栈顶增删</td><td>O(1)</td><td>O(1)</td></tr>
+<tr><td>是否要判满</td><td>要，<code class="inline-code">top == MAXN - 1</code></td><td>受内存限制，一般不判</td></tr>
+<tr><td>随机访问第 k 个</td><td>O(1)</td><td>O(k)</td></tr>
+<tr><td>适合</td><td>个数可预估、追求访存速度</td><td>个数波动大、怕溢出</td></tr>
+</tbody></table></div>
+<p>这张表说的是栈。换成队列，数组版本还多一道坎：出队要从队首删元素，直接搬移是 O(n)，必须配合取模回绕才降到 O(1)，这就是下一节循环队列要解决的问题。</p>
+<p>链栈的最佳形态是<strong>单向链表 + 头指针</strong>：入栈即头插，出栈即头删，都在链头完成，一个指针就够。换成双向链表，多出的 <code class="inline-code">prev</code> 指针一辈子用不上，每个结点白占空间——所以「双向链表更适合实现栈」是错的说法。</p>
+</section>
+<section id="step3">
+<h2 class="section-num"><span class="num-badge">3</span> 三、语法详解</h2>
+<h3>3.1 顺序栈：数组 + 栈顶下标</h3>
+<div class="code-block"><span class="lang-tag">CPP</span>
+<pre><code class="language-cpp">const int MAXN = 1000;
+int st[MAXN];
+int top = -1;                       // 空栈为 -1
+
+void push(int x) {
+    if (top == MAXN - 1) return;    // 满栈保护
+    st[++top] = x;                  // 先移下标，再写入
+}
+
+void pop() {
+    if (top == -1) return;
+    --top;                          // 逻辑删除，值不用清
+}
+
+int getTop() { return st[top]; }    // 只读，不动 top</code></pre></div>
+<h3>3.2 链栈：链表头就是栈顶</h3>
+<div class="code-block"><span class="lang-tag">CPP</span>
+<pre><code class="language-cpp">struct Node { int val; Node* next; };
+Node* hs = nullptr;                 // 空栈
+
+void push(int x) {
+    Node* s = new Node{x, hs};      // 新结点指向原栈顶
+    hs = s;                         // 再移动头指针
+}
+
+void pop() {
+    if (!hs) return;
+    Node* t = hs;
+    hs = hs-&gt;next;
+    delete t;
+}</code></pre></div>
+<h3>3.3 STL 的栈与队列</h3>
+<div class="code-block"><span class="lang-tag">CPP</span>
+<pre><code class="language-cpp">#include &lt;stack&gt;
+#include &lt;queue&gt;
+
+stack&lt;int&gt; s;
+s.push(1); s.push(2);
+cout &lt;&lt; s.top();        // 2，读栈顶
+s.pop();                // 删除栈顶，注意它没有返回值
+
+queue&lt;int&gt; q;
+q.push(1); q.push(2);
+cout &lt;&lt; q.front();      // 1，读队首
+cout &lt;&lt; q.back();       // 2，读队尾
+q.pop();                // 删除队首，同样不返回值</code></pre></div>
+<h3>3.4 循环队列</h3>
+<div class="code-block"><span class="lang-tag">CPP</span>
+<pre><code class="language-cpp">const int MAXN = 8;
+int data[MAXN];
+int front = 0, rear = 0;            // rear 指向下一个可写位置
+
+bool empty() { return front == rear; }
+bool full()  { return (rear + 1) % MAXN == front; }
+
+void enqueue(int x) {
+    if (full()) return;
+    data[rear] = x;
+    rear = (rear + 1) % MAXN;       // 前移并回绕
+}
+
+int dequeue() {
+    if (empty()) return -1;
+    int v = data[front];
+    front = (front + 1) % MAXN;
+    return v;
+}
+
+int size() { return (rear - front + MAXN) % MAXN; }</code></pre></div>
+<h3>3.5 错误写法对照表</h3>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>错误写法</th>
+<th>后果</th>
+<th>正确写法</th>
+</tr></thead>
+<tbody>
+<tr><td><code class="inline-code">int x = s.pop();</code></td><td><code class="inline-code">pop()</code> 返回 void，编译不过</td><td><code class="inline-code">int x = s.top(); s.pop();</code></td></tr>
+<tr><td><code class="inline-code">q.top()</code></td><td><code class="inline-code">queue</code> 没有 <code class="inline-code">top()</code> 成员</td><td><code class="inline-code">q.front()</code></td></tr>
+<tr><td><code class="inline-code">s.front()</code></td><td><code class="inline-code">stack</code> 没有 <code class="inline-code">front()</code> 成员</td><td><code class="inline-code">s.top()</code></td></tr>
+<tr><td><code class="inline-code">return rear + 1 == front;</code></td><td>缺取模，绕回 0 后永不成立</td><td><code class="inline-code">(rear + 1) % MAXN == front</code></td></tr>
+<tr><td><code class="inline-code">return (front + 1) % MAXN == rear;</code></td><td>判的是「front 追上 rear」，方向反了</td><td><code class="inline-code">(rear + 1) % MAXN == front</code></td></tr>
+<tr><td><code class="inline-code">hs-&gt;next = s; hs = s;</code></td><td>头指针先动，丢了原链表</td><td><code class="inline-code">s-&gt;next = hs; hs = s;</code></td></tr>
+<tr><td><code class="inline-code">rear++;</code> 不取模</td><td>下标越界或永远不满</td><td><code class="inline-code">rear = (rear + 1) % MAXN;</code></td></tr>
+<tr><td>容量 MAXN 认为能装 MAXN 个</td><td>空一格法下最多装 MAXN − 1 个</td><td>判满用 <code class="inline-code">(rear + 1) % MAXN == front</code></td></tr>
+</tbody></table></div>
+</section>
+<section id="step4">
+<h2 class="section-num"><span class="num-badge">4</span> 四、手工模拟</h2>
+<h3>4.1 栈的 push/pop 逐轮推演</h3>
+<p>初始空栈，依次执行 <code class="inline-code">push(1)</code>、<code class="inline-code">push(2)</code>、<code class="inline-code">push(3)</code>、<code class="inline-code">pop()</code>、<code class="inline-code">pop()</code>、<code class="inline-code">push(4)</code>、<code class="inline-code">push(5)</code>、<code class="inline-code">pop()</code>：</p>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>步骤</th>
+<th>操作</th>
+<th>栈内（底→顶）</th>
+<th>栈顶</th>
+<th>说明</th>
+</tr></thead>
+<tbody>
+<tr><td>1</td><td><code class="inline-code">push(1)</code></td><td>1</td><td>1</td><td>栈底确定</td></tr>
+<tr><td>2</td><td><code class="inline-code">push(2)</code></td><td>1, 2</td><td>2</td><td>压在 1 上</td></tr>
+<tr><td>3</td><td><code class="inline-code">push(3)</code></td><td>1, 2, 3</td><td>3</td><td>栈顶变 3</td></tr>
+<tr><td>4</td><td><code class="inline-code">pop()</code></td><td>1, 2</td><td>2</td><td>删 3</td></tr>
+<tr><td>5</td><td><code class="inline-code">pop()</code></td><td>1</td><td>1</td><td>删 2</td></tr>
+<tr><td>6</td><td><code class="inline-code">push(4)</code></td><td>1, 4</td><td>4</td><td>4 直接压在 1 上</td></tr>
+<tr><td>7</td><td><code class="inline-code">push(5)</code></td><td>1, 4, 5</td><td>5</td><td>栈顶变 5</td></tr>
+<tr><td>8</td><td><code class="inline-code">pop()</code></td><td>1, 4</td><td>4</td><td>删 5，终态 1、4</td></tr>
+</tbody></table></div>
+<p>第 6 步是分水岭：栈里只剩 1 的时候，新元素不是「接在 1 后面排队」，而是直接成为新的栈顶。1 从头到尾没被 <code class="inline-code">pop</code> 过，所以它一直躺在栈底，最后的结果里必然有它。</p>
+<h3>4.2 循环队列六步指针推演</h3>
+<p>N = 6，初始 <code class="inline-code">front = 1</code>、<code class="inline-code">rear = 1</code>，操作：入队、入队、入队、出队、入队、入队，入队的值依次记作 a、b、c、d、e。</p>
+<div class="vis">
+<svg viewBox="0 0 680 300" width="680" height="300" role="img" aria-label="循环队列环形下标与判满位置示意">
+<rect x="0" y="0" width="680" height="300" fill="#f8fafc"/>
+<text x="200" y="20" text-anchor="middle" font-size="13" fill="#1e293b">容量 5 的环形数组：留一格空位区分空与满</text>
+<circle cx="230" cy="170" r="90" fill="none" stroke="#cbd5e1" stroke-width="1.4" stroke-dasharray="5 4"/>
+<text x="230" y="176" text-anchor="middle" font-size="11" fill="#94a3b8">下标取模回绕</text>
+<rect x="208" y="65" width="44" height="30" rx="4" fill="#fef3c7" stroke="#f59e0b"/>
+<text x="230" y="85" text-anchor="middle" font-size="12" fill="#b45309">空位</text>
+<text x="230" y="52" text-anchor="middle" font-size="11" fill="#b45309">0 · rear</text>
+<rect x="293" y="127" width="44" height="30" rx="4" fill="#dbeafe" stroke="#4f6ef7"/>
+<text x="315" y="147" text-anchor="middle" font-size="12" fill="#1e293b">2</text>
+<text x="352" y="140" font-size="11" fill="#3730a3">1 · front</text>
+<rect x="261" y="228" width="44" height="30" rx="4" fill="#eef2ff" stroke="#94a3b8"/>
+<text x="283" y="248" text-anchor="middle" font-size="12" fill="#1e293b">3</text>
+<text x="302" y="272" text-anchor="middle" font-size="11" fill="#64748b">2</text>
+<rect x="155" y="228" width="44" height="30" rx="4" fill="#eef2ff" stroke="#94a3b8"/>
+<text x="177" y="248" text-anchor="middle" font-size="12" fill="#1e293b">4</text>
+<text x="158" y="272" text-anchor="middle" font-size="11" fill="#64748b">3</text>
+<rect x="122" y="127" width="44" height="30" rx="4" fill="#eef2ff" stroke="#94a3b8"/>
+<text x="144" y="147" text-anchor="middle" font-size="12" fill="#1e293b">5</text>
+<text x="112" y="140" text-anchor="end" font-size="11" fill="#64748b">4</text>
+<rect x="400" y="60" width="262" height="204" rx="8" fill="#eef2ff" stroke="#4f6ef7"/>
+<text x="416" y="84" font-size="12" fill="#3730a3">front = 1，队首是 2</text>
+<text x="416" y="108" font-size="12" fill="#3730a3">rear = 0，下一个写入位置</text>
+<text x="416" y="136" font-size="12" fill="#b91c1c">(rear + 1) % 5 = 1 = front</text>
+<text x="416" y="156" font-size="12" fill="#b91c1c">→ 判满，不能再入队</text>
+<text x="416" y="184" font-size="11" fill="#64748b">元素 2、3、4、5 共 4 个，</text>
+<text x="416" y="202" font-size="11" fill="#64748b">容量 5 的环却只装得下 4 个，</text>
+<text x="416" y="220" font-size="11" fill="#64748b">空出的那一格正是 rear 指的位置</text>
+<text x="416" y="246" font-size="11" fill="#047857">下标走到 5 要变回 0，才接成环</text>
+</svg>
+<div class="vis-caption">rear 指向下一个可写位置；它再走一格若正好撞上 front，就说明队列已满</div>
+</div>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>步骤</th>
+<th>操作</th>
+<th>动作</th>
+<th><code class="inline-code">(front, rear)</code></th>
+<th>队列（队头→队尾）</th>
+</tr></thead>
+<tbody>
+<tr><td>0</td><td>初始</td><td>—</td><td>(1, 1)</td><td>空</td></tr>
+<tr><td>1</td><td>入队</td><td>写 <code class="inline-code">q[1]</code>，rear 变 2</td><td>(1, 2)</td><td>a</td></tr>
+<tr><td>2</td><td>入队</td><td>写 <code class="inline-code">q[2]</code>，rear 变 3</td><td>(1, 3)</td><td>a, b</td></tr>
+<tr><td>3</td><td>入队</td><td>写 <code class="inline-code">q[3]</code>，rear 变 4</td><td>(1, 4)</td><td>a, b, c</td></tr>
+<tr><td>4</td><td>出队</td><td>删 <code class="inline-code">q[1]</code>，front 变 2</td><td>(2, 4)</td><td>b, c</td></tr>
+<tr><td>5</td><td>入队</td><td>写 <code class="inline-code">q[4]</code>，rear 变 5</td><td>(2, 5)</td><td>b, c, d</td></tr>
+<tr><td>6</td><td>入队</td><td>写 <code class="inline-code">q[5]</code>，rear 变 6，6 % 6 = 0</td><td>(2, 0)</td><td>b, c, d, e</td></tr>
+</tbody></table></div>
+<p>第 6 步是唯一需要取模的地方，也是丢分最多的地方。<code class="inline-code">rear</code> 从 5 加一得 6，数组只有 0 到 5，必须回绕成 0；写成 6 就既越界又判错满。</p>
+<p>推完做一次反验：终态 <code class="inline-code">(2, 0)</code>，<code class="inline-code">(0 + 1) % 6 = 1 ≠ 2</code>，判未满；而队里确实只有 4 个元素，容量 5 装得下，自洽。</p>
+<h3>4.3 出栈序列怎么验</h3>
+<p>按入栈顺序逐个压，每压一个就看栈顶是不是当前该出的元素，是就弹，不是就继续压。压完了还弹不出，该序列就不可能。</p>
+<p>以入栈顺序 6、5、4、3、2、1，待验序列 3、4、6、5、2、1 为例：</p>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>动作</th>
+<th>栈内（底→顶）</th>
+<th>已输出</th>
+<th>说明</th>
+</tr></thead>
+<tbody>
+<tr><td>压 6、5、4、3</td><td>6, 5, 4, 3</td><td>—</td><td>为了先出 3，必须压到 3</td></tr>
+<tr><td>弹</td><td>6, 5, 4</td><td>3</td><td>栈顶正是 3</td></tr>
+<tr><td>弹</td><td>6, 5</td><td>3, 4</td><td>栈顶正是 4</td></tr>
+<tr><td>待出 6</td><td>6, 5</td><td>3, 4</td><td>栈顶是 5，被 5 压住</td></tr>
+</tbody></table></div>
+<p>此时要出 6，但 6 上面还压着 5，不先弹 5 就碰不到 6，而序列要求 5 排在 6 后面，矛盾，故该序列不可能出现。</p>
+</section>
+<section id="step5">
+<h2 class="section-num"><span class="num-badge">5</span> 五、常见陷阱</h2>
+<div class="warning-box">
+<div class="wb-title">🚨 陷阱一：<code class="inline-code">pop()</code> 不返回元素</div>
+<p><code class="inline-code">std::stack</code> 与 <code class="inline-code">std::queue</code> 的 <code class="inline-code">pop()</code> 返回类型都是 void，只删除、不返回。写 <code class="inline-code">int x = s.pop();</code> 直接编译不过；正确写法是 <code class="inline-code">int x = s.top(); s.pop();</code>，两句分开。2025年9月 判4 与 2026年6月 判3 都在这一句上设套。</p>
+</div>
+<div class="warning-box">
+<div class="wb-title">🚨 陷阱二：判满一定带取模</div>
+<p><code class="inline-code">rear + 1 == front</code> 只在 rear 还没绕回时成立。一旦 rear 走到数组末尾再加一变 0，判满就永远为假，队列会一直「不满」直到覆盖数据。标准写法是 <code class="inline-code">(rear + 1) % MAXN == front</code>；把 front 与 rear 位置写反（<code class="inline-code">(front + 1) % MAXN == rear</code>）也是常见错项。</p>
+</div>
+<div class="warning-box">
+<div class="wb-title">🚨 陷阱三：空一格就要少装一个</div>
+<p>容量 MAXN 的循环队列采用「空出一格」区分空与满，实际最多只装 MAXN − 1 个元素。MAX = 5 时最多 4 个；如果按 5 个来算，第四个人进来就满了，第五个人必然触发覆盖。判断「还能不能入队」时先数元素个数，再对容量。</p>
+</div>
+<div class="warning-box">
+<div class="wb-title">🚨 陷阱四：链栈入栈的两步顺序</div>
+<p>新结点要成为新栈顶，必须先把它的 <code class="inline-code">next</code> 指向原栈顶，再移动头指针：<code class="inline-code">s-&gt;next = hs; hs = s;</code>。反过来先写 <code class="inline-code">hs = s;</code>，原链表的入口就丢了，后面所有元素都访问不到，等于把整个栈清空。</p>
+</div>
+<div class="warning-box">
+<div class="wb-title">🚨 陷阱五：模拟题不许跳步</div>
+<p>撤销两次就是弹两次，不是弹一次；<code class="inline-code">rear</code> 加一之后必须立刻取模，不能留到最后再算；栈的状态要按「底→顶」写，跟选项顺序对齐。本章的序列题几乎全是四步以上，凭直觉跳步的错法五花八门：漏一次 <code class="inline-code">pop</code>、多删一个元素、把 <code class="inline-code">rear = 6</code> 当成合法值。</p>
+</div>
+</section>
+<section id="step6">
+<h2 class="section-num"><span class="num-badge">6</span> 六、真题实战</h2>
+<div class="card primary">
+<div class="card-title">📊 本讲真题概览</div>
+<p style="margin-bottom:4px">覆盖 2024年3月 ~ 2026年12月 共 <strong>12 场</strong>考试，含 <strong>26 道选择题</strong> + <strong>14 道判断题</strong>，共 40 题。</p>
+<p style="margin:0;font-size:14px;color:var(--text-tertiary)">提示：点击「显示答案」按钮查看答案及解析。建议先自己做一遍再看。</p>
+</div>
+<div class="card flat" style="border-left:4px solid var(--purple);background:var(--purple-light)">
+<div class="card-title" style="color:var(--purple-dark)">🔹 栈的原则与存储实现（9 题）</div>
+<p>先认 LIFO 和「只动一端」，再看数组与链表谁更省、链栈入栈的两步怎么写。</p>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 1（2024年3月判断第9题）</div>
+<p>栈的基本操作包括入栈(push)和出栈(pop)。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：栈对外改变结构的动作只有两个：<code class="inline-code">push</code> 把元素放到栈顶，<code class="inline-code">pop</code> 删掉栈顶；<code class="inline-code">top</code> 与 <code class="inline-code">empty</code> 只读状态，不改元素个数。说基本操作包括入栈和出栈，抓住了核心，判断正确。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 2（2024年6月第4题）</div>
+<p>向一个栈顶为hs的链式栈中插入一个指针为s的结点时，应执行（　　）。</p>
+<p>A. hs-&gt;next = s;</p>
+<p>B. s-&gt;next = hs; hs = s;</p>
+<p>C. s-&gt;next = hs-&gt;next; hs-&gt;next = s;</p>
+<p>D. s-&gt;next = hs; hs = hs-&gt;next;</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：栈顶就是链表头，新结点要成为新的头：先让 <code class="inline-code">s-&gt;next</code> 指向原栈顶 <code class="inline-code">hs</code>，再把 <code class="inline-code">hs</code> 移到 <code class="inline-code">s</code>。顺序反了先改 <code class="inline-code">hs</code> 就找不到原链；A 只改后继、新结点没进栈；C 插到了栈顶之后；D 把 <code class="inline-code">hs</code> 后移，等于丢掉新结点。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 3（2024年6月第5题）</div>
+<p>在栈数据结构中，元素的添加和删除是按照什么原则进行的?（　　）</p>
+<p>A. 先进先出</p>
+<p>B. 先进后出</p>
+<p>C. 最小值先出</p>
+<p>D. 随机顺序</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：只在栈顶插入、也在栈顶删除，后进来的压在上面必然先被取走，即后进先出。先进先出是队列的规则；最小值先出要靠堆维护；随机进出等于放弃了线性表对次序的约束，四个选项里只有后进先出符合栈的定义。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 4（2024年9月判断第3题）</div>
+<p>栈是一种线性结构，可通过数组或链表来实现。二者相比，数组实现占用的内存较少，链表实现的入队和出队操作的时间复杂度较低。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：错在「链表实现的入队和出队操作的时间复杂度较低」。栈只在栈顶操作，数组实现照样是 O(1)，两者时间同阶，谈不上谁更低；数组还省掉了每个结点的指针域开销，判断把「更适合」偷换成了「更快」。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 5（2024年12月判断第3题）</div>
+<p>栈中元素的插入和删除操作都在栈的顶端进行，所以方便用单向链表实现。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：栈的插入删除都在顶端，对应单向链表的头插与头删，只用一个头指针就能完成，不需要访问前驱。用单向链表实现栈既省空间又都是 O(1)，判断正确。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 6（2024年12月判断第10题）</div>
+<p>栈中元素的插入和删除操作都在栈的顶端进行，所以方便用双向链表比单向链表更合适表实现。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：错在「双向链表比单向链表更合适」。栈只动顶端，永远不需要前驱，双向链表多出的 <code class="inline-code">prev</code> 指针一次也用不上，每个结点白占空间，插入删除还要多维护一条链接。单向链表才是合适选择。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 7（2025年3月判断第10题）</div>
+<p>栈和队列均可以用双向链表实现，插入和删除操作的时间复杂度为 O(1) 。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：双向链表同时持有头尾指针，栈在尾端 <code class="inline-code">push</code>、<code class="inline-code">pop</code>，队列在尾进头出，都能靠已知结点直接改链接，无需遍历定位，两步链接改写即完成，都是 O(1)。判断正确。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 8（2025年9月第4题）</div>
+<p>栈的操作特点是（　　）。</p>
+<p>A. 先进先出</p>
+<p>B. 先进后出</p>
+<p>C. 随机访问</p>
+<p>D. 双端进出</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：最后压入的最先弹出，这是后进先出。先进先出是队列；随机访问是数组下标的特性，栈只能碰栈顶；双端进出是 <code class="inline-code">deque</code> 的能力，普通栈只开放一个口。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 9（2025年12月判断第5题）</div>
+<p>函数调用管理可用栈来管理。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：每次函数调用都要保存返回地址、参数与局部变量，返回时按调用顺序的逆序恢复，正是后进先出。系统用调用栈保存这些信息，递归的层层返回就是不断弹栈，判断正确。</div></div>
+</div>
+<div class="card flat" style="border-left:4px solid var(--purple);background:var(--purple-light)">
+<div class="card-title" style="color:var(--purple-dark)">🔹 栈的应用与操作序列（11 题）</div>
+<p>进制转换、括号匹配、撤销都是同一个压弹动作，关键是「先取值再删除」和逐条记状态。</p>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 10（2024年3月第9题）</div>
+<p>给定一个空栈，执行以下操作序列：操作序列：push(1), push(2), push(3), pop(), pop(), push(4), push(5), pop() 最终栈中的元素是（　　）。</p>
+<p>A. 1, 2</p>
+<p>B. 1, 4, 5</p>
+<p>C. 1, 2, 5</p>
+<p>D. 1, 4</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：D</strong><br>解析：前三步压入 1、2、3，两次 <code class="inline-code">pop</code> 删掉 3、2，剩 1；再压 4、5 得 1、4、5，最后一次 <code class="inline-code">pop</code> 删 5，终态 1、4。B 漏了最后一次 <code class="inline-code">pop</code>，C 把 5 当成留下的，A 把 4 也删掉了。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 11（2024年6月第6题）</div>
+<p>要实现将一个输入的十进制正整数转化为二进制表示，下面横线上应填入的代码为（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+
+stack&lt;int&gt; ten2bin(int n) {
+    stack&lt;int&gt; st;
+    int r, m;
+
+    r = n % 2;
+    m = n / 2;
+    st.push(r);
+
+    while (m != 1) {
+        r = m % 2;
+        st.push(r);
+        m = m / 2;
+    }
+st.push(m);
+return st;
+}
+
+int main() {
+    int n;
+    cin &gt;&gt; n;
+    stack&lt;int&gt; bin;
+    bin = ten2bin(n);
+    while (!bin.empty()) {
+        _____________________ // 在此处填入代码
+    }
+return 0;
+}</code></pre></div>
+<p>A. cout &lt;&lt; bin.top(); bin.pop();</p>
+<p>B. bin.pop(); cout &lt;&lt; bin.top();</p>
+<p>C. cout &lt;&lt; bin.back(); bin.pop();</p>
+<p>D. cout &lt;&lt; bin.front(); bin.pop();</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：A</strong><br>解析：除基取余先得低位，低位先入栈，最高位最后压入、躺在栈顶，所以必须先用 <code class="inline-code">top()</code> 打印再 <code class="inline-code">pop()</code>。B 先弹出会让栈顶变成下一位，最高位丢失；<code class="inline-code">stack</code> 没有 <code class="inline-code">back()</code> 与 <code class="inline-code">front()</code> 两个成员，C、D 直接编译不过。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 12（2024年9月第3题）</div>
+<p>有6个元素，按照 6,5,4,3,2,1 的顺序进入栈S,下列（　　）的出栈序列是不能出现的（　　）。</p>
+<p>A. 5,4,3,6,1,2</p>
+<p>B. 4,5,3,1,2,6</p>
+<p>C. 3,4,6,5,2,1</p>
+<p>D. 2,3,4,1,5,6</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：C</strong><br>解析：想先出 3，就得把 6、5、4、3 依次压入，此时栈顶自上而下是 3、4、5、6。弹出 3、4 后栈顶是 5，而该选项要求下一个出 6，必须先弹 5 才能碰到 6，矛盾。A、B、D 都能按需压弹构造出来。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 13（2024年9月第4题）</div>
+<p>采用如下代码实现检查输入的字符串括号是否匹配，横线上应填入的代码为（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;stack&gt;
+#include &lt;string&gt;
+
+using namespace std;
+
+bool is_valid(string s) {
+    stack&lt;char&gt; st;
+    char top;
+
+    for (char&amp; ch : s) {
+        if (ch == '(' || ch == '{' || ch == '[') {
+                st.push(ch); // 左括号入栈
+            }
+        else
+            {
+            if (st.empty())
+                return false;
+            ———————————————————————— // 在此处填入代码
+            if ((ch == ')' &amp;&amp; top != '(') ||
+            (ch == '}' &amp;&amp; top != '{') ||
+            (ch == ']' &amp;&amp; top != '[')) {
+                return false;
+            }
+    }
+}
+
+return st.empty(); // 栈为空则说明所有括号匹配成功
+}</code></pre></div>
+<p>A. top = st.top(); st.pop();</p>
+<p>B. st.pop(); top = st.top();</p>
+<p>C. st.pop(); top = st.front();</p>
+<p>D. top = st.front(); st.pop();</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：A</strong><br>解析：要比对就必须先把栈顶取出来：<code class="inline-code">top = st.top()</code> 读值，<code class="inline-code">st.pop()</code> 再删除。B 先弹再读，读到的是下一个左括号，判定错位；C、D 调用了 <code class="inline-code">stack</code> 不存在的 <code class="inline-code">front()</code>，语法上就不成立。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 14（2025年3月第14题）</div>
+<p>以下代码用于检查字符串中的括号是否匹配，横线上应填写（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">bool isBalanced(string s) {
+    stack&lt;char&gt; st;
+    for (char c : s) {
+        if (c == '(' || c == '[' || c == '{') {
+                st.push(c);
+            } else {
+            if (st.empty()) return false; // 无左括号匹配
+            char top = st.top();
+            st.pop();
+            if ((c == ')' &amp;&amp; top != '(') ||
+            (c == ']' &amp;&amp; top != '[') ||
+            (c == '}' &amp;&amp; top != '{')) {
+                return false;
+            }
+    }
+}
+return ________________; //在此处填入代码
+}</code></pre></div>
+<p>A. true</p>
+<p>B. false</p>
+<p>C. st.empty()</p>
+<p>D. !st.empty()</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：C</strong><br>解析：遍历结束若栈里还有残留左括号，说明有多余的 <code class="inline-code">(</code> 没被闭合，必须返回 false，只有栈空才说明全部配对，故填 <code class="inline-code">st.empty()</code>。A 恒真会放过 <code class="inline-code">((</code>，B 恒假会把 <code class="inline-code">()</code> 判错，D 取反意思正好相反。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 15（2025年9月判断第4题）</div>
+<p>在 C++ STL 中，栈( std::stack )的 pop 操作返回栈顶元素并移除它。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：错在「返回栈顶元素并移除它」。<code class="inline-code">std::stack</code> 的 <code class="inline-code">pop()</code> 返回类型是 void，只负责删除，取不到任何值；要读栈顶必须先调 <code class="inline-code">top()</code>，再调 <code class="inline-code">pop()</code>，两句话分工明确。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 16（2025年12月第4题）</div>
+<p>某文本编辑器把用户输入的字符依次压入栈 S。用户依次输入 A , B , C , D 后，用户按了两次撤销(每次撤销，弹出栈顶一个字符)。此时栈从栈底到栈顶的内容是：( )（　　）</p>
+<p>A. A B</p>
+<p>B. A B C</p>
+<p>C. A B D</p>
+<p>D. B C</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：A</strong><br>解析：压入 A、B、C、D 后自底向顶是 A、B、C、D，撤销一次弹掉 D，再撤销一次弹掉 C，剩下 A、B。B 只撤销了一次；C 把弹出的 D 又留了回来；D 把 A 也当成被弹掉的那个。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 17（2026年6月第4题）</div>
+<p>某文本编辑器把用户输入的字符依次压入栈 S 。用户依次输入 X, Y, Z, W 后，连续执行两次撤销操作。每次撤销都会弹出栈顶一个字符。此时栈从栈底到栈顶的内容是（　　）。</p>
+<p>A. X Y</p>
+<p>B. X Y Z</p>
+<p>C. Y Z</p>
+<p>D. X Z</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：A</strong><br>解析：四步压入后栈内自底向顶是 X、Y、Z、W，每次撤销弹一个，两次弹掉 W 和 Z，剩余 X、Y。B 只撤销一次，C 把 X 也弹掉却留下 Z，D 跳过了 Y，都不符合「连续两次弹栈顶」。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 18（2026年6月判断第3题）</div>
+<p>在 C++ STL 中，stack 的 pop() 函数会返回栈顶元素并将其删除。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：错在「会返回栈顶元素并将其删除」。STL 的 <code class="inline-code">stack::pop()</code> 返回 void，只删除不返回；想取值要先 <code class="inline-code">s.top()</code> 再 <code class="inline-code">s.pop()</code>。这句话把「删除」和「取值并删除」混成了一件操作。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 37（2026年12月第3题）</div>
+<p>元素按 1, 2, 3, 4, 5 的顺序依次压入一个初始为空的栈，允许在压栈过程中穿插出栈操作。下列哪一个出栈序列不可能出现？（　　）</p>
+<p>A. 3 2 1 5 4</p>
+<p>B. 3 1 2 5 4</p>
+<p>C. 2 4 3 5 1</p>
+<p>D. 1 5 4 3 2</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：要第一个弹出 3，必须先把 1、2、3 依次压栈再弹 3，此时栈顶是 2；在 1 出栈之前，压在它上面的元素（至少包括 2）必须先出，所以 3 之后紧接 1 不可能。A 可 1、2、3 入栈后弹 3、2、1，再 4、5 入栈弹 5、4；C 可 1、2 入栈弹 2，再 3、4 入栈弹 4、3，5 入栈弹 5 后弹 1；D 可 1 入栈即弹，再 2、3、4、5 入栈依次弹出。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 40（2026年12月判断第10题）</div>
+<p>元素按照 A 、B 、C 、D 的顺序依次进入一个初始为空的栈，入栈和出栈操作可以交替进行。若第一个出栈的元素是 B ，则第二个出栈的元素一定是 A 。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：要第一个弹出 B，只能压 A、压 B、弹 B，此时栈里只剩 A，但 C、D 还没有入栈。若接着压 C 再弹出，第二个出栈的就是 C（整段序列 B C D A 合法）。只有把 C、D 都压入并先弹出 D、C 之后才轮到 A，所以「一定是 A」不成立。</div></div>
+</div>
+<div class="card flat" style="border-left:4px solid var(--purple);background:var(--purple-light)">
+<div class="card-title" style="color:var(--purple-dark)">🔹 队列与循环队列：判空判满（10 题）</div>
+<p>认准 front 与 rear 各自的含义，判满一定带取模，空一格就意味着少装一个。</p>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 19（2024年3月第3题）</div>
+<p>在队列中，元素的添加和删除是按照（　　）原则进行的。</p>
+<p>A. 先进先出</p>
+<p>B. 先进后出</p>
+<p>C. 最小值先出</p>
+<p>D. 随机进出</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：A</strong><br>解析：队列只允许队尾进、队头出，最早进来的元素最先离开，即先进先出。先进后出是栈；最小值先出要靠堆这种带优先级的结构；随机进出与线性表按位置增删的定义直接冲突。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 20（2024年6月第7题）</div>
+<p>下面定义了一个循环队列的类，请补全判断队列是否满的函数，横向上应填写（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">#include &lt;iostream&gt;
+
+using namespace std;
+
+class circular_queue {
+    private:
+    int *arr; // 数组用于存储队列元素
+    int capacity; // 队列容量
+    int front; // 队头指针
+    int rear; // 队尾指针
+
+    public:
+    circular_queue(int size) {
+        capacity = size + 1; // 为了避免队列满时与队列空时指针相等的情况，多预留一个空间
+        arr = new int[capacity];
+        front = 0;
+        rear = 0;
+    }
+
+~circular_queue() {
+    delete[] arr;
+}
+
+bool is_empty() {
+    return front == rear;
+}
+
+bool is_full() {
+    ________________ // 在此处填入代码
+}
+
+void en_queue(int data) {
+    if (is_full()) {
+        cout &lt;&lt; "队列已满，无法入队！" &lt;&lt; endl;
+        return -1;
+    }
+arr[rear] = data;
+rear = (rear + 1) % capacity;
+return 1;
+}
+
+int de_queue() {
+    if (is_empty()) {
+        cout &lt;&lt; "队列为空，无法出队！" &lt;&lt; endl;
+        return -1; // 出队失败，返回一个特殊值
+    }
+int data = arr[front];
+front = (front + 1) % capacity;
+return data;
+}
+};</code></pre></div>
+<p>A. return (rear + 1) % capacity == front;</p>
+<p>B. return rear % capacity == front;</p>
+<p>C. return rear == front;</p>
+<p>D. return (rear + 1) == front;</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：A</strong><br>解析：构造时把容量设成 <code class="inline-code">size + 1</code>，多留的那一格就是用来区分空与满的，所以满的条件是 rear 再走一格就撞上 front：<code class="inline-code">(rear + 1) % capacity == front</code>。B 少了加一；C 是判空；D 丢了取模，rear 绕回 0 后失效。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 21（2024年9月第5题）</div>
+<p>下面代码判断队列的第一个元素是否等于a,并删除该元素，横向上应填写（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;queue&gt;
+using namespace std;
+
+bool is_front_equal(std::queue&lt;int&gt;&amp; q, int a) {
+    bool is_equal = false;
+    if (!q.empty()) {
+        ———————————————————————— // 在此处填入代码
+    }
+return is_equal;
+}</code></pre></div>
+<p>A. is_equal = (q.front() == a);</p>
+<p>B. is_equal = (q.front() == a); q.pop();</p>
+<p>C. q.pop(); is_equal = (q.front() == a);</p>
+<p>D. q.pop(); is_equal = (q.top() == a);</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：题目要求既判断队首是否等于 a，又把这个队首删掉：先 <code class="inline-code">is_equal = (q.front() == a);</code> 取值比较，再 <code class="inline-code">q.pop();</code> 删除。A 只比较不删；C 先删再比较，比的是第二个元素；<code class="inline-code">queue</code> 没有 <code class="inline-code">top()</code>，D 编译不过。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 22（2025年3月第9题）</div>
+<p>以下代码实现了循环队列的哪种操作?（　　）</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">class CircularQueue {
+    int* arr;
+    int front, rear, size;
+    public:
+    CircularQueue(int k) {
+        size = k;
+        arr = new int[k];
+        front = rear = -1;
+    }
+bool enQueue(int value) {
+    if (isFull()) return false;
+    if (isEmpty()) front = 0;
+    rear = (rear + 1) % size;
+    arr[rear] = value;
+    return true;
+}
+};</code></pre></div>
+<p>A. 入队</p>
+<p>B. 出队</p>
+<p>C. 查看队首元素</p>
+<p>D. 判断队列是否为空</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：A</strong><br>解析：函数先判满，再在队列为空时把 <code class="inline-code">front</code> 置 0，最后把 rear 后移一格写入数据，三步合起来就是入队。出队只动 <code class="inline-code">front</code>；查看队首只读 <code class="inline-code">arr[front]</code> 而不写；判空只比较两个指针，都不写数组。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 23（2025年6月第5题）</div>
+<p>在一个循环队列中，front 是指向队头的指针，rear 指向队尾的指针，队列最大容量为 maxSize 。判断队列已满的条件是（　　）。</p>
+<p>A. rear == front</p>
+<p>B. (rear + 1) % maxSize == front</p>
+<p>C. (rear - 1 + maxSize) % maxSize == front</p>
+<p>D. (rear - 1) == front</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：<code class="inline-code">rear</code> 指向下一个可写位置，队满时它刚好被 front 挡住，即再走一格就回到 front：<code class="inline-code">(rear + 1) % maxSize == front</code>。A 是判空；C 把方向算反了，那是 rear 后退一格；D 没有取模，rear 绕回 0 后永远不成立。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 24（2025年6月判断第3题）</div>
+<p>为了实现一个队列，使其出队操作(pop)的时间复杂度为 O(1) 并且避免数组删除首元素的 O(n) 问题，一种常见且有效的方法是使用环形数组，通过调整队首和队尾指针来实现。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：数组删除首元素要整体前移，代价 O(n)；环形数组让 <code class="inline-code">front</code>、<code class="inline-code">rear</code> 都靠 <code class="inline-code">(i + 1) % size</code> 移动，出队只改一个下标，不搬任何元素，是 O(1)。说法正确。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 25（2025年9月判断第5题）</div>
+<p>循环队列通过模运算循环使用空间。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：<code class="inline-code">front</code> 与 <code class="inline-code">rear</code> 每次前移都对数组长度取模，走到末尾就回到下标 0，空间因此被循环复用，不必搬移元素。所谓「循环」指的就是这个取模回绕，判断正确。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 26（2026年3月第5题）</div>
+<p>在以下计算机系统应用场景中，最适合使用循环队列的是（　　）。</p>
+<p>A. 函数调用过程中，保存局部变量和返回地址</p>
+<p>B. 表达式求值中的运算符优先级处理</p>
+<p>C. 操作系统中的进程优先级调度(高优先级先执行)</p>
+<p>D. 生产者和消费者问题中的共享缓冲区</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：D</strong><br>解析：生产者与消费者共用一块缓冲区，先写入的先被读走，且缓冲区首尾要循环复用，正是循环队列的典型场景。A、B 要后进先出，靠栈；C 要按优先级取，靠堆，都不能用普通循环队列。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 27（2026年9月第5题）</div>
+<p>下面循环队列采用“空出一个位置”的方式区分队空和队满。横线处应填写（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">const int MAXN = 8;
+int data[MAXN];
+int front = 0, rear = 0;
+
+bool full() {
+    return __________________________;
+}</code></pre></div>
+<p>A. rear == front</p>
+<p>B. (front + 1) % MAXN == rear</p>
+<p>C. (rear + 1) % MAXN == front</p>
+<p>D. rear == MAXN - 1</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：C</strong><br>解析：空出一格时，rear 再走一格若撞上 front 就算满，写 <code class="inline-code">(rear + 1) % MAXN == front</code>，取模保证绕回 0 也成立。A 是判空；B 把两个指针写反了；D 只判到底，绕回后立刻失效。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 39（2026年12月判断第3题）</div>
+<p>循环队列空出一个位置区分队空和队满。front 指向队首，rear 指向下一次入队的位置。从下列状态开始，不执行出队操作，连续调用 4 次 push 都会返回 true 。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int a[8] = {};
+int front = 6, rear = 2;
+bool push(int x) {
+    if ((rear + 1) % 8 == front) return false;
+    a[rear] = x;
+    rear = (rear + 1) % 8;
+    return true;
+}</code></pre></div>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：front = 6、rear = 2 时队列里已有 4 个元素，空一格法下容量 8 最多只能再放 3 个。前 3 次 <code class="inline-code">push</code> 依次写入 a[2]、a[3]、a[4] 并让 rear 走到 5；第 4 次判 <code class="inline-code">(5 + 1) % 8 == 6</code> 成立，直接返回 false。所以连续 4 次都返回 true 是错的，第 4 次失败。</div></div>
+</div>
+<div class="card flat" style="border-left:4px solid var(--purple);background:var(--purple-light)">
+<div class="card-title" style="color:var(--purple-dark)">🔹 输出顺序与指针移动（10 题）</div>
+<p>一律画表逐条执行，栈记元素序列，循环队列记 (front, rear) 并当场取模。</p>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 28（2024年12月第4题）</div>
+<p>阅读以下代码，下面哪一项是正确的?（　　）</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">void processData() {
+    stack&lt;int&gt; s;
+    queue&lt;int&gt; q;
+    for (int i = 1; i &lt;= 5; ++i) {
+        s.push(i);
+        q.push(i);
+    }
+while (!s.empty()) {
+    cout &lt;&lt; "Stack pop: " &lt;&lt; s.top() &lt;&lt; endl;
+    s.pop();
+}
+while (!q.empty()) {
+    cout &lt;&lt; "Queue pop: " &lt;&lt; q.front() &lt;&lt; endl;
+    q.pop();
+}
+}</code></pre></div>
+<p>A. 栈 s 的输出顺序是 1 2 3 4 5 ,队列 q 的输出顺序是 5 4 3 2 1 。</p>
+<p>B. 栈 s 的输出顺序是 5 4 3 2 1 ,队列 q 的输出顺序是 1 2 3 4 5 。</p>
+<p>C. 栈 s 的输出顺序是 1 2 3 4 5 ,队列 q 的输出顺序是 1 2 3 4 5 。</p>
+<p>D. 栈 s 的输出顺序是 1 2 3 4 5 ,队列 q 的输出顺序是 1 2 3 4 5 ,程序不会正常执行。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：<code class="inline-code">for</code> 循环把 1 到 5 同时压入两个容器。栈顶是最后压入的 5，弹出顺序 5、4、3、2、1；队首是最早进入的 1，出队顺序 1、2、3、4、5。A 把两者的规则对调，C 认为都先进先出，D 误判程序异常。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 29（2025年6月第4题）</div>
+<p>以下关于栈和队列的代码，执行后输出是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">stack&lt;int&gt; s;
+queue&lt;int&gt; q;
+
+for (int i = 1; i &lt;= 3; ++i) {
+    s.push(i);
+    q.push(i);
+}
+cout &lt;&lt; s.top() &lt;&lt; " " &lt;&lt; q.front() &lt;&lt; endl;</code></pre></div>
+<p>A. 1 3</p>
+<p>B. 3 1</p>
+<p>C. 3 3</p>
+<p>D. 1 1</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：循环结束时 <code class="inline-code">s</code> 内自底向顶是 1、2、3，<code class="inline-code">q</code> 内自队头到队尾也是 1、2、3。<code class="inline-code">s.top()</code> 取最后压入的 3，<code class="inline-code">q.front()</code> 取最早进入的 1，输出 3 和 1。C 把队首也当成 3，D 把栈顶当成 1。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 30（2025年9月第5题）</div>
+<p>循环队列常用于实现数据缓冲。假设一个循环队列容量为 5 (即最多存放 4 个元素，留一个位置区分空与满),依次进行操作：入队数据1,2,3,出队1个数据，再入队数据4和5,此时队首到队尾的元素顺序是（　　）。</p>
+<p>A. [2, 3, 4, 5]</p>
+<p>B. [1, 2, 3, 4]</p>
+<p>C. [3, 4, 5, 2]</p>
+<p>D. [2, 3, 5, 4]</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：A</strong><br>解析：容量 5 留一格只能装 4 个。入 1、2、3 得 [1,2,3]，出队删 1 得 [2,3]，再入 4、5 排到队尾得 [2,3,4,5]，此时 front 为 1、rear 为 0，队满。B 没删队头，C、D 打乱了先进先出。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 31（2025年12月第5题）</div>
+<p>假设循环队列数组长度为 N ,其中队空判断条件为：front == rear ,队满判断条件为：(rear + 1) % N == front ,出队对应的操作为：front = (front + 1) % N ,入队对于的操作为：rear = (rear + 1) % N 。循环队列长度 N = 6 ,初始 front = 1 , rear = 1 ,执行操作序列为：入队，入队，入队，出队，入队，入队，则最终 (front, rear) 的值是（　　）。</p>
+<p>A. (2, 5)</p>
+<p>B. (2, 0)</p>
+<p>C. (3, 5)</p>
+<p>D. (3, 0)</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：N = 6，初始 (1, 1)。三次入队 rear 依次变 2、3、4；出队一次 front 变 2，此刻 (2, 4)；两次入队 rear 变 5，再加一得 6，取模回绕成 0，终态 (2, 0)。A 漏了取模，C 多移了 front，D 两处都错。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 32（2026年3月第4题）</div>
+<p>游乐园的过山车每次限坐 4 人，用循环队列管理排队(容量 MAX=5 ,空一格判满)。下面代码执行后，循环队列是否已满?rear 的值是多少?（　　）</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">const int MAX = 5;
+int queue[MAX];
+int front = 0, rear = 0;
+
+// 入队
+void enqueue(int x) {
+    queue[rear] = x;
+    rear = (rear + 1) % MAX;
+}
+// 出队
+void dequeue() {
+    front = (front + 1) % MAX;
+}
+
+int main() {
+    enqueue(1); enqueue(2); enqueue(3); enqueue(4);
+    dequeue(); dequeue();
+    enqueue(5); enqueue(6);
+}</code></pre></div>
+<p>A. 已满，rear = 1</p>
+<p>B. 未满，rear = 1</p>
+<p>C. 已满，rear = 2</p>
+<p>D. 未满，rear = 4</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：A</strong><br>解析：MAX = 5，入 1 到 4 后 rear 为 4，此时已装 4 个即已满；两次出队 front 变 2；入 5 写到 <code class="inline-code">queue[4]</code>、rear 回绕成 0；入 6 写到 <code class="inline-code">queue[0]</code>、rear 变 1。终态 (2, 1)，<code class="inline-code">(1 + 1) % 5 = 2 == front</code> 印证已满。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 33（2026年6月第5题）</div>
+<p>假设循环队列数组长度为 N = 7 ,队空判断条件为 front == rear 。入队和出队操作如下：依次执行：1 enqueue(10); 2 enqueue(20); 3 enqueue(30); 4 dequeue(); 5 enqueue(40); 6 dequeue(); 7 enqueue(50); 最终 (front, rear) 的值是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">const int N = 7;
+int q[N];
+int front = 3, rear = 3;
+
+void enqueue(int x) {
+    q[rear] = x;
+    rear = (rear + 1) % N;
+}
+
+void dequeue() {
+    front = (front + 1) % N;
+}</code></pre></div>
+<p>A. (5, 1)</p>
+<p>B. (4, 0)</p>
+<p>C. (5, 0)</p>
+<p>D. (3, 1)</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：A</strong><br>解析：N = 7，初始 (3, 3)。三次入队 rear 变 4、5、6；出队 front 变 4；入 40 写 <code class="inline-code">q[6]</code>、rear 取模成 0；再出队 front 变 5；入 50 写 <code class="inline-code">q[0]</code>、rear 变 1。终态 (5, 1)。B、C 漏取模，D 少算一次移动。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 34（2026年6月判断第4题）</div>
+<p>程序运行后会输出 2 。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int main() {
+    queue&lt;int&gt; q;
+    q.push(1);
+    q.push(2);
+    q.push(3);
+    q.pop();
+    cout &lt;&lt; q.front() &lt;&lt; endl;
+    return 0;
+}</code></pre></div>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：三次 <code class="inline-code">push</code> 后队列自队头到队尾是 1、2、3，<code class="inline-code">pop()</code> 删掉队头 1，此时 <code class="inline-code">front()</code> 指向 2，输出 2。题干说法与代码行为一致，判断正确。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 35（2026年9月第4题）</div>
+<p>下列代码执行后的输出结果是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">stack&lt;int&gt; s;
+queue&lt;int&gt; q;
+for (int i = 2; i &lt;= 6; i += 2) {
+    s.push(i);
+    q.push(i);
+}
+s.pop();
+q.pop();
+cout &lt;&lt; s.top() &lt;&lt; " " &lt;&lt; q.front();</code></pre></div>
+<p>A. 2 4</p>
+<p>B. 4 4</p>
+<p>C. 4 6</p>
+<p>D. 6 2</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：<code class="inline-code">i</code> 取 2、4、6，两个容器里都是 2、4、6。<code class="inline-code">s.pop()</code> 删掉栈顶 6，<code class="inline-code">s.top()</code> 得 4；<code class="inline-code">q.pop()</code> 删掉队头 2，<code class="inline-code">q.front()</code> 得 4，输出 4 和 4。A 只删了一边，C 没执行 <code class="inline-code">pop</code>，D 把两边取反。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 36（2026年9月判断第3题）</div>
+<p>下列代码执行后，输出结果为 30 。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">queue&lt;int&gt; q;
+q.push(10);
+q.push(20);
+q.push(30);
+q.pop();
+cout &lt;&lt; q.front();</code></pre></div>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：三次 <code class="inline-code">push</code> 后队列是 10、20、30，<code class="inline-code">pop()</code> 删掉队头 10，<code class="inline-code">front()</code> 此时指向 20，输出 20 而不是 30。错在把队首当成了队尾；30 要等 10 和 20 都出队之后才轮得到。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 38（2026年12月第4题）</div>
+<p>五名同学从队首到队尾的编号依次为 1, 2, 3, 4, 5 。每轮先把队首同学移到队尾，再让此时的队首同学离队。下面的代码执行两轮后，输出结果是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">queue&lt;int&gt; q;
+for (int i = 1; i &lt;= 5; ++i) q.push(i);
+for (int k = 0; k &lt; 2; ++k) {
+    int x = q.front();
+    q.pop();
+    q.push(x);
+    q.pop();
+}
+cout &lt;&lt; q.front() &lt;&lt; ' ' &lt;&lt; q.back();</code></pre></div>
+<p>A. 3 1</p>
+<p>B. 4 3</p>
+<p>C. 5 1</p>
+<p>D. 5 3</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：D</strong><br>解析：一轮的两步：先弹出队首 1 并 <code class="inline-code">push</code> 回队尾，队列变为 2 3 4 5 1；再 <code class="inline-code">pop</code> 掉队首 2，剩 3 4 5 1。第二轮同理先弹出 3 压到队尾得 4 5 1 3，再弹出 4，剩 5 1 3，此时 <code class="inline-code">front()</code> 是 5、<code class="inline-code">back()</code> 是 3。A 把 front 与 back 记反；B 多删了一轮；C 把 back 当成了 1。</div></div>
+</div>
+</section>
+<section id="cheatsheet"><hr class="divider">
+<h2 class="section-num"><span class="num-badge">📋</span> 知识速查卡</h2>
+<h3>栈与队列对照</h3>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>项目</th>
+<th><code class="inline-code">stack</code></th>
+<th><code class="inline-code">queue</code></th>
+</tr></thead>
+<tbody>
+<tr><td>次序</td><td>后进先出</td><td>先进先出</td></tr>
+<tr><td>插入</td><td><code class="inline-code">push</code> 到栈顶</td><td><code class="inline-code">push</code> 到队尾</td></tr>
+<tr><td>删除</td><td><code class="inline-code">pop</code> 删栈顶</td><td><code class="inline-code">pop</code> 删队头</td></tr>
+<tr><td>读元素</td><td><code class="inline-code">top()</code></td><td><code class="inline-code">front()</code> / <code class="inline-code">back()</code></td></tr>
+<tr><td><code class="inline-code">pop</code> 返回值</td><td>void</td><td>void</td></tr>
+<tr><td>增删复杂度</td><td>O(1)</td><td>O(1)</td></tr>
+</tbody></table></div>
+<h3>循环队列公式与操作</h3>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>目标</th>
+<th>公式</th>
+<th>备注</th>
+</tr></thead>
+<tbody>
+<tr><td>判空</td><td><code class="inline-code">front == rear</code></td><td>与普通队列一致</td></tr>
+<tr><td>判满</td><td><code class="inline-code">(rear + 1) % MAXN == front</code></td><td>空一格法的标准写法</td></tr>
+<tr><td>元素个数</td><td><code class="inline-code">(rear - front + MAXN) % MAXN</code></td><td>加 MAXN 防负数</td></tr>
+<tr><td>入队</td><td><code class="inline-code">data[rear] = x; rear = (rear + 1) % MAXN;</code></td><td>先写后移</td></tr>
+<tr><td>出队</td><td><code class="inline-code">v = data[front]; front = (front + 1) % MAXN;</code></td><td>先取后移</td></tr>
+<tr><td>实际容量</td><td>MAXN − 1</td><td>空一格必有代价</td></tr>
+</tbody></table></div>
+<h3>手算自查清单</h3>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>题型</th>
+<th>记什么</th>
+<th>最容易错的地方</th>
+</tr></thead>
+<tbody>
+<tr><td>push/pop 序列</td><td>栈内「底→顶」序列</td><td>漏一次 pop、多删栈底元素</td></tr>
+<tr><td>出栈序列判定</td><td>栈顶是否被压住</td><td>没压完就断言不可能</td></tr>
+<tr><td>撤销类</td><td>剩余的前 n − k 个字符</td><td>把撤销当成删除最早输入的</td></tr>
+<tr><td>循环队列指针</td><td><code class="inline-code">(front, rear)</code> 二元组</td><td>rear 加一后忘记取模</td></tr>
+<tr><td>队列输出顺序</td><td>队头→队尾的排列</td><td>把队首当成最后入队的</td></tr>
+<tr><td>概念判断</td><td>LIFO / FIFO 两个词</td><td>「链表实现更快」这类偷换</td></tr>
+</tbody></table></div>
+<div class="card danger">
+<div class="card-title">🦸 本章黄金法则</div>
+<ol>
+<li>栈是后进先出：只在栈顶一端插入和删除，栈底永不动，<code class="inline-code">push</code>、<code class="inline-code">pop</code>、<code class="inline-code">top</code> 都是 O(1)。</li>
+<li>队列是先进先出：队尾进、队头出，STL 里 <code class="inline-code">push</code> 进队尾、<code class="inline-code">pop</code> 删队头，<code class="inline-code">pop</code> 返回 void。</li>
+<li>链栈用单向链表头插头删最省：先让新结点 <code class="inline-code">next</code> 指向原栈顶，再移动头指针，两步顺序不能反。</li>
+<li>循环队列靠 <code class="inline-code">(x + 1) % MAXN</code> 回绕；判空 <code class="inline-code">front == rear</code>，判满 <code class="inline-code">(rear + 1) % MAXN == front</code>，空一格是区分二者的可靠办法。</li>
+<li>序列题一律画表逐条执行：栈记「底→顶」的元素，循环队列记 <code class="inline-code">(front, rear)</code> 并当场取模。</li>
+</ol>
+</div>
+</section>
+</div></main>
+<button class="back-to-top" id="backToTop">↑</button>
+<script>
+const navLinks=document.querySelectorAll('.nav-link');const secs=[];
+navLinks.forEach(l=>{const h=l.getAttribute('href');if(h&&h.startsWith('#')){const e=document.getElementById(h.slice(1));if(e)secs.push({el:e,link:l})}});
+function updateActive(){const sy=window.scrollY+80;let cur=secs[0];for(const s of secs){if(s.el.offsetTop<=sy)cur=s}for(const s of secs)s.link.classList.remove('active');if(cur)cur.link.classList.add('active')}
+window.addEventListener('scroll',updateActive);window.addEventListener('load',updateActive);
+const b=document.getElementById('backToTop');window.addEventListener('scroll',()=>b.classList.toggle('visible',window.scrollY>500));b.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+const mt=document.getElementById('menuToggle'),sb=document.getElementById('sidebar');mt.addEventListener('click',()=>{sb.classList.toggle('open');mt.textContent=sb.classList.contains('open')?'✕':'☰'});navLinks.forEach(l=>{l.addEventListener('click',()=>{if(window.innerWidth<=900){sb.classList.remove('open');mt.textContent='☰'}})});
+function toggleAnswer(b){const c=b.nextElementSibling;const o=c.classList.contains('open');if(o){c.classList.remove('open');b.classList.remove('open');b.innerHTML='<span class=\"arrow\">▶</span> 显示答案'}else{c.classList.add('open');b.classList.add('open');b.innerHTML='<span class=\"arrow\">▶</span> 隐藏答案'}}
+
+// Card Color Cycling
+document.addEventListener('DOMContentLoaded',function(){const colors=['purple','pink','teal','indigo','orange'];const cards=document.querySelectorAll('#step6>.card.success');cards.forEach((card,i)=>{card.classList.remove('success');card.classList.add(colors[i%colors.length])})});
+</script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    document.querySelectorAll('pre code').forEach(function(block) {
+        hljs.highlightElement(block);
+    });
+});
+</script>
+</body></html>

@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>GESP七级培训 · 哈希表</title>
+<style>
+:root{--bg:#fafbfc;--surface:#ffffff;--surface-alt:#f8f9fb;--text:#1a1d28;--text-secondary:#5a6072;--text-tertiary:#8b8fa3;--border:#e4e7ed;--border-light:#eef0f4;--primary:#4f6ef7;--primary-light:#eef2ff;--primary-dark:#3b54d4;--accent:#f59e0b;--accent-light:#fffbeb;--accent-dark:#d97706;--success:#10b981;--success-light:#ecfdf5;--danger:#ef4444;--danger-light:#fef2f2;--font-mono:'SF Mono','Cascadia Code','Consolas','Monaco',monospace;--font-sans:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;--purple:#8b5cf6;--purple-light:#f5f3ff;--purple-dark:#6d28d9;--pink:#ec4899;--pink-light:#fdf2f8;--pink-dark:#be185d;--teal:#14b8a6;--teal-light:#f0fdfa;--teal-dark:#0d9488;--orange:#f97316;--orange-light:#fff7ed;--orange-dark:#c2410c;--indigo:#6366f1;--indigo-light:#eef2ff;--indigo-dark:#4338ca;--gray-50:#f8fafc;--gray-100:#f1f5f9;--gray-800:#1e293b;--shadow-sm:0 1px 2px rgba(0,0,0,.05);--shadow-md:0 4px 12px rgba(0,0,0,.08);--shadow-lg:0 8px 24px rgba(0,0,0,.12)}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}body{font-family:var(--font-sans);background:var(--bg);color:var(--text);line-height:1.7;display:flex;flex-direction:row;min-height:100vh}
+nav.sidebar{position:fixed;top:0;left:0;width:236px;height:100vh;overflow-y:auto;background:var(--surface);border-right:1px solid var(--border);padding:20px 0;z-index:100;flex-shrink:0}
+.sidebar-logo{display:flex;align-items:center;gap:10px;padding:0 20px 16px;border-bottom:1px solid var(--border);margin-bottom:12px;font-weight:700;font-size:15px;color:var(--primary)}.sidebar-logo .icon{font-size:22px}
+.nav-section{margin-bottom:8px}.nav-section-title{padding:6px 20px;font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--text-tertiary);font-weight:600}
+.nav-link{display:block;padding:7px 20px 7px 24px;font-size:13.5px;color:var(--text-secondary);text-decoration:none;border-left:3px solid transparent;transition:all .15s;cursor:pointer}
+.nav-link:hover{color:var(--primary);background:var(--surface-alt)}.nav-link.active{color:var(--primary);border-left-color:var(--primary);background:var(--primary-light);font-weight:600}
+main.main-content{margin-left:236px;flex:1;min-width:0}.content-wrapper{max-width:880px;margin:0 auto;padding:40px 48px 80px}
+h1{font-size:2.2rem;font-weight:800;line-height:1.3;margin-bottom:4px;color:var(--text)}h1 .sub{display:block;font-size:1rem;font-weight:400;color:var(--text-secondary);margin-top:6px}
+.subtitle-main{color:var(--text-tertiary);font-size:15px;margin-bottom:32px;padding-bottom:20px;border-bottom:1px solid var(--border)}
+h2.section-num{font-size:1.35rem;font-weight:700;margin:44px 0 16px;color:var(--text);display:flex;align-items:center;gap:10px;background:linear-gradient(to right,var(--primary-light),transparent);padding-left:16px;border-left:4px solid var(--primary);border-bottom:none;padding-bottom:0}
+h2 .num-badge{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:8px;background:var(--primary);color:#fff;font-size:14px;font-weight:700;flex-shrink:0}
+h3{font-size:1.1rem;font-weight:600;margin:28px 0 10px;color:var(--text)}h4{font-size:1rem;font-weight:600;margin:20px 0 8px;color:var(--text-secondary)}
+p{margin-bottom:14px;color:var(--text-secondary)}strong{color:var(--text);font-weight:600}
+ul,ol{margin:8px 0 16px;padding-left:24px;color:var(--text-secondary)}li{margin-bottom:6px}
+.card{border-radius:12px;padding:18px 22px;margin:20px 0;border:1.5px solid}
+.card.accent{background:var(--accent-light);border-color:var(--accent)}.card.accent .card-title{color:var(--accent-dark)}
+.card.primary{background:var(--primary-light);border-color:var(--primary)}.card.primary .card-title{color:var(--primary-dark)}
+.card.success{background:var(--success-light);border-color:var(--success)}.card.success .card-title{color:#047857}
+.card.danger{background:var(--danger-light);border-color:var(--danger)}.card.danger .card-title{color:#b91c1c}
+.card.purple{background:var(--purple-light);border-color:var(--purple)}.card.purple .card-title{color:var(--purple-dark)}
+.card.pink{background:var(--pink-light);border-color:var(--pink)}.card.pink .card-title{color:var(--pink-dark)}
+.card.teal{background:var(--teal-light);border-color:var(--teal)}.card.teal .card-title{color:var(--teal-dark)}
+.card.indigo{background:var(--indigo-light);border-color:var(--indigo)}.card.indigo .card-title{color:var(--indigo-dark)}
+.card.orange{background:var(--orange-light);border-color:var(--orange)}.card.orange .card-title{color:var(--orange-dark)}
+.card.flat{background:var(--surface);border-color:var(--border);box-shadow:var(--shadow-sm)}.card.flat .card-title{color:var(--text-secondary)}
+.highlight-box{border-radius:10px;padding:16px 20px;margin:18px 0;border-left:4px solid;background:linear-gradient(135deg,var(--primary-light),#fff);font-size:14.5px}.highlight-box.green{background:linear-gradient(135deg,var(--success-light),#fff);border-color:var(--success)}.highlight-box.yellow{background:linear-gradient(135deg,var(--accent-light),#fff);border-color:var(--accent)}.highlight-box.purple{background:linear-gradient(135deg,var(--purple-light),#fff);border-color:var(--purple)}.highlight-box.red{background:linear-gradient(135deg,var(--danger-light),#fff);border-color:var(--danger)}.highlight-box .hb-title{font-weight:700;font-size:14px;margin-bottom:6px;display:flex;align-items:center;gap:6px}.highlight-box p:last-child{margin-bottom:0}
+.think-box{background:linear-gradient(135deg,#f0f4ff,#fff);border:1.5px dashed var(--indigo);border-radius:12px;padding:16px 20px;margin:18px 0}.think-box .tb-title{font-weight:700;color:var(--indigo-dark);font-size:14px;margin-bottom:6px;display:flex;align-items:center;gap:6px}.think-box p:last-child{margin-bottom:0}
+.warning-box{background:var(--danger-light);border:1.5px solid var(--danger);border-radius:10px;padding:14px 18px;margin:18px 0;font-size:14px;color:#991b1b}.warning-box .wb-title{font-weight:700;font-size:14px;margin-bottom:4px;display:flex;align-items:center;gap:6px;color:#b91c1c}.warning-box p:last-child{margin-bottom:0}.warning-box .code-block{margin:10px 0}
+.tip-box{background:linear-gradient(135deg,var(--accent-light),#fff);border:1.5px solid var(--accent);border-radius:10px;padding:14px 18px;margin:18px 0;font-size:14px}.tip-box .tip-title{font-weight:700;font-size:14px;margin-bottom:4px;display:flex;align-items:center;gap:6px;color:var(--accent-dark)}.tip-box p:last-child{margin-bottom:0}
+.key-point{display:inline-block;background:linear-gradient(135deg,var(--primary-light),#e0e7ff);color:var(--primary-dark);font-weight:600;padding:1px 10px;border-radius:4px;font-size:inherit}.key-point.success{background:linear-gradient(135deg,var(--success-light),#d1fae5);color:#047857}.key-point.warn{background:linear-gradient(135deg,var(--accent-light),#fef3c7);color:var(--accent-dark)}.key-point.danger{background:linear-gradient(135deg,var(--danger-light),#fee2e2);color:#b91c1c}
+.card-title{font-weight:700;font-size:14px;margin-bottom:8px;text-transform:uppercase;letter-spacing:.3px}.card p:last-child{margin-bottom:0}
+.quote-box{background:var(--accent-light);border-left:4px solid var(--accent);padding:14px 18px;margin:18px 0;border-radius:0 8px 8px 0;font-size:14.5px;color:var(--text-secondary)}
+.table-wrapper{overflow-x:auto;margin:16px 0}table{width:100%;border-collapse:collapse;font-size:14px}
+thead th{background:var(--surface-alt);color:var(--text-secondary);font-weight:600;padding:10px 14px;text-align:left;border-bottom:2px solid var(--border);font-size:13px}
+tbody td{padding:10px 14px;border-bottom:1px solid var(--border-light);color:var(--text-secondary)}tbody tr:hover{background:var(--surface-alt)}
+.mono{font-family:var(--font-mono);color:var(--primary);font-size:13px}
+.code-block{background:#1e293b;border-radius:10px;margin:16px 0;overflow:hidden;position:relative}
+.code-block .lang-tag{position:absolute;top:8px;right:10px;font-size:11px;color:#94a3b8;background:#334155;padding:2px 8px;border-radius:4px;font-family:var(--font-mono)}
+.code-block pre{padding:18px 20px;overflow-x:auto;font-family:var(--font-mono);font-size:13.5px;line-height:1.6;color:#e2e8f0;margin:0}
+
+.inline-code{font-family:var(--font-mono);background:var(--surface-alt);padding:2px 6px;border-radius:4px;font-size:13px;color:var(--primary);border:1px solid var(--border-light)}
+hr.divider{border:none;border-top:1px solid var(--border);margin:32px 0}hr.divider.dashed{border-top-style:dashed}
+.back-to-top{position:fixed;bottom:28px;right:28px;width:44px;height:44px;border-radius:50%;background:var(--surface);border:1px solid var(--border);color:var(--text-secondary);font-size:20px;cursor:pointer;display:none;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.08);z-index:200;transition:all .2s}
+.back-to-top:hover{background:var(--primary);color:#fff;border-color:var(--primary)}.back-to-top.visible{display:flex}
+.goal-box{background:linear-gradient(135deg,var(--primary-light),#fff);border:1.5px solid var(--primary);border-radius:12px;padding:18px 22px;margin:20px 0}
+.goal-box h3{color:var(--primary-dark);margin-top:0;font-size:15px}.goal-box ul{margin-bottom:0}
+.tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:4px;font-weight:600;margin-right:4px}
+.tag-blue{background:var(--primary-light);color:var(--primary)}.tag-green{background:var(--success-light);color:var(--success)}.tag-red{background:var(--danger-light);color:var(--danger)}.tag-yellow{background:var(--accent-light);color:var(--accent-dark)}
+.answer-toggle{display:inline-flex;align-items:center;gap:6px;margin-top:12px;padding:7px 16px;border:1.5px solid var(--primary);border-radius:6px;background:var(--primary-light);color:var(--primary);font-size:13px;font-weight:600;cursor:pointer;transition:all .2s;font-family:var(--font-sans)}
+.answer-toggle:hover{background:var(--primary);color:#fff}.answer-toggle .arrow{display:inline-block;transition:transform .25s;font-size:12px}
+.answer-toggle.open .arrow{transform:rotate(90deg)}.answer-content{max-height:0;overflow:hidden;transition:max-height .35s ease-out,opacity .25s;opacity:0}
+.answer-content.open{max-height:600px;opacity:1}.answer-content .quote-box{margin-top:12px;margin-bottom:0}
+.vis{background:linear-gradient(135deg,#f0f4ff,#fff);border:1.5px dashed var(--primary);border-radius:12px;padding:16px;margin:16px 0;text-align:center}
+.vis svg{max-width:100%;height:auto}.vis-caption{font-size:13px;color:var(--text-tertiary);margin-top:8px}
+@media(max-width:900px){
+nav.sidebar{transform:translateX(-100%);transition:transform .3s}nav.sidebar.open{transform:translateX(0)}
+.menu-toggle{display:flex!important;position:fixed;top:14px;left:14px;z-index:300;width:40px;height:40px;border-radius:8px;background:var(--surface);border:1px solid var(--border);align-items:center;justify-content:center;font-size:20px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+main.main-content{margin-left:0;padding-top:10px}.content-wrapper{padding:24px 20px 60px}h1{font-size:1.7rem}}
+@media(min-width:901px){.menu-toggle{display:none}}
+nav.sidebar::-webkit-scrollbar{width:4px}nav.sidebar::-webkit-scrollbar-track{background:transparent}nav.sidebar::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}.content-wrapper>*{animation:fadeUp .4s ease-out}
+</style>
+<link rel="stylesheet" href="/vendor/highlight/atom-one-dark.min.css">
+<script src="/vendor/highlight/highlight.min.js"></script>
+</head><body>
+<button class="menu-toggle" id="menuToggle">☰</button>
+<nav class="sidebar" id="sidebar">
+<div class="sidebar-logo"><span class="icon">🗂️</span> GESP 七级 · 哈希表</div>
+<div class="nav-section"><div class="nav-section-title">教学流程</div>
+<a class="nav-link active" href="#step1">第一步：生活引入</a>
+<a class="nav-link" href="#step2">第二步：核心概念</a>
+<a class="nav-link" href="#step3">第三步：算法/代码讲解</a>
+<a class="nav-link" href="#step4">第四步：手工模拟</a>
+<a class="nav-link" href="#step5">第五步：常见陷阱</a>
+<a class="nav-link" href="#step6">第六步：真题实战</a>
+<a class="nav-link" href="#cheatsheet">速查表</a>
+</div>
+<div class="nav-section"><div class="nav-section-title">课程导航</div>
+<a class="nav-link" href="01-数学库函数.html">01 · 数学库常用函数</a>
+<a class="nav-link" href="02-二维动态规划.html">02 · 二维动态规划</a>
+<a class="nav-link" href="03-动态规划最值优化.html">03 · DP 最值优化</a>
+<a class="nav-link" href="04-图的定义与遍历.html">04 · 图的定义与遍历</a>
+<a class="nav-link" href="05-图论基本算法.html">05 · 图论基本算法</a>
+<a class="nav-link active" href="#step1">06 · 哈希表</a>
+</div>
+</nav>
+<main class="main-content"><div class="content-wrapper">
+
+<div class="hero-section" style="text-align:center;padding:40px 20px 28px;background:linear-gradient(135deg,#1a1d28 0%,#2a2d3a 60%,#1e293b 100%);border-radius:16px;margin-bottom:28px;border:1px solid #334155;position:relative;overflow:hidden">
+<div style="position:absolute;top:-40px;right:-40px;width:200px;height:200px;background:radial-gradient(circle,var(--primary) 0%,transparent 70%);opacity:.15;border-radius:50%"></div>
+<div style="position:absolute;bottom:-60px;left:-30px;width:180px;height:180px;background:radial-gradient(circle,var(--accent) 0%,transparent 70%);opacity:.1;border-radius:50%"></div>
+<h1 style="font-size:32px;font-weight:800;color:#fff;margin:0 0 6px;letter-spacing:-.5px;position:relative">🗂️ GESP C++ 七级 · 哈希表</h1>
+<p style="font-size:16px;color:#94a3b8;margin:0 0 20px;position:relative">哈希函数、冲突处理、开放定址与链地址、平均查找长度</p>
+<div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;position:relative">
+<span style="background:rgba(79,110,247,.2);color:#93a5ff;padding:5px 14px;border-radius:20px;font-size:13px;font-weight:600;border:1px solid rgba(79,110,247,.3)">⚡ 选择 12 题 + 判断 7 题</span>
+<span style="background:rgba(245,158,11,.15);color:#fbbf24;padding:5px 14px;border-radius:20px;font-size:13px;font-weight:600;border:1px solid rgba(245,158,11,.25)">📊 13 套试卷年均 1.5 题</span>
+<span style="background:rgba(16,185,129,.15);color:#34d399;padding:5px 14px;border-radius:20px;font-size:13px;font-weight:600;border:1px solid rgba(16,185,129,.25)">⭐ 分值占比 ≈ 12%</span>
+</div></div>
+
+<section id="step1">
+<h2 class="section-num"><span class="num-badge">1</span> 一、生活引入</h2>
+
+<p>哈希表是七级里<strong>最"像生活"</strong>的一个数据结构。它干的事情只有一件：<span class="key-point">不用一个个翻，直接算出去哪一格</span>。我们先看四个每天都在发生的场景。</p>
+
+<h3>1.1 图书馆按书号找书架</h3>
+<p><strong>问题</strong>：图书馆有几十万本书，你要借《算法导论》，管理员怎么在几秒钟内把书递到你手上？总不能从第一排书架一本本翻。</p>
+<p><strong>分析</strong>：每本书都有一个<strong>索书号</strong>，比如 <code class="inline-code">TP312/4083</code>。图书馆按索书号的某几位来分配书架——<code class="inline-code">TP312</code> 开头的全部在 3 楼 A 区第 7 排。管理员根本不用"找"，他只用<strong>读一下书号，算出书架编号，直接走过去</strong>。</p>
+<p><strong>类比</strong>：这里"书号"就是<strong>关键字 key</strong>，"按书号算书架的规则"就是<strong>哈希函数 h(key)</strong>，"书架编号"就是<strong>数组下标</strong>，书架上放的书就是 <code class="inline-code">table[下标]</code>。</p>
+<p><strong>结论</strong>：哈希表的核心不是"查找"，而是<strong>计算</strong>。把"逐个比较"换成"一次算术运算"，平均只要 O(1) 就能定位。</p>
+
+<div class="highlight-box">
+<div class="hb-title">🔑 一句话记住</div>
+<p><code class="inline-code">key ──h(key)──▶ 下标 i ──▶ table[i]</code>。先算位置，再取数据；算出来的位置就是数据的"家庭住址"。</p>
+</div>
+
+<hr class="divider">
+
+<h3>1.2 存包柜一人一格——同号了怎么办</h3>
+<p><strong>问题</strong>：超市存包柜有 100 个格子，编号 0~99。规定"取手牌号的末两位就是柜子号"。你的手牌是 <code class="inline-code">3726</code>，末两位 26，你就用 26 号柜。可如果前面已经有人用 26 号柜了呢？</p>
+<p><strong>分析</strong>：手牌号有上万种可能，柜子只有 100 个。<strong>不管规则定得多巧妙，两个人拿到末两位相同的号是必然的</strong>——这就是数学上的抽屉原理：100 个抽屉放 101 只苹果，必有一个抽屉里有两只。</p>
+<p><strong>类比</strong>：两个不同的 key 算出同一个下标，叫<strong>冲突（碰撞）</strong>；这两个 key 互为<strong>同义词</strong>。冲突不是"规则写错了"，而是"格子太少的必然结果"。</p>
+<p><strong>结论</strong>：设计哈希表要干两件事——<span class="key-point">① 选一个好用的哈希函数让分布尽量均匀；② 准备一套冲突处理方案</span>。第二件事才是考试重点。</p>
+
+<div class="think-box">
+<div class="tb-title">🤔 想一想</div>
+<p>如果有人说"我用的哈希函数特别好，所以我的表永远不会冲突"，你能不能用一句话反驳他？<br>——可以：<strong>只要关键字的可能取值个数比表长多，冲突就无法避免</strong>。好函数只能让冲突"少而均匀"，不能让冲突"消失"。</p>
+</div>
+
+<hr class="divider">
+
+<h3>1.3 储物柜满了就往后找空柜——线性探测</h3>
+<p><strong>问题</strong>：你的号算出 26 号柜，但 26 号被占了。你怎么办？最自然的做法是：看 27 号，还占着就看 28 号……直到找到第一个空柜子放进去。走到 99 号还没空？那就回到 0 号继续往后找。</p>
+<p><strong>分析</strong>：这套"从算出来的位置开始，一个一个往后试，试到表尾就绕回开头"的规则，就叫<strong>线性探测法</strong>，属于<strong>开放定址法</strong>——所谓"开放定址"，就是<strong>所有元素都住在表里面</strong>，冲突时在表内部另找一个空位，谁也不搬出去。</p>
+<p><strong>类比</strong>：停车场的"就近找位"。你的固定车位被占了，你就顺着通道往后开，看到空位就停，绕一圈回来也认。</p>
+<p><strong>结论</strong>：线性探测的插入只要一句 <code class="inline-code">while (被占用) k = (k + 1) % M;</code>。<span class="key-point warn">那个 <code class="inline-code">% M</code> 千万不能丢</span>，丢了就会数组越界。</p>
+
+<hr class="divider">
+
+<h3>1.4 同一格挂一串钥匙——链地址法</h3>
+<p><strong>问题</strong>：另一种思路。26 号柜已经放了东西，但柜门上有个挂钩。你把新包裹装进袋子，挂在 26 号柜的钩子上，和原来的包裹串成一串。以后找东西，先走到 26 号柜，再沿着钩子上的串一个个看。</p>
+<p><strong>分析</strong>：这就是<strong>链地址法</strong>（也叫开散列、拉链法）：表里每一格不再存"一个元素"，而是存"一条链表的头指针"。所有算出同一个下标的元素，都挂进同一条链表，这条链叫<strong>桶（bucket）</strong>。</p>
+<p><strong>类比</strong>：快递柜的一格可以塞好几个小包裹；或者公司前台按姓氏分格子，"王"字格子里放了一叠王姓员工的快递。</p>
+<p><strong>结论</strong>：链地址法把"找空位"变成"挂链子"，<strong>表永远不会满</strong>（装载因子可以大于 1），删除也简单——摘掉链上那个结点就行。代价是要多花指针的空间，而且内存不连续、缓存不友好。</p>
+
+<div class="highlight-box green">
+<div class="hb-title">✅ 四个场景对应四块知识</div>
+<p>书号找书架 → <strong>哈希函数</strong>；存包柜同号 → <strong>冲突的必然性</strong>；往后找空柜 → <strong>开放定址 / 线性探测</strong>；同格挂一串 → <strong>链地址法</strong>。后面五节全部围绕这四件事展开。</p>
+</div>
+
+<hr>
+
+</section>
+
+<section id="step2">
+<h2 class="section-num"><span class="num-badge">2</span> 二、核心概念</h2>
+
+<h3>2.1 哈希表的三个要素</h3>
+<p><strong>哈希表（Hash Table）</strong>用哈希函数 <code class="inline-code">h(key)</code> 把关键字直接映射到数组下标，从而实现平均 O(1) 的插入与查找。一张哈希表由三个要素决定：</p>
+<div class="table-wrapper"><table>
+<thead><tr><th>要素</th><th>含义</th><th>本讲记号</th></tr></thead>
+<tbody>
+<tr><td><strong>哈希函数</strong></td><td>把任意 key 映射成 <code class="inline-code">[0, m−1]</code> 内的整数下标</td><td><code class="inline-code">h(k)</code></td></tr>
+<tr><td><strong>表长</strong></td><td>数组一共有多少格，决定下标范围</td><td><code class="inline-code">m</code>（代码里常写 <code class="inline-code">M</code>）</td></tr>
+<tr><td><strong>装载因子 α</strong></td><td><code class="inline-code">α = 元素个数 n / 表长 m</code>，衡量"挤不挤"</td><td><code class="inline-code">α = n / m</code></td></tr>
+</tbody></table></div>
+
+<p>四个必须会背的术语：</p>
+<div class="table-wrapper"><table>
+<thead><tr><th>术语</th><th>含义</th></tr></thead>
+<tbody>
+<tr><td>哈希函数</td><td>把 key 映射为 [0, m−1] 的整数，常用 <code class="inline-code">h(k) = k % p</code>（p 取模数）</td></tr>
+<tr><td>冲突（碰撞）</td><td>两个不同的 key 映射到同一下标</td></tr>
+<tr><td>装载因子 α</td><td>α = 元素个数 n / 表长 m，α 越大冲突越多</td></tr>
+<tr><td>同义词</td><td>映射到同一地址的不同 key</td></tr>
+</tbody></table></div>
+
+<div class="highlight-box yellow">
+<div class="hb-title">📐 装载因子怎么理解</div>
+<p>α = 0.5 表示"平均每两格里有一格是满的"，α = 1 表示"表刚好装满"。<strong>开放定址法必须 α &lt; 1</strong>（满了就再也插不进去，探测会死循环）；<strong>链地址法允许 α &gt; 1</strong>（一格挂多条链，只是链变长、查找变慢）。</p>
+</div>
+
+<h3>2.2 常见哈希函数</h3>
+<div class="table-wrapper"><table>
+<thead><tr><th>方法</th><th>公式</th><th>示例（表长 m = 11）</th><th>特点</th></tr></thead>
+<tbody>
+<tr><td><strong>除留余数法</strong></td><td><code class="inline-code">h(k) = k % p</code></td><td><code class="inline-code">h(26) = 26 % 11 = 4</code></td><td>最常用，p 常取不超过表长的最大素数</td></tr>
+<tr><td><strong>直接定址法</strong></td><td><code class="inline-code">h(k) = a·k + b</code></td><td><code class="inline-code">h(k) = k</code></td><td>关键字范围小时最完美，<strong>不产生冲突</strong>，但要求范围小</td></tr>
+<tr><td><strong>平方取中法</strong></td><td>先算 <code class="inline-code">k²</code>，取中间几位</td><td><code class="inline-code">26² = 676</code>，取中间 1 位得 7</td><td>让 key 的每一位都影响结果，分布更均匀</td></tr>
+<tr><td><strong>折叠法</strong></td><td>把 key 分段相加</td><td><code class="inline-code">12345 → 12+34+5 = 51</code></td><td>适合位数很多的 key（如身份证号）</td></tr>
+<tr><td><strong>随机数法</strong></td><td><code class="inline-code">h(k) = random(k)</code></td><td>—</td><td>关键字长度不等时使用</td></tr>
+</tbody></table></div>
+
+<p>考试里 90% 的地址计算题都是<span class="key-point">除留余数法</span>，其次是偶尔出现的<span class="key-point">带多项式的变体</span>，例如 <code class="inline-code">h(x) = (x² + x) mod 11</code>。无论函数长什么样，<strong>做法永远是：先老老实实算出 h(x)，冲突了再按题目规定的探测规则往后走</strong>。</p>
+
+<h3>2.3 冲突是必然的：抽屉原理</h3>
+<div class="highlight-box red">
+<div class="hb-title">🧮 抽屉原理（鸽巢原理）</div>
+<p>只要 key 的可能取值数<strong>大于</strong>表长 m，由抽屉原理必有冲突。所谓"选好哈希函数就不会冲突"是常见错误说法——好函数只能让冲突<strong>更少、更均匀</strong>，不能让它<strong>消失</strong>。</p>
+</div>
+
+<p>由此得到两条考试铁律：</p>
+<ul>
+<li><strong>表长取素数</strong>能改善分布均匀性（减少冲突），但<strong>不能消除</strong>冲突；</li>
+<li>哈希表的 O(1) 是<strong>平均</strong>复杂度，最坏情况（全部映射到同一格）退化为 <strong>O(n)</strong>。</li>
+</ul>
+
+<h3>2.4 冲突处理之一：开放定址法（闭散列）</h3>
+<p>冲突时在表<strong>内部</strong>另找空位。因为元素都住在表里，所以叫"闭散列"。按找空位的方式分三种：</p>
+<div class="table-wrapper"><table>
+<thead><tr><th>方法</th><th>探测序列</th><th>特点</th></tr></thead>
+<tbody>
+<tr><td><strong>线性探测</strong></td><td><code class="inline-code">h, h+1, h+2, h+3, …</code></td><td>实现最简单；缺点是容易<strong>堆积</strong>（连续一片被占满），查找变慢</td></tr>
+<tr><td><strong>二次探测</strong></td><td><code class="inline-code">h+1², h−1², h+2², h−2², …</code></td><td>跳跃式探测，减轻堆积；但可能探测不到某些空位</td></tr>
+<tr><td><strong>双重散列</strong></td><td><code class="inline-code">h₁(k) + i·h₂(k)</code></td><td>用第二个哈希函数决定步长，分布最好，实现最复杂</td></tr>
+</tbody></table></div>
+
+<p><strong>循环回绕</strong>：线性探测走到表尾（下标 m−1）后必须回到下标 0 继续。代码里用取模实现：<code class="inline-code">k = (k + 1) % m</code>。这一步不能省——省了就数组越界，程序直接崩。</p>
+
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">// 线性探测的探测序列（m = 11，h(k) = 4）
+4 → 5 → 6 → 7 → 8 → 9 → 10 → 0 → 1 → 2 → 3   // 走到 10 之后回绕到 0</code></pre></div>
+
+<h3>2.5 冲突处理之二：链地址法（开散列）</h3>
+<p>表的每一格存一个<strong>链表头指针</strong>，所有算出同一下标的元素依次插入这条链表。元素挂在表外，所以叫"开散列"。</p>
+<ul>
+<li><strong>头插法</strong>：新结点插在链首，<code class="inline-code">p-&gt;next = hTab[j]; hTab[j] = p;</code>。O(1) 完成，<strong>最后插入的元素查找只需比较 1 次</strong>。</li>
+<li><strong>尾插法</strong>：新结点接到链尾，保持插入顺序，但要先遍历到链尾，插入变成 O(链长)。</li>
+</ul>
+
+<div class="tip-box">
+<div class="tip-title">💡 头插法为什么是考点</div>
+<p>因为它直接决定了 ASL：头插后<strong>链首是最后插入的元素</strong>，比较 1 次；<strong>链尾是最先插入的元素</strong>，比较次数最多。很多题目故意问"哪个元素查找最快"，答案往往是"最后插入的那个"。</p>
+</div>
+
+<h3>2.6 两大类方法六维对比</h3>
+<div class="table-wrapper"><table>
+<thead><tr><th>对比项</th><th>开放定址法</th><th>链地址法</th></tr></thead>
+<tbody>
+<tr><td><strong>空间</strong></td><td>只用表本身，无额外指针开销</td><td>每个元素多一个指针，需要额外内存</td></tr>
+<tr><td><strong>装载因子</strong></td><td>必须 &lt; 1，表满了无法插入</td><td>可以 &gt; 1，元素都挂在链上</td></tr>
+<tr><td><strong>删除操作</strong></td><td><strong>复杂</strong>：不能直接置空，否则截断探测链，需"墓碑"标记</td><td>简单：找到前驱，直接摘链</td></tr>
+<tr><td><strong>查找最坏</strong></td><td>O(n)：连续一片被占满时，要一路探测到底</td><td>O(n)：全部元素映射到同一个桶</td></tr>
+<tr><td><strong>缓存友好度</strong></td><td>好：连续内存，命中率高</td><td>差：指针跳转，内存碎片化</td></tr>
+<tr><td><strong>实现难度</strong></td><td>低：一个数组加一个标记数组就够</td><td>中：要写链表、要管理 new/delete</td></tr>
+</tbody></table></div>
+
+<h3>2.7 平均查找长度 ASL</h3>
+<p><strong>ASL（Average Search Length）</strong>= 查找过程中关键字比较次数的平均值，是衡量哈希表"好不好用"的核心指标。</p>
+
+<div class="highlight-box purple">
+<div class="hb-title">📊 两个公式</div>
+<p><code class="inline-code">ASL成功 = (每个元素的比较次数之和) / 元素个数</code></p>
+<p><code class="inline-code">ASL失败 = (每个可能失败位置的比较次数之和) / 表长</code></p>
+</div>
+
+<p>两种方法怎么数比较次数，规则完全不同：</p>
+<div class="table-wrapper"><table>
+<thead><tr><th>方法</th><th>某个元素的比较次数怎么数</th><th>原因</th></tr></thead>
+<tbody>
+<tr><td><strong>链地址法</strong></td><td>该元素在桶内链表中是第 k 个（从头计数），就比较 k 次</td><td>沿着链一个个比，比到第 k 个才命中</td></tr>
+<tr><td><strong>线性探测</strong></td><td>该元素插入时探测了几次，查找它就要比较几次</td><td>插入和查找走的是同一条探测路径</td></tr>
+</tbody></table></div>
+
+<div class="think-box">
+<div class="tb-title">🤔 为什么开放定址法"插入几次就查找几次"</div>
+<p>因为插入时"从 h(x) 开始往后找第一个空位"，查找时"从 h(x) 开始往后找 x"。两条路径的起点相同、步长相同，中间经过的格子完全一致。所以插入时试了 3 格才放进去，查找时也必然比 3 次。</p>
+</div>
+
+<hr>
+
+</section>
+
+<section id="step3">
+<h2 class="section-num"><span class="num-badge">3</span> 三、算法/代码详解</h2>
+
+<h3>3.1 线性探测：插入与查找</h3>
+<p>这是开放定址法最基本的模板。<strong>核心只有一句</strong>：冲突了就让下标 <code class="inline-code">+1</code>，再用 <code class="inline-code">% M</code> 绕回开头。数组 <code class="inline-code">used[]</code> 用来标记"这一格有没有人住"，有了它才能区分"格子里存的是 0"和"格子是空的"。</p>
+
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">#include &lt;bits/stdc++.h&gt;
+using namespace std;
+
+const int M = 11;              // 表长，一般取素数
+int htab[M];                   // htab[i]：第 i 格存放的关键字
+bool used[M];                  // used[i]：第 i 格是否已被占用
+
+// 哈希函数：除留余数法
+int h(int x) { return x % M; }
+
+// 插入：线性探测，冲突就往后找，走到表尾回绕到 0
+void insert(int x) {
+    int k = h(x);              // 先算出"理想位置"
+    while (used[k]) {          // 该位置已被占用，继续往后找
+        k = (k + 1) % M;       // % M 实现循环回绕，防止越界
+    }
+    htab[k] = x;               // 找到空位，放进去
+    used[k] = true;            // 标记为已占用
+}
+
+// 查找：返回下标，找不到返回 -1
+int find(int x) {
+    int k = h(x);
+    while (used[k]) {                 // 只要还没遇到空位，就沿探测链继续
+        if (htab[k] == x) return k;   // 命中，返回下标
+        k = (k + 1) % M;              // 继续探测下一格
+    }
+    return -1;                 // 遇到空位 → 该元素一定不在表中
+}</code></pre></div>
+
+<div class="tip-box">
+<div class="tip-title">💡 为什么"遇到空位就能断定不存在"</div>
+<p>因为插入时如果 x 在表里，它一定会在"从 h(x) 出发遇到第一个空位之前"的位置上——插入也是沿这条路走的。<strong>前提是这张表没有做过删除操作</strong>；一旦删除时把某格直接置空，这个结论就不成立了（见第五节陷阱 4）。</p>
+</div>
+
+<h4>对照：三种常见写错的地方</h4>
+<div class="table-wrapper"><table>
+<thead><tr><th>写法</th><th>后果</th><th>正确写法</th></tr></thead>
+<tbody>
+<tr><td><code class="inline-code">while (used[k]) k++;</code></td><td>走到 m−1 后越界，访问非法内存</td><td><code class="inline-code">k = (k + 1) % M;</code></td></tr>
+<tr><td><code class="inline-code">while (htab[k] != 0) ...</code></td><td>关键字本身可能为 0，且无法区分"空"与"存了 0"</td><td>另开 <code class="inline-code">used[]</code> 标记数组</td></tr>
+<tr><td>插入前不判断表是否已满</td><td>表满时死循环</td><td>插入前判 <code class="inline-code">n &lt; M</code>（装载因子 &lt; 1）</td></tr>
+</tbody></table></div>
+
+<h3>3.2 链地址法：头插法插入</h3>
+<p>链地址法用<strong>指针数组</strong> <code class="inline-code">hTab[M]</code> 当表，每个元素是"桶的头指针"。插入分三步：算出桶号 → 申请结点 → 把结点挂到桶首。</p>
+
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">#include &lt;bits/stdc++.h&gt;
+using namespace std;
+
+const int M = 7;               // 桶的个数
+
+struct Node {
+    int data;                  // 关键字
+    Node *next;                // 同义词链上的下一个
+};
+
+Node* hTab[M];                 // hTab[j]：第 j 个桶的头指针，全局变量默认全为 NULL
+
+// 插入：头插法，O(1)
+void insert(int x) {
+    int j = x % M;             // 定位到桶
+    Node *p = new Node;        // 申请一个新结点
+    p-&gt;data = x;
+    p-&gt;next = hTab[j];         // 新结点指向原来的链首
+    hTab[j] = p;               // 桶的头指针改成新结点
+}
+
+// 查找：沿着桶内链表逐个比较
+bool find(int x) {
+    int j = x % M;
+    for (Node *p = hTab[j]; p != NULL; p = p-&gt;next)
+        if (p-&gt;data == x) return true;
+    return false;
+}</code></pre></div>
+
+<div class="highlight-box green">
+<div class="hb-title">✅ 头插法两行代码的顺序不能反</div>
+<p>必须先 <code class="inline-code">p-&gt;next = hTab[j];</code> 再 <code class="inline-code">hTab[j] = p;</code>。如果写反了，桶头指针先被覆盖，原链表就<strong>整体丢失</strong>（内存泄漏 + 数据丢失）。这是链表题最经典的错误。</p>
+</div>
+
+<h4>删除为什么链地址法更简单</h4>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">// 链地址法删除：找到前驱，把结点从链上摘掉即可
+void erase(int x) {
+    int j = x % M;
+    Node *prev = NULL;
+    for (Node *p = hTab[j]; p != NULL; prev = p, p = p-&gt;next) {
+        if (p-&gt;data == x) {
+            if (prev == NULL) hTab[j] = p-&gt;next;  // 删的是链首
+            else prev-&gt;next = p-&gt;next;            // 删的是中间或链尾
+            delete p;                             // 释放内存
+            return;
+        }
+    }
+}</code></pre></div>
+<p>对比一下：开放定址法删除时如果直接 <code class="inline-code">used[k] = false</code>，后面的元素就再也找不到了——探测链被"挖断"了。这正是它删除"复杂"的根本原因。</p>
+
+<h3>3.3 ASL 的计算方法</h3>
+<p>ASL 的计算永远是三步：<strong>① 求出每个元素的位置；② 数出每个元素的比较次数；③ 求和除以元素个数</strong>。下面用链地址法写一段统计代码。</p>
+
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">// 统计链地址法的 ASL成功
+// hTab[]：桶数组，m：桶个数，n：元素总个数
+double aslChained(Node* hTab[], int m, int n) {
+    int total = 0;                      // 所有元素比较次数之和
+    for (int i = 0; i &lt; m; i++) {
+        int k = 1;                      // 链上第 k 个结点，查找需比较 k 次
+        for (Node *p = hTab[i]; p != NULL; p = p-&gt;next, k++) {
+            total += k;                 // 累加：第 1 个加 1，第 2 个加 2 …
+        }
+    }
+    return (double)total / n;           // 注意转 double，否则整数除法丢小数
+}</code></pre></div>
+
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">// 统计线性探测法的 ASL成功：插入时探测了几次，查找就比几次
+// pos[i] 记录第 i 个元素插入时最终的落点，h(x) 是哈希函数
+int aslLinear(int pos[], int val[], int n, int m) {
+    int total = 0;
+    for (int i = 0; i &lt; n; i++) {
+        int steps = (pos[i] - h(val[i]) + m) % m + 1;  // 探测步数（含命中那一次）
+        total += steps;
+    }
+    return total;                       // ASL = total / n
+}</code></pre></div>
+
+<div class="warning-box">
+<div class="wb-title">🚨 别把"移动次数"和"比较次数"搞混</div>
+<p>线性探测中，若插入时从 h(x) 走了 3 步才落到最终位置（h(x) → h+1 → h+2），那么查找 x 需要比较 <strong>3 次</strong>，不是 2 次。数的时候把"起点那一格"也算进去：<span class="key-point">比较次数 = 走过的格子数（含起点与终点）</span>。</p>
+</div>
+
+<h3>3.4 实战：用哈希表做"计数去重"</h3>
+<p>哈希表最实用的工程场景就是<strong>计数</strong>和<strong>去重</strong>。当关键字范围不大（例如 0 ≤ x ≤ 10⁶）时，直接用关键字当下标就是最完美的哈希函数——这叫<strong>直接定址</strong>，<span class="key-point success">完全不产生冲突</span>。</p>
+
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">#include &lt;bits/stdc++.h&gt;
+using namespace std;
+
+const int MAXV = 1000000;       // 关键字范围：0 ≤ x ≤ 10^6
+int cnt[MAXV + 1];             // 直接定址：h(x) = x，下标就是关键字本身
+
+int main() {
+    int n;
+    cin &gt;&gt; n;
+    int distinct = 0;          // 不同关键字的个数（去重结果）
+    for (int i = 0; i &lt; n; i++) {
+        int x;
+        cin &gt;&gt; x;
+        if (cnt[x] == 0) distinct++;   // 从 0 变 1，说明是新元素
+        cnt[x]++;                      // 出现次数 +1
+    }
+    cout &lt;&lt; "不同元素个数 = " &lt;&lt; distinct &lt;&lt; endl;
+
+    // 扫一遍表，输出所有重复出现的元素及其次数
+    for (int x = 0; x &lt;= MAXV; x++)
+        if (cnt[x] &gt; 1) cout &lt;&lt; x &lt;&lt; " 出现 " &lt;&lt; cnt[x] &lt;&lt; " 次" &lt;&lt; endl;
+    return 0;
+}</code></pre></div>
+
+<p><strong>为什么这样就 O(n)</strong>：每个元素只做一次"读 <code class="inline-code">cnt[x]</code>、写 <code class="inline-code">cnt[x]</code>"，都是常数时间；最后的扫描是 O(MAXV)，与 n 无关。如果改用"排序后统计"，复杂度是 O(n log n)；改用"两重循环暴力比较"，复杂度是 O(n²)。</p>
+
+<div class="highlight-box yellow">
+<div class="hb-title">⚠️ 直接定址有前提</div>
+<p>关键字范围必须小。如果关键字是 <code class="inline-code">10⁹</code> 级别的数，开一个 10⁹ 的数组会直接爆内存。这时只能用 <code class="inline-code">h(x) = x % M</code>，并且<strong>必须在桶里存原值</strong>，遇到"算出同一格但原值不同"的情况按冲突处理——绝不能因为 <code class="inline-code">cnt[k]</code> 非零就认为"这个数出现过了"。</p>
+</div>
+
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">// 关键字很大时的错误做法：只存计数，不同关键字被当成同一个
+int k = x % M;
+if (cnt[k] == 0) distinct++;   // 错！x 和 x+M 会被算成一个元素
+cnt[k]++;
+
+// 正确做法：桶里存 (原值, 次数)，按原值比较，冲突时沿链/探测位往后找
+struct Entry { int key, cnt; Entry *next; };</code></pre></div>
+
+<hr>
+
+</section>
+
+<section id="step4">
+<h2 class="section-num"><span class="num-badge">4</span> 四、手工模拟</h2>
+
+<p>考试里的哈希题几乎都是"给定表长和哈希函数，依次插入若干个数，问某个数落在哪"。这类题<strong>不需要任何技巧，只需要耐心画格子</strong>。下面用一道真题的数据完整走一遍。</p>
+
+<h3>4.1 题目设定：线性探测逐次插入</h3>
+<div class="highlight-box">
+<div class="hb-title">📌 设定</div>
+<p>表长 <code class="inline-code">m = 11</code>，下标 <code class="inline-code">0 ~ 10</code>；哈希函数 <code class="inline-code">h(x) = x % 11</code>；冲突处理采用<strong>线性探测</strong>（走到 10 之后回绕到 0）；依次插入 <strong>22、33、4、15、26</strong>。</p>
+</div>
+
+<h3>4.2 逐次插入的地址表</h3>
+<div class="table-wrapper"><table>
+<thead><tr><th>插入值</th><th>哈希值 h(x)=x%11</th><th>探测路径</th><th>最终位置</th></tr></thead>
+<tbody>
+<tr><td>22</td><td>22 % 11 = 0</td><td>0 空 → 直接放入</td><td><strong>0</strong></td></tr>
+<tr><td>33</td><td>33 % 11 = 0</td><td>0 已占 → 1 空</td><td><strong>1</strong></td></tr>
+<tr><td>4</td><td>4 % 11 = 4</td><td>4 空 → 直接放入</td><td><strong>4</strong></td></tr>
+<tr><td>15</td><td>15 % 11 = 4</td><td>4 已占 → 5 空</td><td><strong>5</strong></td></tr>
+<tr><td>26</td><td>26 % 11 = 4</td><td>4 已占 → 5 已占 → 6 空</td><td><strong>6</strong></td></tr>
+</tbody></table></div>
+
+<p>逐步文字推演：</p>
+<ol>
+<li><strong>插入 22</strong>：22 % 11 = 0，0 号格是空的，放进去。表：<code class="inline-code">[22, _, _, _, _, _, _, _, _, _, _]</code></li>
+<li><strong>插入 33</strong>：33 % 11 = 0，0 号格住着 22，冲突；看 1 号格，空，放进去。表：<code class="inline-code">[22, 33, _, _, _, _, _, _, _, _, _]</code></li>
+<li><strong>插入 4</strong>：4 % 11 = 4，4 号格空，放进去。表：<code class="inline-code">[22, 33, _, _, 4, _, _, _, _, _, _]</code></li>
+<li><strong>插入 15</strong>：15 % 11 = 4，4 号格住着 4，冲突；看 5 号格，空，放进去。表：<code class="inline-code">[22, 33, _, _, 4, 15, _, _, _, _, _]</code></li>
+<li><strong>插入 26</strong>：26 % 11 = 4，4 号被 4 占，5 号被 15 占，6 号空，放进去。表：<code class="inline-code">[22, 33, _, _, 4, 15, 26, _, _, _, _]</code></li>
+</ol>
+
+<p>所以 26 最终落在<strong>下标 6</strong>。注意这里出现了典型的<strong>堆积（聚集）</strong>：4、5、6 三格被连续占满，而 2、3 号格一直空着——这就是线性探测"不看远处、只往隔壁挤"的副作用。</p>
+
+<h3>4.3 图示：11 格哈希表的最终状态</h3>
+<div class="vis">
+<svg viewBox="0 0 660 215" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="表长11的哈希表插入22、33、4、15、26后的最终状态">
+<defs>
+<marker id="arrowRed" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto">
+<path d="M0,0 L8,4 L0,8 z" fill="#ef4444"></path>
+</marker>
+</defs>
+<text x="330" y="26" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="700" fill="#3b54d4">h(x) = x % 11，表长 m = 11，线性探测</text>
+<text x="330" y="46" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#8b8fa3">插入顺序：22 → 33 → 4 → 15 → 26</text>
+<text x="78" y="68" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#ef4444">33：0 冲突→1</text>
+<text x="330" y="68" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#ef4444">26：4→5 冲突→6</text>
+<line x1="62" y1="78" x2="96" y2="78" stroke="#ef4444" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#arrowRed)"></line>
+<line x1="286" y1="78" x2="374" y2="78" stroke="#ef4444" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#arrowRed)"></line>
+<rect x="24" y="100" width="52" height="52" rx="8" fill="#eef2ff" stroke="#4f6ef7" stroke-width="2"></rect>
+<text x="50" y="132" text-anchor="middle" font-family="monospace" font-size="16" font-weight="700" fill="#3b54d4">22</text>
+<text x="50" y="172" text-anchor="middle" font-family="monospace" font-size="11" fill="#8b8fa3">0</text>
+<rect x="80" y="100" width="52" height="52" rx="8" fill="#eef2ff" stroke="#4f6ef7" stroke-width="2"></rect>
+<text x="106" y="132" text-anchor="middle" font-family="monospace" font-size="16" font-weight="700" fill="#3b54d4">33</text>
+<text x="106" y="172" text-anchor="middle" font-family="monospace" font-size="11" fill="#8b8fa3">1</text>
+<rect x="136" y="100" width="52" height="52" rx="8" fill="#f8f9fb" stroke="#e4e7ed" stroke-width="1.5" stroke-dasharray="4 3"></rect>
+<text x="162" y="132" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#b0b4c4">空</text>
+<text x="162" y="172" text-anchor="middle" font-family="monospace" font-size="11" fill="#8b8fa3">2</text>
+<rect x="192" y="100" width="52" height="52" rx="8" fill="#f8f9fb" stroke="#e4e7ed" stroke-width="1.5" stroke-dasharray="4 3"></rect>
+<text x="218" y="132" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#b0b4c4">空</text>
+<text x="218" y="172" text-anchor="middle" font-family="monospace" font-size="11" fill="#8b8fa3">3</text>
+<rect x="248" y="100" width="52" height="52" rx="8" fill="#eef2ff" stroke="#4f6ef7" stroke-width="2"></rect>
+<text x="274" y="132" text-anchor="middle" font-family="monospace" font-size="16" font-weight="700" fill="#3b54d4">4</text>
+<text x="274" y="172" text-anchor="middle" font-family="monospace" font-size="11" fill="#8b8fa3">4</text>
+<rect x="304" y="100" width="52" height="52" rx="8" fill="#fffbeb" stroke="#f59e0b" stroke-width="2"></rect>
+<text x="330" y="132" text-anchor="middle" font-family="monospace" font-size="16" font-weight="700" fill="#d97706">15</text>
+<text x="330" y="172" text-anchor="middle" font-family="monospace" font-size="11" fill="#8b8fa3">5</text>
+<rect x="360" y="100" width="52" height="52" rx="8" fill="#fffbeb" stroke="#f59e0b" stroke-width="2"></rect>
+<text x="386" y="132" text-anchor="middle" font-family="monospace" font-size="16" font-weight="700" fill="#d97706">26</text>
+<text x="386" y="172" text-anchor="middle" font-family="monospace" font-size="11" fill="#8b8fa3">6</text>
+<rect x="416" y="100" width="52" height="52" rx="8" fill="#f8f9fb" stroke="#e4e7ed" stroke-width="1.5" stroke-dasharray="4 3"></rect>
+<text x="442" y="132" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#b0b4c4">空</text>
+<text x="442" y="172" text-anchor="middle" font-family="monospace" font-size="11" fill="#8b8fa3">7</text>
+<rect x="472" y="100" width="52" height="52" rx="8" fill="#f8f9fb" stroke="#e4e7ed" stroke-width="1.5" stroke-dasharray="4 3"></rect>
+<text x="498" y="132" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#b0b4c4">空</text>
+<text x="498" y="172" text-anchor="middle" font-family="monospace" font-size="11" fill="#8b8fa3">8</text>
+<rect x="528" y="100" width="52" height="52" rx="8" fill="#f8f9fb" stroke="#e4e7ed" stroke-width="1.5" stroke-dasharray="4 3"></rect>
+<text x="554" y="132" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#b0b4c4">空</text>
+<text x="554" y="172" text-anchor="middle" font-family="monospace" font-size="11" fill="#8b8fa3">9</text>
+<rect x="584" y="100" width="52" height="52" rx="8" fill="#f8f9fb" stroke="#e4e7ed" stroke-width="1.5" stroke-dasharray="4 3"></rect>
+<text x="610" y="132" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#b0b4c4">空</text>
+<text x="610" y="172" text-anchor="middle" font-family="monospace" font-size="11" fill="#8b8fa3">10</text>
+<rect x="24" y="192" width="12" height="12" rx="3" fill="#eef2ff" stroke="#4f6ef7"></rect>
+<text x="42" y="202" font-family="sans-serif" font-size="10" fill="#5a6072">一次命中</text>
+<rect x="132" y="192" width="12" height="12" rx="3" fill="#fffbeb" stroke="#f59e0b"></rect>
+<text x="150" y="202" font-family="sans-serif" font-size="10" fill="#5a6072">探测后落位（发生了冲突）</text>
+<rect x="330" y="192" width="12" height="12" rx="3" fill="#f8f9fb" stroke="#e4e7ed"></rect>
+<text x="348" y="202" font-family="sans-serif" font-size="10" fill="#5a6072">空位</text>
+<text x="440" y="202" font-family="sans-serif" font-size="10" fill="#5a6072">→ 下标 6 就是 26 的最终落点</text>
+</svg>
+<div class="vis-caption">图 1：插入 22、33、4、15、26 后的最终状态。红色虚线是两条冲突探测路径，橙色格子是被迫"往后挪"的元素。</div>
+</div>
+
+<h3>4.4 用这张表反推 ASL</h3>
+<p>题目如果继续问"等概率下查找成功的 ASL 是多少"，就要数每个元素的比较次数（= 插入时的探测步数）：</p>
+<div class="table-wrapper"><table>
+<thead><tr><th>元素</th><th>落点</th><th>探测路径</th><th>比较次数</th></tr></thead>
+<tbody>
+<tr><td>22</td><td>0</td><td>0</td><td>1</td></tr>
+<tr><td>33</td><td>1</td><td>0 → 1</td><td>2</td></tr>
+<tr><td>4</td><td>4</td><td>4</td><td>1</td></tr>
+<tr><td>15</td><td>5</td><td>4 → 5</td><td>2</td></tr>
+<tr><td>26</td><td>6</td><td>4 → 5 → 6</td><td>3</td></tr>
+</tbody></table></div>
+<p>比较次数之和 = 1 + 2 + 1 + 2 + 3 = <strong>9</strong>，元素个数 = 5，所以 <code class="inline-code">ASL成功 = 9 / 5 = 1.8</code>。</p>
+
+<hr class="divider">
+
+<h3>4.5 链地址法 ASL 推演（真题 2 的数据）</h3>
+<p>同样的思路换到链地址法。关键字序列 <strong>{44, 36, 23, 35, 52, 73, 90, 58}</strong>，<code class="inline-code">h(k) = k % 7</code>，共 7 个桶，采用<strong>头插法</strong>依次插入。</p>
+
+<p><strong>第一步：算每个关键字的桶号。</strong></p>
+<div class="table-wrapper"><table>
+<thead><tr><th>关键字</th><th>k % 7</th><th>桶号</th></tr></thead>
+<tbody>
+<tr><td>44</td><td>44 % 7 = 2</td><td>2</td></tr>
+<tr><td>36</td><td>36 % 7 = 1</td><td>1</td></tr>
+<tr><td>23</td><td>23 % 7 = 2</td><td>2</td></tr>
+<tr><td>35</td><td>35 % 7 = 0</td><td>0</td></tr>
+<tr><td>52</td><td>52 % 7 = 3</td><td>3</td></tr>
+<tr><td>73</td><td>73 % 7 = 3</td><td>3</td></tr>
+<tr><td>90</td><td>90 % 7 = 6</td><td>6</td></tr>
+<tr><td>58</td><td>58 % 7 = 2</td><td>2</td></tr>
+</tbody></table></div>
+
+<p><strong>第二步：按头插法确定每条链的顺序。</strong>头插意味着"后插入的在前"。</p>
+<div class="table-wrapper"><table>
+<thead><tr><th>桶号</th><th>依次插入的关键字</th><th>头插后的链表（头 → 尾）</th><th>各元素比较次数</th></tr></thead>
+<tbody>
+<tr><td>0</td><td>35</td><td>35</td><td>35：1</td></tr>
+<tr><td>1</td><td>36</td><td>36</td><td>36：1</td></tr>
+<tr><td>2</td><td>44 → 23 → 58</td><td>58 → 23 → 44</td><td>58：1，23：2，44：3</td></tr>
+<tr><td>3</td><td>52 → 73</td><td>73 → 52</td><td>73：1，52：2</td></tr>
+<tr><td>4</td><td>（无）</td><td>空</td><td>—</td></tr>
+<tr><td>5</td><td>（无）</td><td>空</td><td>—</td></tr>
+<tr><td>6</td><td>90</td><td>90</td><td>90：1</td></tr>
+</tbody></table></div>
+
+<p><strong>第三步：求和除以个数。</strong></p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">比较次数：58=1，23=2，44=3，36=1，35=1，73=1，52=2，90=1
+合计 = 1+2+3+1+1+1+2+1 = 12
+ASL成功 = 12 / 8 = 1.5</code></pre></div>
+
+<div class="highlight-box purple">
+<div class="hb-title">🧠 这里最容易错的两点</div>
+<p><strong>① 忘记"头插"导致顺序反了。</strong>如果按尾插算，2 号桶是 44 → 23 → 58，比较次数就变成 44=1、23=2、58=3，虽然总和仍是 12（巧合），但题目若只问"58 比较几次"，答案就从 1 变成 3。<br>
+<strong>② 忘记"空桶不参与分母"。</strong>分母是元素个数 8，不是桶数 7。</p>
+</div>
+
+<h3>4.6 两个易混点的对照</h3>
+<div class="table-wrapper"><table>
+<thead><tr><th></th><th>线性探测（4.1 的题）</th><th>链地址法（4.5 的题）</th></tr></thead>
+<tbody>
+<tr><td>表/桶的规模</td><td>11 格</td><td>7 个桶</td></tr>
+<tr><td>元素个数</td><td>5</td><td>8</td></tr>
+<tr><td>装载因子</td><td>5/11 ≈ 0.45</td><td>8/7 ≈ 1.14（&gt; 1 也合法）</td></tr>
+<tr><td>比较次数怎么来</td><td>探测了几格</td><td>在链上是第几个</td></tr>
+<tr><td>ASL</td><td>9/5 = 1.8</td><td>12/8 = 1.5</td></tr>
+</tbody></table></div>
+
+<hr>
+
+</section>
+
+<section id="step5">
+<h2 class="section-num"><span class="num-badge">5</span> 五、常见陷阱</h2>
+
+<p>哈希表这一章的题目不难，但"坑"非常集中。下面 6 个陷阱覆盖了七级真题里出现过的全部错误选项。</p>
+
+<h3>陷阱 1：认为"选素数表长就不会冲突"</h3>
+<div class="warning-box">
+<div class="wb-title">🚨 错在哪：把"减少冲突"当成了"消除冲突"</div>
+<p>表长取素数（如 13、31）确实能让 <code class="inline-code">k % p</code> 的分布更均匀，减少<strong>规律性冲突</strong>。但由抽屉原理，只要关键字的可能取值数大于表长，冲突就<strong>必然发生</strong>。素数只是"更好的模数"，不是"免冲突许可证"。</p>
+<p><strong>正确认识</strong>：素数表长 → 冲突更少更均匀；冲突处理方案 → 冲突发生后的应对。两者是不同层面的事，缺一不可。</p>
+</div>
+<p>真题原话就是这么考的：「p 选择素数时不会产生冲突」——答案 <strong>❌</strong>。</p>
+
+<h3>陷阱 2：认为"哈希表查找总是 O(1)"</h3>
+<div class="warning-box">
+<div class="wb-title">🚨 错在哪：把"平均"当成了"最坏"</div>
+<p>O(1) 是<strong>平均情况</strong>，而且前提是装载因子合理。最坏情况下：<br>
+· 链地址法：所有元素映射到同一个桶，链长 n，查找 O(n)；<br>
+· 开放定址法：连续一片被占满、或表接近全满，一路探测到底，查找 O(n)。</p>
+<p><strong>正确说法</strong>：哈希表查找<strong>平均 O(1)，最坏 O(n)</strong>。任何说"总是 O(1)""一定 O(1)"的选项都是错的。</p>
+</div>
+
+<h3>陷阱 3：把"覆盖旧元素 / 丢弃新元素"当成冲突处理方案</h3>
+<div class="warning-box">
+<div class="wb-title">🚨 错在哪：这两种做法会丢数据，不是"处理冲突"</div>
+<p>看这三个错误选项：<br>
+· <strong>丢弃发生冲突的新元素</strong> —— 新数据直接消失；<br>
+· <strong>用新元素覆盖冲突位置的旧元素</strong> —— 旧数据被抹掉；<br>
+· <strong>用新元素覆盖冲突位置的下一个位置</strong> —— 覆盖了一个无辜的第三者。</p>
+<p>它们都<strong>破坏了"所有插入过的元素都能被查到"这个基本要求</strong>，所以不是合法策略。</p>
+<p><strong>正确做法</strong>：线性探测（往后找第一个空位）、链地址法（挂链）、公共溢出区（另开一片区域存冲突元素）、再哈希法（换一个哈希函数再算）。</p>
+</div>
+<p>这一类题在 2024年3月、2024年6月、2024年9月、2025年9月共出现 4 次，判断口诀：<span class="key-point danger">看到"覆盖"或"丢弃"，直接排除</span>。</p>
+
+<h3>陷阱 4：开放定址法删除时直接置空，截断探测链</h3>
+<div class="warning-box">
+<div class="wb-title">🚨 错在哪：一个空位会让后面的元素"集体失踪"</div>
+<p>假设 4、5、6 三格依次存了 4、15、26。现在删除 15，把 5 号格置空。之后再查 26：从 h(26)=4 出发，4 号是 4 不匹配；走到 5 号，发现是<strong>空位</strong>，按"遇到空位即不存在"的规则直接返回 -1——<strong>但 26 明明就在 6 号格！</strong></p>
+<p><strong>正确做法</strong>：删除时不能置空，要打<strong>墓碑标记（tombstone）</strong>——把该格标成"已删除"而不是"空"。查找时遇到"已删除"要继续往下探测，遇到真正的"空"才停止。或者干脆改用链地址法，摘链即可。</p>
+</div>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">// 错误：直接置空，后面的 26 就再也找不到了
+used[5] = false;
+
+// 正确：用三种状态区分，删除只打墓碑
+// 0 = 空，1 = 占用，2 = 已删除（墓碑）
+state[5] = 2;</code></pre></div>
+
+<h3>陷阱 5：线性探测忘记回绕 % M</h3>
+<div class="warning-box">
+<div class="wb-title">🚨 错在哪：走到表尾就数组越界</div>
+<p>如果哈希值是 10（表长 11，最后一格），冲突后执行 <code class="inline-code">k++</code> 就变成 11——<strong>越界</strong>。C++ 不会报错，只会读写到数组外的内存，结果不可预测（可能 RE，也可能悄悄改掉别的变量）。</p>
+<p><strong>正确写法</strong>：<code class="inline-code">k = (k + 1) % M;</code>。取模保证 k 永远落在 <code class="inline-code">[0, M−1]</code> 内，走到 10 之后自动回到 0，实现"循环探测"。</p>
+</div>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">while (used[k]) k++;              // 错：k 可能等于 M，越界
+while (used[k]) k = (k + 1) % M;  // 对：循环回绕</code></pre></div>
+<p>题目里如果写了"到 10 冲突了就从 0 开始往后"，就是在提醒你<strong>必须回绕</strong>。做手工模拟题时同样要记得绕回去。</p>
+
+<h3>陷阱 6：链地址法头插后，误以为"先插入的元素比较次数最少"</h3>
+<div class="warning-box">
+<div class="wb-title">🚨 错在哪：把头插和尾插的顺序搞反了</div>
+<p>头插法把新结点插在<strong>链首</strong>，所以：<br>
+· <strong>最后插入</strong>的元素在链首，查找只比较 <strong>1 次</strong>；<br>
+· <strong>最先插入</strong>的元素被挤到链尾，比较次数<strong>最多</strong>。</p>
+<p>以 2 号桶（44 → 23 → 58 依次插入）为例，头插后链表是 <code class="inline-code">58 → 23 → 44</code>：58 比 1 次，23 比 2 次，44 比 3 次。若误以为是尾插，就会算成 44 比 1 次、58 比 3 次，ASL 的分布全错。</p>
+<p><strong>记忆</strong>：<span class="key-point">头插 = 后来居上 = 后进先查</span>（像栈）；尾插 = 先来先查（像队列）。</p>
+</div>
+
+<hr>
+
+</section>
+
+<section id="step6">
+<h2 class="section-num"><span class="num-badge">6</span> 六、真题实战</h2>
+
+<div class="card primary">
+<div class="card-title">📊 本讲真题概览</div>
+<p style="margin-bottom:4px">覆盖 2023年12月 ~ 2026年12月 共 10 场考试，含 <strong>12 道选择题</strong> + <strong>7 道判断题</strong>，全部来自七级真题。</p>
+<p style="margin:0;font-size:14px;color:var(--text-tertiary)">提示：点击「显示答案」按钮查看答案及详细解析。</p>
+</div>
+
+<div class="card flat" style="border-left:4px solid var(--purple);background:var(--purple-light)">
+<div class="card-title" style="color:var(--purple-dark)">🔹 组一：哈希函数与地址计算</div>
+<p>本组共 5 题。考法固定：给定哈希函数和冲突规则，<strong>逐个数模拟插入</strong>，问某个数落在哪或 ASL 是多少。只要肯画格子，这 5 题都是送分题。</p>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 1（2023年12月第6题）</div>
+<p>哈希表长 31，按照下面的程序依次输入 4 17 28 30 4，则最后的 4 存入哪个位置？</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+const int N = 31;
+int htab[N], flag[N];
+int main() {
+    int n, x, i, j, k;
+    cin &gt;&gt; n;
+    for (i = 0; i &lt; n; i++) {
+        cin &gt;&gt; x;
+        k = x % 13;
+        while (flag[k]) k = (k + 1) % 13;
+        htab[k] = x;
+        flag[k] = 1;
+    }
+    // 输出部分略
+    return 0;
+}</code></pre></div>
+<p>A. 3</p>
+<p>B. 4</p>
+<p>C. 5</p>
+<p>D. 6</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：D</strong><br>解析：注意 <code class="inline-code">n</code> 也被读入，所以 n = 4，随后只读 4 个数：17、28、30、4。哈希函数为 <code class="inline-code">x % 13</code>：17→4；28→2；30→4 冲突→5；4→4 冲突→5 冲突→6。故最后一个 4 落在下标 6。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 2（2023年12月第10题）</div>
+<p>对关键字序列 {44, 36, 23, 35, 52, 73, 90, 58} 建立哈希表，哈希函数为 <code class="inline-code">h(k) = k % 7</code>，执行下面的 Insert 函数（链地址法，头插），则等概率情况下的平均成功查找长度为（　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">typedef struct Node {
+    int data;
+    struct Node *next;
+} Node;
+Node* hTab[7];
+int key[] = {44, 36, 23, 35, 52, 73, 90, 58, 0};
+void Insert() {
+    int i, j;
+    Node *x;
+    for (i = 0; key[i]; i++) {
+        j = key[i] % 7;
+        x = new Node;
+        x-&gt;data = key[i];
+        x-&gt;next = hTab[j];
+        hTab[j] = x;
+    }
+    return;
+}</code></pre></div>
+<p>A. 7/8</p>
+<p>B. 1</p>
+<p>C. 1.5</p>
+<p>D. 2</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：C</strong><br>解析：分桶结果 —— 0 号桶：{35}；1 号桶：{36}；2 号桶：{44, 23, 58}（头插后顺序 58→23→44）；3 号桶：{52, 73}（73→52）；6 号桶：{90}。比较次数：58 为 1、23 为 2、44 为 3、36 为 1、35 为 1、73 为 1、52 为 2、90 为 1，合计 12，ASL = 12/8 = 1.5。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 3（2025年12月第3题）</div>
+<p>现有一个地址区间为 0~10 的哈希表，当出现冲突情况，会往后找第一个空的地址存储（到 10 冲突了就从 0 开始往后），现在要依次存储 (1, 3, 5, 7, 9)，哈希函数为 <code class="inline-code">h(x) = (x² + x) mod 11</code>。其中 9 存储在哈希表哪个地址中（　）？</p>
+<p>A. 1</p>
+<p>B. 2</p>
+<p>C. 3</p>
+<p>D. 4</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：D</strong><br>解析：h(1)=2 → 存 2；h(3)=12 mod 11=1 → 存 1；h(5)=30 mod 11=8 → 存 8；h(7)=56 mod 11=1 → 1 已占，2 已占 → 存 3；h(9)=90 mod 11=2 → 2、3 已占 → 存 4。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 4（2026年6月第11题）</div>
+<p>一个长度为 11、下标为 0 到 10 的哈希表采用线性探测法处理冲突，哈希函数为 <code class="inline-code">h(x) = x % 11</code>。依次插入 22、33、4、15、26，则 26 最终存放在下标（　）。</p>
+<p>A. 0</p>
+<p>B. 4</p>
+<p>C. 5</p>
+<p>D. 6</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：D</strong><br>解析：22→0；33→0 冲突→1；4→4；15→4 冲突→5；26→4 冲突→5 冲突→6。（对应第四节的完整推演）</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 18（2026年12月第15题）</div>
+<p>某哈希表采用链地址法存储关键字，初始表长为 7（桶编号 0 到 6），哈希函数为 <code class="inline-code">h₁(k) = k mod 7</code>；当发生扩容时，表长变为 13（桶编号 0 到 12），哈希函数改为 <code class="inline-code">h₂(k) = k mod 13</code>，并将原有关键字全部重新散列到新表中。对于原表中的 6 个关键字 4、18、32、46、91、95，扩容后仍落在与扩容前相同编号桶中的关键字共有（　）个。</p>
+<p>A. 1</p>
+<p>B. 2</p>
+<p>C. 3</p>
+<p>D. 4</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：C</strong><br>解析：逐个数算两次取模：4→4 与 4（相同）；18→4 与 5（不同）；32→4 与 6（不同）；46→4 与 7（不同）；91→0 与 0（相同）；95→4 与 4（相同）。相同的是 4、91、95 共 3 个。18、32、46 只是「搬家」而没被丢弃，扩容要重新散列全部关键字；做这类题必须把两个桶号都算出来再比，不能凭「模数变大桶号只会变大」跳步——91 就是反例，模 7、模 13 余数同为 0。</div></div>
+</div>
+
+<div class="card flat" style="border-left:4px solid var(--purple);background:var(--purple-light)">
+<div class="card-title" style="color:var(--purple-dark)">🔹 组二：冲突处理方案辨析</div>
+<p>本组共 7 题，是本章<strong>题量最大</strong>的一组。核心只有一个判断：这个做法会不会<strong>丢数据</strong>？会 → 不能解决冲突；不会 → 是合法方案。后半部分转向复杂度与性质，考的是"平均 vs 最坏""有删除 vs 无删除"。</p>
+</div>
+
+<h3>▸ 2A 哪些方案能解决冲突（真题 5 ~ 8）</h3>
+
+<div class="card success">
+<div class="card-title">📝 真题 5（2024年9月第9题）</div>
+<p>以下哪个方案可以合理解决或缓解哈希表冲突（　）。</p>
+<p>A. 丢弃发生冲突的新元素</p>
+<p>B. 用新元素覆盖发生冲突的元素</p>
+<p>C. 用新元素覆盖在冲突位置的下一个位置</p>
+<p>D. 将新元素放置在冲突位置之后的第一个空位</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：D</strong><br>解析：D 即线性探测，是标准的开放定址法；A、B、C 都会造成数据丢失或覆盖他人数据。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 6（2024年3月第5题）</div>
+<p>以下哪个方案不能合理解决或缓解哈希表冲突（　）。</p>
+<p>A. 在每个哈希表项处，使用单链表管理该表项的冲突元素</p>
+<p>B. 建立额外的单链表，用来管理所有发生冲突的元素</p>
+<p>C. 使用不同的哈希函数再建立一个哈希表，用来管理所有发生冲突的元素</p>
+<p>D. 用新元素覆盖发生冲突的哈希表项</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：D</strong><br>解析：A 是链地址法，B 是公共溢出区法，C 是再哈希法，均为合法策略；D 会丢失原有数据。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 7（2024年6月第7题）</div>
+<p>以下哪个方案不能合理解决或缓解哈希表冲突（　）。</p>
+<p>A. 丢弃发生冲突的新元素</p>
+<p>B. 在每个哈希表项处，使用不同的哈希函数再建立一个哈希表，管理该表项的冲突元素</p>
+<p>C. 在每个哈希表项处，建立二叉排序树，管理该表项的冲突元素</p>
+<p>D. 使用不同的哈希函数建立额外的哈希表，用来管理所有发生冲突的元素</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：A</strong><br>解析：丢弃元素会导致数据丢失。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 8（2025年9月第9题）</div>
+<p>以下哪个方案不能合理解决或缓解哈希表冲突（　）。</p>
+<p>A. 用新元素覆盖发生冲突的哈希表项</p>
+<p>B. 在每个哈希表项处，使用单链表管理该表项的冲突元素</p>
+<p>C. 建立额外的单链表，用来管理所有发生冲突的元素</p>
+<p>D. 使用不同的哈希函数再建立一个哈希表，用来管理所有发生冲突的元素</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：A</strong><br>解析：同真题 6，覆盖会丢失数据。</div></div>
+</div>
+
+<h3>▸ 2B 复杂度与性质辨析（真题 9 ~ 11）</h3>
+
+<div class="card success">
+<div class="card-title">📝 真题 9（2024年12月第9题）</div>
+<p>一个哈希表，包括 n 个位置（分别编号 0~(n−1)），每个位置最多仅能存储一个元素。该哈希表只有插入和查询两种操作，没有删除或修改元素的操作。以下说法错误的是（　）。</p>
+<p>A. 如果哈希函数取值范围为 0~(n−1)，且当发生哈希函数碰撞时循环向后寻找空位，则查询操作的最差时间复杂度为 O(n)</p>
+<p>B. 如果哈希函数取值范围为 0~(n−1)，且当发生哈希函数碰撞时仅循环向后一个位置寻找空位，则查询操作的最差时间复杂度为 O(1)</p>
+<p>C. 如果哈希函数取值范围为 0~(m−1)（m &lt; n），且当发生哈希函数碰撞时仅在 m~(n−1) 的范围内寻找空位，则查询操作的最差时间复杂度为 O(n−m)</p>
+<p>D. 查询操作时，如果发现查询元素经哈希函数对应的位置为空位，该查询元素仍可能出现在哈希表内</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：D</strong><br>解析：D 错。只有"开放定址 + 发生过删除"才会出现"空位之后仍有元素"的情况，本题明确没有删除操作，因此遇到空位即说明该元素一定不在表中。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 10（2026年3月第5题）</div>
+<p>关于哈希表在不考虑扩容且采用简单均匀哈希函数的前提下，下列说法中错误的是（　）。</p>
+<p>A. 装载因子越大，发生冲突的概率通常越高</p>
+<p>B. 开放定址法在删除元素时实现相对复杂</p>
+<p>C. 链地址法在最坏情况下查找时间复杂度为 O(n)</p>
+<p>D. 查找哈希表的时间复杂度总是 O(1)</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：D</strong><br>解析：D 错，O(1) 只是平均情况；最坏情况（全部冲突）为 O(n)。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 11（2026年6月第12题）</div>
+<p>关于哈希表处理冲突的方法，下列说法正确的是（　）。</p>
+<p>A. 线性探测法发生冲突后，只能放弃插入该元素</p>
+<p>B. 链地址法可以把哈希到同一位置的多个元素组织在同一个桶中</p>
+<p>C. 只要哈希表长度是素数，就一定不会发生冲突</p>
+<p>D. 开放定址法查找元素时不需要考虑冲突位置</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：B 正确；A 错，线性探测会继续找空位；C 错，素数只能改善分布；D 错，查找时同样要按探测序列逐一比较。</div></div>
+</div>
+
+<div class="card flat" style="border-left:4px solid var(--purple);background:var(--purple-light)">
+<div class="card-title" style="color:var(--purple-dark)">🔹 组三：判断题</div>
+<p>本组共 7 题。判断题最爱考"绝对化表述"：<strong>"不会发生""仍为 O(1)""总是"</strong>。看到这类词，先怀疑它是错的。</p>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 12（2023年12月判断第7题）</div>
+<p>某个哈希表键值 x 为整数，为其定义哈希函数 H(x) = x % p，则 p 选择素数时不会产生冲突。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：素数可让分布更均匀，但无法避免冲突。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 13（2024年3月判断第7题）</div>
+<p>某 N 个表项的哈希表，在发生哈希函数冲突时采用向后寻找空位的方法解决冲突。其查找操作的平均时间复杂度为 O(1)，即使当该哈希表的每个表项都有元素时，查找操作的平均时间复杂度仍为 O(1)。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：表项全满时，未命中的查找需要探测整张表，退化为 O(N)；平均 O(1) 的前提是装载因子较小。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 14（2024年6月判断第8题）</div>
+<p>现使用有 N 个表项的哈希表，从 M 个元素中进行查找。该哈希表为解决哈希函数冲突，为每个表项处建立单链表存储冲突元素。其查找操作的最坏情况时间复杂度为 O(M)。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：最坏情况所有 M 个元素映射到同一桶，查找需遍历整条链，O(M)。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 15（2024年12月判断第8题）</div>
+<p>MD5 是一种常见的哈希函数，可以由任意长度的数据生成 128 位的哈希值，曾广泛应用于数据完整性校验。中国科学家的系列工作首次发现了可实用的 MD5 破解方法。之后，MD5 逐渐被其他哈希函数所取代。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：MD5 输出 128 位（16 字节）摘要，曾用于完整性校验；其抗碰撞性被攻破后逐渐被 SHA 系列取代。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 16（2026年6月判断第4题）</div>
+<p>哈希表采用开放定址法时，即使哈希函数设计合理，也仍然可能发生冲突。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：由抽屉原理，关键字取值数多于表长时冲突必然存在，与哈希函数好坏无关。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 17（2025年12月判断第9题）</div>
+<p>使用链地址法处理冲突的哈希表，当所有元素都映射到同一个槽位时，查找操作的最坏时间复杂度为 O(n)，其中 n 为元素个数。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：所有元素挂在同一条链上，退化为单链表查找，最坏需要遍历 n 个结点，故为 O(n)。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 19（2026年12月判断第7题）</div>
+<p>哈希表采用链地址法，表长 13（桶编号 0～12），哈希函数 <code class="inline-code">h(k) = k mod 13</code>，同一桶的新关键字插入到该桶链表尾部。依次插入 12、25、38、51 后，关键字 51 所在桶的链表中一共有 4 个结点。（　）</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：12、25、38、51 除以 13 的余数都是 12（12 = 0×13+12，25 = 1×13+12，38 = 2×13+12，51 = 3×13+12），四个关键字全部落在 12 号桶，尾插成一条 4 个结点的链表。这题考的是对「同余」的敏感度：先看这几个数是否相差 13 的整数倍；若把它们当成均匀分布，就会错判成 1 个结点。</div></div>
+</div>
+
+<hr class="divider">
+
+<div class="card flat">
+<div class="card-title">🎯 本节小结</div>
+<p>12 道选择题里，<strong>5 道是"算地址"</strong>（画格子就能得满分），<strong>4 道是"哪些方案不行"</strong>（记住"覆盖/丢弃=丢数据"直接秒杀），<strong>3 道是"复杂度与性质"</strong>（牢记"平均 O(1)、最坏 O(n)"）。7 道判断题全部围绕"绝对化表述"设坑。把这三条抓住，本章真题可以做到不丢分。</p>
+</div>
+
+</section>
+
+<section id="cheatsheet"><hr class="divider">
+<h2 class="section-num"><span class="num-badge">📋</span> 知识速查卡</h2>
+
+<div class="table-wrapper"><table>
+<thead><tr><th>方法</th><th>插入</th><th>查找</th><th>删除</th><th>最坏复杂度</th><th>适用场景</th></tr></thead>
+<tbody>
+<tr><td><strong>线性探测</strong></td><td>从 h(k) 起 <code class="inline-code">(k+1)%m</code> 找第一个空位</td><td>沿同一探测路径逐格比较，遇空位停止</td><td>复杂，需墓碑标记</td><td>O(n)</td><td>表较空、追求缓存友好、实现简单</td></tr>
+<tr><td><strong>二次探测</strong></td><td>按 <code class="inline-code">h±1², h±2², …</code> 跳跃探测</td><td>沿同一序列探测</td><td>复杂，需墓碑标记</td><td>O(n)</td><td>冲突较多、想减轻堆积</td></tr>
+<tr><td><strong>双重散列</strong></td><td>步长由 <code class="inline-code">h₂(k)</code> 决定</td><td>沿同一序列探测</td><td>复杂，需墓碑标记</td><td>O(n)</td><td>分布要求高、表长可自由选择</td></tr>
+<tr><td><strong>链地址法</strong></td><td>算桶号后头插，O(1)</td><td>遍历桶内链表</td><td>简单，找到前驱摘链</td><td>O(n)</td><td>元素个数不确定、频繁增删</td></tr>
+<tr><td><strong>公共溢出区</strong></td><td>主表冲突则放入溢出表</td><td>先查主表再查溢出表</td><td>较简单</td><td>O(n)</td><td>冲突很少、实现最省事</td></tr>
+</tbody></table></div>
+
+<hr class="divider dashed">
+
+<h3>📐 ASL 计算三步法</h3>
+<div class="table-wrapper"><table>
+<thead><tr><th>步骤</th><th>做什么</th><th>注意点</th></tr></thead>
+<tbody>
+<tr><td><strong>第 1 步：定位</strong></td><td>对每个关键字算出 <code class="inline-code">h(k)</code>，再按题目规定的冲突规则求出最终落点</td><td>线性探测记得回绕 <code class="inline-code">% m</code>；链地址法记得头插会让顺序反转</td></tr>
+<tr><td><strong>第 2 步：数次数</strong></td><td>线性探测：数插入时走了几格；链地址法：数它在链上是第几个</td><td>起点那一格也算 1 次，别漏</td></tr>
+<tr><td><strong>第 3 步：求平均</strong></td><td><code class="inline-code">ASL成功 = 比较次数总和 / 元素个数</code></td><td>分母是<strong>元素个数 n</strong>，不是表长 m</td></tr>
+</tbody></table></div>
+
+<div class="highlight-box purple">
+<div class="hb-title">🧮 两个速算示例</div>
+<p><strong>线性探测</strong>（m=11，插入 22、33、4、15、26）：比较次数 1、2、1、2、3 → 和 9 → ASL = 9/5 = <strong>1.8</strong>。</p>
+<p><strong>链地址头插</strong>（h=k%7，8 个关键字）：桶 2 为 58→23→44，桶 3 为 73→52 → 和 12 → ASL = 12/8 = <strong>1.5</strong>。</p>
+</div>
+
+<hr class="divider dashed">
+
+<h3>⚠️ 高频结论与易错点</h3>
+<div class="table-wrapper"><table>
+<thead><tr><th>结论</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td>冲突不可避免</td><td>关键字取值数 &gt; 表长时，由抽屉原理必有冲突；素数表长只能改善分布</td></tr>
+<tr><td>平均 O(1)，最坏 O(n)</td><td>任何"总是 O(1)""一定 O(1)"的说法都错</td></tr>
+<tr><td>α 的约束</td><td>开放定址法 α &lt; 1；链地址法 α 可 &gt; 1</td></tr>
+<tr><td>合法的冲突处理方案</td><td>线性/二次/双重探测、链地址、公共溢出区、再哈希、桶内建 BST</td></tr>
+<tr><td>不合法的"方案"</td><td>覆盖旧元素、丢弃新元素、覆盖下一个位置——都会丢数据</td></tr>
+<tr><td>开放定址法删除</td><td>不能置空，必须用墓碑标记，否则截断探测链</td></tr>
+<tr><td>链地址法头插</td><td>最后插入的元素比较 1 次，最先插入的比较次数最多</td></tr>
+<tr><td>哈希表的短板</td><td>无序，无法高效支持"按范围查询""求第 k 小"</td></tr>
+<tr><td>循环回绕</td><td><code class="inline-code">k = (k + 1) % m</code>，漏了 <code class="inline-code">% m</code> 就数组越界</td></tr>
+</tbody></table></div>
+
+<div class="tip-box">
+<div class="tip-title">💡 考场三步走</div>
+<p><strong>① 先写哈希函数，把每个 key 的 h(k) 算出来写在草稿上；② 画一排格子（或画桶），按顺序一个个放，冲突就按规则挪；③ 问位置就报下标，问 ASL 就数比较次数再除元素个数。</strong>哈希表这一章没有难题，只有"算错一个数"的遗憾。</p>
+</div>
+
+<hr class="divider dashed" style="margin-top:40px">
+<p style="text-align:center;color:var(--text-tertiary);font-size:14px">下一讲预告：七级综合模拟与易错题复盘</p>
+</section>
+</div></main>
+<button class="back-to-top" id="backToTop">↑</button>
+<script>
+const navLinks=document.querySelectorAll('.nav-link');const secs=[];
+navLinks.forEach(l=>{const h=l.getAttribute('href');if(h&&h.startsWith('#')){const e=document.getElementById(h.slice(1));if(e)secs.push({el:e,link:l})}});
+function updateActive(){const sy=window.scrollY+80;let cur=secs[0];for(const s of secs){if(s.el.offsetTop<=sy)cur=s}for(const s of secs)s.link.classList.remove('active');if(cur)cur.link.classList.add('active')}
+window.addEventListener('scroll',updateActive);window.addEventListener('load',updateActive);
+const b=document.getElementById('backToTop');window.addEventListener('scroll',()=>b.classList.toggle('visible',window.scrollY>500));b.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+const mt=document.getElementById('menuToggle'),sb=document.getElementById('sidebar');mt.addEventListener('click',()=>{sb.classList.toggle('open');mt.textContent=sb.classList.contains('open')?'✕':'☰'});navLinks.forEach(l=>{l.addEventListener('click',()=>{if(window.innerWidth<=900){sb.classList.remove('open');mt.textContent='☰'}})});
+function toggleAnswer(b){const c=b.nextElementSibling;const o=c.classList.contains('open');if(o){c.classList.remove('open');b.classList.remove('open');b.innerHTML='<span class=\"arrow\">▶</span> 显示答案'}else{c.classList.add('open');b.classList.add('open');b.innerHTML='<span class=\"arrow\">▶</span> 隐藏答案'}}
+
+// Card Color Cycling
+document.addEventListener('DOMContentLoaded',function(){const colors=['purple','pink','teal','indigo','orange'];const cards=document.querySelectorAll('#step6>.card.success');cards.forEach((card,i)=>{card.classList.remove('success');card.classList.add(colors[i%colors.length])})});
+</script>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    document.querySelectorAll('pre code').forEach(function(block) {
+        hljs.highlightElement(block);
+    });
+});
+</script>
+
+</body></html>

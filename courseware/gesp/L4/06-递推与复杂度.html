@@ -1,0 +1,1173 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>GESP四级培训 · 递推与复杂度估算</title>
+<style>
+:root{--bg:#fafbfc;--surface:#ffffff;--surface-alt:#f8f9fb;--text:#1a1d28;--text-secondary:#5a6072;--text-tertiary:#8b8fa3;--border:#e4e7ed;--border-light:#eef0f4;--primary:#4f6ef7;--primary-light:#eef2ff;--primary-dark:#3b54d4;--accent:#f59e0b;--accent-light:#fffbeb;--accent-dark:#d97706;--success:#10b981;--success-light:#ecfdf5;--danger:#ef4444;--danger-light:#fef2f2;--font-mono:'SF Mono','Cascadia Code','Consolas','Monaco',monospace;--font-sans:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;--purple:#8b5cf6;--purple-light:#f5f3ff;--purple-dark:#6d28d9;--pink:#ec4899;--pink-light:#fdf2f8;--pink-dark:#be185d;--teal:#14b8a6;--teal-light:#f0fdfa;--teal-dark:#0d9488;--orange:#f97316;--orange-light:#fff7ed;--orange-dark:#c2410c;--indigo:#6366f1;--indigo-light:#eef2ff;--indigo-dark:#4338ca;--gray-50:#f8fafc;--gray-100:#f1f5f9;--gray-800:#1e293b;--shadow-sm:0 1px 2px rgba(0,0,0,.05);--shadow-md:0 4px 12px rgba(0,0,0,.08);--shadow-lg:0 8px 24px rgba(0,0,0,.12)}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}body{font-family:var(--font-sans);background:var(--bg);color:var(--text);line-height:1.7;display:flex;flex-direction:row;min-height:100vh}
+nav.sidebar{position:fixed;top:0;left:0;width:236px;height:100vh;overflow-y:auto;background:var(--surface);border-right:1px solid var(--border);padding:20px 0;z-index:100;flex-shrink:0}
+.sidebar-logo{display:flex;align-items:center;gap:10px;padding:0 20px 16px;border-bottom:1px solid var(--border);margin-bottom:12px;font-weight:700;font-size:15px;color:var(--primary)}.sidebar-logo .icon{font-size:22px}
+.nav-section{margin-bottom:8px}.nav-section-title{padding:6px 20px;font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--text-tertiary);font-weight:600}
+.nav-link{display:block;padding:7px 20px 7px 24px;font-size:13.5px;color:var(--text-secondary);text-decoration:none;border-left:3px solid transparent;transition:all .15s;cursor:pointer}
+.nav-link:hover{color:var(--primary);background:var(--surface-alt)}.nav-link.active{color:var(--primary);border-left-color:var(--primary);background:var(--primary-light);font-weight:600}
+main.main-content{margin-left:236px;flex:1;min-width:0}.content-wrapper{max-width:880px;margin:0 auto;padding:40px 48px 80px}
+h1{font-size:2.2rem;font-weight:800;line-height:1.3;margin-bottom:4px;color:var(--text)}h1 .sub{display:block;font-size:1rem;font-weight:400;color:var(--text-secondary);margin-top:6px}
+.subtitle-main{color:var(--text-tertiary);font-size:15px;margin-bottom:32px;padding-bottom:20px;border-bottom:1px solid var(--border)}
+h2.section-num{font-size:1.35rem;font-weight:700;margin:44px 0 16px;color:var(--text);display:flex;align-items:center;gap:10px;background:linear-gradient(to right,var(--primary-light),transparent);padding-left:16px;border-left:4px solid var(--primary);border-bottom:none;padding-bottom:0}
+h2 .num-badge{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:8px;background:var(--primary);color:#fff;font-size:14px;font-weight:700;flex-shrink:0}
+h3{font-size:1.1rem;font-weight:600;margin:28px 0 10px;color:var(--text)}h4{font-size:1rem;font-weight:600;margin:20px 0 8px;color:var(--text-secondary)}
+p{margin-bottom:14px;color:var(--text-secondary)}strong{color:var(--text);font-weight:600}
+ul,ol{margin:8px 0 16px;padding-left:24px;color:var(--text-secondary)}li{margin-bottom:6px}
+.card{border-radius:12px;padding:18px 22px;margin:20px 0;border:1.5px solid}
+.card.accent{background:var(--accent-light);border-color:var(--accent)}.card.accent .card-title{color:var(--accent-dark)}
+.card.primary{background:var(--primary-light);border-color:var(--primary)}.card.primary .card-title{color:var(--primary-dark)}
+.card.success{background:var(--success-light);border-color:var(--success)}.card.success .card-title{color:#047857}
+.card.danger{background:var(--danger-light);border-color:var(--danger)}.card.danger .card-title{color:#b91c1c}
+.card.purple{background:var(--purple-light);border-color:var(--purple)}.card.purple .card-title{color:var(--purple-dark)}
+.card.pink{background:var(--pink-light);border-color:var(--pink)}.card.pink .card-title{color:var(--pink-dark)}
+.card.teal{background:var(--teal-light);border-color:var(--teal)}.card.teal .card-title{color:var(--teal-dark)}
+.card.indigo{background:var(--indigo-light);border-color:var(--indigo)}.card.indigo .card-title{color:var(--indigo-dark)}
+.card.orange{background:var(--orange-light);border-color:var(--orange)}.card.orange .card-title{color:var(--orange-dark)}
+.card.flat{background:var(--surface);border-color:var(--border);box-shadow:var(--shadow-sm)}.card.flat .card-title{color:var(--text-secondary)}
+.highlight-box{border-radius:10px;padding:16px 20px;margin:18px 0;border-left:4px solid;background:linear-gradient(135deg,var(--primary-light),#fff);font-size:14.5px}.highlight-box.green{background:linear-gradient(135deg,var(--success-light),#fff);border-color:var(--success)}.highlight-box.yellow{background:linear-gradient(135deg,var(--accent-light),#fff);border-color:var(--accent)}.highlight-box.purple{background:linear-gradient(135deg,var(--purple-light),#fff);border-color:var(--purple)}.highlight-box.red{background:linear-gradient(135deg,var(--danger-light),#fff);border-color:var(--danger)}.highlight-box .hb-title{font-weight:700;font-size:14px;margin-bottom:6px;display:flex;align-items:center;gap:6px}.highlight-box p:last-child{margin-bottom:0}
+.think-box{background:linear-gradient(135deg,#f0f4ff,#fff);border:1.5px dashed var(--indigo);border-radius:12px;padding:16px 20px;margin:18px 0}.think-box .tb-title{font-weight:700;color:var(--indigo-dark);font-size:14px;margin-bottom:6px;display:flex;align-items:center;gap:6px}.think-box p:last-child{margin-bottom:0}
+.warning-box{background:var(--danger-light);border:1.5px solid var(--danger);border-radius:10px;padding:14px 18px;margin:18px 0;font-size:14px;color:#991b1b}.warning-box .wb-title{font-weight:700;font-size:14px;margin-bottom:4px;display:flex;align-items:center;gap:6px;color:#b91c1c}.warning-box p:last-child{margin-bottom:0}.warning-box .code-block{margin:10px 0}
+.tip-box{background:linear-gradient(135deg,var(--accent-light),#fff);border:1.5px solid var(--accent);border-radius:10px;padding:14px 18px;margin:18px 0;font-size:14px}.tip-box .tip-title{font-weight:700;font-size:14px;margin-bottom:4px;display:flex;align-items:center;gap:6px;color:var(--accent-dark)}.tip-box p:last-child{margin-bottom:0}
+.key-point{display:inline-block;background:linear-gradient(135deg,var(--primary-light),#e0e7ff);color:var(--primary-dark);font-weight:600;padding:1px 10px;border-radius:4px;font-size:inherit}.key-point.success{background:linear-gradient(135deg,var(--success-light),#d1fae5);color:#047857}.key-point.warn{background:linear-gradient(135deg,var(--accent-light),#fef3c7);color:var(--accent-dark)}.key-point.danger{background:linear-gradient(135deg,var(--danger-light),#fee2e2);color:#b91c1c}
+.card-title{font-weight:700;font-size:14px;margin-bottom:8px;text-transform:uppercase;letter-spacing:.3px}.card p:last-child{margin-bottom:0}
+.quote-box{background:var(--accent-light);border-left:4px solid var(--accent);padding:14px 18px;margin:18px 0;border-radius:0 8px 8px 0;font-size:14.5px;color:var(--text-secondary)}
+.table-wrapper{overflow-x:auto;margin:16px 0}table{width:100%;border-collapse:collapse;font-size:14px}
+thead th{background:var(--surface-alt);color:var(--text-secondary);font-weight:600;padding:10px 14px;text-align:left;border-bottom:2px solid var(--border);font-size:13px}
+tbody td{padding:10px 14px;border-bottom:1px solid var(--border-light);color:var(--text-secondary)}tbody tr:hover{background:var(--surface-alt)}
+.mono{font-family:var(--font-mono);color:var(--primary);font-size:13px}
+.code-block{background:#1e293b;border-radius:10px;margin:16px 0;overflow:hidden;position:relative}
+.code-block .lang-tag{position:absolute;top:8px;right:10px;font-size:11px;color:#94a3b8;background:#334155;padding:2px 8px;border-radius:4px;font-family:var(--font-mono)}
+.code-block pre{padding:18px 20px;overflow-x:auto;font-family:var(--font-mono);font-size:13.5px;line-height:1.6;color:#e2e8f0;margin:0}
+
+.inline-code{font-family:var(--font-mono);background:var(--surface-alt);padding:2px 6px;border-radius:4px;font-size:13px;color:var(--primary);border:1px solid var(--border-light)}
+hr.divider{border:none;border-top:1px solid var(--border);margin:32px 0}hr.divider.dashed{border-top-style:dashed}
+.back-to-top{position:fixed;bottom:28px;right:28px;width:44px;height:44px;border-radius:50%;background:var(--surface);border:1px solid var(--border);color:var(--text-secondary);font-size:20px;cursor:pointer;display:none;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.08);z-index:200;transition:all .2s}
+.back-to-top:hover{background:var(--primary);color:#fff;border-color:var(--primary)}.back-to-top.visible{display:flex}
+.goal-box{background:linear-gradient(135deg,var(--primary-light),#fff);border:1.5px solid var(--primary);border-radius:12px;padding:18px 22px;margin:20px 0}
+.goal-box h3{color:var(--primary-dark);margin-top:0;font-size:15px}.goal-box ul{margin-bottom:0}
+.tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:4px;font-weight:600;margin-right:4px}
+.tag-blue{background:var(--primary-light);color:var(--primary)}.tag-green{background:var(--success-light);color:var(--success)}.tag-red{background:var(--danger-light);color:var(--danger)}.tag-yellow{background:var(--accent-light);color:var(--accent-dark)}
+.answer-toggle{display:inline-flex;align-items:center;gap:6px;margin-top:12px;padding:7px 16px;border:1.5px solid var(--primary);border-radius:6px;background:var(--primary-light);color:var(--primary);font-size:13px;font-weight:600;cursor:pointer;transition:all .2s;font-family:var(--font-sans)}
+.answer-toggle:hover{background:var(--primary);color:#fff}.answer-toggle .arrow{display:inline-block;transition:transform .25s;font-size:12px}
+.answer-toggle.open .arrow{transform:rotate(90deg)}.answer-content{max-height:0;overflow:hidden;transition:max-height .35s ease-out,opacity .25s;opacity:0}
+.answer-content.open{max-height:600px;opacity:1}.answer-content .quote-box{margin-top:12px;margin-bottom:0}
+.vis{background:linear-gradient(135deg,#f0f4ff,#fff);border:1.5px dashed var(--primary);border-radius:12px;padding:16px;margin:16px 0;text-align:center}
+.vis svg{max-width:100%;height:auto}.vis-caption{font-size:13px;color:var(--text-tertiary);margin-top:8px}
+@media(max-width:900px){
+nav.sidebar{transform:translateX(-100%);transition:transform .3s}nav.sidebar.open{transform:translateX(0)}
+.menu-toggle{display:flex!important;position:fixed;top:14px;left:14px;z-index:300;width:40px;height:40px;border-radius:8px;background:var(--surface);border:1px solid var(--border);align-items:center;justify-content:center;font-size:20px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+main.main-content{margin-left:0;padding-top:10px}.content-wrapper{padding:24px 20px 60px}h1{font-size:1.7rem}}
+@media(min-width:901px){.menu-toggle{display:none}}
+nav.sidebar::-webkit-scrollbar{width:4px}nav.sidebar::-webkit-scrollbar-track{background:transparent}nav.sidebar::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}.content-wrapper>*{animation:fadeUp .4s ease-out}
+</style>
+<link rel="stylesheet" href="/vendor/highlight/atom-one-dark.min.css">
+<script src="/vendor/highlight/highlight.min.js"></script>
+</head><body>
+<button class="menu-toggle" id="menuToggle">☰</button>
+<nav class="sidebar" id="sidebar">
+<div class="sidebar-logo"><span class="icon">🔁</span> GESP 四级 · 递推与复杂度</div>
+<div class="nav-section"><div class="nav-section-title">教学流程</div>
+<a class="nav-link active" href="#step1">第一步：生活引入</a>
+<a class="nav-link" href="#step2">第二步：核心概念</a>
+<a class="nav-link" href="#step3">第三步：语法详解</a>
+<a class="nav-link" href="#step4">第四步：手工模拟</a>
+<a class="nav-link" href="#step5">第五步：常见陷阱</a>
+<a class="nav-link" href="#step6">第六步：真题实战</a>
+<a class="nav-link" href="#cheatsheet">速查表</a>
+</div>
+<div class="nav-section"><div class="nav-section-title">课程导航</div>
+<a class="nav-link" href="01-函数与参数传递.html">01 · 函数与参数传递</a>
+<a class="nav-link" href="02-指针.html">02 · 指针</a>
+<a class="nav-link" href="03-结构体与数组.html">03 · 结构体、一维数组与字符串</a>
+<a class="nav-link" href="04-二维数组.html">04 · 二维数组与多维数组</a>
+<a class="nav-link" href="05-排序与稳定性.html">05 · 排序与稳定性</a>
+<a class="nav-link" href="06-递推与复杂度.html">06 · 递推与复杂度估算</a>
+<a class="nav-link" href="07-文件与异常.html">07 · 文件与异常</a>
+</div></nav>
+<main class="main-content"><div class="content-wrapper">
+<div class="hero-section" style="text-align:center;padding:40px 20px 28px;background:linear-gradient(135deg,#1a1d28 0%,#2a2d3a 60%,#1e293b 100%);border-radius:16px;margin-bottom:28px;border:1px solid #334155;position:relative;overflow:hidden">
+<div style="position:absolute;top:-40px;right:-40px;width:200px;height:200px;background:radial-gradient(circle,var(--primary) 0%,transparent 70%);opacity:.15;border-radius:50%"></div>
+<div style="position:absolute;bottom:-60px;left:-30px;width:180px;height:180px;background:radial-gradient(circle,var(--accent) 0%,transparent 70%);opacity:.1;border-radius:50%"></div>
+<h1 style="font-size:32px;font-weight:800;color:#fff;margin:0 0 6px;letter-spacing:-.5px;position:relative">🔁 GESP C++ 四级 · 递推与复杂度估算</h1>
+<p style="font-size:16px;color:#94a3b8;margin:0 0 20px;position:relative">递推关系与边界、斐波那契与爬楼梯、多项式与指数复杂度的估算</p>
+<div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;position:relative">
+<span style="background:rgba(79,110,247,.2);color:#93a5ff;padding:5px 14px;border-radius:20px;font-size:13px;font-weight:600;border:1px solid rgba(79,110,247,.3)">⚡ 选择 28 题 + 判断 22 题</span>
+<span style="background:rgba(245,158,11,.15);color:#fbbf24;padding:5px 14px;border-radius:20px;font-size:13px;font-weight:600;border:1px solid rgba(245,158,11,.25)">📊 15 场考试中 15 场出现</span>
+<span style="background:rgba(16,185,129,.15);color:#34d399;padding:5px 14px;border-radius:20px;font-size:13px;font-weight:600;border:1px solid rgba(16,185,129,.25)">⭐ 本讲占客观题 14.2%</span>
+</div></div>
+<section id="step1">
+<h2 class="section-num"><span class="num-badge">1</span> 一、生活引入</h2>
+<div class="card accent">
+<div class="card-title">🎯 本节学习目标</div>
+<ul>
+<li>说出递推三要素，能把斐波那契、爬楼梯、阶乘、直线分割写成「边界 + 递推式」</li>
+<li>背下滚动更新的三步顺序，判断横线该填赋值还是累加</li>
+<li>分清递推与递归：谁只算一次、谁重复展开、复杂度差在哪里</li>
+<li>看见一段循环或递归，能数出执行次数并给出量级</li>
+</ul>
+</div>
+<div class="highlight-box">
+<div class="hb-title">🔑 🎯 本节学习目标</div>
+<ul>
+<li>写得出：斐波那契、爬楼梯、阶乘的边界与递推式</li>
+<li>填得对：横线上该写 <code class="inline-code">c = a + b</code> 还是 <code class="inline-code">res += ...</code></li>
+<li>分得清：这段代码是递推还是递归，复杂度差在哪</li>
+<li>数得准：循环走几次、递归展开几个结点</li>
+</ul>
+</div>
+<h3>1.1 一段楼梯，两种数法</h3>
+<p>小杨站在楼下，每次只能跨 1 阶或 2 阶。想到第 5 阶，他有两种数法。</p>
+<p>第一种是从目标往回问：「到第 4 阶有几种？到第 3 阶有几种？」问到 1 阶、2 阶为止，再把答案一层层加起来。这是<strong>递归</strong>——把大问题拆成同样形状的小问题。</p>
+<p>第二种是从第 1 阶开始，把每一阶的答案记在本子上，一路填到第 5 阶。每填一格，只看前两格里已经写好的数。这是<strong>递推</strong>——从已知往未知推。</p>
+<p>同一道题，两种走法，答案一样，代价差很多。递归会把同一个格子反复算好几遍，递推每个格子只算一次。</p>
+<h3>1.2 复杂度是「数出来」的</h3>
+<p>两层循环不一定是 n²，内层可能每次乘 2；递归不一定是 2ⁿ，折半递归只要 log n。这一章的第二半，就是把「看起来」换成「数出来」：数清循环体执行了多少次，丢掉常数，只留最高阶。</p>
+<h3>1.3 两个最容易丢分的地方</h3>
+<p>一是滚动变量更新顺序写反：先改 <code class="inline-code">f2</code> 再取 <code class="inline-code">f1</code>，旧值已经被覆盖。二是把递推版斐波那契说成指数级——指数级只属于朴素递归版。这两处每年都在反复出现。</p>
+</section>
+<section id="step2">
+<h2 class="section-num"><span class="num-badge">2</span> 二、核心概念</h2>
+<h3>2.1 递推三要素</h3>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>要素</th>
+<th>作用</th>
+<th>缺失后果</th>
+</tr></thead>
+<tbody>
+<tr><td>边界</td><td>给出最小规模的答案</td><td>循环没有起点</td></tr>
+<tr><td>递推式</td><td>说明大问题由哪些小问题拼成</td><td>不知道该加谁、乘谁</td></tr>
+<tr><td>推进方向</td><td>规定从小算到大</td><td>用到尚未计算的项</td></tr>
+</tbody></table></div>
+<h3>2.2 四种常见模型</h3>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>模型</th>
+<th>边界</th>
+<th>递推式</th>
+<th>序列</th>
+</tr></thead>
+<tbody>
+<tr><td>斐波那契</td><td><code class="inline-code">f(0)=0</code>，<code class="inline-code">f(1)=1</code></td><td><code class="inline-code">f(n)=f(n-1)+f(n-2)</code></td><td>0,1,1,2,3,5,8</td></tr>
+<tr><td>爬楼梯</td><td><code class="inline-code">f(1)=1</code>，<code class="inline-code">f(2)=2</code></td><td><code class="inline-code">f(n)=f(n-1)+f(n-2)</code></td><td>1,2,3,5,8,13</td></tr>
+<tr><td>阶乘</td><td><code class="inline-code">f(0)=1</code></td><td><code class="inline-code">f(n)=n×f(n-1)</code></td><td>1,2,6,24,120</td></tr>
+<tr><td>直线分割</td><td><code class="inline-code">R(1)=2</code></td><td><code class="inline-code">R(n)=R(n-1)+n</code></td><td>2,4,7,11,16</td></tr>
+</tbody></table></div>
+<h3>2.3 递推与递归的分工</h3>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>对比项</th>
+<th>递推</th>
+<th>递归</th>
+</tr></thead>
+<tbody>
+<tr><td>实现</td><td>循环 + 滚动变量</td><td>函数自调用</td></tr>
+<tr><td>方向</td><td>小 → 大</td><td>大 → 小</td></tr>
+<tr><td>子问题</td><td>每个只算一次</td><td>可能重复展开</td></tr>
+<tr><td>fib 复杂度</td><td>O(n)</td><td>O(2ⁿ)</td></tr>
+<tr><td>空间</td><td>O(1) 或 O(n)</td><td>O(n) 调用栈</td></tr>
+</tbody></table></div>
+</section>
+<section id="step3">
+<h2 class="section-num"><span class="num-badge">3</span> 三、语法详解</h2>
+<h3>3.1 四个模板一次写完</h3>
+<div class="code-block"><span class="lang-tag">CPP</span>
+<pre><code class="language-cpp">// 模板一：阶乘，边界 f=1，方向 1→n
+int factorial(int n) {
+    int result = 1;
+    for (int i = 1; i &lt;= n; i++) {
+        result *= i;          // 累乘，不是累加
+    }
+    return result;
+}
+
+// 模板二：斐波那契，边界 0 和 1，返回当前项
+int fib(int n) {
+    if (n &lt;= 1) return n;     // 边界必须先写
+    int a = 0, b = 1, c = 0;
+    for (int i = 2; i &lt;= n; i++) {
+        c = a + b;            // 1. 先算当前项
+        a = b;                // 2. 旧值后移
+        b = c;                // 3. 再移一格
+    }
+    return c;                 // 返回当前项，不是 a 或 b
+}
+
+// 模板三：爬楼梯，边界 1 和 2，与 fib 同构
+int climb(int n) {
+    if (n &lt;= 2) return n;
+    int a = 1, b = 2, c = 0;
+    for (int i = 3; i &lt;= n; i++) {
+        c = a + b;
+        a = b;
+        b = c;
+    }
+    return c;
+}
+
+// 模板四：直线分割，第 n 条线多切出 n 块
+int region(int n) {
+    int r = 2;                // R(1) = 2
+    for (int i = 2; i &lt;= n; i++) {
+        r += i;               // R(n) = R(n-1) + n
+    }
+    return r;
+}</code></pre></div>
+<h3>3.2 报错与异常对照表</h3>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>现象</th>
+<th>原因</th>
+<th>改法</th>
+</tr></thead>
+<tbody>
+<tr><td><code class="inline-code">int f[n]</code> 报变长数组</td><td>标准 C++ 不支持变长数组，只有部分编译器作为扩展放行</td><td>改用 <code class="inline-code">vector&lt;int&gt; f(n+1)</code> 或开足够大的定长数组</td></tr>
+<tr><td>结果突然变成负数</td><td><code class="inline-code">int</code> 溢出，fib(47) 已超过 2³¹</td><td>换成 <code class="inline-code">long long</code></td></tr>
+<tr><td>程序卡死后退崩</td><td>递归没有终止条件，调用栈溢出</td><td>第一行先写 <code class="inline-code">if (n&lt;=1) return n;</code></td></tr>
+<tr><td>输出恒为 0</td><td>阶乘循环从 0 开始，第一轮乘了 0</td><td>从 1 或 2 开始循环</td></tr>
+<tr><td>答案总差一项</td><td>返回了 <code class="inline-code">a</code> 或 <code class="inline-code">b</code> 而不是最后算出的 <code class="inline-code">c</code></td><td>返回当前项</td></tr>
+</tbody></table></div>
+</section>
+<section id="step4">
+<h2 class="section-num"><span class="num-badge">4</span> 四、手工模拟</h2>
+<h3>4.1 爬楼梯逐项推演（n = 8）</h3>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>轮次 i</th>
+<th>a（旧）</th>
+<th>b（旧）</th>
+<th>c = a+b</th>
+<th>a←b</th>
+<th>b←c</th>
+</tr></thead>
+<tbody>
+<tr><td>3</td><td>1</td><td>2</td><td>3</td><td>2</td><td>3</td></tr>
+<tr><td>4</td><td>2</td><td>3</td><td>5</td><td>3</td><td>5</td></tr>
+<tr><td>5</td><td>3</td><td>5</td><td>8</td><td>5</td><td>8</td></tr>
+<tr><td>6</td><td>5</td><td>8</td><td>13</td><td>8</td><td>13</td></tr>
+<tr><td>7</td><td>8</td><td>13</td><td>21</td><td>13</td><td>21</td></tr>
+<tr><td>8</td><td>13</td><td>21</td><td>34</td><td>21</td><td>34</td></tr>
+</tbody></table></div>
+<p>每一行都满足「先算、后移」，所以 <code class="inline-code">a</code>、<code class="inline-code">b</code> 始终是相邻两项，<code class="inline-code">c</code> 是刚算出的当前项。</p>
+<h3>4.2 直线分割逐项推演</h3>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>第 n 条</th>
+<th>新增交点</th>
+<th>新增区域</th>
+<th>总区域</th>
+</tr></thead>
+<tbody>
+<tr><td>1</td><td>0</td><td>1</td><td>2</td></tr>
+<tr><td>2</td><td>1</td><td>2</td><td>4</td></tr>
+<tr><td>3</td><td>2</td><td>3</td><td>7</td></tr>
+<tr><td>4</td><td>3</td><td>4</td><td>11</td></tr>
+<tr><td>5</td><td>4</td><td>5</td><td>16</td></tr>
+<tr><td>10</td><td>9</td><td>10</td><td>56</td></tr>
+</tbody></table></div>
+<p>新增区域恰好等于 n，累加就得到 <code class="inline-code">1+n(n+1)/2</code>；n=10 时为 56。</p>
+<h3>4.3 复杂度逐层计数</h3>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>代码形态</th>
+<th>外层次数</th>
+<th>内层次数</th>
+<th>总次数</th>
+<th>量级</th>
+</tr></thead>
+<tbody>
+<tr><td>单层循环</td><td>n</td><td>1</td><td>n</td><td>O(n)</td></tr>
+<tr><td>双层 <code class="inline-code">j&lt;n</code></td><td>n</td><td>n</td><td>n²</td><td>O(n²)</td></tr>
+<tr><td>双层 <code class="inline-code">j&lt;i</code></td><td>n</td><td>平均 n/2</td><td>n(n+1)/2</td><td>O(n²)</td></tr>
+<tr><td>三层 <code class="inline-code">i&lt;j&lt;k</code></td><td>n</td><td>—</td><td>C(n,3)</td><td>O(n³)</td></tr>
+<tr><td>外层 n、内层 <code class="inline-code">j*=2</code></td><td>n</td><td>log₂n</td><td>n log₂n</td><td>O(n log n)</td></tr>
+<tr><td>子集枚举</td><td>2ⁿ</td><td>n</td><td>n·2ⁿ</td><td>O(n·2ⁿ)</td></tr>
+</tbody></table></div>
+<h3>4.4 递归树：fib(4) 展开</h3>
+<div class="vis">
+<svg viewBox="0 0 680 290" width="680" height="290" role="img" aria-label="fib(4) 的递归调用树，fib(2) 与 fib(1) 被重复计算">
+<text x="340" y="22" text-anchor="middle" font-size="13" fill="#1e293b">fib(4) 的调用树：黄色框是被重复计算的子问题</text>
+<g transform="translate(0,18)">
+<line x1="340" y1="41" x2="200" y2="75" stroke="#94a3b8" stroke-width="1.4"/>
+<line x1="340" y1="41" x2="480" y2="75" stroke="#94a3b8" stroke-width="1.4"/>
+<line x1="200" y1="101" x2="120" y2="135" stroke="#94a3b8" stroke-width="1.4"/>
+<line x1="200" y1="101" x2="250" y2="135" stroke="#94a3b8" stroke-width="1.4"/>
+<line x1="480" y1="101" x2="430" y2="135" stroke="#94a3b8" stroke-width="1.4"/>
+<line x1="480" y1="101" x2="550" y2="135" stroke="#94a3b8" stroke-width="1.4"/>
+<line x1="120" y1="161" x2="80" y2="195" stroke="#94a3b8" stroke-width="1.4"/>
+<line x1="120" y1="161" x2="175" y2="195" stroke="#94a3b8" stroke-width="1.4"/>
+<rect x="302" y="15" width="76" height="26" rx="6" fill="#eef2ff" stroke="#4f6ef7"/>
+<text x="340" y="33" text-anchor="middle" font-size="12" fill="#1e293b">fib(4)</text>
+<rect x="162" y="75" width="76" height="26" rx="6" fill="#eef2ff" stroke="#4f6ef7"/>
+<text x="200" y="93" text-anchor="middle" font-size="12" fill="#1e293b">fib(3)</text>
+<rect x="442" y="75" width="76" height="26" rx="6" fill="#eef2ff" stroke="#4f6ef7"/>
+<text x="480" y="93" text-anchor="middle" font-size="12" fill="#1e293b">fib(2)</text>
+<rect x="82" y="135" width="76" height="26" rx="6" fill="#fef3c7" stroke="#f59e0b"/>
+<text x="120" y="153" text-anchor="middle" font-size="12" fill="#b45309">fib(2)</text>
+<rect x="212" y="135" width="76" height="26" rx="6" fill="#fef3c7" stroke="#f59e0b"/>
+<text x="250" y="153" text-anchor="middle" font-size="12" fill="#b45309">fib(1)</text>
+<rect x="392" y="135" width="76" height="26" rx="6" fill="#fef3c7" stroke="#f59e0b"/>
+<text x="430" y="153" text-anchor="middle" font-size="12" fill="#b45309">fib(1)</text>
+<rect x="512" y="135" width="76" height="26" rx="6" fill="#ecfdf5" stroke="#10b981"/>
+<text x="550" y="153" text-anchor="middle" font-size="12" fill="#047857">fib(0)</text>
+<rect x="42" y="195" width="76" height="26" rx="6" fill="#fef3c7" stroke="#f59e0b"/>
+<text x="80" y="213" text-anchor="middle" font-size="12" fill="#b45309">fib(1)</text>
+<rect x="137" y="195" width="76" height="26" rx="6" fill="#ecfdf5" stroke="#10b981"/>
+<text x="175" y="213" text-anchor="middle" font-size="12" fill="#047857">fib(0)</text>
+<text x="250" y="182" text-anchor="middle" font-size="10" fill="#b45309">同一个 fib(2) 在这里又被算了一遍</text>
+</g>
+<text x="340" y="258" text-anchor="middle" font-size="12" fill="#1e293b">共 9 次调用：fib(4)×1、fib(3)×1、fib(2)×2、fib(1)×3、fib(0)×2</text>
+<text x="340" y="278" text-anchor="middle" font-size="11" fill="#64748b">同一子问题被算多次，调用数按指数增长；改用递推每个子问题只算一次</text>
+</svg>
+<div class="vis-caption">树上有 5 个叶子（基本操作），4 个内部结点，合计 9 次调用；fib(1) 被算了 3 次</div>
+</div>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>结点</th>
+<th>出现次数</th>
+<th>位置说明</th>
+</tr></thead>
+<tbody>
+<tr><td>fib(4)</td><td>1</td><td>树根</td></tr>
+<tr><td>fib(3)</td><td>1</td><td>根的左子</td></tr>
+<tr><td>fib(2)</td><td>2</td><td>根的右子 + fib(3) 的左子</td></tr>
+<tr><td>fib(1)</td><td>3</td><td>三个叶子</td></tr>
+<tr><td>fib(0)</td><td>2</td><td>两个叶子</td></tr>
+</tbody></table></div>
+<p>n=4 只要 9 次调用，n=10 就已上百次。指数增长不是写法花哨，而是重复劳动在成倍堆积。</p>
+<h3>4.5 递推式展开</h3>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>递推式</th>
+<th>展开</th>
+<th>求和</th>
+<th>量级</th>
+</tr></thead>
+<tbody>
+<tr><td><code class="inline-code">T(n)=T(n-1)+n</code></td><td>n+(n-1)+…+1</td><td>n(n+1)/2</td><td>O(n²)</td></tr>
+<tr><td><code class="inline-code">T(n)=T(n-1)+1</code></td><td>n 个 1</td><td>n</td><td>O(n)</td></tr>
+<tr><td><code class="inline-code">T(n)=2T(n-1)+1</code></td><td>1+2+4+…+2ⁿ⁻¹</td><td>2ⁿ-1</td><td>O(2ⁿ)</td></tr>
+<tr><td><code class="inline-code">T(n)=T(n/2)+1</code></td><td>每层 1 次</td><td>log₂n</td><td>O(log n)</td></tr>
+</tbody></table></div>
+</section>
+<section id="step5">
+<h2 class="section-num"><span class="num-badge">5</span> 五、常见陷阱</h2>
+<div class="warning-box">
+<div class="wb-title">🚨 陷阱一：把递推说成递归</div>
+<p>「函数调用自己」是递归。递推是循环加数组或滚动变量，全程不调用自己。看到 <code class="inline-code">for</code> 里递推填表，就不要再说是递归；看到函数名出现在自己的函数体里，才是递归。</p>
+</div>
+<div class="warning-box">
+<div class="wb-title">🚨 陷阱二：滚动变量先搬后算</div>
+<p><code class="inline-code">c = a + b; a = b; b = c;</code> 三步的顺序不能换。一旦先写 <code class="inline-code">b = c</code> 再写 <code class="inline-code">a = b</code>，<code class="inline-code">a</code> 拿到的是新值，两个变量就同步了，后面全错。记住口诀：先算、再搬、从旧到新。</p>
+</div>
+<div class="warning-box">
+<div class="wb-title">🚨 陷阱三：把当前项写成累加</div>
+<p>横线要求的是「第 i 项」，不是「前 i 项之和」。<code class="inline-code">res += f1 + f2</code> 会让结果变成前缀和，数值比正确答案大很多。凡是看到 <code class="inline-code">res</code> 在循环外初值为 0、循环里又用 <code class="inline-code">+=</code>，先怀疑它。</p>
+</div>
+<div class="warning-box">
+<div class="wb-title">🚨 陷阱四：内层乘 2 仍写 O(n²)</div>
+<p><code class="inline-code">for (j = 1; j &lt; n; j *= 2)</code> 的内层只走 log₂n 次，配外层 n 次就是 O(n log n)。只有内层也从 1 递增到 n 时才是 n²。数复杂度先看内层变量的变化方式，不要只看缩进层数。</p>
+</div>
+<div class="warning-box">
+<div class="wb-title">🚨 陷阱五：递推斐波那契说成指数级</div>
+<p>用数组或两个滚动变量从小到大填表的版本是 O(n)；只有「返回 fib(n-1)+fib(n-2)」的朴素递归才是 O(2ⁿ)。题目给的代码里有没有函数自调用，是判断的唯一依据。</p>
+</div>
+</section>
+<section id="step6">
+<h2 class="section-num"><span class="num-badge">6</span> 六、真题实战</h2>
+<div class="card primary">
+<div class="card-title">📊 本讲真题概览</div>
+<p style="margin-bottom:4px">覆盖 2023年6月 ~ 2026年12月 共 <strong>15 场</strong>考试，含 <strong>28 道选择题</strong> + <strong>22 道判断题</strong>，共 50 题。</p>
+<p style="margin:0;font-size:14px;color:var(--text-tertiary)">提示：点击「显示答案」按钮查看答案及解析。建议先自己做一遍再看。</p>
+</div>
+<div class="card flat" style="border-left:4px solid var(--purple);background:var(--purple-light)">
+<div class="card-title" style="color:var(--purple-dark)">🔹 递推的概念与建模（12 题）</div>
+<p>先确认这是「从已知推到未知」，再把数列或图形翻译成边界加递推式。</p>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 1（2023年6月判断第2题）</div>
+<p>数列 1, 1, 2, 3, 5, 8 ... 是以意大利数学家列昂纳多·斐波那契命名的数列，从第三个数开始，每个数是前面两项之和。如果计算该数列的第 n 项(其中 n&gt;3)fib(n),我们采用如下方法：1 令 fib(1)=fib(2)=1 2用循环 for i=3 to n 分别计算 f(i) 3输出 fib(n)。这体现了递推的编程思想。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：设定 <code class="inline-code">fib(1)=fib(2)=1</code> 作为边界，再用循环从 3 推到 n，每一项都由前两项相加得到，整个过程没有函数自调用。这正是从已知项推出后续项的递推，说法正确。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 2（2024年3月第8题）</div>
+<p>下面C++函数中采用的算法是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int fib(int n)
+{
+    int i, f[n]={0, 1};
+
+    for(int i=2; i&lt;=n; i++)
+        f[i]=f[i-1]+f[i-2];
+
+    return f[n];
+}</code></pre></div>
+<p>A. 递推</p>
+<p>B. 递归</p>
+<p>C. 迭代</p>
+<p>D. 循环</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：A</strong><br>解析：函数先给 <code class="inline-code">f[0]</code>、<code class="inline-code">f[1]</code> 定初值，再按 <code class="inline-code">f[i]=f[i-1]+f[i-2]</code> 从小到大填表，全程没有调用自己，属于递推。递归必须函数自调用，迭代与循环只是实现手段的名字，不是这里要区分的算法类型。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 3（2024年6月第9题）</div>
+<p>下面关于递推的说法不正确的是（　　）。</p>
+<p>A. 递推表现为自己调用自己</p>
+<p>B. 递推是从简单问题出发，一步步的向前发展，最终求得问题。是正向的</p>
+<p>C. 递推中，问题的n要求是在计算中确定，不要求计算前就知道n</p>
+<p>D. 斐波那契数列可以用递推实现求解</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：A</strong><br>解析：「自己调用自己」是递归的特征，恰好不是递推。递推靠循环和已有项往前推；另外三项分别说正向推进、n 在运行时确定、斐波那契可递推，都成立，所以不正确的是第一项。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 4（2024年6月判断第5题）</div>
+<p>函数不可以调用自己。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：函数完全可以调用自身，这就是递归，只要写好终止条件就不会无限深入。说「不可以」把递归这个合法写法整个否定了，错在「不可以」三个字。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 5（2024年6月第14题）</div>
+<p>10条直线，最多可以把平面分为多少个区域（　　）。</p>
+<p>A. 55</p>
+<p>B. 56</p>
+<p>C. 54</p>
+<p>D. 58</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：第 n 条直线最多与前 n-1 条各交于一点，被切成 n 段，因此多划出 n 个区域，得 <code class="inline-code">R(n)=R(n-1)+n</code>，<code class="inline-code">R(1)=2</code>，累加为 <code class="inline-code">1+n(n+1)/2</code>。n=10 时为 56；54 是漏加一条线，58 是多加。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 6（2024年6月判断第9题）</div>
+<p>一个一维数组，至少含有一个自然数N,是一个合法的数列。可以在一维数组末尾加入一个自然数M,M不能超过一维数组末尾元素的一半，形成一个新的合法的一维数组，如果N=6,那么可以有6个不同的合法数组。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：从 6 出发逐个接数，得到 6；6,3；6,3,1；6,2；6,2,1；6,1，恰好 6 个，每种长度都数到且没有重复。把「不超过前一个数的一半」执行到位，结论正确。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 7（2024年9月判断第5题）</div>
+<p>递推算法通过逐步求解当前状态和前一个或几个状态之间的关系来解决问题。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：递推的核心就是找出当前状态与前一个或前几个状态之间的等式，再借已算出的项得到新项。这句话把「状态之间的关系」说清楚了，既没混入递归也没混入枚举，正确。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 8（2024年12月判断第5题）</div>
+<p>递推是一种通过已知的初始值和递推公式，逐步求解目标值的算法。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：递推需要两样东西：已知的初始值，以及描述相邻项关系的递推公式，然后逐项推进到目标。这正是递推的定义，两个条件都点到，说法正确。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 9（2025年3月判断第6题）</div>
+<p>递推是一种通过已知的初始值和递推公式，逐步求解目标值的算法。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：从初始值出发、按递推公式逐步求目标值，这句话就是定义本身。缺初始值无法起步，缺递推式无法推进，两个要点都在，判断为正确。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 10（2025年6月第10题）</div>
+<p>以下关于递推算法基本思想的描述，正确的是（　　）。</p>
+<p>A. 递推算法通过将问题分解为相互独立的子问题来解决。</p>
+<p>B. 递推算法从已知的基础情况出发，通过某种关系逐步推导出更大规模问题的解。</p>
+<p>C. 递推算法通常用于穷举所有可能的解决方案。</p>
+<p>D. 递推算法适用于在每一步做出局部最优选择以达到全局最优。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：递推是从已知基础情况出发，借固定关系推出更大规模的解，第二项说得准确。把问题拆成独立子问题是分治，穷举所有方案是枚举，每步取局部最优是贪心，三者都是别的思想。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 11（2025年9月判断第6题）</div>
+<p>递推是在给定初始条件下，已知前一项(或前几项)求后一项的过程。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：递推就是在给定初始条件下，由前一项或前几项算出后一项、逐项推进。这句话把「初始条件」与「由前推后」两个要点都说到了，没有附加错误条件，正确。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 12（2026年3月第8题）</div>
+<p>关于递推算法的描述，正确的是（　　）。</p>
+<p>A. 递推表现为函数自己调用自己</p>
+<p>B. 递推从已知初值出发，利用递推关系逐步推出后续结果</p>
+<p>C. 递推只能用于指数复杂度问题</p>
+<p>D. 递推一定需要回溯</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：递推从已知初值出发，按递推关系逐步推出后续结果，第二项正确。第一项说的是递归，第三项把递推限定为只能处理指数问题，第四项说必须回溯，都与递推的实际性质相反。</div></div>
+</div>
+<div class="card flat" style="border-left:4px solid var(--purple);background:var(--purple-light)">
+<div class="card-title" style="color:var(--purple-dark)">🔹 递推写代码：阶乘、斐波那契、爬楼梯（15 题）</div>
+<p>看清边界、看清更新顺序，横线填的是「当前项」而不是「累计和」。</p>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 13（2024年9月第9题）</div>
+<p>下面代码采用递推算法来实现整数 n 的阶乘(n! = n × (n-1) × ... × 2 × 1),则横线上应填写（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int factorial(int n) {
+    int result = 1;
+    for (int i = 2; i &lt;= n; i++) {
+        ________________________________ // 在此处填入代码
+    }
+return result;
+}</code></pre></div>
+<p>A. result *= i;</p>
+<p>B. result += i;</p>
+<p>C. result *= result;</p>
+<p>D. result += result;</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：A</strong><br>解析：阶乘是连乘，循环变量 i 从 2 到 n，每轮要把当前的 i 乘进结果，写作 <code class="inline-code">result *= i</code>。写成 <code class="inline-code">+=</code> 就变成了求和，写成 <code class="inline-code">result *= result</code> 会平方膨胀，<code class="inline-code">+= result</code> 只是翻倍。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 14（2024年9月判断第9题）</div>
+<p>以下代码用递推法求斐波那契数列的第1项，时间复杂度为指数级。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int fibonacci(int n) {
+    if (n == 0) return 0;
+    if (n == 1) return 1;
+
+    int f0 = 0; // F(0)
+    int f1 = 1; // F(1)
+    int current;
+
+    for (int i = 2; i &lt;= n; i++) {
+        current = f0+ f 1; / / F(n) = F(n-1) + F(n-2)
+        f0 = f1;
+        f1 = current;
+    }
+
+return current;
+}</code></pre></div>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：这段代码用 f0、f1 两个变量滚动，循环从 2 走到 n 共 n-1 次，每次只做一次加法，是 O(n) 而不是指数级。指数级只属于朴素递归版，两者不能混为一谈，所以判断错误。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 15（2024年12月第9题）</div>
+<p>下面代码采用递推算法来计算斐波那契数列 f(n) = f(n-1) + f(n-2),则横线上应填写（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int fib(int n) {
+    if (n == 0 || n == 1)
+        return n;
+
+    int f1 = 0;
+    int f2 = 1;
+    int result = 0;
+    for (int i = 2; i &lt;= n; i++) {
+        ________________________________ // 在此处填入代码
+    }
+return result;
+}</code></pre></div>
+<p>A. result = f1 + f2;<br>f1 = f2;<br>f2 = result;</p>
+<p>B. result += f1 + f2;<br>f1 = f2;<br>f2 = result;</p>
+<p>C. result += f1 + f2;<br>f2 = result;<br>f1 = f2;</p>
+<p>D. result = f1 + f2;<br>f2 = result;<br>f1 = f2;</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：A</strong><br>解析：循环里必须先算当前项 <code class="inline-code">result=f1+f2</code>，再把 <code class="inline-code">f1</code> 后移到 <code class="inline-code">f2</code>、<code class="inline-code">f2</code> 后移到 <code class="inline-code">result</code>，三步顺序不能乱。用 <code class="inline-code">+=</code> 会累加历史值，先改 <code class="inline-code">f2</code> 再改 <code class="inline-code">f1</code> 会覆盖旧值，都推不出正确答案。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 16（2025年3月第10题）</div>
+<p>小杨正在爬楼梯，需要爬1阶才能到达楼顶。如果每次可以爬1个或2个台阶，下面代码采用递推算法来计算一共有多少种不同的方法可以爬到楼顶，则横线上应填写（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int f(int n) {
+    if (n == 1 || n == 2)
+        return n;
+
+    int f1 = 1;
+    int f2 = 2;
+    int res = 0;
+    for (int i = 3; i &lt;= n; i++) {
+        ________________________________ // 在此处填入代码
+    }
+return res;
+}</code></pre></div>
+<p>A. res += f1 + f2;<br>f1 = f2;<br>f2 = res;</p>
+<p>B. res = f1 + f2;<br>f1 = f2;<br>f2 = res;</p>
+<p>C. res += f1 + f2;<br>f2 = res;<br>f1 = f2;</p>
+<p>D. res = f1 + f2;<br>f2 = res;<br>f1 = f2;</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：到第 i 阶的方法数等于前两阶之和，必须先 <code class="inline-code">res=f1+f2</code>，再把 <code class="inline-code">f1</code> 挪到 <code class="inline-code">f2</code>、<code class="inline-code">f2</code> 挪到 <code class="inline-code">res</code>。累加写法多加了历史值，先改 <code class="inline-code">f2</code> 则让 <code class="inline-code">f1</code> 拿到新值，只有第二项顺序正确。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 17（2025年6月判断第6题）</div>
+<p>以下程序中使用了递推方式计算阶乘(n! = 1 × 2... × n),计算结果正确。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int factorial(int n) {
+    int res = 1;
+    for (int i = 0; i &lt; n; ++i) {
+        res *= i;
+    }
+return res;
+}</code></pre></div>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：循环从 i=0 开始、每轮 <code class="inline-code">res *= i</code>，第一轮就把结果乘成 0，之后永远是 0，算不出阶乘。正确写法要从 1 或 2 起，错在初值把 0 乘了进去，所以判断错误。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 18（2025年9月第13题）</div>
+<p>小杨正在爬楼梯，需要 1 阶才能到达楼顶，每次可以爬 1 阶或 2 阶，求小杨有多少种不同的方法可以爬到楼顶，横线上应填写（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int climbStairs(int n) {
+    if (n &lt;= 2) return n;
+    int prev2 = 1;
+    int prev1 = 2;
+    int current = 0;
+    for (int i = 3; i &lt;= n; ++i) {
+        ________________ // 在此处填入代码
+
+    }
+return current;
+}</code></pre></div>
+<p>A. prev2 = prev1;<br>prev1 = current;<br>current = prev1 + prev2;</p>
+<p>B. current = prev1 + prev2;<br>prev2 = prev1;<br>prev1 = current;</p>
+<p>C. current = prev1 + prev2;<br>prev1 = current;<br>prev2 = prev1;</p>
+<p>D. prev1 = current;<br>prev2 = prev1;<br>current = prev1 + prev2;</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：算 <code class="inline-code">current</code> 之前必须先保存 <code class="inline-code">prev1+prev2</code>，再依次把 <code class="inline-code">prev2</code> 更新为 <code class="inline-code">prev1</code>、<code class="inline-code">prev1</code> 更新为 <code class="inline-code">current</code>。先改 <code class="inline-code">prev2</code> 或先改 <code class="inline-code">prev1</code> 都会丢掉旧值，把三步整体倒过来更是全错。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 19（2025年12月第9题）</div>
+<p>给定函数 climbStairs(int n) 的定义如下，则 climbStairs(5) 的返回的值是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int climbStairs(int n) {
+    if(n &lt;= 2) return n;
+    int a = 1, b = 2;
+    for(int i = 3; i &lt;= n; i++) {
+        int temp = a + b;
+        a = b;
+        b = temp;
+    }
+return b;
+}</code></pre></div>
+<p>A. 5</p>
+<p>B. 8</p>
+<p>C. 13</p>
+<p>D. 10</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：n=5 时循环走 i=3、4、5 三轮，<code class="inline-code">b</code> 依次变成 3、5、8，最后返回 <code class="inline-code">b</code> 得 8。5 是 n=4 的结果，13 是 n=6 的结果，10 是把加法误当乘法的错值。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 20（2025年12月判断第6题）</div>
+<p>考虑用如下递推方式计算斐波那契数列，时间复杂度是 O(n)。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int n = 10;
+int f[20];
+f[0] = 0;
+f[1] = 1;
+for (int i = 2; i &lt;= n; i++)
+    f[i] = f[i - 1] + f[i - 2];</code></pre></div>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：用数组 <code class="inline-code">f</code> 从小到大填表，循环 n-1 次、每次一次加法，总工作量与 n 成正比，是 O(n)。指数级只出现在递归版本里，这句话表述正确。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 21（2026年3月第9题）</div>
+<p>执行 climb(6) 的返回值为（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int climb(int n){
+    if(n &lt;= 2) return n;
+    int a = 1, b = 2, c = 0;
+    for(int i = 3; i &lt;= n; i++){
+        c = a + b;
+        a = b;
+        b = c;
+    }
+return c;
+}</code></pre></div>
+<p>A. 8</p>
+<p>B. 13</p>
+<p>C. 5</p>
+<p>D. 10</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：n=6 时 i 取 3 到 6 共四轮，<code class="inline-code">c</code> 依次为 3、5、8、13，返回 <code class="inline-code">c</code> 得 13。8 是 n=5 的结果，5 是 n=4 的结果，10 是算错的干扰值。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 22（2026年3月判断第10题）</div>
+<p>下面用递推方式计算斐波那契数列第 n 项的程序，时间复杂度是 O(2n)。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int fib(int n) {
+    if (n &lt;= 1) return n;
+    int f0 = 0, f1 = 1, cur = 0;
+    for (int i = 2; i &lt;= n; i++) {
+        cur = f0 + f1;
+        f0 = f1;
+        f1 = cur;
+    }
+return cur;
+}</code></pre></div>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：这段代码用 <code class="inline-code">f0</code>、<code class="inline-code">f1</code>、<code class="inline-code">cur</code> 滚动，循环只走 n-1 次，复杂度是 O(n)。只有递归版 fib 才会反复展开子问题达到 O(2ⁿ)，把两者混淆所以判断错误。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 23（2026年6月第12题）</div>
+<p>小杨的机器人正在能量踏板上跳跃，踏板编号为 1, 2, 3, ...。跳到第 n 块踏板的方案数满足递推式 f(n) = f(n-1) + f(n-2)。若 f(1) = 1,f(2) = 2,则运行以下代码计算 jump(5) 的结果是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int jump(int n) {
+    if (n &lt;= 2)
+        return n;
+    int a = 1, b = 2, c = 0;
+    for (int i = 3; i &lt;= n; i++) {
+        c = a + b;
+        a = b;
+        b = c;
+    }
+return c;
+}</code></pre></div>
+<p>A. 5</p>
+<p>B. 8</p>
+<p>C. 13</p>
+<p>D. 21</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：递推式与爬楼梯相同，<code class="inline-code">f(1)=1</code>、<code class="inline-code">f(2)=2</code>，于是 <code class="inline-code">f(3)=3</code>、<code class="inline-code">f(4)=5</code>、<code class="inline-code">f(5)=8</code>，返回 <code class="inline-code">c</code> 得 8。5 是 f(4)，13 是 f(6)，21 是 f(7)，都差了一到两项。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 24（2026年9月第9题）</div>
+<p>某机器人每次可以向前移动 1 格或 2 格，到达第 n 格的方法数由下面函数计算。 ways(6) 的返回值是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int ways(int n) {
+    if (n &lt;= 2)
+        return n;
+    int a = 1, b = 2, c = 0;
+    for (int i = 3; i &lt;= n; i++) {
+        c = a + b;
+        a = b;
+        b = c;
+    }
+return b;
+}</code></pre></div>
+<p>A. 8</p>
+<p>B. 10</p>
+<p>C. 13</p>
+<p>D. 21</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：C</strong><br>解析：n=6 时循环四轮，<code class="inline-code">b</code> 依次为 3、5、8、13，最后返回 <code class="inline-code">b</code> 得 13。8 是 n=5 的结果，10 是算错，21 是 n=7 的结果，注意这里返回的是 <code class="inline-code">b</code> 不是 <code class="inline-code">c</code>。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 25（2026年9月判断第7题）</div>
+<p>下面递推程序计算 n!。当 n = 4 时，返回值为 24。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int factorial(int n) {
+    int result = 1;
+    for (int i = 1; i &lt;= n; i++) {
+        result *= i;
+    }
+return result;
+}</code></pre></div>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：循环把 1 到 4 依次乘进 <code class="inline-code">result</code>，值依次为 1、2、6、24，返回 24。<code class="inline-code">result *= i</code> 与阶乘的连乘定义一致，说法正确。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 47（2026年12月第10题）</div>
+<p>某数列满足递推关系：a₁ = 1，a₂ = 2，当 n ≥ 3 时，aₙ = 2aₙ₋₁ + aₙ₋₂，以下程序用于计算该数列的第 6 项，横线处应填写的代码是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int main() {
+    int a = 1, b = 2;
+    for (int i = 3; i &lt;= 6; i++) {
+        int c = 2 * b + a;
+        // 此处填写代码
+        __________
+    }
+    cout &lt;&lt; b;
+    return 0;
+}</code></pre></div>
+<p>A. a = b; b = c;</p>
+<p>B. b = c; a = b;</p>
+<p>C. a = c; b = b + 1;</p>
+<p>D. b = a; a = c;</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：A</strong><br>解析：a 保存前前项、b 保存前项，每轮 <code class="inline-code">c = 2 * b + a</code> 算出下一项，随后必须按 <code class="inline-code">a = b; b = c;</code> 滚动更新，选项 A 正确。B 先让 b 变成 c 再令 a = b，两项变成同一个值；C 的 <code class="inline-code">b = b + 1</code> 不是递推式；D 顺序反了，a 变成 c 后 b 仍是旧的 a，结果全错。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 49（2026年12月判断第6题）</div>
+<p>下面递推程序计算 f[n] 时，在 1 ≤ n ≤ 20 的范围内，其结果等于从 1 到 n 的所有整数之和。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int f[21] = {0};
+for (int i = 1; i &lt;= n; i++) {
+    f[i] = f[i - 1] + i;
+}</code></pre></div>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：<code class="inline-code">f[0]=0</code>，循环 <code class="inline-code">f[i] = f[i-1] + i</code> 让 f[i] 等于 1+2+…+i；数组开到 21，n ≤ 20 不越界，结果正是从 1 到 n 的整数和，说法正确。</div></div>
+</div>
+<div class="card flat" style="border-left:4px solid var(--purple);background:var(--purple-light)">
+<div class="card-title" style="color:var(--purple-dark)">🔹 排序的复杂度与递推式求解（11 题）</div>
+<p>冒泡与插入分最好、平均、最坏三档；递推式按等差或等比展开。</p>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 26（2023年9月第3题）</div>
+<p>对包含 n 个元素的数组进行冒泡排序，平均时间复杂度一般为（　　）。</p>
+<p>A. O(n)</p>
+<p>B. O(n log n)</p>
+<p>C. O(n2)</p>
+<p>D. 以上都不正确</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：C</strong><br>解析：冒泡要跑 n-1 轮，每轮比较次数递减，总比较次数约 n(n-1)/2，去掉常数与低次项就是 n²。它不是分治的 n log n，更不可能线性完成，故选 O(n²)。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 27（2023年9月判断第2题）</div>
+<p>对 N 个元素的数组执行插入排序算法，通常的时间复杂度是 O(N2)。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：插入排序每处理一个元素，都要在已排好的前缀里从后往前比较、挪位，单次最坏 O(N)，n 个元素累计 O(N²)。通常情况就是这个量级，说法正确。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 28（2023年12月判断第2题）</div>
+<p>用递归法求 n 的阶乘，时间复杂度是 O(n)。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：递归求 n! 从 n 递减到 1，每次只做一次乘法、只产生一个子调用，调用链长度是 n，总工作量与 n 成正比。所以是 O(n)，说法正确。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 29（2024年3月第9题）</div>
+<p>插入排序在最好情况下的时间复杂度是（　　）。</p>
+<p>A. O(1)</p>
+<p>B. O(N/2)</p>
+<p>C. O(N)</p>
+<p>D. O(N2)</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：C</strong><br>解析：数组已经有序时，每个元素只需与前一个比较一次即可确定位置，不必挪动，总比较 n-1 次，是线性量级。O(1) 是常数，O(N²) 是最坏情况，都不对。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 30（2024年6月第7题）</div>
+<p>关于直接插入排序，下列说法错误的是（　　）</p>
+<p>A. 插入排序的最好情况是数组已经有序，此时只需要进行 n-1 次比较，时间复杂度为 O(n)</p>
+<p>B. 最坏情况是数组逆序排序，此时需要进行 n(n-1)/2 次比较以及 n-1 次赋值操作(插入)</p>
+<p>C. 平均来说插入排序算法的复杂度为 O(n2)</p>
+<p>D. 空间复杂度上，直接插入法是就地排序，空间复杂度为 O(n)</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：D</strong><br>解析：直接插入排序只在原数组内部挪动元素，额外空间只有一个临时变量，空间复杂度是 O(1) 而不是 O(n)。前三项关于最好 n-1 次比较、最坏 n(n-1)/2 次比较、平均 O(n²) 的描述都成立。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 31（2024年6月判断第10题）</div>
+<p>插入排序算法中，平均时间复杂度是 O(n2),最坏的情况逆序情况下，达到最大时间复杂度。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：插入排序平均要搬动约一半元素，仍是平方量级；数组逆序时每个元素都要移到最前，比较与移动次数达到最大，确实是最坏情况。两句话都成立，判断正确。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 32（2024年9月第12题）</div>
+<p>上一题算法的时间复杂度为（　　）。</p>
+<p>A. O(n2)</p>
+<p>B. O(2n)</p>
+<p>C. O(1)</p>
+<p>D. O(n)</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：A</strong><br>解析：这段代码是双重循环的冒泡排序，外层 n-1 轮、内层比较次数递减，总比较约 n²/2，取最高阶是 O(n²)。O(n) 少算了一层循环，O(2ⁿ) 与循环结构无关。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 33（2024年9月判断第7题）</div>
+<p>插入排序的时间复杂度总是比冒泡排序低。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：两者平均与最坏都是 O(n²)，最好情况插入是 O(n)、优化后的冒泡也能到 O(n)，量级相同，不存在「总是更低」。错在「总是」这个绝对化说法。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 34（2024年12月判断第6题）</div>
+<p>某算法的递推关系式为 T(n) = T(n-1) + n(n 为正整数)及 T(0) = 1,则该算法的时间复杂度为 O(n2)。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：把式子逐层展开得 <code class="inline-code">n+(n-1)+…+1+T(0)</code>，等差求和为 <code class="inline-code">n(n+1)/2+1</code>，取最高阶即 O(n²)。每次只把规模减 1 却要付 n 的代价，累积起来正是平方，说法正确。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 35（2025年3月判断第7题）</div>
+<p>考虑最坏情况下冒泡排序算法的时间复杂度，T(n) 为待排序数字的数目为 n 的复杂度，则其递推关系式为 T(n) = T(n-1) + n,T(0) = 1。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：冒泡一趟把最大元素送到末尾，需要 n-1 次比较，剩下 n-1 个元素的问题与原问题同构，于是 <code class="inline-code">T(n)=T(n-1)+n</code>、<code class="inline-code">T(0)=1</code>。展开是平方量级，式子与边界都对。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 36（2025年9月第12题）</div>
+<p>关于插入排序的时间复杂度，下列说法正确的是（　　）。</p>
+<p>A. 最好情况和最坏情况的时间复杂度都是 O(n2)</p>
+<p>B. 最好情况是 O(n),最坏情况是 O(n2)</p>
+<p>C. 最好情况是 O(n),最坏情况是 O(2n)</p>
+<p>D. 最好情况是 O(n2),最坏情况是 O(2n)</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：最好情况数组有序，每个元素比较一次即可，是 O(n)；最坏情况逆序，每次都要移到最前，是 O(n²)。把两种情况都说成平方，或把最坏说成指数，都不对。</div></div>
+</div>
+<div class="card flat" style="border-left:4px solid var(--purple);background:var(--purple-light)">
+<div class="card-title" style="color:var(--purple-dark)">🔹 循环与递归的量级（12 题）</div>
+<p>数循环体走几次：内层是否随外层收缩、是否每次乘 2、递归是否分裂。</p>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 37（2024年12月第12题）</div>
+<p>给定如下代码，其时间复杂度为（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int cellRecur(int n) {
+    if (n == 1)
+        return 1;
+    return cellRecur(n - 1) + cellRecur(n - 1) + 1;
+}</code></pre></div>
+<p>A. O(n2)</p>
+<p>B. O(2n)</p>
+<p>C. O(1)</p>
+<p>D. O(n)</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：每次调用都分裂成两个同样的子调用，规模只减 1，调用树是一棵满二叉树，第 k 层有 2ᵏ 个结点，总数约 2ⁿ，故为 O(2ⁿ)。规模只减 1 而不折半，所以不是 O(n) 或 O(n²)。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 38（2025年3月第11题）</div>
+<p>给定如下算法，其时间复杂度为（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">bool f(int arr[], int n, int target) {
+    for (int i = 0; i &lt; (1 &lt;&lt; n); i++) {
+        int sum = 0;
+        for (int j = 0; j &lt; n; j++) {
+            if (i &amp; (1 &lt;&lt; j)) {
+                sum += arr[j];
+            }
+    }
+if (sum == target) return true;
+}
+return false;
+}</code></pre></div>
+<p>A. O(n2)</p>
+<p>B. O(n × 2n)</p>
+<p>C. O(1)</p>
+<p>D. O(n3)</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：外层枚举 2ⁿ 个子集掩码，内层再扫 n 位判断取不取，两层相乘得 n×2ⁿ。它既不是 n²，也不是常数；指数来自掩码的个数，而不是循环的层数。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 39（2025年6月第11题）</div>
+<p>给定如下算法，其时间复杂度为（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">bool f(int arr[], int n, int target) {
+    for (int i = 0; i &lt; n; i++) {
+        int sum = 0;
+        for (int j = 0; j &lt; n; j++) {
+            if (i &amp; (1 &lt;&lt; j)) {
+                sum += arr[j];
+            }
+    }
+if (sum == target) return true;
+}
+return false;
+}</code></pre></div>
+<p>A. O(n)</p>
+<p>B. O(n2)</p>
+<p>C. O(n3)</p>
+<p>D. O(2n)</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：外层 n 次，内层也固定 n 次、与 i 无关，总执行 n×n 次，取最高阶为 O(n²)。循环体里的 <code class="inline-code">i &amp; (1&lt;&lt;j)</code> 只是条件判断，不会减少内层的执行次数。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 40（2025年6月第12题）</div>
+<p>下述斐波那契数列计算的时间复杂度是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int fibonacci(int n) {
+    if (n == 0) return 0;
+    if (n == 1) return 1;
+    return fibonacci(n - 1) + fibonacci(n - 2);
+}</code></pre></div>
+<p>A. O(n)</p>
+<p>B. O(n2)</p>
+<p>C. O(n3)</p>
+<p>D. O(2n)</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：D</strong><br>解析：递归版 fib 每次分裂成两个子调用，且子问题大量重复，调用次数按斐波那契数增长，量级是 O(2ⁿ)。O(n) 属于用数组或滚动变量的递推写法，不能套到这段代码上。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 41（2025年9月第14题）</div>
+<p>假设有一个班级的成绩单，存储在一个长度为 n 的数组 scores 中，每个元素是一个学生的分数。老师想要找出所有满足 scores[i] + scores[j] + scores[k] == 300 的三元组，其中 i &lt; j &lt; k。下面代码实现该功能，请问其时间复杂度是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int cnt = 0;
+for (int i = 0; i &lt; n; i++) {
+    for (int j = i + 1; j &lt; n; j++) {
+        for (int k = j + 1; k &lt; n; k++) {
+            if (scores[i] + scores[j] + scores[k] == 300) {
+                cnt++;
+            }
+    }
+}
+}</code></pre></div>
+<p>A. {O(n)}</p>
+<p>B. {O(n)}</p>
+<p>C. {O(n°)}</p>
+<p>D. {O(2”)}</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：C</strong><br>解析：三层循环变量满足 <code class="inline-code">i&lt;j&lt;k</code>，总次数是组合数 <code class="inline-code">C(n,3)=n(n-1)(n-2)/6</code>，取最高阶为 n³。它既不是 n²，也不是 2ⁿ，三层嵌套的上界都是 n 量级，所以对应三次方那一项。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 42（2025年12月第13题）</div>
+<p>给定如下算法，其时间复杂度为（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">bool f(int arr[], int n, int target) {
+    for (int i = 0; i &lt; n; i++) {
+        int sum = 0;
+        for (int j = 0; j &lt; n; j++) {
+            if (i &amp; (1 &lt;&lt; j)) {
+                sum += arr[j];
+            }
+    }
+if (sum == target) return true;
+}
+return false;
+}</code></pre></div>
+<p>A. O(n)</p>
+<p>B. O(n2)</p>
+<p>C. O(n3)</p>
+<p>D. O(2n)</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：两层循环都以 n 为上界，内层次数与 i 无关，总共约 n² 次判断，取最高阶为 O(n²)。位运算只是循环体里的一个条件，不会缩短内层的执行次数。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 43（2026年3月第12题）</div>
+<p>下列代码段的时间复杂度为（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int cnt=0;
+for(int i=0; i&lt;n; i++){
+    for(int j=0; j&lt;n; j++){
+        if( (i+j) % 3 == 0) cnt++;
+    }
+}</code></pre></div>
+<p>A. O(n)</p>
+<p>B. O(n log n)</p>
+<p>C. O(n2)</p>
+<p>D. O(2n)</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：C</strong><br>解析：两层循环上界都是 n，内层只做一次取模判断，总次数 n²，取最高阶为 O(n²)。<code class="inline-code">(i+j)%3==0</code> 只影响计数结果的大小，不改变循环次数，所以不是 O(n) 或 O(n log n)。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 44（2026年6月判断第7题）</div>
+<p>下面代码的时间复杂度是 O(2n)。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int cnt = 0;
+for (int i = 1; i &lt;= n; i++) {
+    for (int j = 1; j &lt;= i; j++) {
+        cnt++;
+    }
+}</code></pre></div>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：外层 n 次，内层从 1 到 i，总次数 <code class="inline-code">1+2+…+n=n(n+1)/2</code>，是平方量级 O(n²)，不是指数。指数级要求每层规模翻倍，这里内层只是线性递增，所以判断错误。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 45（2026年9月第12题）</div>
+<p>下面代码的时间复杂度是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int countPairs(int a[], int n) {
+    int cnt = 0;
+    for (int i = 0; i &lt; n; i++) {
+        for (int j = i + 1; j &lt; n; j++) {
+            if (a[i] + a[j] == 100) {
+                cnt++;
+            }
+    }
+}
+return cnt;
+}</code></pre></div>
+<p>A. O(1)</p>
+<p>B. O(n3)</p>
+<p>C. O(n)</p>
+<p>D. O(n2)</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：D</strong><br>解析：外层 i 从 0 到 n-1，内层从 i+1 到 n-1，总次数 <code class="inline-code">n(n-1)/2</code>，取最高阶是 O(n²)。它比标准双重循环少了约一半，但量级不变，不是 O(n)。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 46（2026年9月判断第8题）</div>
+<p>下面两层循环的时间复杂度是 O(n2)。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">for (int i = 0; i &lt; n; i++) {
+    for (int j = 1; j &lt; n; j *= 2) {
+        cout &lt;&lt; i + j;
+    }
+}</code></pre></div>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：外层 n 次，内层 <code class="inline-code">j</code> 每次乘 2，从 1 走到 n 只需 log₂n 次，总共 n·log₂n，是 O(n log n) 而不是 O(n²)。错在把倍增的内层也当成了 n 次。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 48（2026年12月第13题）</div>
+<p>假设 n 为正整数，下面代码的时间复杂度是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">long long cnt = 0;
+for (int i = 0; i &lt; n; ++i)
+    for (int j = 0; j &lt;= i; ++j)
+        ++cnt;</code></pre></div>
+<p>A. O(n)</p>
+<p>B. O(n²)</p>
+<p>C. O(n³)</p>
+<p>D. O(n⁴)</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：外层 i 取 0 到 n-1，内层 j 取 0 到 i，总执行次数 1+2+…+n=n(n+1)/2，取最高阶是 O(n²)。A 漏算内层循环，C、D 把嵌套层数或阶数估高了。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 50（2026年12月判断第8题）</div>
+<p>下面代码的时间复杂度是 O(n²) ，其中 n 为正整数。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int cnt = 0;
+for (int i = 0; i &lt; n; i++) {
+    cnt++;
+}
+for (int j = 0; j &lt; n; j++) {
+    cnt++;
+}</code></pre></div>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：两个循环各自从 0 到 n-1 执行 n 次，总次数是 2n，取最高阶为 O(n)，不是 O(n²)。错在把两个并列的循环当成了嵌套循环。</div></div>
+</div>
+</section>
+<section id="cheatsheet"><hr class="divider">
+<h2 class="section-num"><span class="num-badge">📋</span> 知识速查卡</h2>
+<h3>递推模型速查</h3>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>模型</th>
+<th>边界</th>
+<th>式子</th>
+<th>结果</th>
+</tr></thead>
+<tbody>
+<tr><td>斐波那契</td><td>0、1</td><td><code class="inline-code">f(n)=f(n-1)+f(n-2)</code></td><td>1,1,2,3,5,8,13</td></tr>
+<tr><td>爬楼梯</td><td>1、2</td><td><code class="inline-code">f(n)=f(n-1)+f(n-2)</code></td><td>1,2,3,5,8,13,21</td></tr>
+<tr><td>阶乘</td><td>1</td><td><code class="inline-code">f(n)=n×f(n-1)</code></td><td>1,2,6,24,120</td></tr>
+<tr><td>直线分割</td><td>2</td><td><code class="inline-code">R(n)=R(n-1)+n</code></td><td>2,4,7,11,16,56</td></tr>
+</tbody></table></div>
+<h3>代码形态对应量级</h3>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>代码形态</th>
+<th>量级</th>
+</tr></thead>
+<tbody>
+<tr><td>单层 <code class="inline-code">i&lt;n</code></td><td>O(n)</td></tr>
+<tr><td>双层 <code class="inline-code">i&lt;n</code>、<code class="inline-code">j&lt;n</code></td><td>O(n²)</td></tr>
+<tr><td>双层 <code class="inline-code">j&lt;i</code></td><td>O(n²)</td></tr>
+<tr><td>三层 <code class="inline-code">i&lt;j&lt;k</code></td><td>O(n³)</td></tr>
+<tr><td>内层 <code class="inline-code">j*=2</code></td><td>O(log n)</td></tr>
+<tr><td>外层 n、内层 log</td><td>O(n log n)</td></tr>
+<tr><td>朴素递归 fib</td><td>O(2ⁿ)</td></tr>
+<tr><td>子集枚举</td><td>O(n·2ⁿ)</td></tr>
+</tbody></table></div>
+<h3>量级排序与规模</h3>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>量级</th>
+<th>名称</th>
+<th>n=1000 时</th>
+</tr></thead>
+<tbody>
+<tr><td>O(1)</td><td>常数</td><td>1</td></tr>
+<tr><td>O(log n)</td><td>对数</td><td>10</td></tr>
+<tr><td>O(n)</td><td>线性</td><td>1000</td></tr>
+<tr><td>O(n log n)</td><td>线性对数</td><td>10⁴</td></tr>
+<tr><td>O(n²)</td><td>平方</td><td>10⁶</td></tr>
+<tr><td>O(n³)</td><td>立方</td><td>10⁹</td></tr>
+<tr><td>O(2ⁿ)</td><td>指数</td><td>天文数字</td></tr>
+</tbody></table></div>
+<div class="card danger">
+<div class="card-title">🦸 本章黄金法则</div>
+<ol>
+<li>递推三要素是边界、递推式、推进方向；缺边界起步不了，缺递推式推不动，方向反了会用到还没算出的项。</li>
+<li>斐波那契与爬楼梯同构：<code class="inline-code">f(n)=f(n-1)+f(n-2)</code>，先算当前项，再让两个旧变量从旧到新依次后移。</li>
+<li>递推是循环从小到大填表，递归是函数从大到小自调用；同一个式子，递推 O(n)，朴素递归求 fib 是 O(2ⁿ)。</li>
+<li>数循环：单层 O(n)，双层 O(n²)（内层到 i 也是 n²），三层 O(n³)，内层每次乘 2 是 O(log n)，外层 n 配内层 log 是 O(n log n)。</li>
+<li>递推式展开：<code class="inline-code">T(n)=T(n-1)+n</code> 是等差求和，O(n²)；<code class="inline-code">T(n)=2T(n-1)+1</code> 是满二叉树，O(2ⁿ)。</li>
+</ol>
+</div>
+</section>
+</div></main>
+<button class="back-to-top" id="backToTop">↑</button>
+<script>
+const navLinks=document.querySelectorAll('.nav-link');const secs=[];
+navLinks.forEach(l=>{const h=l.getAttribute('href');if(h&&h.startsWith('#')){const e=document.getElementById(h.slice(1));if(e)secs.push({el:e,link:l})}});
+function updateActive(){const sy=window.scrollY+80;let cur=secs[0];for(const s of secs){if(s.el.offsetTop<=sy)cur=s}for(const s of secs)s.link.classList.remove('active');if(cur)cur.link.classList.add('active')}
+window.addEventListener('scroll',updateActive);window.addEventListener('load',updateActive);
+const b=document.getElementById('backToTop');window.addEventListener('scroll',()=>b.classList.toggle('visible',window.scrollY>500));b.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+const mt=document.getElementById('menuToggle'),sb=document.getElementById('sidebar');mt.addEventListener('click',()=>{sb.classList.toggle('open');mt.textContent=sb.classList.contains('open')?'✕':'☰'});navLinks.forEach(l=>{l.addEventListener('click',()=>{if(window.innerWidth<=900){sb.classList.remove('open');mt.textContent='☰'}})});
+function toggleAnswer(b){const c=b.nextElementSibling;const o=c.classList.contains('open');if(o){c.classList.remove('open');b.classList.remove('open');b.innerHTML='<span class=\"arrow\">▶</span> 显示答案'}else{c.classList.add('open');b.classList.add('open');b.innerHTML='<span class=\"arrow\">▶</span> 隐藏答案'}}
+
+// Card Color Cycling
+document.addEventListener('DOMContentLoaded',function(){const colors=['purple','pink','teal','indigo','orange'];const cards=document.querySelectorAll('#step6>.card.success');cards.forEach((card,i)=>{card.classList.remove('success');card.classList.add(colors[i%colors.length])})});
+</script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    document.querySelectorAll('pre code').forEach(function(block) {
+        hljs.highlightElement(block);
+    });
+});
+</script>
+</body></html>

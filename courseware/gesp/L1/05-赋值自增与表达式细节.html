@@ -1,0 +1,695 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>GESP一级培训 · 赋值、自增与表达式细节</title>
+<style>
+:root{--bg:#fafbfc;--surface:#ffffff;--surface-alt:#f8f9fb;--text:#1a1d28;--text-secondary:#5a6072;--text-tertiary:#8b8fa3;--border:#e4e7ed;--border-light:#eef0f4;--primary:#4f6ef7;--primary-light:#eef2ff;--primary-dark:#3b54d4;--accent:#f59e0b;--accent-light:#fffbeb;--accent-dark:#d97706;--success:#10b981;--success-light:#ecfdf5;--danger:#ef4444;--danger-light:#fef2f2;--font-mono:'SF Mono','Cascadia Code','Consolas','Monaco',monospace;--font-sans:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;--purple:#8b5cf6;--purple-light:#f5f3ff;--purple-dark:#6d28d9;--pink:#ec4899;--pink-light:#fdf2f8;--pink-dark:#be185d;--teal:#14b8a6;--teal-light:#f0fdfa;--teal-dark:#0d9488;--orange:#f97316;--orange-light:#fff7ed;--orange-dark:#c2410c;--indigo:#6366f1;--indigo-light:#eef2ff;--indigo-dark:#4338ca;--gray-50:#f8fafc;--gray-100:#f1f5f9;--gray-800:#1e293b;--shadow-sm:0 1px 2px rgba(0,0,0,.05);--shadow-md:0 4px 12px rgba(0,0,0,.08);--shadow-lg:0 8px 24px rgba(0,0,0,.12)}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}body{font-family:var(--font-sans);background:var(--bg);color:var(--text);line-height:1.7;display:flex;flex-direction:row;min-height:100vh}
+nav.sidebar{position:fixed;top:0;left:0;width:236px;height:100vh;overflow-y:auto;background:var(--surface);border-right:1px solid var(--border);padding:20px 0;z-index:100;flex-shrink:0}
+.sidebar-logo{display:flex;align-items:center;gap:10px;padding:0 20px 16px;border-bottom:1px solid var(--border);margin-bottom:12px;font-weight:700;font-size:15px;color:var(--primary)}.sidebar-logo .icon{font-size:22px}
+.nav-section{margin-bottom:8px}.nav-section-title{padding:6px 20px;font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--text-tertiary);font-weight:600}
+.nav-link{display:block;padding:7px 20px 7px 24px;font-size:13.5px;color:var(--text-secondary);text-decoration:none;border-left:3px solid transparent;transition:all .15s;cursor:pointer}
+.nav-link:hover{color:var(--primary);background:var(--surface-alt)}.nav-link.active{color:var(--primary);border-left-color:var(--primary);background:var(--primary-light);font-weight:600}
+main.main-content{margin-left:236px;flex:1;min-width:0}.content-wrapper{max-width:880px;margin:0 auto;padding:40px 48px 80px}
+h1{font-size:2.2rem;font-weight:800;line-height:1.3;margin-bottom:4px;color:var(--text)}h1 .sub{display:block;font-size:1rem;font-weight:400;color:var(--text-secondary);margin-top:6px}
+.subtitle-main{color:var(--text-tertiary);font-size:15px;margin-bottom:32px;padding-bottom:20px;border-bottom:1px solid var(--border)}
+h2.section-num{font-size:1.35rem;font-weight:700;margin:44px 0 16px;color:var(--text);display:flex;align-items:center;gap:10px;background:linear-gradient(to right,var(--primary-light),transparent);padding-left:16px;border-left:4px solid var(--primary);border-bottom:none;padding-bottom:0}
+h2 .num-badge{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:8px;background:var(--primary);color:#fff;font-size:14px;font-weight:700;flex-shrink:0}
+h3{font-size:1.1rem;font-weight:600;margin:28px 0 10px;color:var(--text)}h4{font-size:1rem;font-weight:600;margin:20px 0 8px;color:var(--text-secondary)}
+p{margin-bottom:14px;color:var(--text-secondary)}strong{color:var(--text);font-weight:600}
+ul,ol{margin:8px 0 16px;padding-left:24px;color:var(--text-secondary)}li{margin-bottom:6px}
+.card{border-radius:12px;padding:18px 22px;margin:20px 0;border:1.5px solid}
+.card.accent{background:var(--accent-light);border-color:var(--accent)}.card.accent .card-title{color:var(--accent-dark)}
+.card.primary{background:var(--primary-light);border-color:var(--primary)}.card.primary .card-title{color:var(--primary-dark)}
+.card.success{background:var(--success-light);border-color:var(--success)}.card.success .card-title{color:#047857}
+.card.danger{background:var(--danger-light);border-color:var(--danger)}.card.danger .card-title{color:#b91c1c}
+.card.purple{background:var(--purple-light);border-color:var(--purple)}.card.purple .card-title{color:var(--purple-dark)}
+.card.pink{background:var(--pink-light);border-color:var(--pink)}.card.pink .card-title{color:var(--pink-dark)}
+.card.teal{background:var(--teal-light);border-color:var(--teal)}.card.teal .card-title{color:var(--teal-dark)}
+.card.indigo{background:var(--indigo-light);border-color:var(--indigo)}.card.indigo .card-title{color:var(--indigo-dark)}
+.card.orange{background:var(--orange-light);border-color:var(--orange)}.card.orange .card-title{color:var(--orange-dark)}
+.card.flat{background:var(--surface);border-color:var(--border);box-shadow:var(--shadow-sm)}.card.flat .card-title{color:var(--text-secondary)}
+.highlight-box{border-radius:10px;padding:16px 20px;margin:18px 0;border-left:4px solid;background:linear-gradient(135deg,var(--primary-light),#fff);font-size:14.5px}.highlight-box.green{background:linear-gradient(135deg,var(--success-light),#fff);border-color:var(--success)}.highlight-box.yellow{background:linear-gradient(135deg,var(--accent-light),#fff);border-color:var(--accent)}.highlight-box.purple{background:linear-gradient(135deg,var(--purple-light),#fff);border-color:var(--purple)}.highlight-box.red{background:linear-gradient(135deg,var(--danger-light),#fff);border-color:var(--danger)}.highlight-box .hb-title{font-weight:700;font-size:14px;margin-bottom:6px;display:flex;align-items:center;gap:6px}.highlight-box p:last-child{margin-bottom:0}
+.think-box{background:linear-gradient(135deg,#f0f4ff,#fff);border:1.5px dashed var(--indigo);border-radius:12px;padding:16px 20px;margin:18px 0}.think-box .tb-title{font-weight:700;color:var(--indigo-dark);font-size:14px;margin-bottom:6px;display:flex;align-items:center;gap:6px}.think-box p:last-child{margin-bottom:0}
+.warning-box{background:var(--danger-light);border:1.5px solid var(--danger);border-radius:10px;padding:14px 18px;margin:18px 0;font-size:14px;color:#991b1b}.warning-box .wb-title{font-weight:700;font-size:14px;margin-bottom:4px;display:flex;align-items:center;gap:6px;color:#b91c1c}.warning-box p:last-child{margin-bottom:0}.warning-box .code-block{margin:10px 0}
+.tip-box{background:linear-gradient(135deg,var(--accent-light),#fff);border:1.5px solid var(--accent);border-radius:10px;padding:14px 18px;margin:18px 0;font-size:14px}.tip-box .tip-title{font-weight:700;font-size:14px;margin-bottom:4px;display:flex;align-items:center;gap:6px;color:var(--accent-dark)}.tip-box p:last-child{margin-bottom:0}
+.key-point{display:inline-block;background:linear-gradient(135deg,var(--primary-light),#e0e7ff);color:var(--primary-dark);font-weight:600;padding:1px 10px;border-radius:4px;font-size:inherit}.key-point.success{background:linear-gradient(135deg,var(--success-light),#d1fae5);color:#047857}.key-point.warn{background:linear-gradient(135deg,var(--accent-light),#fef3c7);color:var(--accent-dark)}.key-point.danger{background:linear-gradient(135deg,var(--danger-light),#fee2e2);color:#b91c1c}
+.card-title{font-weight:700;font-size:14px;margin-bottom:8px;text-transform:uppercase;letter-spacing:.3px}.card p:last-child{margin-bottom:0}
+.quote-box{background:var(--accent-light);border-left:4px solid var(--accent);padding:14px 18px;margin:18px 0;border-radius:0 8px 8px 0;font-size:14.5px;color:var(--text-secondary)}
+.table-wrapper{overflow-x:auto;margin:16px 0}table{width:100%;border-collapse:collapse;font-size:14px}
+thead th{background:var(--surface-alt);color:var(--text-secondary);font-weight:600;padding:10px 14px;text-align:left;border-bottom:2px solid var(--border);font-size:13px}
+tbody td{padding:10px 14px;border-bottom:1px solid var(--border-light);color:var(--text-secondary)}tbody tr:hover{background:var(--surface-alt)}
+.mono{font-family:var(--font-mono);color:var(--primary);font-size:13px}
+.code-block{background:#1e293b;border-radius:10px;margin:16px 0;overflow:hidden;position:relative}
+.code-block .lang-tag{position:absolute;top:8px;right:10px;font-size:11px;color:#94a3b8;background:#334155;padding:2px 8px;border-radius:4px;font-family:var(--font-mono)}
+.code-block pre{padding:18px 20px;overflow-x:auto;font-family:var(--font-mono);font-size:13.5px;line-height:1.6;color:#e2e8f0;margin:0}
+
+.inline-code{font-family:var(--font-mono);background:var(--surface-alt);padding:2px 6px;border-radius:4px;font-size:13px;color:var(--primary);border:1px solid var(--border-light)}
+hr.divider{border:none;border-top:1px solid var(--border);margin:32px 0}hr.divider.dashed{border-top-style:dashed}
+.back-to-top{position:fixed;bottom:28px;right:28px;width:44px;height:44px;border-radius:50%;background:var(--surface);border:1px solid var(--border);color:var(--text-secondary);font-size:20px;cursor:pointer;display:none;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.08);z-index:200;transition:all .2s}
+.back-to-top:hover{background:var(--primary);color:#fff;border-color:var(--primary)}.back-to-top.visible{display:flex}
+.goal-box{background:linear-gradient(135deg,var(--primary-light),#fff);border:1.5px solid var(--primary);border-radius:12px;padding:18px 22px;margin:20px 0}
+.goal-box h3{color:var(--primary-dark);margin-top:0;font-size:15px}.goal-box ul{margin-bottom:0}
+.tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:4px;font-weight:600;margin-right:4px}
+.tag-blue{background:var(--primary-light);color:var(--primary)}.tag-green{background:var(--success-light);color:var(--success)}.tag-red{background:var(--danger-light);color:var(--danger)}.tag-yellow{background:var(--accent-light);color:var(--accent-dark)}
+.answer-toggle{display:inline-flex;align-items:center;gap:6px;margin-top:12px;padding:7px 16px;border:1.5px solid var(--primary);border-radius:6px;background:var(--primary-light);color:var(--primary);font-size:13px;font-weight:600;cursor:pointer;transition:all .2s;font-family:var(--font-sans)}
+.answer-toggle:hover{background:var(--primary);color:#fff}.answer-toggle .arrow{display:inline-block;transition:transform .25s;font-size:12px}
+.answer-toggle.open .arrow{transform:rotate(90deg)}.answer-content{max-height:0;overflow:hidden;transition:max-height .35s ease-out,opacity .25s;opacity:0}
+.answer-content.open{max-height:600px;opacity:1}.answer-content .quote-box{margin-top:12px;margin-bottom:0}
+.vis{background:linear-gradient(135deg,#f0f4ff,#fff);border:1.5px dashed var(--primary);border-radius:12px;padding:16px;margin:16px 0;text-align:center}
+.vis svg{max-width:100%;height:auto}.vis-caption{font-size:13px;color:var(--text-tertiary);margin-top:8px}
+@media(max-width:900px){
+nav.sidebar{transform:translateX(-100%);transition:transform .3s}nav.sidebar.open{transform:translateX(0)}
+.menu-toggle{display:flex!important;position:fixed;top:14px;left:14px;z-index:300;width:40px;height:40px;border-radius:8px;background:var(--surface);border:1px solid var(--border);align-items:center;justify-content:center;font-size:20px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+main.main-content{margin-left:0;padding-top:10px}.content-wrapper{padding:24px 20px 60px}h1{font-size:1.7rem}}
+@media(min-width:901px){.menu-toggle{display:none}}
+nav.sidebar::-webkit-scrollbar{width:4px}nav.sidebar::-webkit-scrollbar-track{background:transparent}nav.sidebar::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}.content-wrapper>*{animation:fadeUp .4s ease-out}
+</style>
+<link rel="stylesheet" href="/vendor/highlight/atom-one-dark.min.css">
+<script src="/vendor/highlight/highlight.min.js"></script>
+</head><body>
+<button class="menu-toggle" id="menuToggle">☰</button>
+<nav class="sidebar" id="sidebar">
+<div class="sidebar-logo"><span class="icon">✏️</span> GESP 一级 · 赋值、自增与表达式细节</div>
+<div class="nav-section"><div class="nav-section-title">教学流程</div>
+<a class="nav-link active" href="#step1">第一步：生活引入</a>
+<a class="nav-link" href="#step2">第二步：核心概念</a>
+<a class="nav-link" href="#step3">第三步：语法详解</a>
+<a class="nav-link" href="#step4">第四步：手工模拟</a>
+<a class="nav-link" href="#step5">第五步：常见陷阱</a>
+<a class="nav-link" href="#step6">第六步：真题实战</a>
+<a class="nav-link" href="#cheatsheet">速查表</a>
+</div>
+<div class="nav-section"><div class="nav-section-title">课程导航</div>
+<a class="nav-link" href="01-计算机基础与编程环境.html">01 · 计算机基础与编程环境</a>
+<a class="nav-link" href="02-变量标识符与常量.html">02 · 变量、标识符与常量</a>
+<a class="nav-link" href="03-数据类型与类型转换.html">03 · 数据类型与类型转换</a>
+<a class="nav-link" href="04-算术运算与表达式求值.html">04 · 算术运算与表达式求值</a>
+<a class="nav-link" href="05-赋值自增与表达式细节.html">05 · 赋值、自增与表达式细节</a>
+<a class="nav-link" href="06-输入输出与格式控制.html">06 · 输入输出与格式控制</a>
+<a class="nav-link" href="07-条件判断与分支.html">07 · 条件判断与分支</a>
+<a class="nav-link" href="08-循环语法与执行次数.html">08 · 循环语法与执行次数</a>
+<a class="nav-link" href="09-循环控制与累加.html">09 · 循环控制与累加</a>
+<a class="nav-link" href="10-循环进阶数位枚举与嵌套.html">10 · 循环进阶：数位、枚举与嵌套</a>
+</div></nav>
+<main class="main-content"><div class="content-wrapper">
+<div class="hero-section" style="text-align:center;padding:40px 20px 28px;background:linear-gradient(135deg,#1a1d28 0%,#2a2d3a 60%,#1e293b 100%);border-radius:16px;margin-bottom:28px;border:1px solid #334155;position:relative;overflow:hidden">
+<div style="position:absolute;top:-40px;right:-40px;width:200px;height:200px;background:radial-gradient(circle,var(--primary) 0%,transparent 70%);opacity:.15;border-radius:50%"></div>
+<div style="position:absolute;bottom:-60px;left:-30px;width:180px;height:180px;background:radial-gradient(circle,var(--accent) 0%,transparent 70%);opacity:.1;border-radius:50%"></div>
+<h1 style="font-size:32px;font-weight:800;color:#fff;margin:0 0 6px;letter-spacing:-.5px;position:relative">✏️ GESP C++ 一级 · 赋值、自增与表达式细节</h1>
+<p style="font-size:16px;color:#94a3b8;margin:0 0 20px;position:relative">赋值语句、复合赋值、++/--、关系与逻辑、逗号与条件运算符</p>
+<div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;position:relative">
+<span style="background:rgba(79,110,247,.2);color:#93a5ff;padding:5px 14px;border-radius:20px;font-size:13px;font-weight:600;border:1px solid rgba(79,110,247,.3)">⚡ 选择 18 题 + 判断 11 题</span>
+<span style="background:rgba(245,158,11,.15);color:#fbbf24;padding:5px 14px;border-radius:20px;font-size:13px;font-weight:600;border:1px solid rgba(245,158,11,.25)">📊 16 场考试中 14 场出现</span>
+<span style="background:rgba(16,185,129,.15);color:#34d399;padding:5px 14px;border-radius:20px;font-size:13px;font-weight:600;border:1px solid rgba(16,185,129,.25)">⭐ 本讲占客观题 7.3%</span>
+</div></div>
+<section id="step1">
+<h2 class="section-num"><span class="num-badge">1</span> 一、生活引入</h2>
+<div class="card accent">
+<div class="card-title">🎯 本节学习目标</div>
+<ul>
+<li>判断一条赋值语句是否合法：左边必须是变量</li>
+<li>分清 a++ 与 ++a 的取值时机</li>
+<li>看懂复合赋值与 =+ 的区别</li>
+<li>知道逗号表达式的值是最后一个，a&lt;b&lt;c 不是连比</li>
+</ul>
+</div>
+<h3>1.1 赋值号像「倒水」</h3>
+<p><code class="inline-code">a = 3</code> 是把 3 倒进 a 这只杯子。左边必须是一只杯子（变量），右边可以是任何能算出值的东西。</p>
+<p><code class="inline-code">a + c = b + c</code> 错在哪？左边不是一个杯子，而是「两只杯子加起来」——没法往里倒水。</p>
+<div class="highlight-box">
+<div class="hb-title">🔑 一句话记住</div>
+<p><strong>赋值号左边只能是变量；赋值表达式本身也有值，值就是右边算出来的结果。</strong></p>
+</div>
+<h3>1.2 <code class="inline-code">a++</code> 和 <code class="inline-code">++a</code> 差在哪</h3>
+<p>想象 a 手里有 5 块钱：</p>
+<ul>
+<li><code class="inline-code">a++</code>：先把 5 块给你，自己再去挣 1 块（你拿到 5，a 有 6）</li>
+<li><code class="inline-code">++a</code>：先挣 1 块，再把 6 块给你（你拿到 6，a 有 6）</li>
+</ul>
+<p>所以 <code class="inline-code">cout &lt;&lt; a++</code> 输出 5，<code class="inline-code">cout &lt;&lt; ++a</code> 输出 6。</p>
+</section>
+<section id="step2">
+<h2 class="section-num"><span class="num-badge">2</span> 二、核心概念</h2>
+<h3>2.1 复合赋值对照表</h3>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>写法</th>
+<th>展开</th>
+<th>a=6 时</th>
+</tr></thead>
+<tbody>
+<tr><td><code class="inline-code">a += 3</code></td><td><code class="inline-code">a = a + 3</code></td><td>9</td></tr>
+<tr><td><code class="inline-code">a -= 3</code></td><td><code class="inline-code">a = a - 3</code></td><td>3</td></tr>
+<tr><td><code class="inline-code">a *= 3</code></td><td><code class="inline-code">a = a * 3</code></td><td>18</td></tr>
+<tr><td><code class="inline-code">a /= 3</code></td><td><code class="inline-code">a = a / 3</code></td><td>2</td></tr>
+<tr><td><code class="inline-code">a %= 4</code></td><td><code class="inline-code">a = a % 4</code></td><td>2</td></tr>
+<tr><td><code class="inline-code">a =+ 3</code></td><td><code class="inline-code">a = +3</code></td><td>3</td></tr>
+</tbody></table></div>
+<h3>2.2 自增自减四种形态</h3>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>写法</th>
+<th>表达式的值</th>
+<th>变量变化</th>
+</tr></thead>
+<tbody>
+<tr><td><code class="inline-code">a++</code></td><td>原值</td><td>+1</td></tr>
+<tr><td><code class="inline-code">++a</code></td><td>新值</td><td>+1</td></tr>
+<tr><td><code class="inline-code">a--</code></td><td>原值</td><td>−1</td></tr>
+<tr><td><code class="inline-code">--a</code></td><td>新值</td><td>−1</td></tr>
+</tbody></table></div>
+<h3>2.3 逻辑运算的真值表</h3>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th><code class="inline-code">x</code></th>
+<th><code class="inline-code">y</code></th>
+<th><code class="inline-code">x &amp;&amp; y</code></th>
+<th>`x \</th>
+<th>\</th>
+<th>y`</th>
+<th><code class="inline-code">!x</code></th>
+</tr></thead>
+<tbody>
+<tr><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td></tr>
+<tr><td>0</td><td>非0</td><td>0</td><td>1</td><td>1</td></tr>
+<tr><td>非0</td><td>0</td><td>0</td><td>1</td><td>0</td></tr>
+<tr><td>非0</td><td>非0</td><td>1</td><td>1</td><td>0</td></tr>
+</tbody></table></div>
+</section>
+<section id="step3">
+<h2 class="section-num"><span class="num-badge">3</span> 三、语法详解</h2>
+<h3>3.1 逗号表达式的执行顺序</h3>
+<div class="code-block"><span class="lang-tag">CPP</span>
+<pre><code class="language-cpp">int X = 3;
+cout &lt;&lt; (X = 3, X++, ++X);
+// 第 1 步 X = 3      → X = 3，值 3
+// 第 2 步 X++        → 值 3，X = 4
+// 第 3 步 ++X        → X = 5，值 5
+// 整个表达式取最后一个值 → 输出 5</code></pre></div>
+<h3>3.2 条件运算符</h3>
+<div class="code-block"><span class="lang-tag">CPP</span>
+<pre><code class="language-cpp">int flag;
+int r = ('1' + '1' == '2') ? (flag = 1) : (flag = 2);
+// '1'+'1' = 98，'2' = 50 → 98 == 50 为假
+// 走 else 分支：flag = 2，r = 2</code></pre></div>
+<h3>3.3 交换两个变量的三种写法</h3>
+<div class="code-block"><span class="lang-tag">CPP</span>
+<pre><code class="language-cpp">// 写法一：临时变量（最稳）
+int temp = a; a = b; b = temp;
+
+// 写法二：加减法
+a = a + b; b = a - b; a = a - b;
+
+// 写法三：错误示范
+a, b = b, a;   // 逗号表达式，b 被赋成 a 的值，a 没变</code></pre></div>
+</section>
+<section id="step4">
+<h2 class="section-num"><span class="num-badge">4</span> 四、手工模拟</h2>
+<h3>4.1 手推 <code class="inline-code">++a += 3</code></h3>
+<p>题目：<code class="inline-code">int a = 16; ++a += 3;</code> 之后 a 是多少？</p>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>步骤</th>
+<th>计算</th>
+<th>a 的值</th>
+</tr></thead>
+<tbody>
+<tr><td>初始</td><td></td><td>16</td></tr>
+<tr><td><code class="inline-code">++a</code></td><td>a 先加 1</td><td>17</td></tr>
+<tr><td><code class="inline-code">+= 3</code></td><td>17 + 3</td><td>20</td></tr>
+</tbody></table></div>
+<h3>4.2 手推 <code class="inline-code">(++X)++</code></h3>
+<p>题目：<code class="inline-code">int X = 8; cout &lt;&lt; (++X)++;</code> 输出什么？X 最后是几？</p>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>步骤</th>
+<th>计算</th>
+<th>X</th>
+<th>表达式值</th>
+</tr></thead>
+<tbody>
+<tr><td>初始</td><td></td><td>8</td><td>—</td></tr>
+<tr><td><code class="inline-code">++X</code></td><td>先加 1，返回变量本身</td><td>9</td><td>9</td></tr>
+<tr><td>再 <code class="inline-code">++</code></td><td>后置自增，返回原值</td><td>10</td><td>9</td></tr>
+<tr><td>输出</td><td></td><td>10</td><td>9</td></tr>
+</tbody></table></div>
+</section>
+<section id="step5">
+<h2 class="section-num"><span class="num-badge">5</span> 五、常见陷阱</h2>
+<div class="warning-box">
+<div class="wb-title">🚨 赋值号左边必须是变量</div>
+<p><code class="inline-code">a + c = b + c</code> 不合法，<code class="inline-code">3 = a</code> 也不合法。左边只要不是单个变量，语法就错。</p>
+</div>
+<div class="warning-box">
+<div class="wb-title">🚨 <code class="inline-code">=+</code> 不是 <code class="inline-code">+=</code></div>
+<p><code class="inline-code">a =+ 1</code> 等价于 <code class="inline-code">a = +1</code>，把 a 赋成 1。写成 <code class="inline-code">a += 1</code> 才是加 1。符号顺序一反，结果天差地别。</p>
+</div>
+<div class="warning-box">
+<div class="wb-title">🚨 <code class="inline-code">a &lt; b &lt; c</code> 不是连比</div>
+<p>它先算 <code class="inline-code">a &lt; b</code> 得到 0 或 1，再拿这个 0/1 和 c 比较。数学上的「a 小于 b 且 b 小于 c」在 C++ 里要写成 <code class="inline-code">a &lt; b &amp;&amp; b &lt; c</code>。</p>
+</div>
+<div class="warning-box">
+<div class="wb-title">🚨 <code class="inline-code">!!N</code> 不是 N</div>
+<p><code class="inline-code">!N</code> 把非 0 变 0、0 变 1，<code class="inline-code">!!N</code> 再取反一次，结果恒为 0 或 1，不是 N 本身。</p>
+</div>
+<div class="warning-box">
+<div class="wb-title">🚨 逗号表达式只取最后一个值</div>
+<p><code class="inline-code">cout &lt;&lt; (3, 2)</code> 输出 2；<code class="inline-code">(X=3, X++, ++X)</code> 输出 5。写的时候一定要加括号，否则 <code class="inline-code">cout &lt;&lt; 3, 2</code> 是两条语句。</p>
+</div>
+</section>
+<section id="step6">
+<h2 class="section-num"><span class="num-badge">6</span> 六、真题实战</h2>
+<div class="card primary">
+<div class="card-title">📊 本讲真题概览</div>
+<p style="margin-bottom:4px">覆盖 2023年3月 ~ 2026年12月 共 <strong>14 场</strong>考试，含 <strong>18 道选择题</strong> + <strong>11 道判断题</strong>，共 29 题。</p>
+<p style="margin:0;font-size:14px;color:var(--text-tertiary)">提示：点击「显示答案」按钮查看答案及解析。建议先自己做一遍再看。</p>
+</div>
+<div class="card flat" style="border-left:4px solid var(--purple);background:var(--purple-light)">
+<div class="card-title" style="color:var(--purple-dark)">🔹 赋值与复合赋值（11 题）</div>
+<p>先看左边是不是变量，再看运算符是不是写反（+= 与 =+）。</p>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 1（2023年3月第7题）</div>
+<p>如果 a、b 和 c 都是 int 类型的变量，下列哪个语句不符合 C++语法?（　　）</p>
+<p>A. c = a + b;</p>
+<p>B. c += a + b;</p>
+<p>C. c = a = b;</p>
+<p>D. c = a ++ b;</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：D</strong><br>解析：<code class="inline-code">c = a ++ b;</code> 里 <code class="inline-code">a ++ b</code> 不是合法表达式（<code class="inline-code">++</code> 只能作用于变量，不能夹在两个变量中间当加号用），所以整句语法错误。A、B、C 都合法。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 2（2023年3月判断第8题）</div>
+<p>如果 a 为 int 类型的变量，则赋值语句 a = a + 3;是错误的，因为这条语句会导致 a 无意义。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：<code class="inline-code">a = a + 3;</code> 完全合法：先算右边 a+3，再把结果赋回 a。赋值号右边可以是任何表达式，说它「错误」是错的。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 3（2023年6月第7题）</div>
+<p>如果 a、b 和 c 都是 int 类型的变量，下列哪个语句不符合 C++语法?( )（　　）</p>
+<p>A. a = (b == c);</p>
+<p>B. b = 5.5;</p>
+<p>C. c = a + b + c;</p>
+<p>D. a + c = b + c;</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：D</strong><br>解析：<code class="inline-code">a + c = b + c;</code> 左边是加法表达式，不是变量，赋值号左边必须是变量，所以不合法。A 把比较结果赋给 a、B 把小数赋给 int、C 是普通赋值，都合法。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 4（2023年6月第13题）</div>
+<p>在下列代码的横线处填写（　　）,使得输出是“20 10”。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+int main() {
+    int a = 10, b = 20;
+    a = ________;          // 在此处填入代码
+    b = a + b;
+    a = b - a;
+    cout &lt;&lt; a &lt;&lt; " " &lt;&lt; b &lt;&lt; endl;
+    return 0;
+}</code></pre></div>
+<p>A. a + b</p>
+<p>B. b</p>
+<p>C. a - b</p>
+<p>D. b - a</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：C</strong><br>解析：要把 a、b 交换，利用 b = a + b、a = b - a 这两步，第一步 a 必须先变成 <code class="inline-code">a - b</code>（即 10 − 20 = −10），这样 b 才能算出 10、a 才能还原成 20。填 <code class="inline-code">a - b</code>，输出 <code class="inline-code">20 10</code>。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 5（2023年9月第6题）</div>
+<p>对 int 类型的变量 a 、 b 、 c ,下列语句不符合C++语法是（　　）。</p>
+<p>A. c += 5;</p>
+<p>B. b = c % 2.5;</p>
+<p>C. a = (b = 3, c = 4, b + c);</p>
+<p>D. a -= a = (b = 6)<br>(c = 2);</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：<code class="inline-code">b = c % 2.5;</code> 里 <code class="inline-code">%</code> 的操作数是 double，取模只能用于整数，编译报错。A 是复合赋值，C 是逗号表达式，D 是连续赋值，都合法。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 6（2025年6月第7题）</div>
+<p>定义整型变量 int a=16 ,则执行 ++a += 3 之后，a的值会是（　　）。</p>
+<p>A. 3</p>
+<p>B. 17</p>
+<p>C. 19</p>
+<p>D. 20</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：D</strong><br>解析：<code class="inline-code">++a += 3</code> 先执行 <code class="inline-code">++a</code>（a 从 16 变 17），再对 17 做 <code class="inline-code">+= 3</code>，得 20。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 7（2025年12月第6题）</div>
+<p>下面的C++代码执行后，其输出是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">a = 3;
+b = a = 4;
+printf("%d %d", a, b);</code></pre></div>
+<p>A. 4 4</p>
+<p>B. 3 3</p>
+<p>C. 3 4</p>
+<p>D. 4 3</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：A</strong><br>解析：<code class="inline-code">b = a = 4;</code> 从右往左：a 先被赋成 4，整个 <code class="inline-code">a = 4</code> 的值是 4，再赋给 b。所以 a、b 都是 4，输出 <code class="inline-code">4 4</code>。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 8（2026年6月第8题）</div>
+<p>阅读如下 C++ 代码，下列说法错误的是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int cnt = 0;
+for (int i = 0; i &lt; 5; i++)
+    cnt += 1;
+cout &lt;&lt; cnt;</code></pre></div>
+<p>A. 将 cnt += 1 修改为 cnt = cnt + 1 ,执行效果相同</p>
+<p>B. 将 cnt += 1 修改为 cnt = 1 + cnt ,执行效果相同</p>
+<p>C. 将 cnt += 1 修改为 cnt =+ 1 ,执行效果相同</p>
+<p>D. 将 cnt += 1 修改为 cnt = + 1 + cnt ,执行效果相同</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：C</strong><br>解析：<code class="inline-code">cnt =+ 1</code> 等价于 <code class="inline-code">cnt = +1</code>，把 cnt 赋成 1，每轮都重置，最后输出 1 而不是 5，执行效果不同。A、B、D 都是等价的加法写法，效果相同。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 9（2026年6月第9题）</div>
+<p>如下 C++ 代码执行后输出是 1 2 3 4 5 6 7 8 9 10 11 5 6 7 8 9 10 11 5 6 7 8 9 10 11 5 6 7 8 9 10 11 5 6 7 。横线处应该先后依次填入的运算符是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int num = 1;
+for (int i = 0; i &lt; 35; i++) {
+    printf("%d ", num);
+    if (num _______ 10)
+        num _______ 2;
+    else
+        num _______ 1;
+}</code></pre></div>
+<p>A. &gt; /= +=</p>
+<p>B. &gt;= %= +=</p>
+<p>C. &gt; %= +=</p>
+<p>D. &gt; /= =+</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：A</strong><br>解析：要输出 1、2、3……依次递增，先用 <code class="inline-code">&gt;</code> 判断「超过 10 没有」，超过就把 num 除以 2 折回（<code class="inline-code">/=</code>），没超过就加 1（<code class="inline-code">+=</code>）。所以三个空依次是 <code class="inline-code">&gt;</code>、<code class="inline-code">/=</code>、<code class="inline-code">+=</code>。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 10（2026年9月第7题）</div>
+<p>执行下面代码后，b 的值会是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int b = 8;
+++b *= 2 + 1;</code></pre></div>
+<p>A. 18</p>
+<p>B. 17</p>
+<p>C. 19</p>
+<p>D. 27</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：D</strong><br>解析：<code class="inline-code">++b *= 2 + 1</code> 先算 <code class="inline-code">++b</code>（b 从 8 变 9），右边 2+1 = 3，再做 <code class="inline-code">9 *= 3</code> 得 27。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 26（2026年12月第11题）</div>
+<p>下列 C++ 代码用于求 1 到正整数 N 的和。相关说法，错误的是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int N, tot, i;
+cout &lt;&lt; "请输入正整数N:";
+cin &gt;&gt; N;
+tot = 0;
+i = 1;
+while (i &lt;= N) {
+    tot += i;
+    i += 1;
+}
+cout &lt;&lt; tot;</code></pre></div>
+<p>A. 将 tot += i 修改为 tot = tot + i ，程序的功能不变</p>
+<p>B. 将 tot += i 修改为 tot = i + tot ，程序的功能不变</p>
+<p>C. 将 i += 1 修改为 i = i + 1 ，程序的功能不变</p>
+<p>D. 将 i = 1 删除，程序的功能不变</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：D</strong><br>解析：<code class="inline-code">tot += i</code> 等价于 <code class="inline-code">tot = tot + i</code>，由加法交换律也等价于 <code class="inline-code">tot = i + tot</code>；<code class="inline-code">i += 1</code> 等价于 <code class="inline-code">i = i + 1</code>，三种改法功能都不变。若删去 <code class="inline-code">i = 1</code>，循环变量 i 没有初值，<code class="inline-code">while (i &lt;= N)</code> 的判断结果不可预料，程序无法正确求和，所以错误的是 D。</div></div>
+</div>
+<div class="card flat" style="border-left:4px solid var(--purple);background:var(--purple-light)">
+<div class="card-title" style="color:var(--purple-dark)">🔹 自增自减与交换（7 题）</div>
+<p>++ 在前先加，在后后加；交换变量三种写法要能分辨对错。</p>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 11（2025年6月第8题）</div>
+<p>C++的 int 类型变量 X 的值为8,如果执行 cout &lt;&lt; (++X)++; ,则输出和执行后 X 的值分别是（　　）。</p>
+<p>A. 8 9</p>
+<p>B. 9 9</p>
+<p>C. 9 10</p>
+<p>D. 编译错误，无法执行</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：C</strong><br>解析：<code class="inline-code">(++X)++</code> 中 <code class="inline-code">++X</code> 先把 X 变成 9 并返回变量本身，后面的 <code class="inline-code">++</code> 再把 X 变成 10。整个表达式的值是 9，执行后 X 是 10，输出 <code class="inline-code">9 10</code>。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 12（2025年6月第14题）</div>
+<p>试图编译并执行下面C++代码，下面描述正确的是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">float x;
+x = 101;
+x++;
+cout &lt;&lt; ++x;</code></pre></div>
+<p>A. 输出 101</p>
+<p>B. 输出 102</p>
+<p>C. 输出 103</p>
+<p>D. 编译将报错，无法执行</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：C</strong><br>解析：x = 101，<code class="inline-code">x++</code> 后 x = 102；<code class="inline-code">cout &lt;&lt; ++x</code> 先自增到 103 再输出，所以输出 103。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 13（2025年9月第12题）</div>
+<p>下面C++代码用于交换两个正整数a和b的值，不能实现交换的代码是（　　）。</p>
+<p>A. cout &lt;&lt; "输入第一个正整数：";<br>cin &gt;&gt; a;<br>cout &lt;&lt;"输入第二个正整数：";<br>cin &gt;&gt; b;<br>temp = a;<br>a = b;<br>b = temp;<br>cout &lt;&lt; "a=" &lt;&lt; a &lt;&lt; " b=" &lt;&lt; b &lt;&lt; endl;</p>
+<p>B. cout &lt;&lt; "输入第一个正整数：";<br>cin &gt;&gt; a;<br>cout &lt;&lt;"输入第二个正整数：";<br>cin &gt;&gt; b;<br>b = a - b;<br>a = a - b;<br>b = a + b;<br>cout &lt;&lt; "a=" &lt;&lt; a &lt;&lt; " b=" &lt;&lt; b &lt;&lt; endl;</p>
+<p>C. cout &lt;&lt; "输入第一个正整数：";<br>cin &gt;&gt; a;<br>cout &lt;&lt;"输入第二个正整数：";<br>cin &gt;&gt; b;<br>a = a + b;<br>b = a - b;<br>a = a - b;<br>cout &lt;&lt; "a=" &lt;&lt; a &lt;&lt; " b=" &lt;&lt; b &lt;&lt; endl;</p>
+<p>D. cout &lt;&lt; "输入第一个正整数：";<br>cin &gt;&gt; a;<br>cout &lt;&lt;"输入第二个正整数：";<br>cin &gt;&gt; b;<br>a, b = b, a;<br>cout &lt;&lt; "a=" &lt;&lt; a &lt;&lt; " b=" &lt;&lt; b &lt;&lt; endl;</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：D</strong><br>解析：A 借助 temp 完成交换；B 用加减法交换（b = a−b、a = a−b、b = a+b），三步也对；C 用 a = a+b、b = a−b、a = a−b，也对。D 写 <code class="inline-code">a, b = b, a;</code> 是逗号表达式，只把 b 赋成 a 的值，a 没变，交换失败。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 14（2025年12月第4题）</div>
+<p>X 是C++的整型变量，则 cout &lt;&lt; (X=3, X++, ++X); 执行后的输出是（　　）。</p>
+<p>A. 3</p>
+<p>B. 4</p>
+<p>C. 5</p>
+<p>D. 不确定</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：C</strong><br>解析：<code class="inline-code">X = 3</code> 把 X 赋成 3，值为 3；<code class="inline-code">X++</code> 返回 3，X 变 4；<code class="inline-code">++X</code> 先变 5 再返回 5。逗号表达式取最后一个，输出 5。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 15（2026年3月第5题）</div>
+<p>整型变量 a 、 b 的初值都是 4,则下面的C++代码执行后的输出是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">a, b = 3, 4;
+cout &lt;&lt; (a + 2) &lt;&lt; (b - 2) &lt;&lt; endl;
+cout &lt;&lt; a &lt;&lt; b &lt;&lt; endl;</code></pre></div>
+<p>A. 61 / 43</p>
+<p>B. 52 / 34</p>
+<p>C. 62 / 44</p>
+<p>D. 62 / 32</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：A</strong><br>解析：<code class="inline-code">a, b = 3, 4;</code> 是逗号表达式：先算 a（值 4，不变），再执行 <code class="inline-code">b = 3</code>，再算 4。所以 b 变成 3，a 仍是 4。第一行输出 <code class="inline-code">(a+2)</code> 和 <code class="inline-code">(b-2)</code> 即 6 和 1，拼成 <code class="inline-code">61</code>；第二行输出 a、b 即 <code class="inline-code">43</code>。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 16（2026年9月判断第7题）</div>
+<p>试图编译并执行下面 C++ 代码，会输出 2 。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">float z = 12.0;
+z = z / 4;
+z--;
+cout &lt;&lt; z++;</code></pre></div>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：z = 12.0，<code class="inline-code">z / 4</code> 得 3.0，<code class="inline-code">z--</code> 后 z = 2.0，<code class="inline-code">cout &lt;&lt; z++</code> 先输出 2（float 的 2.0 打印为 2），再自增到 3.0。输出确实是 2。说法正确。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 28（2026年12月判断第4题）</div>
+<p>以下 C++ 代码执行后会输出 3 4 ，即整型变量 a 和 b 的值发生了交换，因为 a 大于 b 。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int a, b;
+a, b = 4, 3;
+if (a &gt; b) {
+    a = b;
+    b = a;
+}
+cout &lt;&lt; a &lt;&lt; ' ' &lt;&lt; b;</code></pre></div>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：一是 <code class="inline-code">a, b = 4, 3;</code> 并没有给 a 赋值，a 未初始化；二是即使 a &gt; b 成立，执行 <code class="inline-code">a = b; b = a;</code> 后 b 又被改成 a 已经存下的原 b 值，两个变量会变成相同的数，并不能交换（交换要用临时变量或加减法三步）。说法错误。</div></div>
+</div>
+<div class="card flat" style="border-left:4px solid var(--purple);background:var(--purple-light)">
+<div class="card-title" style="color:var(--purple-dark)">🔹 关系、逻辑与逗号表达式（11 题）</div>
+<p>关系运算只产生 0 和 1，但可以和算术混用；逗号表达式取最后一个。</p>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 17（2023年9月第3题）</div>
+<p>C++表达式 2 - 1 &amp;&amp; 2 % 10 的值是（　　）。</p>
+<p>A. 0</p>
+<p>B. 1</p>
+<p>C. 2</p>
+<p>D. 3</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：先算 <code class="inline-code">2 - 1 = 1</code>，再算 <code class="inline-code">2 % 10 = 2</code>，<code class="inline-code">1 &amp;&amp; 2</code> 两边都非 0，结果为真，即 1。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 18（2023年9月第5题）</div>
+<p>在C++语言中，int 类型的变量 x 、 y 、 z 的值分别为 2 、 4 、 6 ,以下表达式的值为真的是（　　）。</p>
+<p>A. x &gt; y || x &gt; z</p>
+<p>B. x != z - y</p>
+<p>C. z &gt; y + x</p>
+<p>D. x &lt; y || !x &lt; z</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：D</strong><br>解析：x=2、y=4、z=6。A：2&gt;4 假、2&gt;6 假，全假；B：<code class="inline-code">x != z - y</code> 即 2 != 2，假；C：6 &gt; 6 假；D：<code class="inline-code">x &lt; y</code> 真（2&lt;4），<code class="inline-code">||</code> 短路，整体为真。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 19（2023年12月判断第7题）</div>
+<p>C++表达式 ('1'+'1'=='2'? flag=1:flag=2) 的结果值和表达式 (flag==2) 的相同。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：<code class="inline-code">'1' + '1'</code> 是 49+49 = 98，<code class="inline-code">'2'</code> 是 50，98 == 50 为假，条件运算符走 <code class="inline-code">flag = 2</code> 分支，表达式值是 2（赋的值）。而 <code class="inline-code">(flag == 2)</code> 是真，值为 1。2 ≠ 1，说法错误。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 20（2024年6月判断第9题）</div>
+<p>C++中定义变量 int N ,则表达式 (!!N) 的值也是 N 的值。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：<code class="inline-code">!N</code> 把非 0 变成 0，再 <code class="inline-code">!0</code> 变成 1，所以 <code class="inline-code">!!N</code> 的结果恒为 1（N 非 0 时），不是 N 本身。说法错误。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 21（2024年9月判断第10题）</div>
+<p>C++中，定义变量 int a=5,b=4,c=3 ,则表达式 (a&lt;b&lt;c) 的值为逻辑假。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：<code class="inline-code">a &lt; b &lt; c</code> 从左往右：先算 <code class="inline-code">5 &lt; 4</code> 得 0，再算 <code class="inline-code">0 &lt; 3</code> 得 1，结果是逻辑<strong>真</strong>，不是假。说法错误。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 22（2024年12月第4题）</div>
+<p>C++ 表达式 -12 - 3 * 2 &amp;&amp; 2 的值是（　　）。</p>
+<p>A. 0</p>
+<p>B. 1</p>
+<p>C. 6</p>
+<p>D. 9</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：先算 <code class="inline-code">3 * 2 = 6</code>，<code class="inline-code">-12 - 6 = -18</code>（非 0，视为真），<code class="inline-code">-18 &amp;&amp; 2</code> 两边都非 0，结果为 1。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 23（2025年6月判断第2题）</div>
+<p>如果N是C++的整型变量，值为5,则表达式 (N + !N) 的值为4。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：N = 5，<code class="inline-code">!N = 0</code>，<code class="inline-code">N + !N = 5 + 0 = 5</code>，不是 4。说法错误。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 24（2025年6月判断第10题）</div>
+<p>X是C++的整型变量，则表达式 3 &lt; X &lt; 5 求值结果是4。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：<code class="inline-code">3 &lt; X &lt; 5</code> 先算 <code class="inline-code">3 &lt; X</code> 得 1（X 是整数时只要 X&gt;3 就得 1），再算 <code class="inline-code">1 &lt; 5</code> 得 1，结果是 1，不是 4。说法错误。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 25（2026年6月判断第9题）</div>
+<p>如果 a 是 C++ 的整型变量，值为 4 ,则表达式 (a % 2 == 0) + (a / 2) 的值为 4 。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：a = 4：<code class="inline-code">a % 2 == 0</code> 为真，值 1；<code class="inline-code">a / 2</code> 得 2；1 + 2 = 3，不是 4。说法错误。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 27（2026年12月判断第3题）</div>
+<p>下列 C++ 代码执行后，会输出 true 。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int a, b;
+a, b = 4, 3;
+cout &lt;&lt; (a == b);</code></pre></div>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：<code class="inline-code">a, b = 4, 3;</code> 是逗号表达式，只把 4 赋给了 b，a 没有初始化，里面是随机值；<code class="inline-code">a == b</code> 一般也不成立，输出 0（即使成立，cout 默认也只输出 1，要输出 true 需加 <code class="inline-code">boolalpha</code>）。说法错误。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 29（2026年12月判断第7题）</div>
+<p>求两个正整数 a 和 b 的最大公约数可以用所谓的“辗转相除法”来找到，代码 1 是其实现，则代码 2 与代码 1 的功能相同。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">// 代码1
+cout &lt;&lt; "请输入第一个正整数：";
+cin &gt;&gt; a;
+cout &lt;&lt; "请输入第二个正整数：";
+cin &gt;&gt; b;
+int temp;
+while (b != 0) {
+    temp = a % b;
+    a = b;
+    b = temp;
+}
+printf("最大公约数是：%d\n", a);</code></pre></div>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">// 代码2
+cout &lt;&lt; "请输入第一个正整数：";
+cin &gt;&gt; a;
+cout &lt;&lt; "请输入第二个正整数：";
+cin &gt;&gt; b;
+while (b != 0)
+    a, b = b, a % b;
+printf("最大公约数是：%d\n", a);</code></pre></div>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：代码 1 用 <code class="inline-code">temp = a % b; a = b; b = temp;</code> 三步更新，是标准辗转相除。代码 2 的 <code class="inline-code">a, b = b, a % b;</code> 是逗号表达式，只做了 <code class="inline-code">b = b</code> 和计算 <code class="inline-code">a % b</code>，a、b 都没有按预期更新，循环无法推进，不能求最大公约数。说法错误。</div></div>
+</div>
+</section>
+<section id="cheatsheet"><hr class="divider">
+<h2 class="section-num"><span class="num-badge">📋</span> 知识速查卡</h2>
+<h3>自增自减速查</h3>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>写法</th>
+<th>表达式值</th>
+<th>变量</th>
+</tr></thead>
+<tbody>
+<tr><td><code class="inline-code">a++</code></td><td>原值</td><td>+1</td></tr>
+<tr><td><code class="inline-code">++a</code></td><td>新值</td><td>+1</td></tr>
+<tr><td><code class="inline-code">a--</code></td><td>原值</td><td>−1</td></tr>
+<tr><td><code class="inline-code">--a</code></td><td>新值</td><td>−1</td></tr>
+<tr><td><code class="inline-code">++a += 3</code></td><td>—</td><td>+4</td></tr>
+<tr><td><code class="inline-code">(++X)++</code></td><td>X+1</td><td>+2</td></tr>
+</tbody></table></div>
+<h3>赋值合法性</h3>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>写法</th>
+<th>合法？</th>
+</tr></thead>
+<tbody>
+<tr><td><code class="inline-code">c = a + b;</code></td><td>✅</td></tr>
+<tr><td><code class="inline-code">c += a + b;</code></td><td>✅</td></tr>
+<tr><td><code class="inline-code">c = a = b;</code></td><td>✅</td></tr>
+<tr><td><code class="inline-code">c = a ++ b;</code></td><td>❌</td></tr>
+<tr><td><code class="inline-code">a + c = b + c;</code></td><td>❌</td></tr>
+<tr><td><code class="inline-code">b = c % 2.5;</code></td><td>❌（取模不能用于小数）</td></tr>
+</tbody></table></div>
+<h3>逻辑运算结果</h3>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>表达式</th>
+<th>结果</th>
+</tr></thead>
+<tbody>
+<tr><td><code class="inline-code">2 - 1 &amp;&amp; 2 % 10</code></td><td>1</td></tr>
+<tr><td><code class="inline-code">-12 - 3*2 &amp;&amp; 2</code></td><td>1</td></tr>
+<tr><td><code class="inline-code">!5</code></td><td>0</td></tr>
+<tr><td><code class="inline-code">!!5</code></td><td>1</td></tr>
+<tr><td><code class="inline-code">3 &lt; 4 &lt; 5</code></td><td>1</td></tr>
+<tr><td><code class="inline-code">5 &lt; 4 &lt; 3</code></td><td>1（先得 0，0&lt;3 为真）</td></tr>
+</tbody></table></div>
+<div class="card danger">
+<div class="card-title">🦸 本章黄金法则</div>
+<ol>
+<li>赋值号左边只能是变量，a+c=b+c 这类写法必错。</li>
+<li>a++ 先取值后加 1，++a 先加 1 后取值。</li>
+<li>=+ 是「赋值 + 正号」，与 += 完全是两件事。</li>
+<li>逗号表达式只取最后一个值，写的时候要加括号。</li>
+<li>a&lt;b&lt;c 不是连比，它先算 a&lt;b 得 0/1，再和 c 比。</li>
+</ol>
+</div>
+</section>
+</div></main>
+<button class="back-to-top" id="backToTop">↑</button>
+<script>
+const navLinks=document.querySelectorAll('.nav-link');const secs=[];
+navLinks.forEach(l=>{const h=l.getAttribute('href');if(h&&h.startsWith('#')){const e=document.getElementById(h.slice(1));if(e)secs.push({el:e,link:l})}});
+function updateActive(){const sy=window.scrollY+80;let cur=secs[0];for(const s of secs){if(s.el.offsetTop<=sy)cur=s}for(const s of secs)s.link.classList.remove('active');if(cur)cur.link.classList.add('active')}
+window.addEventListener('scroll',updateActive);window.addEventListener('load',updateActive);
+const b=document.getElementById('backToTop');window.addEventListener('scroll',()=>b.classList.toggle('visible',window.scrollY>500));b.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+const mt=document.getElementById('menuToggle'),sb=document.getElementById('sidebar');mt.addEventListener('click',()=>{sb.classList.toggle('open');mt.textContent=sb.classList.contains('open')?'✕':'☰'});navLinks.forEach(l=>{l.addEventListener('click',()=>{if(window.innerWidth<=900){sb.classList.remove('open');mt.textContent='☰'}})});
+function toggleAnswer(b){const c=b.nextElementSibling;const o=c.classList.contains('open');if(o){c.classList.remove('open');b.classList.remove('open');b.innerHTML='<span class=\"arrow\">▶</span> 显示答案'}else{c.classList.add('open');b.classList.add('open');b.innerHTML='<span class=\"arrow\">▶</span> 隐藏答案'}}
+
+// Card Color Cycling
+document.addEventListener('DOMContentLoaded',function(){const colors=['purple','pink','teal','indigo','orange'];const cards=document.querySelectorAll('#step6>.card.success');cards.forEach((card,i)=>{card.classList.remove('success');card.classList.add(colors[i%colors.length])})});
+</script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    document.querySelectorAll('pre code').forEach(function(block) {
+        hljs.highlightElement(block);
+    });
+});
+</script>
+</body></html>

@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>GESP七级培训 · 二维动态规划</title>
+<style>
+:root{--bg:#fafbfc;--surface:#ffffff;--surface-alt:#f8f9fb;--text:#1a1d28;--text-secondary:#5a6072;--text-tertiary:#8b8fa3;--border:#e4e7ed;--border-light:#eef0f4;--primary:#4f6ef7;--primary-light:#eef2ff;--primary-dark:#3b54d4;--accent:#f59e0b;--accent-light:#fffbeb;--accent-dark:#d97706;--success:#10b981;--success-light:#ecfdf5;--danger:#ef4444;--danger-light:#fef2f2;--font-mono:'SF Mono','Cascadia Code','Consolas','Monaco',monospace;--font-sans:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;--purple:#8b5cf6;--purple-light:#f5f3ff;--purple-dark:#6d28d9;--pink:#ec4899;--pink-light:#fdf2f8;--pink-dark:#be185d;--teal:#14b8a6;--teal-light:#f0fdfa;--teal-dark:#0d9488;--orange:#f97316;--orange-light:#fff7ed;--orange-dark:#c2410c;--indigo:#6366f1;--indigo-light:#eef2ff;--indigo-dark:#4338ca;--gray-50:#f8fafc;--gray-100:#f1f5f9;--gray-800:#1e293b;--shadow-sm:0 1px 2px rgba(0,0,0,.05);--shadow-md:0 4px 12px rgba(0,0,0,.08);--shadow-lg:0 8px 24px rgba(0,0,0,.12)}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}body{font-family:var(--font-sans);background:var(--bg);color:var(--text);line-height:1.7;display:flex;flex-direction:row;min-height:100vh}
+nav.sidebar{position:fixed;top:0;left:0;width:236px;height:100vh;overflow-y:auto;background:var(--surface);border-right:1px solid var(--border);padding:20px 0;z-index:100;flex-shrink:0}
+.sidebar-logo{display:flex;align-items:center;gap:10px;padding:0 20px 16px;border-bottom:1px solid var(--border);margin-bottom:12px;font-weight:700;font-size:15px;color:var(--primary)}.sidebar-logo .icon{font-size:22px}
+.nav-section{margin-bottom:8px}.nav-section-title{padding:6px 20px;font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--text-tertiary);font-weight:600}
+.nav-link{display:block;padding:7px 20px 7px 24px;font-size:13.5px;color:var(--text-secondary);text-decoration:none;border-left:3px solid transparent;transition:all .15s;cursor:pointer}
+.nav-link:hover{color:var(--primary);background:var(--surface-alt)}.nav-link.active{color:var(--primary);border-left-color:var(--primary);background:var(--primary-light);font-weight:600}
+main.main-content{margin-left:236px;flex:1;min-width:0}.content-wrapper{max-width:880px;margin:0 auto;padding:40px 48px 80px}
+h1{font-size:2.2rem;font-weight:800;line-height:1.3;margin-bottom:4px;color:var(--text)}h1 .sub{display:block;font-size:1rem;font-weight:400;color:var(--text-secondary);margin-top:6px}
+.subtitle-main{color:var(--text-tertiary);font-size:15px;margin-bottom:32px;padding-bottom:20px;border-bottom:1px solid var(--border)}
+h2.section-num{font-size:1.35rem;font-weight:700;margin:44px 0 16px;color:var(--text);display:flex;align-items:center;gap:10px;background:linear-gradient(to right,var(--primary-light),transparent);padding-left:16px;border-left:4px solid var(--primary);border-bottom:none;padding-bottom:0}
+h2 .num-badge{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:8px;background:var(--primary);color:#fff;font-size:14px;font-weight:700;flex-shrink:0}
+h3{font-size:1.1rem;font-weight:600;margin:28px 0 10px;color:var(--text)}h4{font-size:1rem;font-weight:600;margin:20px 0 8px;color:var(--text-secondary)}
+p{margin-bottom:14px;color:var(--text-secondary)}strong{color:var(--text);font-weight:600}
+ul,ol{margin:8px 0 16px;padding-left:24px;color:var(--text-secondary)}li{margin-bottom:6px}
+.card{border-radius:12px;padding:18px 22px;margin:20px 0;border:1.5px solid}
+.card.accent{background:var(--accent-light);border-color:var(--accent)}.card.accent .card-title{color:var(--accent-dark)}
+.card.primary{background:var(--primary-light);border-color:var(--primary)}.card.primary .card-title{color:var(--primary-dark)}
+.card.success{background:var(--success-light);border-color:var(--success)}.card.success .card-title{color:#047857}
+.card.danger{background:var(--danger-light);border-color:var(--danger)}.card.danger .card-title{color:#b91c1c}
+.card.purple{background:var(--purple-light);border-color:var(--purple)}.card.purple .card-title{color:var(--purple-dark)}
+.card.pink{background:var(--pink-light);border-color:var(--pink)}.card.pink .card-title{color:var(--pink-dark)}
+.card.teal{background:var(--teal-light);border-color:var(--teal)}.card.teal .card-title{color:var(--teal-dark)}
+.card.indigo{background:var(--indigo-light);border-color:var(--indigo)}.card.indigo .card-title{color:var(--indigo-dark)}
+.card.orange{background:var(--orange-light);border-color:var(--orange)}.card.orange .card-title{color:var(--orange-dark)}
+.card.flat{background:var(--surface);border-color:var(--border);box-shadow:var(--shadow-sm)}.card.flat .card-title{color:var(--text-secondary)}
+.highlight-box{border-radius:10px;padding:16px 20px;margin:18px 0;border-left:4px solid;background:linear-gradient(135deg,var(--primary-light),#fff);font-size:14.5px}.highlight-box.green{background:linear-gradient(135deg,var(--success-light),#fff);border-color:var(--success)}.highlight-box.yellow{background:linear-gradient(135deg,var(--accent-light),#fff);border-color:var(--accent)}.highlight-box.purple{background:linear-gradient(135deg,var(--purple-light),#fff);border-color:var(--purple)}.highlight-box.red{background:linear-gradient(135deg,var(--danger-light),#fff);border-color:var(--danger)}.highlight-box .hb-title{font-weight:700;font-size:14px;margin-bottom:6px;display:flex;align-items:center;gap:6px}.highlight-box p:last-child{margin-bottom:0}
+.think-box{background:linear-gradient(135deg,#f0f4ff,#fff);border:1.5px dashed var(--indigo);border-radius:12px;padding:16px 20px;margin:18px 0}.think-box .tb-title{font-weight:700;color:var(--indigo-dark);font-size:14px;margin-bottom:6px;display:flex;align-items:center;gap:6px}.think-box p:last-child{margin-bottom:0}
+.warning-box{background:var(--danger-light);border:1.5px solid var(--danger);border-radius:10px;padding:14px 18px;margin:18px 0;font-size:14px;color:#991b1b}.warning-box .wb-title{font-weight:700;font-size:14px;margin-bottom:4px;display:flex;align-items:center;gap:6px;color:#b91c1c}.warning-box p:last-child{margin-bottom:0}.warning-box .code-block{margin:10px 0}
+.tip-box{background:linear-gradient(135deg,var(--accent-light),#fff);border:1.5px solid var(--accent);border-radius:10px;padding:14px 18px;margin:18px 0;font-size:14px}.tip-box .tip-title{font-weight:700;font-size:14px;margin-bottom:4px;display:flex;align-items:center;gap:6px;color:var(--accent-dark)}.tip-box p:last-child{margin-bottom:0}
+.key-point{display:inline-block;background:linear-gradient(135deg,var(--primary-light),#e0e7ff);color:var(--primary-dark);font-weight:600;padding:1px 10px;border-radius:4px;font-size:inherit}.key-point.success{background:linear-gradient(135deg,var(--success-light),#d1fae5);color:#047857}.key-point.warn{background:linear-gradient(135deg,var(--accent-light),#fef3c7);color:var(--accent-dark)}.key-point.danger{background:linear-gradient(135deg,var(--danger-light),#fee2e2);color:#b91c1c}
+.card-title{font-weight:700;font-size:14px;margin-bottom:8px;text-transform:uppercase;letter-spacing:.3px}.card p:last-child{margin-bottom:0}
+.quote-box{background:var(--accent-light);border-left:4px solid var(--accent);padding:14px 18px;margin:18px 0;border-radius:0 8px 8px 0;font-size:14.5px;color:var(--text-secondary)}
+.table-wrapper{overflow-x:auto;margin:16px 0}table{width:100%;border-collapse:collapse;font-size:14px}
+thead th{background:var(--surface-alt);color:var(--text-secondary);font-weight:600;padding:10px 14px;text-align:left;border-bottom:2px solid var(--border);font-size:13px}
+tbody td{padding:10px 14px;border-bottom:1px solid var(--border-light);color:var(--text-secondary)}tbody tr:hover{background:var(--surface-alt)}
+.mono{font-family:var(--font-mono);color:var(--primary);font-size:13px}
+.code-block{background:#1e293b;border-radius:10px;margin:16px 0;overflow:hidden;position:relative}
+.code-block .lang-tag{position:absolute;top:8px;right:10px;font-size:11px;color:#94a3b8;background:#334155;padding:2px 8px;border-radius:4px;font-family:var(--font-mono)}
+.code-block pre{padding:18px 20px;overflow-x:auto;font-family:var(--font-mono);font-size:13.5px;line-height:1.6;color:#e2e8f0;margin:0}
+
+.inline-code{font-family:var(--font-mono);background:var(--surface-alt);padding:2px 6px;border-radius:4px;font-size:13px;color:var(--primary);border:1px solid var(--border-light)}
+hr.divider{border:none;border-top:1px solid var(--border);margin:32px 0}hr.divider.dashed{border-top-style:dashed}
+.back-to-top{position:fixed;bottom:28px;right:28px;width:44px;height:44px;border-radius:50%;background:var(--surface);border:1px solid var(--border);color:var(--text-secondary);font-size:20px;cursor:pointer;display:none;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.08);z-index:200;transition:all .2s}
+.back-to-top:hover{background:var(--primary);color:#fff;border-color:var(--primary)}.back-to-top.visible{display:flex}
+.goal-box{background:linear-gradient(135deg,var(--primary-light),#fff);border:1.5px solid var(--primary);border-radius:12px;padding:18px 22px;margin:20px 0}
+.goal-box h3{color:var(--primary-dark);margin-top:0;font-size:15px}.goal-box ul{margin-bottom:0}
+.tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:4px;font-weight:600;margin-right:4px}
+.tag-blue{background:var(--primary-light);color:var(--primary)}.tag-green{background:var(--success-light);color:var(--success)}.tag-red{background:var(--danger-light);color:var(--danger)}.tag-yellow{background:var(--accent-light);color:var(--accent-dark)}
+.answer-toggle{display:inline-flex;align-items:center;gap:6px;margin-top:12px;padding:7px 16px;border:1.5px solid var(--primary);border-radius:6px;background:var(--primary-light);color:var(--primary);font-size:13px;font-weight:600;cursor:pointer;transition:all .2s;font-family:var(--font-sans)}
+.answer-toggle:hover{background:var(--primary);color:#fff}.answer-toggle .arrow{display:inline-block;transition:transform .25s;font-size:12px}
+.answer-toggle.open .arrow{transform:rotate(90deg)}.answer-content{max-height:0;overflow:hidden;transition:max-height .35s ease-out,opacity .25s;opacity:0}
+.answer-content.open{max-height:600px;opacity:1}.answer-content .quote-box{margin-top:12px;margin-bottom:0}
+.vis{background:linear-gradient(135deg,#f0f4ff,#fff);border:1.5px dashed var(--primary);border-radius:12px;padding:16px;margin:16px 0;text-align:center}
+.vis svg{max-width:100%;height:auto}.vis-caption{font-size:13px;color:var(--text-tertiary);margin-top:8px}
+@media(max-width:900px){
+nav.sidebar{transform:translateX(-100%);transition:transform .3s}nav.sidebar.open{transform:translateX(0)}
+.menu-toggle{display:flex!important;position:fixed;top:14px;left:14px;z-index:300;width:40px;height:40px;border-radius:8px;background:var(--surface);border:1px solid var(--border);align-items:center;justify-content:center;font-size:20px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+main.main-content{margin-left:0;padding-top:10px}.content-wrapper{padding:24px 20px 60px}h1{font-size:1.7rem}}
+@media(min-width:901px){.menu-toggle{display:none}}
+nav.sidebar::-webkit-scrollbar{width:4px}nav.sidebar::-webkit-scrollbar-track{background:transparent}nav.sidebar::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}.content-wrapper>*{animation:fadeUp .4s ease-out}
+</style>
+<link rel="stylesheet" href="/vendor/highlight/atom-one-dark.min.css">
+<script src="/vendor/highlight/highlight.min.js"></script>
+</head><body>
+<button class="menu-toggle" id="menuToggle">☰</button>
+<nav class="sidebar" id="sidebar">
+<div class="sidebar-logo"><span class="icon">🧩</span> GESP 七级 · 二维 DP</div>
+<div class="nav-section"><div class="nav-section-title">教学流程</div>
+<a class="nav-link active" href="#step1">第一步：生活引入</a>
+<a class="nav-link" href="#step2">第二步：核心概念</a>
+<a class="nav-link" href="#step3">第三步：算法/代码讲解</a>
+<a class="nav-link" href="#step4">第四步：手工模拟</a>
+<a class="nav-link" href="#step5">第五步：常见陷阱</a>
+<a class="nav-link" href="#step6">第六步：真题实战</a>
+<a class="nav-link" href="#cheatsheet">速查表</a>
+</div>
+<div class="nav-section"><div class="nav-section-title">课程导航</div>
+<a class="nav-link" href="01-数学库函数.html">01 · 数学库常用函数</a>
+<a class="nav-link active" href="02-二维动态规划.html">02 · 二维动态规划</a>
+<a class="nav-link" href="03-动态规划最值优化.html">03 · DP 最值优化</a>
+<a class="nav-link" href="04-图的定义与遍历.html">04 · 图的定义与遍历</a>
+<a class="nav-link" href="05-图论基本算法.html">05 · 图论基本算法</a>
+<a class="nav-link" href="06-哈希表.html">06 · 哈希表</a>
+</div>
+</nav>
+<main class="main-content"><div class="content-wrapper">
+
+<div class="hero-section" style="text-align:center;padding:40px 20px 28px;background:linear-gradient(135deg,#1a1d28 0%,#2a2d3a 60%,#1e293b 100%);border-radius:16px;margin-bottom:28px;border:1px solid #334155;position:relative;overflow:hidden">
+<div style="position:absolute;top:-40px;right:-40px;width:200px;height:200px;background:radial-gradient(circle,var(--primary) 0%,transparent 70%);opacity:.15;border-radius:50%"></div>
+<div style="position:absolute;bottom:-60px;left:-30px;width:180px;height:180px;background:radial-gradient(circle,var(--accent) 0%,transparent 70%);opacity:.1;border-radius:50%"></div>
+<h1 style="font-size:32px;font-weight:800;color:#fff;margin:0 0 6px;letter-spacing:-.5px;position:relative">🧩 GESP C++ 七级 · 二维动态规划</h1>
+<p style="font-size:16px;color:#94a3b8;margin:0 0 20px;position:relative">网格路径、最长公共子序列、区间 DP、附加维度状态</p>
+<div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;position:relative">
+<span style="background:rgba(79,110,247,.2);color:#93a5ff;padding:5px 14px;border-radius:20px;font-size:13px;font-weight:600;border:1px solid rgba(79,110,247,.3)">⚡ 选择 11 题 + 判断 1 题</span>
+<span style="background:rgba(245,158,11,.15);color:#fbbf24;padding:5px 14px;border-radius:20px;font-size:13px;font-weight:600;border:1px solid rgba(245,158,11,.25)">📊 13 套试卷年均 0.9 题</span>
+<span style="background:rgba(16,185,129,.15);color:#34d399;padding:5px 14px;border-radius:20px;font-size:13px;font-weight:600;border:1px solid rgba(16,185,129,.25)">⭐ 分值占比 ≈ 15%</span>
+</div></div>
+
+<section id="step1">
+<h2 class="section-num"><span class="num-badge">1</span> 一、生活引入</h2>
+
+<p>上一讲我们用一个下标 <code class="inline-code">dp[i]</code> 就能描述"前 i 个数的最优值"。可生活里很多事情的答案，是由<strong>两个方向的信息共同决定</strong>的——你在第几行、第几列；两个序列各自匹配到第几个字符；一堆石子从哪一堆到哪一堆。这一讲，我们把状态从"一条线"扩展成"一张表"。</p>
+
+<h3>1.1 城市街区导航——两个维度才能定位</h3>
+<p><strong>问题</strong>：你站在城市的西北角，要走到东南角。城市道路是规整的方格网，共 4 行 5 列路口。你每次只能<strong>向东走一格</strong>或<strong>向南走一格</strong>，问一共有多少条不同的路线？</p>
+<p><strong>分析</strong>：如果只用"走了几步"来描述位置，是说不清的——走了 3 步，你可能在东边 3 格，也可能在南边 3 格，完全不同的两个地方。位置必须用<strong>两个坐标</strong>才能唯一确定：<code class="inline-code">(i, j)</code> 表示第 i 行第 j 列。</p>
+<p>更重要的是：走到 <code class="inline-code">(i, j)</code> 的最后一步只有两种可能——从<strong>上面</strong> <code class="inline-code">(i-1, j)</code> 往下走，或从<strong>左边</strong> <code class="inline-code">(i, j-1)</code> 往右走。所以"到 (i,j) 的路线数" = "到上面的路线数" + "到左边的路线数"。</p>
+<p><strong>类比</strong>：想象你要统计"到某个地铁站有多少条走法"。你不需要记住每一条完整路线，只要知道"从哪个站能一步到它"，把那些站的走法数加起来就行。这就是<strong>网格 DP</strong>：一张表，每个格子记一个数，格子里的数由上方和左方两个格子推出来。</p>
+<p><strong>结论</strong>：当答案由两个独立维度决定时，状态要写成 <code class="inline-code">dp[i][j]</code>；转移时看"上一步可能从哪里来"。网格类问题几乎都是"上方 + 左方"。</p>
+
+<hr class="divider dashed">
+
+<h3>1.2 两个人对暗号——最长相同动作序列</h3>
+<p><strong>问题</strong>：甲、乙两人各自做了一串手势，甲做了 <code class="inline-code">A B C B D A B</code>，乙做了 <code class="inline-code">B D C A B A</code>。现在要找出他们"<strong>顺序一致</strong>的最长共同手势片段"（不要求相邻，只要求先后顺序一致），用来当作接头暗号。</p>
+<p><strong>分析</strong>：我们从两头往中间比。设 <code class="inline-code">dp[i][j]</code> 表示"甲的前 i 个手势"与"乙的前 j 个手势"能凑出的最长暗号长度。</p>
+<ul>
+<li>如果甲的第 i 个手势<strong>正好等于</strong>乙的第 j 个手势，那这个手势一定能配对，暗号长度 = 前面 i-1 与 j-1 的最长长度 <strong>再 +1</strong>。</li>
+<li>如果<strong>不相等</strong>，这个手势至少有一个用不上。那就两种可能：扔掉甲的第 i 个（看 <code class="inline-code">dp[i-1][j]</code>），或者扔掉乙的第 j 个（看 <code class="inline-code">dp[i][j-1]</code>），取较大的那个。</li>
+</ul>
+<p><strong>类比</strong>：像两个人对账本，一页一页往下对。两边的条目一样，就打个勾同时往后翻；不一样，就先把其中一边多出来的那页跳过，看看后面能不能对上。<strong>永远不回头</strong>，所以只需要"两个位置"就能描述进度——又是二维状态。</p>
+<p><strong>结论</strong>：比较两个序列时，状态是"各自匹配到第几位"这一对下标，这就是<strong>最长公共子序列（LCS）</strong>。它的转移分"相等"和"不相等"两支，是这个模型最鲜明的特征。</p>
+
+<hr class="divider dashed">
+
+<h3>1.3 排队合并相邻队伍——区间 DP</h3>
+<p><strong>问题</strong>：操场上有 4 支队伍排成一列，人数分别是 <code class="inline-code">1、2、3、4</code>。每次只能把<strong>相邻的两支</strong>队伍合并成一支，合并的"辛苦值"等于这两队人数之和。最后全部并成一队，问辛苦值总和最小是多少？</p>
+<p><strong>分析</strong>：最后一次合并，一定是把当前队伍在某处切成<strong>左半边</strong>和<strong>右半边</strong>，再把这两半并起来。也就是说，只要枚举"切在哪里"，问题就拆成了两个更小的同类问题：左边那一段自己并好的最小代价 + 右边那一段自己并好的最小代价 + 本次合并的代价。</p>
+<p>于是状态不能是"前 i 个"，而必须是<strong>一段区间</strong>：<code class="inline-code">dp[l][r]</code> 表示把第 l 堆到第 r 堆并成一堆的最小代价。左端点、右端点，又是一对下标。</p>
+<p><strong>类比</strong>：像拼装一根由若干段组成的链条。你先决定"最后在哪里焊一下"，那么左边一截、右边一截都必须各自先焊成整体。要算大区间，必须先把所有更短的区间算完——就像盖楼，先盖一层再盖二层。</p>
+<p><strong>结论</strong>：区间 DP 的状态是 <code class="inline-code">dp[l][r]</code>，转移是"枚举分界点 k"；填表顺序必须<strong>按区间长度从小到大</strong>，否则会读到还没算的子区间。这是本讲最容易在循环顺序上翻车的地方。</p>
+
+<div class="think-box">
+<div class="tb-title">🤔 想一想</div>
+<p>三个场景看起来毫不相干，但都出现了"两个下标"。请你各用一句话说出：网格里两个下标分别是什么？LCS 里呢？区间 DP 里呢？</p>
+<p>参考答案：网格是"行、列"；LCS 是"甲匹配到第 i 个、乙匹配到第 j 个"；区间 DP 是"区间的左端、右端"。<strong>凡是两个量共同决定一个局面，就写成二维。</strong></p>
+</div>
+
+</section>
+
+<section id="step2">
+<h2 class="section-num"><span class="num-badge">2</span> 二、核心概念</h2>
+
+<h3>2.1 一维状态与二维状态的区别</h3>
+<p>一维 DP 只用一个下标 <code class="inline-code">dp[i]</code>，能表达"前 i 个元素的最优值"。但很多问题的答案由<strong>两个独立维度共同决定</strong>：网格中的行与列、两个序列的长度、容量与物品数、区间的左右端点。此时状态必须写成 <code class="inline-code">dp[i][j]</code>。</p>
+<div class="table-wrapper"><table>
+<thead><tr><th>对比项</th><th>一维 DP</th><th>二维 DP</th></tr></thead>
+<tbody>
+<tr><td>状态写法</td><td><code class="inline-code">dp[i]</code></td><td><code class="inline-code">dp[i][j]</code></td></tr>
+<tr><td>状态含义</td><td>"处理到第 i 个"这一个进度</td><td>"两个进度"同时确定，如走到 (i,j)</td></tr>
+<tr><td>典型来源</td><td>i-1、i-2</td><td>上方 (i-1,j)、左方 (i,j-1)、左上 (i-1,j-1)</td></tr>
+<tr><td>填表方式</td><td>一层 for 从小到大</td><td>两层 for，先行后列（或按长度）</td></tr>
+<tr><td>空间复杂度</td><td>O(n)</td><td>O(n×m)，可用滚动数组降到 O(m)</td></tr>
+<tr><td>代表题型</td><td>爬楼梯、打家劫舍、零钱兑换</td><td>网格路径、LCS、区间 DP、二维背包</td></tr>
+</tbody></table></div>
+
+<h3>2.2 二维 DP 的四步法</h3>
+<p>二维 DP 的解题四步与一维完全一致，只是每一维都要单独考虑：</p>
+<div class="goal-box">
+<h3>🧭 二维 DP 四步法</h3>
+<ol>
+<li><strong>定义状态</strong>：<code class="inline-code">dp[i][j]</code> 表示什么（必须能用一句话说清，两个下标各自代表什么）</li>
+<li><strong>状态转移</strong>：<code class="inline-code">dp[i][j]</code> 由哪些"更小"的状态推出（网格看上方/左方，LCS 看左上/上/左）</li>
+<li><strong>初始化</strong>：边界 <code class="inline-code">dp[0][j]</code>、<code class="inline-code">dp[i][0]</code> 的值（这一步决定答案对不对）</li>
+<li><strong>答案位置</strong>：通常是 <code class="inline-code">dp[n][m]</code>，也可能要遍历整张表取最值</li>
+</ol>
+</div>
+<div class="highlight-box yellow">
+<div class="hb-title">⚠️ 计算顺序铁律</div>
+<p><code class="inline-code">dp[i][j]</code> 依赖的状态必须在它之前算完。网格类问题按"<strong>先行后列</strong>"双重循环即可满足；区间类问题必须"<strong>先长度、后左端点</strong>"。顺序错了，读到的是没算过的值（通常是 0），结果会莫名其妙地偏小。</p>
+</div>
+
+<h3>2.3 模型一：网格路径 DP</h3>
+<p><strong>问题</strong>：n×m 网格，从左上角走到右下角，每次只能向右或向下，求路径数 / 最大数字和。</p>
+<p>状态：<code class="inline-code">dp[i][j]</code> = 走到 (i, j) 的方案数（或最大和）。转移分两种问法：</p>
+<div class="highlight-box">
+<div class="hb-title">🧮 两个核心转移方程</div>
+<p><strong>数路径（加法原理）</strong>：<code class="inline-code">dp[i][j] = dp[i-1][j] + dp[i][j-1]</code></p>
+<p><strong>求最大和（取优 + 累加本格）</strong>：<code class="inline-code">dp[i][j] = a[i][j] + max(dp[i-1][j], dp[i][j-1])</code></p>
+</div>
+<p><strong>边界初始化是关键</strong>。以路径数为例，若 <code class="inline-code">dp[0][j] = 1</code>、<code class="inline-code">dp[i][0] = 1</code>，得到的是"从虚拟起点出发"的标准解；若把边界写成 <code class="inline-code">dp[0][j] = j</code>、<code class="inline-code">dp[i][0] = i</code>（如某年真题），答案数值会整体不同 —— 读题时必须逐行核对初始化语句。</p>
+<div class="tip-box">
+<div class="tip-title">💡 为什么边界是 1 而不是 0</div>
+<p>第一行只能一路向右走，只有<strong>一条</strong>路；第一列只能一路向下走，也只有<strong>一条</strong>路。所以边界是"1 条方案"，不是"0 条"。而求最大和时，边界要写成"前缀累加"：<code class="inline-code">dp[0][j] = dp[0][j-1] + a[0][j]</code>，因为这一行必须全部走完。</p>
+</div>
+
+<h3>2.4 模型二：最长公共子序列（LCS）</h3>
+<p><strong>问题</strong>：求两个序列的最长公共子序列长度（子序列<strong>不要求连续</strong>）。</p>
+<p>状态：<code class="inline-code">dp[i][j]</code> = s1 前 i 个元素与 s2 前 j 个元素的 LCS 长度。转移（两支）：</p>
+<div class="table-wrapper"><table>
+<thead><tr><th>情况</th><th>转移方程</th><th>为什么</th></tr></thead>
+<tbody>
+<tr><td><code class="inline-code">s1[i] == s2[j]</code></td><td><code class="inline-code">dp[i][j] = dp[i-1][j-1] + 1</code></td><td>这两个字符一定可以配对，答案来自左上角加 1</td></tr>
+<tr><td><code class="inline-code">s1[i] != s2[j]</code></td><td><code class="inline-code">dp[i][j] = max(dp[i-1][j], dp[i][j-1])</code></td><td>至少有一个字符用不上，扔掉甲的第 i 个或乙的第 j 个，取较优</td></tr>
+</tbody></table></div>
+<div class="warning-box">
+<div class="wb-title">🚨 不相等时千万不要 +1</div>
+<p><code class="inline-code">+1</code> 只属于"字符相等"的那一支。不相等时如果写成 <code class="inline-code">max(dp[i-1][j], dp[i][j-1]) + 1</code>，等于凭空多算了一个公共字符，答案会偏大。记忆法：<strong>相等配对才加一，不等就让一步。</strong></p>
+</div>
+
+<h3>2.5 子序列 vs 子串：一字之差，方程全变</h3>
+<div class="table-wrapper"><table>
+<thead><tr><th>概念</th><th>是否要求连续</th><th>不等时的处理</th><th>答案位置</th></tr></thead>
+<tbody>
+<tr><td>最长公共<strong>子序列</strong> LCS</td><td>不要求连续</td><td>取 <code class="inline-code">max(上, 左)</code>，保留历史最优</td><td><code class="inline-code">dp[n][m]</code></td></tr>
+<tr><td>最长公共<strong>子串</strong></td><td>必须连续</td><td>直接置 0（连续性断了）</td><td>整张表的<strong>最大值</strong></td></tr>
+</tbody></table></div>
+<p>差别只有一处：不等时是"<strong>继承</strong>"还是"<strong>清零</strong>"。子序列允许跳过字符，所以可以把上面的成果继承下来；子串一旦断开就前功尽弃，只能从 0 重新开始数，因此最终答案不在右下角，而要扫描全表。</p>
+
+<h3>2.6 模型三：区间 DP（石子合并）</h3>
+<p><strong>问题</strong>：n 堆石子排成一排，每次只能合并<strong>相邻</strong>两堆，代价为两堆之和，求合并成一堆的最小总代价。</p>
+<p>状态：<code class="inline-code">dp[l][r]</code> = 把区间 [l, r] 合并成一堆的最小代价。转移：枚举最后一次合并的分界点 k（l ≤ k &lt; r）。</p>
+<div class="highlight-box purple">
+<div class="hb-title">🧩 区间 DP 的通用转移式</div>
+<p><code class="inline-code">dp[l][r] = min{ dp[l][k] + dp[k+1][r] } + sum(l, r)</code>，其中 l ≤ k &lt; r</p>
+<p>前半段自己并好 + 后半段自己并好 + 本次把两段并起来的代价（就是整段的和）。</p>
+</div>
+<p><strong>为什么必须按长度枚举？</strong> 因为 <code class="inline-code">dp[l][r]</code> 依赖的是<strong>比它更短</strong>的区间（<code class="inline-code">[l,k]</code> 和 <code class="inline-code">[k+1,r]</code> 都严格短于 <code class="inline-code">[l,r]</code>）。只有长度从小到大填，才能保证用到的子区间都算完了。</p>
+<div class="highlight-box red">
+<div class="hb-title">🚫 如果按左端点枚举会怎样</div>
+<p>写 <code class="inline-code">for (l...) for (r = l+1...) for (k...)</code>：当算 <code class="inline-code">dp[1][4]</code> 时需要 <code class="inline-code">dp[2][4]</code>，但此时 l=2 的循环还没开始，<code class="inline-code">dp[2][4]</code> 仍是 0，于是答案被算成偏小的错误值，而且<strong>不报错、不崩溃</strong>，极难排查。</p>
+</div>
+
+<h3>2.7 模型四：带附加维度的 DP</h3>
+<p>七级编程题中最常见的二维形态是"网格 + 额外限制"：在网格 DP 的 <code class="inline-code">dp[i][j]</code> 之外，再加一维表示"已使用的特殊操作次数"。</p>
+<p>典型题（2024年9月编程题 2「矩阵移动」）：n×m 的 01? 矩阵，最多把 x 个 <code class="inline-code">?</code> 改成 <code class="inline-code">1</code>，从左上角走到右下角求最大得分。</p>
+<div class="table-wrapper"><table>
+<thead><tr><th>题目限制</th><th>状态设计</th><th>维度含义</th><th>枚举方向</th></tr></thead>
+<tbody>
+<tr><td>只有网格</td><td><code class="inline-code">dp[i][j]</code></td><td>行、列</td><td>先行后列</td></tr>
+<tr><td>最多修改 x 次</td><td><code class="inline-code">dp[i][j][k]</code></td><td>行、列、已用修改次数 k</td><td>k 由小到大（依赖 k-1）</td></tr>
+<tr><td>滚动掉行（内存优化）</td><td><code class="inline-code">dp[j][k]</code></td><td>列、已用修改次数 k</td><td>k <strong>由大到小</strong>，防止同一格被改两次</td></tr>
+<tr><td>容量型限制（背包）</td><td><code class="inline-code">dp[j]</code></td><td>容量 j</td><td>j <strong>由大到小</strong></td></tr>
+</tbody></table></div>
+<p>读表要点：<strong>新增的那一维，枚举方向由它依赖谁决定</strong>。依赖 <code class="inline-code">k-1</code> 且要防止重复使用，就倒序；只是普通地累加历史，就正序。</p>
+
+</section>
+
+<section id="step3">
+<h2 class="section-num"><span class="num-badge">3</span> 三、算法/代码详解</h2>
+
+<h3>3.1 网格最大数字和（模板题）</h3>
+<p>先看最标准的形态：网格每个格子有一个数字，从左上走到右下，每次向右或向下，求经过格子的数字之和最大是多少。三段式结构：<strong>读入 → 初始化第一行第一列 → 双重循环填表</strong>。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">#include &lt;bits/stdc++.h&gt;
+using namespace std;
+
+int a[105][105];    // 网格数字，从 (1,1) 开始存
+int dp[105][105];   // dp[i][j]：从 (1,1) 走到 (i,j) 的最大数字和
+
+int main() {
+    int n, m;
+    cin &gt;&gt; n &gt;&gt; m;
+    for (int i = 1; i &lt;= n; i++)
+        for (int j = 1; j &lt;= m; j++)
+            cin &gt;&gt; a[i][j];
+
+    // 第一步：初始化边界
+    // 第一行只能一路向右，第一列只能一路向下，都是"前缀累加"
+    dp[1][1] = a[1][1];
+    for (int j = 2; j &lt;= m; j++) dp[1][j] = dp[1][j - 1] + a[1][j];
+    for (int i = 2; i &lt;= n; i++) dp[i][1] = dp[i - 1][1] + a[i][1];
+
+    // 第二步：先行后列填表，dp[i][j] 取上方、左方中较大者，再加本格
+    for (int i = 2; i &lt;= n; i++)
+        for (int j = 2; j &lt;= m; j++)
+            dp[i][j] = a[i][j] + max(dp[i - 1][j], dp[i][j - 1]);
+
+    cout &lt;&lt; dp[n][m] &lt;&lt; endl;   // 答案在右下角
+    return 0;
+}</code></pre></div>
+
+<h3>3.2 网格路径计数（边界写 1）</h3>
+<p>同样一张网格，问的不是"最大和"而是"<strong>有多少条路</strong>"。转移从 max 换成加法，边界统一写 1：因为第一行、第一列各只有唯一一条走法。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">#include &lt;bits/stdc++.h&gt;
+using namespace std;
+
+long long dp[35][35];   // dp[i][j]：从 (0,0) 走到 (i,j) 的路径条数
+
+int main() {
+    int n = 3, m = 4;   // 3 行 4 列
+
+    // 边界：第一行只能一直向右，第一列只能一直向下，都是 1 条路
+    for (int j = 0; j &lt;= m; j++) dp[0][j] = 1;
+    for (int i = 0; i &lt;= n; i++) dp[i][0] = 1;
+
+    // 转移：到 (i,j) 的最后一步来自上方或左方，两者相加
+    for (int i = 1; i &lt;= n; i++)
+        for (int j = 1; j &lt;= m; j++)
+            dp[i][j] = dp[i - 1][j] + dp[i][j - 1];
+
+    cout &lt;&lt; dp[n][m] &lt;&lt; endl;   // 35
+    return 0;
+}</code></pre></div>
+<div class="tip-box">
+<div class="tip-title">💡 路径数是"组合数"，可以拿来验算</div>
+<p>从 (0,0) 到 (n,m) 必须向右走 m 步、向下走 n 步，共 n+m 步，从中挑 n 步向下，所以答案是 <code class="inline-code">C(n+m, n)</code>。3 行 4 列即 <code class="inline-code">C(7,3) = 35</code>，与程序输出一致。考试中若边界被改成 <code class="inline-code">dp[0][j]=j</code>，就<strong>不能</strong>再用这个公式，只能老老实实按表推。</p>
+</div>
+
+<h3>3.3 最长公共子序列（完整程序）</h3>
+<p>字符串改成 1 下标后，转移的两个分支就可以直接对照公式写：相等取左上角 +1，不等取上方与左方较大者。答案在 <code class="inline-code">dp[n][m]</code>。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">#include &lt;bits/stdc++.h&gt;
+using namespace std;
+
+int dp[1005][1005];   // dp[i][j]：s1 前 i 个 与 s2 前 j 个 的 LCS 长度
+
+int main() {
+    string s1, s2;
+    cin &gt;&gt; s1 &gt;&gt; s2;
+    int n = s1.size(), m = s2.size();
+    s1 = " " + s1;   // 补一个空格，让真正的第 1 个字符落在下标 1
+    s2 = " " + s2;
+
+    for (int i = 1; i &lt;= n; i++) {
+        for (int j = 1; j &lt;= m; j++) {
+            if (s1[i] == s2[j])
+                dp[i][j] = dp[i - 1][j - 1] + 1;              // 相等：左上角 + 1
+            else
+                dp[i][j] = max(dp[i - 1][j], dp[i][j - 1]);   // 不等：丢掉一个
+        }
+    }
+
+    cout &lt;&lt; dp[n][m] &lt;&lt; endl;   // 输出 LCS 长度
+    return 0;
+}
+// 输入：ABCBDAB BDCABA
+// 输出：4    （其中一组最长公共子序列是 BCBA）</code></pre></div>
+<div class="highlight-box green">
+<div class="hb-title">✅ 为什么答案一定在 dp[n][m]</div>
+<p>LCS 的"继承"性质保证了 <code class="inline-code">dp[i][j]</code> 关于 i、j 都<strong>单调不减</strong>：多考虑一个字符，答案只会变大或不变。所以整张表的最大值必然出现在右下角，不需要扫描全表。这与"最长公共子串"形成鲜明对比。</p>
+</div>
+
+<h3>3.4 区间 DP：石子合并（前缀和 + 按长度枚举）</h3>
+<p>三层循环，顺序不能乱：<strong>长度 → 左端点 → 分界点</strong>。区间和用前缀和 <code class="inline-code">sum[r] - sum[l-1]</code> 在 O(1) 内取出。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">#include &lt;bits/stdc++.h&gt;
+using namespace std;
+
+int a[305], sum[305];
+int dp[305][305];   // dp[l][r]：把 [l,r] 合并成一堆的最小代价
+
+int main() {
+    int n;
+    cin &gt;&gt; n;
+    for (int i = 1; i &lt;= n; i++) {
+        cin &gt;&gt; a[i];
+        sum[i] = sum[i - 1] + a[i];   // 前缀和，O(1) 求任意区间和
+    }
+
+    // 长度为 1 的区间 dp[i][i] 已经是 0（不用合并），从长度 2 开始
+    for (int len = 2; len &lt;= n; len++)              // 第一层：区间长度，由短到长
+        for (int l = 1; l + len - 1 &lt;= n; l++) {    // 第二层：左端点
+            int r = l + len - 1;
+            dp[l][r] = 1e9;                         // 先给一个很大的初值
+            for (int k = l; k &lt; r; k++)             // 第三层：枚举最后一次合并的断点
+                dp[l][r] = min(dp[l][r], dp[l][k] + dp[k + 1][r]);
+            dp[l][r] += sum[r] - sum[l - 1];        // 加上本次合并的代价（整段之和）
+        }
+
+    cout &lt;&lt; dp[1][n] &lt;&lt; endl;   // 1 2 3 4 -&gt; 19
+    return 0;
+}</code></pre></div>
+<div class="think-box">
+<div class="tb-title">🤔 为什么初始化是 dp[l][r] = 1e9</div>
+<p>因为求的是<strong>最小值</strong>，初值必须大到"任何合法方案都更小"，否则 0 会把正确答案压住。记住一句话：求 max 初值给 0（或很小的数），求 min 初值给一个大数（1e9 或 0x3f3f3f3f）。</p>
+</div>
+
+<h3>3.5 带修改次数的网格 DP（滚动数组版）</h3>
+<p>在网格 DP 上再加一维"<strong>已用掉几次修改机会</strong>"。行维度可以滚动掉（因为只依赖上一行与当前行的左邻），于是状态压缩成 <code class="inline-code">dp[j][k]</code>。注意内层 k 必须<strong>倒序</strong>，否则同一格会被重复修改。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">#include &lt;bits/stdc++.h&gt;
+using namespace std;
+
+char a[1005][1005];
+// dp[j][k]：走到当前行第 j 列、已经用掉 k 次修改时能得到的最大得分
+int dp[1005][1005];
+
+int main() {
+    int n, m, x;
+    cin &gt;&gt; n &gt;&gt; m &gt;&gt; x;
+    for (int i = 1; i &lt;= n; i++)
+        for (int j = 1; j &lt;= m; j++)
+            cin &gt;&gt; a[i][j];
+
+    memset(dp, -0x3f, sizeof(dp));   // 不可达状态设为极小值
+    dp[1][0] = 0;                    // 起点：第 1 列、0 次修改，得分为 0
+
+    for (int i = 1; i &lt;= n; i++)
+        for (int j = 1; j &lt;= m; j++)
+            for (int k = x; k &gt;= 0; k--) {          // k 倒序：每格最多改一次
+                char c = a[i][j];
+                if (c == '1')                            // 本来就是 1，直接得分
+                    dp[j][k] = max(dp[j][k], dp[j - 1][k]) + 1;
+                if (c == '0')                            // 是 0，没有收益
+                    dp[j][k] = max(dp[j][k], dp[j - 1][k]);
+                if (c == '?') {                          // 可以改，也可以不改
+                    if (k == 0)                          // 没机会了，只能当 0
+                        dp[j][k] = max(dp[j][k], dp[j - 1][k]);
+                    else                                 // 不改 或 花一次机会改成 1
+                        dp[j][k] = max(max(dp[j][k], dp[j - 1][k]),
+                                       max(dp[j][k - 1], dp[j - 1][k - 1]) + 1);
+                }
+            }
+
+    int ans = 0;                                     // 用几次修改都行，取最大
+    for (int k = 0; k &lt;= x; k++) ans = max(ans, dp[m][k]);
+    cout &lt;&lt; ans &lt;&lt; endl;
+    return 0;
+}</code></pre></div>
+<div class="warning-box">
+<div class="wb-title">🚨 附加维度最容易错的两点</div>
+<p><strong>错点一</strong>：k 写成正序。这样 <code class="inline-code">dp[j][k-1]</code> 可能来自<strong>本格刚刚</strong>更新过的值，等于同一个 <code class="inline-code">?</code> 被改了两次，答案虚高。<br>
+<strong>错点二</strong>：<code class="inline-code">k == 0</code> 时还去访问 <code class="inline-code">dp[j][k-1]</code>，数组越界（下标 -1），结果不可预测。分支必须先判 <code class="inline-code">k == 0</code>。</p>
+</div>
+
+</section>
+
+<section id="step4">
+<h2 class="section-num"><span class="num-badge">4</span> 四、手工模拟</h2>
+
+<h3>4.1 3×4 网格逐格填表（最大数字和）</h3>
+<p>给定下面这张 3 行 4 列的数字网格，从 (1,1) 走到 (3,4)，每次向右或向下，求最大数字和。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">网格 a[i][j]（1 下标）：
+        列1  列2  列3  列4
+ 行1     1    3    1    2
+ 行2     1    5    1    3
+ 行3     4    2    1    1</code></pre></div>
+<p>按"先行后列"填表。每个格子记录：<strong>从哪来（上方还是左方更大）、本格数字、最终 dp 值</strong>。</p>
+<div class="table-wrapper"><table>
+<thead><tr><th>行 i</th><th>列 j</th><th>a[i][j]</th><th>上方 dp[i-1][j]</th><th>左方 dp[i][j-1]</th><th>来源（较大者）</th><th>dp[i][j]</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>1</td><td>1</td><td>—</td><td>—</td><td>起点</td><td>1</td></tr>
+<tr><td>1</td><td>2</td><td>3</td><td>—</td><td>1</td><td>左方（唯一）</td><td>3+1 = <strong>4</strong></td></tr>
+<tr><td>1</td><td>3</td><td>1</td><td>—</td><td>4</td><td>左方（唯一）</td><td>1+4 = <strong>5</strong></td></tr>
+<tr><td>1</td><td>4</td><td>2</td><td>—</td><td>5</td><td>左方（唯一）</td><td>2+5 = <strong>7</strong></td></tr>
+<tr><td>2</td><td>1</td><td>1</td><td>1</td><td>—</td><td>上方（唯一）</td><td>1+1 = <strong>2</strong></td></tr>
+<tr><td>2</td><td>2</td><td>5</td><td>4</td><td>2</td><td>上方 4 &gt; 2</td><td>5+4 = <strong>9</strong></td></tr>
+<tr><td>2</td><td>3</td><td>1</td><td>5</td><td>9</td><td>左方 9 &gt; 5</td><td>1+9 = <strong>10</strong></td></tr>
+<tr><td>2</td><td>4</td><td>3</td><td>7</td><td>10</td><td>左方 10 &gt; 7</td><td>3+10 = <strong>13</strong></td></tr>
+<tr><td>3</td><td>1</td><td>4</td><td>2</td><td>—</td><td>上方（唯一）</td><td>4+2 = <strong>6</strong></td></tr>
+<tr><td>3</td><td>2</td><td>2</td><td>9</td><td>6</td><td>上方 9 &gt; 6</td><td>2+9 = <strong>11</strong></td></tr>
+<tr><td>3</td><td>3</td><td>1</td><td>10</td><td>11</td><td>左方 11 &gt; 10</td><td>1+11 = <strong>12</strong></td></tr>
+<tr><td>3</td><td>4</td><td>1</td><td>13</td><td>12</td><td>上方 13 &gt; 12</td><td>1+13 = <strong>14</strong></td></tr>
+</tbody></table></div>
+<p>把 dp 值排成表格，一眼就能看出"每个数来自上方或左方"：</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">dp 表：
+        列1  列2  列3  列4
+ 行1     1    4    5    7
+ 行2     2    9   10   13
+ 行3     6   11   12   14   &lt;- 答案 dp[3][4] = 14</code></pre></div>
+<p><strong>回溯验证最优路径</strong>：14 ← 13（上）← 10（左）← 9（上）← 4（上）← 1（左）。对应坐标 (1,1)→(1,2)→(2,2)→(2,3)→(2,4)→(3,4)，取数 1+3+5+1+3+1 = 14 ✓。注意每一步都是从"较大的那个邻居"走过来的，这正是 DP 记录的决策。</p>
+
+<hr class="divider dashed">
+
+<h3>4.2 4×5 网格的两条路径（SVG 图示）</h3>
+<p>同一个 4×5 网格，这次统计<strong>路径条数</strong>：<code class="inline-code">dp[i][j] = dp[i-1][j] + dp[i][j-1]</code>，边界全为 1。下图每个格子中标注了 dp 值，并用两种颜色画出两条从 (0,0) 到 (3,4) 的不同路线。</p>
+<div class="vis">
+<svg viewBox="0 0 480 380" width="480" height="380" role="img" aria-label="4 行 5 列网格的路径数 dp 表与两条路径示意">
+<defs>
+<marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+<path d="M 0 0 L 10 5 L 0 10 z" fill="#4f6ef7"></path>
+</marker>
+<marker id="arrowOrange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+<path d="M 0 0 L 10 5 L 0 10 z" fill="#f97316"></path>
+</marker>
+</defs>
+
+<text x="240" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="#1a1d28">4 行 × 5 列 网格 · 路径数 dp 表（答案 35）</text>
+
+<text x="95" y="36" text-anchor="middle" font-size="11" fill="#8b8fa3">j=0</text>
+<text x="165" y="36" text-anchor="middle" font-size="11" fill="#8b8fa3">j=1</text>
+<text x="235" y="36" text-anchor="middle" font-size="11" fill="#8b8fa3">j=2</text>
+<text x="305" y="36" text-anchor="middle" font-size="11" fill="#8b8fa3">j=3</text>
+<text x="375" y="36" text-anchor="middle" font-size="11" fill="#8b8fa3">j=4</text>
+
+<text x="46" y="80" text-anchor="middle" font-size="11" fill="#8b8fa3">i=0</text>
+<text x="46" y="150" text-anchor="middle" font-size="11" fill="#8b8fa3">i=1</text>
+<text x="46" y="220" text-anchor="middle" font-size="11" fill="#8b8fa3">i=2</text>
+<text x="46" y="290" text-anchor="middle" font-size="11" fill="#8b8fa3">i=3</text>
+
+<rect x="60" y="40" width="70" height="70" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"></rect>
+<rect x="130" y="40" width="70" height="70" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"></rect>
+<rect x="200" y="40" width="70" height="70" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"></rect>
+<rect x="270" y="40" width="70" height="70" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"></rect>
+<rect x="340" y="40" width="70" height="70" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"></rect>
+
+<rect x="60" y="110" width="70" height="70" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"></rect>
+<rect x="130" y="110" width="70" height="70" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"></rect>
+<rect x="200" y="110" width="70" height="70" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"></rect>
+<rect x="270" y="110" width="70" height="70" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"></rect>
+<rect x="340" y="110" width="70" height="70" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"></rect>
+
+<rect x="60" y="180" width="70" height="70" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"></rect>
+<rect x="130" y="180" width="70" height="70" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"></rect>
+<rect x="200" y="180" width="70" height="70" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"></rect>
+<rect x="270" y="180" width="70" height="70" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"></rect>
+<rect x="340" y="180" width="70" height="70" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"></rect>
+
+<rect x="60" y="250" width="70" height="70" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"></rect>
+<rect x="130" y="250" width="70" height="70" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"></rect>
+<rect x="200" y="250" width="70" height="70" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"></rect>
+<rect x="270" y="250" width="70" height="70" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"></rect>
+<rect x="340" y="250" width="70" height="70" fill="#fff7ed" stroke="#f97316" stroke-width="2"></rect>
+
+<text x="95" y="80" text-anchor="middle" font-size="14" font-weight="700" fill="#1e293b">1</text>
+<text x="165" y="80" text-anchor="middle" font-size="14" font-weight="700" fill="#1e293b">1</text>
+<text x="235" y="80" text-anchor="middle" font-size="14" font-weight="700" fill="#1e293b">1</text>
+<text x="305" y="80" text-anchor="middle" font-size="14" font-weight="700" fill="#1e293b">1</text>
+<text x="375" y="80" text-anchor="middle" font-size="14" font-weight="700" fill="#1e293b">1</text>
+
+<text x="95" y="150" text-anchor="middle" font-size="14" font-weight="700" fill="#1e293b">1</text>
+<text x="165" y="150" text-anchor="middle" font-size="14" font-weight="700" fill="#1e293b">2</text>
+<text x="235" y="150" text-anchor="middle" font-size="14" font-weight="700" fill="#1e293b">3</text>
+<text x="305" y="150" text-anchor="middle" font-size="14" font-weight="700" fill="#1e293b">4</text>
+<text x="375" y="150" text-anchor="middle" font-size="14" font-weight="700" fill="#1e293b">5</text>
+
+<text x="95" y="220" text-anchor="middle" font-size="14" font-weight="700" fill="#1e293b">1</text>
+<text x="165" y="220" text-anchor="middle" font-size="14" font-weight="700" fill="#1e293b">3</text>
+<text x="235" y="220" text-anchor="middle" font-size="14" font-weight="700" fill="#1e293b">6</text>
+<text x="305" y="220" text-anchor="middle" font-size="14" font-weight="700" fill="#1e293b">10</text>
+<text x="375" y="220" text-anchor="middle" font-size="14" font-weight="700" fill="#1e293b">15</text>
+
+<text x="95" y="290" text-anchor="middle" font-size="14" font-weight="700" fill="#1e293b">1</text>
+<text x="165" y="290" text-anchor="middle" font-size="14" font-weight="700" fill="#1e293b">4</text>
+<text x="235" y="290" text-anchor="middle" font-size="14" font-weight="700" fill="#1e293b">10</text>
+<text x="305" y="290" text-anchor="middle" font-size="14" font-weight="700" fill="#1e293b">20</text>
+<text x="375" y="290" text-anchor="middle" font-size="15" font-weight="800" fill="#c2410c">35</text>
+
+<polyline points="95,75 165,75 235,75 305,75 375,75 375,145 375,215 375,285" fill="none" stroke="#4f6ef7" stroke-width="5" stroke-opacity="0.45" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowBlue)"></polyline>
+<polyline points="95,75 95,145 95,215 165,215 235,215 235,285 305,285 375,285" fill="none" stroke="#f97316" stroke-width="5" stroke-opacity="0.45" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowOrange)"></polyline>
+
+<circle cx="95" cy="75" r="6" fill="#10b981" stroke="#ffffff" stroke-width="2"></circle>
+<circle cx="375" cy="285" r="6" fill="#10b981" stroke="#ffffff" stroke-width="2"></circle>
+<text x="95" y="63" text-anchor="middle" font-size="10" fill="#047857">起点</text>
+<text x="400" y="312" text-anchor="middle" font-size="10" fill="#047857">终点</text>
+
+<text x="60" y="348" font-size="12" fill="#4f6ef7">━ 蓝色：→ → → → ↓ ↓ ↓（先横后竖）</text>
+<text x="60" y="368" font-size="12" fill="#f97316">━ 橙色：↓ ↓ → → ↓ → →（穿插走）</text>
+</svg>
+<div class="vis-caption">图 1：4×5 网格的路径数 dp 表；两条路线都只向右/向下，故都合法</div>
+</div>
+<p>图中规律非常直观：<strong>第一行、第一列全是 1</strong>（只有一条路）；其余每格都是"上面那个数 + 左边那个数"。右下角 dp[3][4] = 20 + 15 = 35，与组合数 <code class="inline-code">C(7,3) = 35</code> 完全吻合。</p>
+<p>两条路线的对比说明一件事：<strong>dp 统计的是"所有路线"的总数，而不是某一条最优路线</strong>。蓝线走法 1 种，橙线走法 1 种，它们都只是 35 种里的两个样本，每一条都在某处"贡献了 1"给最终的 35。</p>
+
+<hr class="divider dashed">
+
+<h3>4.3 石子合并 1,2,3,4 的区间表</h3>
+<p>4 堆石子数量为 <code class="inline-code">1、2、3、4</code>，前缀和为 <code class="inline-code">sum = [1, 3, 6, 10]</code>。按长度从小到大填 <code class="inline-code">dp[l][r]</code>，每一格都要把断点 k 从 l 试到 r-1。</p>
+<div class="table-wrapper"><table>
+<thead><tr><th>长度 len</th><th>区间 [l, r]</th><th>k = l 的候选值</th><th>k = l+1 的候选值</th><th>k = l+2 的候选值</th><th>min 值</th><th>加区间和后 dp[l][r]</th><th>最优 k</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>[1,1] [2,2] [3,3] [4,4]</td><td>—</td><td>—</td><td>—</td><td>0</td><td>0</td><td>—</td></tr>
+<tr><td>2</td><td>[1,2]</td><td>0+0 = 0</td><td>—</td><td>—</td><td>0</td><td>0+3 = <strong>3</strong></td><td>1</td></tr>
+<tr><td>2</td><td>[2,3]</td><td>0+0 = 0</td><td>—</td><td>—</td><td>0</td><td>0+5 = <strong>5</strong></td><td>2</td></tr>
+<tr><td>2</td><td>[3,4]</td><td>0+0 = 0</td><td>—</td><td>—</td><td>0</td><td>0+7 = <strong>7</strong></td><td>3</td></tr>
+<tr><td>3</td><td>[1,3]</td><td>dp[1][1]+dp[2][3] = 0+5 = 5</td><td>dp[1][2]+dp[3][3] = 3+0 = 3</td><td>—</td><td>3（k=2）</td><td>3+6 = <strong>9</strong></td><td>2</td></tr>
+<tr><td>3</td><td>[2,4]</td><td>dp[2][2]+dp[3][4] = 0+7 = 7</td><td>dp[2][3]+dp[4][4] = 5+0 = 5</td><td>—</td><td>5（k=3）</td><td>5+9 = <strong>14</strong></td><td>3</td></tr>
+<tr><td>4</td><td>[1,4]</td><td>dp[1][1]+dp[2][4] = 0+14 = 14</td><td>dp[1][2]+dp[3][4] = 3+7 = 10</td><td>dp[1][3]+dp[4][4] = 9+0 = 9</td><td>9（k=3）</td><td>9+10 = <strong>19</strong></td><td>3</td></tr>
+</tbody></table></div>
+<p><strong>19 是怎么来的</strong>：最优断点是 k=3，即最后一步把 <code class="inline-code">[1,2,3]</code> 并成的一堆（代价 9）与 <code class="inline-code">[4]</code>（代价 0）合并，本次代价是整段和 1+2+3+4 = 10，于是 9 + 10 = 19。</p>
+<p>顺着 k 往下拆：<code class="inline-code">dp[1][3] = 9</code> 的断点是 k=2，即先把 <code class="inline-code">[1,2]</code> 并成 3（代价 3），再与 <code class="inline-code">[3]</code> 合并（代价 3+3=6，小计 3+6=9）。完整过程与真题解析一致：</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">初始：[1, 2, 3, 4]
+第1步：合并 1+2    代价 3    序列变成 [3, 3, 4]    累计 3
+第2步：合并 3+3    代价 6    序列变成 [6, 4]       累计 9
+第3步：合并 6+4    代价 10   序列变成 [10]         累计 19</code></pre></div>
+<div class="highlight-box yellow">
+<div class="hb-title">⚠️ 为什么不是"先合最大的"</div>
+<p>如果先合并 3+4（代价 7），再 2+7（代价 9），再 1+9（代价 10），总计 7+9+10 = <strong>26</strong>，比 19 大得多。区间 DP 的 min 会遍历所有断点，自动淘汰这种"看起来省事"的顺序——<strong>局部贪心在区间 DP 里不成立</strong>，这也是它必须枚举 k 的原因。</p>
+</div>
+
+</section>
+
+<section id="step5">
+<h2 class="section-num"><span class="num-badge">5</span> 五、常见陷阱</h2>
+
+<h3>陷阱 1：忘记初始化边界（dp[0][j]、dp[i][0]）</h3>
+<div class="warning-box">
+<div class="wb-title">🚨 边界不初始化，整张表都是 0</div>
+<p><strong>错在哪</strong>：只给 <code class="inline-code">dp[1][1]</code> 赋值，然后直接从 i=2、j=2 开始循环，第一行和第一列保持 0。于是所有依赖第一行/第一列的格子都从 0 起算，答案整体偏小。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">// 错误：边界全为 0
+dp[1][1] = a[1][1];
+for (int i = 2; i &lt;= n; i++)
+    for (int j = 2; j &lt;= m; j++)
+        dp[i][j] = a[i][j] + max(dp[i - 1][j], dp[i][j - 1]);
+
+// 正确：边界是"只能一路走到底"的前缀累加
+dp[1][1] = a[1][1];
+for (int j = 2; j &lt;= m; j++) dp[1][j] = dp[1][j - 1] + a[1][j];
+for (int i = 2; i &lt;= n; i++) dp[i][1] = dp[i - 1][1] + a[i][1];</code></pre></div>
+<p><strong>正确做法</strong>：数路径时边界写 1（唯一一条路）；求最大和时边界写前缀累加。写完先手算 <code class="inline-code">dp[1][2]</code> 和 <code class="inline-code">dp[2][1]</code> 验证是否符合题意。</p>
+</div>
+
+<h3>陷阱 2：循环顺序写反（先列后行）</h3>
+<div class="warning-box">
+<div class="wb-title">🚨 读到还没算的值，结果偏小且不报错</div>
+<p><strong>错在哪</strong>：<code class="inline-code">dp[i][j]</code> 依赖 <code class="inline-code">dp[i-1][j]</code>（上一行）和 <code class="inline-code">dp[i][j-1]</code>（本行左一格）。若外层循环列、内层循环行，则算到 <code class="inline-code">(i,j)</code> 时 <code class="inline-code">dp[i][j-1]</code> 还没算，值为 0。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">// 错误：外层列、内层行
+for (int j = 1; j &lt;= m; j++)
+    for (int i = 1; i &lt;= n; i++)
+        dp[i][j] = dp[i - 1][j] + dp[i][j - 1];   // 左邻还没算！
+
+// 正确：外层行、内层列
+for (int i = 1; i &lt;= n; i++)
+    for (int j = 1; j &lt;= m; j++)
+        dp[i][j] = dp[i - 1][j] + dp[i][j - 1];</code></pre></div>
+<p><strong>正确做法</strong>：在草稿纸上画出依赖方向，<strong>先枚举"被依赖的维度"</strong>。网格类就是先行后列；区间类就是先长度。</p>
+</div>
+
+<h3>陷阱 3：LCS 不相等时误写 +1</h3>
+<div class="warning-box">
+<div class="wb-title">🚨 凭空多算一个公共字符</div>
+<p><strong>错在哪</strong>：把 <code class="inline-code">+1</code> 写到了 else 分支里，两个不相等的字符也被当成配对成功，答案偏大。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">// 错误：不相等也 +1
+if (s1[i] == s2[j]) dp[i][j] = dp[i - 1][j - 1] + 1;
+else dp[i][j] = max(dp[i - 1][j], dp[i][j - 1]) + 1;
+
+// 正确：只有相等才 +1
+if (s1[i] == s2[j]) dp[i][j] = dp[i - 1][j - 1] + 1;
+else dp[i][j] = max(dp[i - 1][j], dp[i][j - 1]);</code></pre></div>
+<p><strong>正确做法</strong>：背下"<strong>相等配左上，不等取上下左右最大</strong>"。检验方法：若两串完全没有公共字符，答案必须是 0；写成 +1 版本会得到非 0，一眼可辨。</p>
+</div>
+
+<h3>陷阱 4：把"子序列"当成"子串"</h3>
+<div class="warning-box">
+<div class="wb-title">🚨 题目要连续，代码却没清零</div>
+<p><strong>错在哪</strong>：题目要求"最长公共<strong>子串</strong>"（必须连续），却套用了 LCS 的"继承"写法，把不连续的情况也算进去了，答案偏大。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">// 子序列（可不连续）：不等时继承历史最优
+else dp[i][j] = max(dp[i - 1][j], dp[i][j - 1]);
+
+// 子串（必须连续）：不等时直接断掉，归零
+else dp[i][j] = 0;
+// 并且答案不在 dp[n][m]，要扫描全表取最大值</code></pre></div>
+<p><strong>正确做法</strong>：读题圈出"连续"两个字。带"连续"就是子串（断则归零 + 全表取 max），不带就是子序列（继承 + 右下角取值）。</p>
+</div>
+
+<h3>陷阱 5：区间 DP 按左端点枚举</h3>
+<div class="warning-box">
+<div class="wb-title">🚨 大区间用到了还没算的小区间</div>
+<p><strong>错在哪</strong>：写成"外层 l、内层 r"，当 l=1、r=4 时要用 <code class="inline-code">dp[2][4]</code>，但 l=2 的循环还没轮到，读到的仍是初值 1e9，min 结果直接错。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">// 错误：先左端点
+for (int l = 1; l &lt;= n; l++)
+    for (int r = l + 1; r &lt;= n; r++) { /* dp[l][r] 依赖 dp[l+1][r]，未算 */ }
+
+// 正确：先区间长度，保证短区间先完成
+for (int len = 2; len &lt;= n; len++)
+    for (int l = 1; l + len - 1 &lt;= n; l++) {
+        int r = l + len - 1;
+        /* 此时所有长度 &lt; len 的区间都已算好 */
+    }</code></pre></div>
+<p><strong>正确做法</strong>：区间 DP 的循环顺序固定为 <strong>长度 → 左端点 → 断点</strong>，把它当成模板背下来，不要临场改。</p>
+</div>
+
+<h3>陷阱 6：附加维度枚举方向错</h3>
+<div class="warning-box">
+<div class="wb-title">🚨 容量/次数维度必须倒序</div>
+<p><strong>错在哪</strong>：在"格子 + 修改次数"或"0/1 背包"里，把限制维度写成<strong>正序</strong>，导致 <code class="inline-code">dp[j][k-1]</code> 或 <code class="inline-code">dp[j-w]</code> 读到本轮刚更新的值，等于同一件物品/同一个格子被用了两次。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">// 错误：k 正序（相当于允许无限修改）
+for (int k = 0; k &lt;= x; k++) { /* 用到 dp[j][k-1]，已被本轮改过 */ }
+
+// 正确：k 倒序（每个格子最多用一次机会）
+for (int k = x; k &gt;= 0; k--) { if (k == 0) ... else ... }
+
+// 0/1 背包同理：容量必须从大到小
+for (int j = W; j &gt;= w[i]; j--) dp[j] = max(dp[j], dp[j - w[i]] + v[i]);</code></pre></div>
+<p><strong>正确做法</strong>：判断标准只有一句——<strong>这一维是否"每个元素只能用一次"</strong>。是，就倒序；可以无限重复（完全背包），才正序。同时别忘了先判 <code class="inline-code">k == 0</code>，防止下标 -1。</p>
+</div>
+
+</section>
+
+<section id="step6">
+<h2 class="section-num"><span class="num-badge">6</span> 六、真题实战</h2>
+
+<div class="card primary">
+<div class="card-title">📊 本讲真题概览</div>
+<p style="margin-bottom:4px">覆盖 2023年12月 ~ 2026年9月 共 <strong>8 场考试</strong>，含 <strong>11 道选择题</strong> + <strong>1 道判断题</strong>，共 12 题。</p>
+</div>
+
+
+<div class="card flat" style="border-left:4px solid var(--purple);background:var(--purple-light)">
+<div class="card-title" style="color:var(--purple-dark)">🔹 考点一：网格路径 DP</div>
+<p>本组共 3 题，考查网格 DP 的输出手算、时间复杂度与状态转移式。拿分关键是边界初始化。</p>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 1（2024年9月第12题）</div>
+<p>下面程序的输出为（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">#include &lt;iostream&gt;
+#define N 10
+using namespace std;
+int path[N][N];
+int main() {
+    for (int i = 1; i &lt; N; i++)
+        path[i][0] = i;
+    for (int j = 1; j &lt; N; j++)
+        path[0][j] = j;
+    for (int i = 1; i &lt; N; i++)
+        for (int j = 1; j &lt; N; j++)
+            path[i][j] = path[i - 1][j] + path[i][j - 1];
+    cout &lt;&lt; path[8][4] &lt;&lt; endl;
+    return 0;
+}</code></pre></div>
+<p>A. 84</p><p>B. 495</p><p>C. 1012</p><p>D. 结果是随机的</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：C</strong><br>解析：标准网格路径数公式是 <code class="inline-code">C(i+j, i)</code>，但本题的边界不是 1 而是 <code class="inline-code">i</code>、<code class="inline-code">j</code>，相当于每个格子额外累加了边界贡献。手动按表递推可得 <code class="inline-code">path[8][4] = 1012</code>。若边界写成 1，才会得到 495（C(12,4)），这正是本题的陷阱选项。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 2（2024年9月第13题）</div>
+<p>上题中程序的时间复杂度为（　　）。</p>
+<p>A. O(1)</p><p>B. O(n)</p><p>C. O(n log n)</p><p>D. O(n²)</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：D</strong><br>解析：双重循环各执行 N−1 次，<code class="inline-code">N=10</code> 为常数，推广为 n 时是 O(n²)。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 3（2026年6月第5题）</div>
+<p>已知网格上每个网格点有一个数字，<code class="inline-code">a[i][j]</code> 表示第 i 行第 j 列处网格点上的数字。若 <code class="inline-code">dp[i][j]</code> 表示从网格左上角（第 0 行第 0 列）走到第 i 行第 j 列时能取得的最大数字和，且每次只能向右或向下移动。对于 <code class="inline-code">i &gt; 0</code> 且 <code class="inline-code">j &gt; 0</code> 的位置，正确的状态转移代码为（　　）。</p>
+<p>A. <code class="inline-code">dp[i][j] = a[i][j] + min(dp[i - 1][j], dp[i][j - 1])</code></p><p>B. <code class="inline-code">dp[i][j] = max(dp[i - 1][j - 1], dp[i][j])</code></p><p>C. <code class="inline-code">dp[i][j] = a[i][j] + max(dp[i - 1][j], dp[i][j - 1])</code></p><p>D. <code class="inline-code">dp[i][j] = a[i][j] + dp[i - 1][j - 1]</code></p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：C</strong><br>解析：求最大值用 <code class="inline-code">max</code>；上一步只能来自上方或左方，故取二者较大值再加当前格子的数字。D 是"只能斜着走"的错误转移。</div></div>
+</div>
+
+<div class="card flat" style="border-left:4px solid var(--purple);background:var(--purple-light)">
+<div class="card-title" style="color:var(--purple-dark)">🔹 考点二：最长公共子序列</div>
+<p>本组共 5 题，考查 LCS 转移分支、子序列与子串的区别、以及空间能否进一步优化。</p>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 4（2026年9月第11题）</div>
+<p>用动态规划求两个序列 s1 和 s2 的最长公共子序列长度，若 <code class="inline-code">dp[i][j]</code> 表示 s1 前 i 个元素与 s2 前 j 个元素的 LCS 长度。当 <code class="inline-code">s1[i−1] == s2[j−1]</code> 时，正确的状态转移是（　　）。</p>
+<p>A. <code class="inline-code">dp[i][j] = dp[i - 1][j - 1] + 1</code></p><p>B. <code class="inline-code">dp[i][j] = max(dp[i - 1][j], dp[i][j - 1])</code></p><p>C. <code class="inline-code">dp[i][j] = dp[i - 1][j] + 1</code></p><p>D. <code class="inline-code">dp[i][j] = dp[i][j - 1]</code></p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：A</strong><br>解析：相等时两个字符必然可以配对，答案来自左上角加 1。B 是"不相等"时的转移。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 5（2024年6月第3题）</div>
+<p>已知两个序列 s1 = {1,3,4,5,6,7,7,8,1}、s2 = {3,5,7,4,8,2,9,5,1}，则它们的最长公共子序列是（　　）。</p>
+<p>A. {3,5,7,8,1}</p><p>B. {3,4,5,7,8}</p><p>C. {5,7,8}</p><p>D. {3,5,7,9,1}</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：A</strong><br>解析：逐位验证子序列关系。B 中 s2 的 4 出现在 7 之后，顺序不符；D 中 9 在 s1 里不存在。A 在 s1 中的位置为 3(2)、5(4)、7(6)、8(8)、1(9)，在 s2 中为 3(1)、5(2)、7(3)、8(5)、1(9)，均保持递增顺序，长度 5 为最长。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 6（2025年12月第2题）</div>
+<p>已知三个序列：s1 = {3,1,8,2,5,6,7,4}，s2 = {1,5,1,8,6,4,7,5,6}，s3 = {1,8,3,5,7,6,2,4}。以下哪个序列是它们的最长公共子序列（　　）？</p>
+<p>A. {1,8,5,6}</p><p>B. {1,5,6,7}</p><p>C. {1,8,6}</p><p>D. {1,5,7,4}</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：A</strong><br>解析：逐一验证顺序。A 中 1→8→5→6 在 s1 里的位置是 2、3、5、6，在 s2 里是 1、2、4、5，在 s3 里是 1、2、4、6，均严格递增，长度 4，为最长。B 中 6 在 s3 里位于 7 之前，无法构成 1→5→6→7；C 长度只有 3，不是最长；D 中 s1 的 7 在 4 之前而 s2 的 7 在 4 之后，顺序不符。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 7（2023年12月第8题）</div>
+<p>下面代码段可以求两个字符串 s1 和 s2 的最长公共子序列（LCS），下列相关描述不正确的是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">char s1[1005], s2[1005];
+int dp[1005][1005];
+int main() {
+    while (cin &gt;&gt; s1 &gt;&gt; s2) {
+        memset(dp, 0, sizeof(dp));
+        int n1 = strlen(s1), n2 = strlen(s2);
+        for (int i = 1; i &lt;= n1; i++)
+            for (int j = 1; j &lt;= n2; j++)
+                if (s1[i - 1] == s2[j - 1])
+                    dp[i][j] = dp[i - 1][j - 1] + 1;
+                else
+                    dp[i][j] = max(dp[i - 1][j], dp[i][j - 1]);
+        cout &lt;&lt; dp[n1][n2] &lt;&lt; endl;
+    }
+    return 0;
+}</code></pre></div>
+<p>A. 代码的时间复杂度为 O(n²)</p><p>B. 代码的空间复杂度为 O(n²)</p><p>C. 空间复杂度已经最优</p><p>D. 采用了动态规划求解</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：C</strong><br>解析：A、B、D 都成立：双重循环是 O(n²)，<code class="inline-code">dp</code> 是二维数组占 O(n²)，转移式就是标准的 LCS 递推。C 错——<code class="inline-code">dp[i][j]</code> 只依赖"上一行"和"本行左侧"，用滚动数组可把空间压到 O(n)，所以 O(n²) 并非最优。<br>&gt;<br>&gt; 另需注意：题干写的是"最长公共子串（LCS）"，但代码求的是<strong>子序列</strong>（不相等时取 max 而非清零），这是原卷的用词瑕疵，考试时以代码为准。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 8（2026年3月第3题）</div>
+<p>若字符串 s1 与字符串 s2 的最长公共子序列（LCS）长度为 5，则（　　）。</p>
+<p>A. 它们的编辑距离为 5</p><p>B. 它们至少有 5 个公共字符</p><p>C. 它们最长公共子串长度为 5</p><p>D. 它们一定长度相等</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：LCS 长度 5 说明存在 5 个字符按相同顺序出现在两个串中，故至少共有 5 个相同字符。公共子串要求连续，长度可能远小于 5；编辑距离与 LCS 无固定等量关系。</div></div>
+</div>
+
+<div class="card flat" style="border-left:4px solid var(--purple);background:var(--purple-light)">
+<div class="card-title" style="color:var(--purple-dark)">🔹 考点三：区间 DP 与背包</div>
+<p>本组共 2 题，考查石子合并的区间 DP 手算与 0/1 背包的空间优化结论。</p>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 9（2026年9月第6题）</div>
+<p>有 4 堆石子，数量分别为 1、2、3、4。每次可以合并相邻两堆，合并代价为两堆石子数之和。将所有石子合并成一堆的最小总代价为（　　）。</p>
+<p>A. 17</p><p>B. 19</p><p>C. 20</p><p>D. 23</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：区间 DP。枚举合并顺序：先合并 1+2（代价 3）→ [3,3,4]；再合并 3+3（代价 6）→ [6,4]；最后 6+4（代价 10）。总计 3+6+10 = 19，为最小。若按 3+4 先合并，总代价为 7+9+10 = 26，更大。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 10（2025年12月第4题）</div>
+<p>在 0/1 背包问题中，给定一组物品，每个物品有一个重量和价值，背包的容量有限。以下关于 0/1 背包问题的描述，正确的是（　　）。</p>
+<p>A. 在解决 0/1 背包问题时，使用贪心算法可以保证找到最优解，因为物品只能放入一次</p><p>B. 0/1 背包是 P 问题，它可以在 O(n) 的时间复杂度内解决</p><p>C. 0/1 背包问题中，动态规划解法的空间复杂度为 O(nW)，但可以通过滚动数组技巧将空间复杂度优化到 O(W)</p><p>D. 0/1 背包问题中，每个物品只能选择一次，并且子问题之间是独立的，无法重用计算结果</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：C</strong><br>解析：A 错，按单位价值贪心对 0/1 背包不保证最优；B 错，标准解法为 O(nW)；D 错，子问题高度重叠，正是 DP 的适用场景。</div></div>
+</div>
+
+<div class="card flat" style="border-left:4px solid var(--purple);background:var(--purple-light)">
+<div class="card-title" style="color:var(--purple-dark)">🔹 考点四：判断题与卡特兰数</div>
+<p>本组共 2 题，考查二维 DP 的计算顺序要求与卡特兰数递推手算。</p>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 11（2026年6月判断第10题）</div>
+<p>在二维动态规划中，状态 <code class="inline-code">dp[i][j]</code> 的计算常常依赖其他状态，这些状态的计算必须在完成 <code class="inline-code">dp[i][j]</code> 的计算前完成。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：这就是 DP 的"无后效性 + 按依赖顺序递推"要求，否则读到的是未初始化的错误值。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 12（2024年12月第12题）</div>
+<p>下面程序的输出为（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">#include &lt;iostream&gt;
+#define N 10
+using namespace std;
+int h[N];
+int main() {
+    h[0] = h[1] = 1;
+    for (int n = 2; n &lt; N; n++)
+        for (int j = 0; j &lt; n; j++)
+            h[n] += h[j] * h[n - j - 1];
+    cout &lt;&lt; h[6] &lt;&lt; endl;
+    return 0;
+}</code></pre></div>
+<p>A. 132</p><p>B. 1430</p><p>C. 16796</p><p>D. 结果是随机的</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：A</strong><br>解析：这是卡特兰数的递推式，<code class="inline-code">h[n]</code> 累加的是"左子树 j 个节点、右子树 n−j−1 个节点"的组合数。手算：h[0]=1、h[1]=1、h[2]=2、h[3]=5、h[4]=14、h[5]=42、h[6]=132，故输出 132。</div></div>
+</div>
+
+<hr class="divider">
+</section>
+
+<section id="cheatsheet"><hr class="divider">
+<h2 class="section-num"><span class="num-badge">📋</span> 知识速查卡</h2>
+<h3>本讲五大模型的完整对照</h3>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>模型</th>
+<th>状态定义</th>
+<th>转移方程</th>
+<th>初始化</th>
+<th>答案位置</th>
+<th>复杂度</th>
+</tr></thead><tbody>
+<tr><td><strong>网格路径（计数）</strong></td><td><code class="inline-code">dp[i][j]</code>：(0,0)→(i,j) 的方案数</td><td><code class="inline-code">dp[i][j] = dp[i-1][j] + dp[i][j-1]</code></td><td><code class="inline-code">dp[0][j] = dp[i][0] = 1</code></td><td><code class="inline-code">dp[n][m]</code></td><td>O(nm) / O(nm)</td></tr>
+<tr><td><strong>网格最大和</strong></td><td><code class="inline-code">dp[i][j]</code>：走到 (i,j) 的最大数字和</td><td><code class="inline-code">dp[i][j] = a[i][j] + max(dp[i-1][j], dp[i][j-1])</code></td><td>第一行 / 第一列前缀累加</td><td><code class="inline-code">dp[n][m]</code></td><td>O(nm) / O(nm)</td></tr>
+<tr><td><strong>LCS 最长公共子序列</strong></td><td><code class="inline-code">dp[i][j]</code>：s1 前 i 与 s2 前 j 的 LCS 长度</td><td>相等 <code class="inline-code">dp[i-1][j-1]+1</code>；不等 <code class="inline-code">max(dp[i-1][j], dp[i][j-1])</code></td><td>全 0（空串无公共字符）</td><td><code class="inline-code">dp[n][m]</code></td><td>O(nm) / O(nm)</td></tr>
+<tr><td><strong>区间 DP（石子合并）</strong></td><td><code class="inline-code">dp[l][r]</code>：合并 [l,r] 的最小代价</td><td><code class="inline-code">dp[l][r] = min{dp[l][k]+dp[k+1][r]} + sum(l,r)</code></td><td><code class="inline-code">dp[i][i] = 0</code>，其余 1e9</td><td><code class="inline-code">dp[1][n]</code></td><td>O(n³) / O(n²)</td></tr>
+<tr><td><strong>二维背包</strong></td><td><code class="inline-code">dp[i][j]</code>：前 i 件、容量 j 的最大价值</td><td><code class="inline-code">max(dp[i-1][j], dp[i-1][j-w]+v)</code></td><td>全 0</td><td><code class="inline-code">dp[n][W]</code></td><td>O(nW) / O(W) 滚动</td></tr>
+</tbody></table></div>
+<h3>填表顺序与方向一览</h3>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>场景</th>
+<th>外层循环</th>
+<th>内层循环</th>
+<th>方向要点</th>
+</tr></thead><tbody>
+<tr><td>网格类（路径/最大和）</td><td>行 i 从小到大</td><td>列 j 从小到大</td><td>保证上方、左方已算</td></tr>
+<tr><td>LCS</td><td>i 从小到大</td><td>j 从小到大</td><td>保证左上、上、左已算</td></tr>
+<tr><td>区间 DP</td><td>长度 len 从小到大</td><td>左端点 l、断点 k</td><td>保证所有短区间已算</td></tr>
+<tr><td>0/1 背包（一维）</td><td>物品 i</td><td>容量 j <strong>从大到小</strong></td><td>每件物品只用一次</td></tr>
+<tr><td>附加维度（修改次数）</td><td>行 i、列 j</td><td>次数 k <strong>从大到小</strong></td><td>每格最多改一次</td></tr>
+</tbody></table></div>
+<h3>易错点速记</h3>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>易错点</th>
+<th>错误写法</th>
+<th>正确写法</th>
+</tr></thead><tbody>
+<tr><td>网格边界</td><td>只初始化起点，其余为 0</td><td>首行首列单独处理（路径写 1 / 最大和写前缀累加）</td></tr>
+<tr><td>循环顺序</td><td>先列后行</td><td>先行后列</td></tr>
+<tr><td>LCS 不等分支</td><td><code class="inline-code">max(上, 左) + 1</code></td><td><code class="inline-code">max(上, 左)</code></td></tr>
+<tr><td>子序列 / 子串</td><td>都写成"继承 + 右下角"</td><td>子串不等时归 0，答案取全表 max</td></tr>
+<tr><td>区间 DP 枚举</td><td>外层左端点</td><td>外层区间长度</td></tr>
+<tr><td>求 min 的初值</td><td>初值 0</td><td>初值 1e9 或 0x3f3f3f3f</td></tr>
+<tr><td>附加维度方向</td><td>k / 容量正序</td><td>k / 容量倒序，并先判 <code class="inline-code">k == 0</code></td></tr>
+</tbody></table></div>
+<p>&gt; 🎯 <strong>一句话总结</strong></p>
+<p>&gt;</p>
+<p>&gt; 二维 DP = <strong>两个下标定位局面，两个邻居（上方/左方）+ 本格信息推出答案</strong>；网格看"从哪来"，LCS 看"配不配"，区间看"哪里切"。顺序永远是：<strong>被依赖的先算</strong>。</p>
+<p>下一讲预告：动态规划最值优化——单调队列、斜率优化与决策单调性。</p>
+<hr class="divider dashed" style="margin-top:40px">
+<p style="text-align:center;color:var(--text-tertiary);font-size:14px">下一讲预告：动态规划最值优化——单调队列、斜率优化与决策单调性</p>
+</section>
+</div></main>
+<button class="back-to-top" id="backToTop">↑</button>
+<script>
+const navLinks=document.querySelectorAll('.nav-link');const secs=[];
+navLinks.forEach(l=>{const h=l.getAttribute('href');if(h&&h.startsWith('#')){const e=document.getElementById(h.slice(1));if(e)secs.push({el:e,link:l})}});
+function updateActive(){const sy=window.scrollY+80;let cur=secs[0];for(const s of secs){if(s.el.offsetTop<=sy)cur=s}for(const s of secs)s.link.classList.remove('active');if(cur)cur.link.classList.add('active')}
+window.addEventListener('scroll',updateActive);window.addEventListener('load',updateActive);
+const b=document.getElementById('backToTop');window.addEventListener('scroll',()=>b.classList.toggle('visible',window.scrollY>500));b.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+const mt=document.getElementById('menuToggle'),sb=document.getElementById('sidebar');mt.addEventListener('click',()=>{sb.classList.toggle('open');mt.textContent=sb.classList.contains('open')?'✕':'☰'});navLinks.forEach(l=>{l.addEventListener('click',()=>{if(window.innerWidth<=900){sb.classList.remove('open');mt.textContent='☰'}})});
+function toggleAnswer(b){const c=b.nextElementSibling;const o=c.classList.contains('open');if(o){c.classList.remove('open');b.classList.remove('open');b.innerHTML='<span class=\"arrow\">▶</span> 显示答案'}else{c.classList.add('open');b.classList.add('open');b.innerHTML='<span class=\"arrow\">▶</span> 隐藏答案'}}
+
+// Card Color Cycling
+document.addEventListener('DOMContentLoaded',function(){const colors=['purple','pink','teal','indigo','orange'];const cards=document.querySelectorAll('#step6>.card.success');cards.forEach((card,i)=>{card.classList.remove('success');card.classList.add(colors[i%colors.length])})});
+</script>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    document.querySelectorAll('pre code').forEach(function(block) {
+        hljs.highlightElement(block);
+    });
+});
+</script>
+
+</body></html>

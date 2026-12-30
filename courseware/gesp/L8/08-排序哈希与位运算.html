@@ -1,0 +1,1189 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>GESP八级培训 · 排序、哈希与位运算</title>
+<style>
+:root{--bg:#fafbfc;--surface:#ffffff;--surface-alt:#f8f9fb;--text:#1a1d28;--text-secondary:#5a6072;--text-tertiary:#8b8fa3;--border:#e4e7ed;--border-light:#eef0f4;--primary:#4f6ef7;--primary-light:#eef2ff;--primary-dark:#3b54d4;--accent:#f59e0b;--accent-light:#fffbeb;--accent-dark:#d97706;--success:#10b981;--success-light:#ecfdf5;--danger:#ef4444;--danger-light:#fef2f2;--font-mono:'SF Mono','Cascadia Code','Consolas','Monaco',monospace;--font-sans:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;--purple:#8b5cf6;--purple-light:#f5f3ff;--purple-dark:#6d28d9;--pink:#ec4899;--pink-light:#fdf2f8;--pink-dark:#be185d;--teal:#14b8a6;--teal-light:#f0fdfa;--teal-dark:#0d9488;--orange:#f97316;--orange-light:#fff7ed;--orange-dark:#c2410c;--indigo:#6366f1;--indigo-light:#eef2ff;--indigo-dark:#4338ca;--gray-50:#f8fafc;--gray-100:#f1f5f9;--gray-800:#1e293b;--shadow-sm:0 1px 2px rgba(0,0,0,.05);--shadow-md:0 4px 12px rgba(0,0,0,.08);--shadow-lg:0 8px 24px rgba(0,0,0,.12)}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}body{font-family:var(--font-sans);background:var(--bg);color:var(--text);line-height:1.7;display:flex;flex-direction:row;min-height:100vh}
+nav.sidebar{position:fixed;top:0;left:0;width:236px;height:100vh;overflow-y:auto;background:var(--surface);border-right:1px solid var(--border);padding:20px 0;z-index:100;flex-shrink:0}
+.sidebar-logo{display:flex;align-items:center;gap:10px;padding:0 20px 16px;border-bottom:1px solid var(--border);margin-bottom:12px;font-weight:700;font-size:15px;color:var(--primary)}.sidebar-logo .icon{font-size:22px}
+.nav-section{margin-bottom:8px}.nav-section-title{padding:6px 20px;font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--text-tertiary);font-weight:600}
+.nav-link{display:block;padding:7px 20px 7px 24px;font-size:13.5px;color:var(--text-secondary);text-decoration:none;border-left:3px solid transparent;transition:all .15s;cursor:pointer}
+.nav-link:hover{color:var(--primary);background:var(--surface-alt)}.nav-link.active{color:var(--primary);border-left-color:var(--primary);background:var(--primary-light);font-weight:600}
+main.main-content{margin-left:236px;flex:1;min-width:0}.content-wrapper{max-width:880px;margin:0 auto;padding:40px 48px 80px}
+h1{font-size:2.2rem;font-weight:800;line-height:1.3;margin-bottom:4px;color:var(--text)}h1 .sub{display:block;font-size:1rem;font-weight:400;color:var(--text-secondary);margin-top:6px}
+.subtitle-main{color:var(--text-tertiary);font-size:15px;margin-bottom:32px;padding-bottom:20px;border-bottom:1px solid var(--border)}
+h2.section-num{font-size:1.35rem;font-weight:700;margin:44px 0 16px;color:var(--text);display:flex;align-items:center;gap:10px;background:linear-gradient(to right,var(--primary-light),transparent);padding-left:16px;border-left:4px solid var(--primary);border-bottom:none;padding-bottom:0}
+h2 .num-badge{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:8px;background:var(--primary);color:#fff;font-size:14px;font-weight:700;flex-shrink:0}
+h3{font-size:1.1rem;font-weight:600;margin:28px 0 10px;color:var(--text)}h4{font-size:1rem;font-weight:600;margin:20px 0 8px;color:var(--text-secondary)}
+p{margin-bottom:14px;color:var(--text-secondary)}strong{color:var(--text);font-weight:600}
+ul,ol{margin:8px 0 16px;padding-left:24px;color:var(--text-secondary)}li{margin-bottom:6px}
+.card{border-radius:12px;padding:18px 22px;margin:20px 0;border:1.5px solid}
+.card.accent{background:var(--accent-light);border-color:var(--accent)}.card.accent .card-title{color:var(--accent-dark)}
+.card.primary{background:var(--primary-light);border-color:var(--primary)}.card.primary .card-title{color:var(--primary-dark)}
+.card.success{background:var(--success-light);border-color:var(--success)}.card.success .card-title{color:#047857}
+.card.danger{background:var(--danger-light);border-color:var(--danger)}.card.danger .card-title{color:#b91c1c}
+.card.purple{background:var(--purple-light);border-color:var(--purple)}.card.purple .card-title{color:var(--purple-dark)}
+.card.pink{background:var(--pink-light);border-color:var(--pink)}.card.pink .card-title{color:var(--pink-dark)}
+.card.teal{background:var(--teal-light);border-color:var(--teal)}.card.teal .card-title{color:var(--teal-dark)}
+.card.indigo{background:var(--indigo-light);border-color:var(--indigo)}.card.indigo .card-title{color:var(--indigo-dark)}
+.card.orange{background:var(--orange-light);border-color:var(--orange)}.card.orange .card-title{color:var(--orange-dark)}
+.card.flat{background:var(--surface);border-color:var(--border);box-shadow:var(--shadow-sm)}.card.flat .card-title{color:var(--text-secondary)}
+.highlight-box{border-radius:10px;padding:16px 20px;margin:18px 0;border-left:4px solid;background:linear-gradient(135deg,var(--primary-light),#fff);font-size:14.5px}.highlight-box.green{background:linear-gradient(135deg,var(--success-light),#fff);border-color:var(--success)}.highlight-box.yellow{background:linear-gradient(135deg,var(--accent-light),#fff);border-color:var(--accent)}.highlight-box.purple{background:linear-gradient(135deg,var(--purple-light),#fff);border-color:var(--purple)}.highlight-box.red{background:linear-gradient(135deg,var(--danger-light),#fff);border-color:var(--danger)}.highlight-box .hb-title{font-weight:700;font-size:14px;margin-bottom:6px;display:flex;align-items:center;gap:6px}.highlight-box p:last-child{margin-bottom:0}
+.think-box{background:linear-gradient(135deg,#f0f4ff,#fff);border:1.5px dashed var(--indigo);border-radius:12px;padding:16px 20px;margin:18px 0}.think-box .tb-title{font-weight:700;color:var(--indigo-dark);font-size:14px;margin-bottom:6px;display:flex;align-items:center;gap:6px}.think-box p:last-child{margin-bottom:0}
+.warning-box{background:var(--danger-light);border:1.5px solid var(--danger);border-radius:10px;padding:14px 18px;margin:18px 0;font-size:14px;color:#991b1b}.warning-box .wb-title{font-weight:700;font-size:14px;margin-bottom:4px;display:flex;align-items:center;gap:6px;color:#b91c1c}.warning-box p:last-child{margin-bottom:0}.warning-box .code-block{margin:10px 0}
+.tip-box{background:linear-gradient(135deg,var(--accent-light),#fff);border:1.5px solid var(--accent);border-radius:10px;padding:14px 18px;margin:18px 0;font-size:14px}.tip-box .tip-title{font-weight:700;font-size:14px;margin-bottom:4px;display:flex;align-items:center;gap:6px;color:var(--accent-dark)}.tip-box p:last-child{margin-bottom:0}
+.key-point{display:inline-block;background:linear-gradient(135deg,var(--primary-light),#e0e7ff);color:var(--primary-dark);font-weight:600;padding:1px 10px;border-radius:4px;font-size:inherit}.key-point.success{background:linear-gradient(135deg,var(--success-light),#d1fae5);color:#047857}.key-point.warn{background:linear-gradient(135deg,var(--accent-light),#fef3c7);color:var(--accent-dark)}.key-point.danger{background:linear-gradient(135deg,var(--danger-light),#fee2e2);color:#b91c1c}
+.card-title{font-weight:700;font-size:14px;margin-bottom:8px;text-transform:uppercase;letter-spacing:.3px}.card p:last-child{margin-bottom:0}
+.quote-box{background:var(--accent-light);border-left:4px solid var(--accent);padding:14px 18px;margin:18px 0;border-radius:0 8px 8px 0;font-size:14.5px;color:var(--text-secondary)}
+.table-wrapper{overflow-x:auto;margin:16px 0}table{width:100%;border-collapse:collapse;font-size:14px}
+thead th{background:var(--surface-alt);color:var(--text-secondary);font-weight:600;padding:10px 14px;text-align:left;border-bottom:2px solid var(--border);font-size:13px}
+tbody td{padding:10px 14px;border-bottom:1px solid var(--border-light);color:var(--text-secondary)}tbody tr:hover{background:var(--surface-alt)}
+.mono{font-family:var(--font-mono);color:var(--primary);font-size:13px}
+.code-block{background:#1e293b;border-radius:10px;margin:16px 0;overflow:hidden;position:relative}
+.code-block .lang-tag{position:absolute;top:8px;right:10px;font-size:11px;color:#94a3b8;background:#334155;padding:2px 8px;border-radius:4px;font-family:var(--font-mono)}
+.code-block pre{padding:18px 20px;overflow-x:auto;font-family:var(--font-mono);font-size:13.5px;line-height:1.6;color:#e2e8f0;margin:0}
+
+.inline-code{font-family:var(--font-mono);background:var(--surface-alt);padding:2px 6px;border-radius:4px;font-size:13px;color:var(--primary);border:1px solid var(--border-light)}
+hr.divider{border:none;border-top:1px solid var(--border);margin:32px 0}hr.divider.dashed{border-top-style:dashed}
+.back-to-top{position:fixed;bottom:28px;right:28px;width:44px;height:44px;border-radius:50%;background:var(--surface);border:1px solid var(--border);color:var(--text-secondary);font-size:20px;cursor:pointer;display:none;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.08);z-index:200;transition:all .2s}
+.back-to-top:hover{background:var(--primary);color:#fff;border-color:var(--primary)}.back-to-top.visible{display:flex}
+.goal-box{background:linear-gradient(135deg,var(--primary-light),#fff);border:1.5px solid var(--primary);border-radius:12px;padding:18px 22px;margin:20px 0}
+.goal-box h3{color:var(--primary-dark);margin-top:0;font-size:15px}.goal-box ul{margin-bottom:0}
+.tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:4px;font-weight:600;margin-right:4px}
+.tag-blue{background:var(--primary-light);color:var(--primary)}.tag-green{background:var(--success-light);color:var(--success)}.tag-red{background:var(--danger-light);color:var(--danger)}.tag-yellow{background:var(--accent-light);color:var(--accent-dark)}
+.answer-toggle{display:inline-flex;align-items:center;gap:6px;margin-top:12px;padding:7px 16px;border:1.5px solid var(--primary);border-radius:6px;background:var(--primary-light);color:var(--primary);font-size:13px;font-weight:600;cursor:pointer;transition:all .2s;font-family:var(--font-sans)}
+.answer-toggle:hover{background:var(--primary);color:#fff}.answer-toggle .arrow{display:inline-block;transition:transform .25s;font-size:12px}
+.answer-toggle.open .arrow{transform:rotate(90deg)}.answer-content{max-height:0;overflow:hidden;transition:max-height .35s ease-out,opacity .25s;opacity:0}
+.answer-content.open{max-height:600px;opacity:1}.answer-content .quote-box{margin-top:12px;margin-bottom:0}
+.vis{background:linear-gradient(135deg,#f0f4ff,#fff);border:1.5px dashed var(--primary);border-radius:12px;padding:16px;margin:16px 0;text-align:center}
+.vis svg{max-width:100%;height:auto}.vis-caption{font-size:13px;color:var(--text-tertiary);margin-top:8px}
+@media(max-width:900px){
+nav.sidebar{transform:translateX(-100%);transition:transform .3s}nav.sidebar.open{transform:translateX(0)}
+.menu-toggle{display:flex!important;position:fixed;top:14px;left:14px;z-index:300;width:40px;height:40px;border-radius:8px;background:var(--surface);border:1px solid var(--border);align-items:center;justify-content:center;font-size:20px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+main.main-content{margin-left:0;padding-top:10px}.content-wrapper{padding:24px 20px 60px}h1{font-size:1.7rem}}
+@media(min-width:901px){.menu-toggle{display:none}}
+nav.sidebar::-webkit-scrollbar{width:4px}nav.sidebar::-webkit-scrollbar-track{background:transparent}nav.sidebar::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}.content-wrapper>*{animation:fadeUp .4s ease-out}
+</style>
+<link rel="stylesheet" href="/vendor/highlight/atom-one-dark.min.css">
+<script src="/vendor/highlight/highlight.min.js"></script>
+</head><body>
+<button class="menu-toggle" id="menuToggle">☰</button>
+<nav class="sidebar" id="sidebar">
+<div class="sidebar-logo"><span class="icon">💎</span> GESP 八级 · 排序哈希位运算</div>
+<div class="nav-section"><div class="nav-section-title">教学流程</div>
+<a class="nav-link active" href="#step1">第一步：生活引入</a>
+<a class="nav-link" href="#step2">第二步：核心概念</a>
+<a class="nav-link" href="#step3">第三步：算法与语法详解</a>
+<a class="nav-link" href="#step4">第四步：手工模拟</a>
+<a class="nav-link" href="#step5">第五步：常见陷阱</a>
+<a class="nav-link" href="#step6">第六步：真题实战</a>
+<a class="nav-link" href="#cheatsheet">速查表</a>
+</div>
+</nav>
+<main class="main-content"><div class="content-wrapper">
+
+<div class="hero-section" style="text-align:center;padding:40px 20px 28px;background:linear-gradient(135deg,#1a1d28 0%,#2a2d3a 60%,#1e293b 100%);border-radius:16px;margin-bottom:28px;border:1px solid #334155;position:relative;overflow:hidden">
+<div style="position:absolute;top:-40px;right:-40px;width:200px;height:200px;background:radial-gradient(circle,var(--purple) 0%,transparent 70%);opacity:.15;border-radius:50%"></div>
+<div style="position:absolute;bottom:-60px;left:-30px;width:180px;height:180px;background:radial-gradient(circle,var(--teal) 0%,transparent 70%);opacity:.1;border-radius:50%"></div>
+<h1 style="font-size:32px;font-weight:800;color:#fff;margin:0 0 6px;letter-spacing:-.5px;position:relative">💎 GESP C++ 八级 · 排序、哈希与位运算</h1>
+<p style="font-size:16px;color:#94a3b8;margin:0 0 20px;position:relative">Sorting, Hashing and Bit Tricks — Properties Beat Code</p>
+<div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;position:relative">
+<span style="background:rgba(139,92,246,.2);color:#c4b5fd;padding:5px 14px;border-radius:20px;font-size:13px;font-weight:600;border:1px solid rgba(139,92,246,.3)">⚡ 12 道选择题 + 21 道判断题</span>
+<span style="background:rgba(245,158,11,.15);color:#fbbf24;padding:5px 14px;border-radius:20px;font-size:13px;font-weight:600;border:1px solid rgba(245,158,11,.25)">📊 覆盖 13 场考试</span>
+<span style="background:rgba(16,185,129,.15);color:#34d399;padding:5px 14px;border-radius:20px;font-size:13px;font-weight:600;border:1px solid rgba(16,185,129,.25)">⭐ 占客观题 ≈ 10.2%</span>
+</div></div>
+
+<section id="step1">
+<h2 class="section-num"><span class="num-badge">1</span> 一、生活引入</h2>
+
+<p>这一章的三块内容<strong>全部是五到七级学过的旧知识</strong>，八级只是换了个角度重考。它一共出现 31 次，其中 21 次是判断题——这说明考试不是在问你「会不会写排序代码」，而是在问你「<strong>这条性质对不对</strong>」。所以本章的学法不是刷题，是把四张表刻进脑子。先用三个生活场景把直觉建起来。</p>
+
+<h3>1.1 整理一手扑克牌：为什么有的排法会「打乱原来的顺序」</h3>
+<p><strong>问题</strong>：你手上有一叠扑克，先按点数排好，同点数的牌又按黑桃、红桃、梅花、方块的顺序排好。现在同桌把这叠牌重新按点数排一遍，只是他用的排法和你不一样。排完之后，同点数的四张牌，花色顺序还在吗？</p>
+<p><strong>分析</strong>：取决于他用的是哪种排法。如果他一张一张把牌插进已经排好的那一叠里（看到一张就往前找位置插进去），碰到点数相同的牌时他不会再往前插，那花色顺序就保住了。可如果他每次从剩下的牌里挑出最大的一张放到末尾（或者把牌分成两堆来回倒腾），同点数的牌很可能被换到彼此后面，花色顺序就乱了。</p>
+<p><strong>类比</strong>：一个排法「遇到值相同的元素时，不改变它们原来的先后次序」，我们就把这种排法叫<span class="key-point">稳定</span>的；会打乱的就叫<span class="key-point danger">不稳定</span>。这不是「排得对不对」的问题，两种排法的结果都是有序的，差别只在相同元素的相对位置。</p>
+<p><strong>结论</strong>：考试里的排序题，一大半都在问两件事——<strong>这个排法稳不稳</strong>，<strong>它最坏要花多少时间</strong>。而「最坏」这件事也有生活版本：如果你每次都恰好挑到最大或最小的那张牌当分界，牌就被切成了「一张 + 剩下全部」，一共要切 n 次，效率立刻垮掉。</p>
+
+<div class="highlight-box">
+<div class="hb-title">🔑 一句话记住</div>
+<p>排序算法只有六个考点：<strong>平均多快、最坏多快、最好多快、额外占多少地方、稳不稳、以及「最坏为什么会变慢」</strong>。六种排法把这六列填满，一张表就是全部答案。</p>
+</div>
+
+<hr class="divider">
+
+<h3>1.2 储物柜编号：为什么两个人的柜子会撞号</h3>
+<p><strong>问题</strong>：体育馆有 100 个储物柜，编号 1 到 100。管理员图省事，规定「学号除以 100 的余数就是你的柜号」。学号 1234 的同学用 34 号柜，学号 5678 的同学用 78 号柜，一切正常。可学号 34 的同学来了——他也用 34 号柜。柜子只有一个，人有两个。</p>
+<p><strong>分析</strong>：管理员的做法本质上是一个「把任意学号压进 1 到 100 这个小范围」的函数。只要学号的种类比柜子多，就一定会有两个人算到同一个号，这就是抽屉原理：100 个抽屉放 101 只袜子，必有一个抽屉里至少有两只。这种「两个不同的键算出了同一个位置」的情况，就叫<span class="key-point warn">冲突</span>。</p>
+<p><strong>类比</strong>：管理员有两个办法化解。第一个办法是「撞了就往后找下一个空柜」——34 号被占了，就去 35 号，35 号也占了就去 36 号。第二个办法是「在 34 号柜门口挂一排挂钩，撞号的人共用这个柜，但每人一个挂钩」。前者叫开放定址法，后者叫链地址法。</p>
+<p><strong>结论</strong>：哈希的核心矛盾是「<strong>范围要小，键要多，于是必然撞</strong>」。所以判断题里凡是出现「一定不会冲突」「保证不发生碰撞」的说法，几乎全是错的。唯一例外是「表足够大 + 问的是存在性」这种前提严格的说法。</p>
+
+<hr class="divider">
+
+<h3>1.3 一排开关的 0 和 1：从一个整数里读出「谁被选中了」</h3>
+<p><strong>问题</strong>：墙上有 8 个开关，每个只有开和关两种状态。你想把「第 2、3、6 号开关是开着的」这个信息记下来，最省地方的办法是什么？</p>
+<p><strong>分析</strong>：不需要记 8 个字符。把「开」记作 1、「关」记作 0，从左到右排成一串，就得到一个 8 位的 01 串，例如 00100110。这串 01 本身就是一个普通的整数，只不过我们换了一种「读法」，把它的每一位当成一个开关。这就是<span class="key-point">状态压缩</span>的直觉：一个 int 有 32 位，就能同时表达 32 个「是/否」。</p>
+<p><strong>类比</strong>：一个数写成 0 和 1 之后，从右往左数，<strong>第一个 1 的位置</strong>特别有用。比如 00100100，最右边的那个 1 在第 3 位（从 0 开始数），它代表的值是 4。生活里就像一排灯，你想知道「最右边那盏亮着的灯是哪一盏」，眼睛一扫就找到了。程序里用一个极短的式子 <code class="inline-code">x &amp; -x</code> 就能一步算出来，这个值有个专门的名字叫 <span class="key-point">lowbit</span>。每次把 lowbit 减掉，就等于关掉最右边那盏灯；关几次灯全灭，就说明原来亮着几盏。</p>
+<p><strong>结论</strong>：位运算这一块的全部考题，都是从「0 和 1 的读法」衍生出来的——与或异能算出什么、进制之间怎么换、一个数里有几个 1、字符参与运算会变成什么类型。</p>
+
+<div class="goal-box">
+<h3>🎯 本讲学完你要能做到</h3>
+<ul>
+<li>默写六种排序的完整对照表（平均 / 最差 / 最好 / 空间 / 稳定性），并说出「冒插归稳」</li>
+<li>说出快排最坏退化到 O(n²) 的原因，以及随机化为什么只能降低概率、不能完全避免</li>
+<li>看到哈希题里出现「保证不冲突」「子表一定不冲突」，立刻判错</li>
+<li>不用计算器把 235 的七进制转成三进制，并写出每一步的余数</li>
+<li>用 lowbit 手算 2023 的二进制里有几个 1（答案 9 个）</li>
+<li>判断任意一个出栈序列是否合法，并说明理由</li>
+</ul>
+</div>
+
+</section>
+
+<section id="step2">
+<h2 class="section-num"><span class="num-badge">2</span> 二、核心概念</h2>
+
+<h3>2.1 排序算法总表（全章最重要的一张表）</h3>
+<p>下面这张表必须背到「报出算法名，六列同时浮现」的程度。八级排序题 14 道，绝大多数都能在表里直接找到答案。</p>
+<div class="table-wrapper"><table>
+<thead><tr><th>算法</th><th>平均</th><th>最差</th><th>最好</th><th>空间</th><th>稳定性</th></tr></thead>
+<tbody>
+<tr><td><strong>冒泡排序</strong></td><td>O(n²)</td><td>O(n²)</td><td>O(n)（已有序）</td><td>O(1)</td><td><strong>稳定</strong></td></tr>
+<tr><td><strong>插入排序</strong></td><td>O(n²)</td><td>O(n²)</td><td>O(n)（已有序）</td><td>O(1)</td><td><strong>稳定</strong></td></tr>
+<tr><td><strong>选择排序</strong></td><td>O(n²)</td><td>O(n²)</td><td>O(n²)</td><td>O(1)</td><td>不稳定</td></tr>
+<tr><td><strong>快速排序</strong></td><td>O(n log n)</td><td><strong>O(n²)</strong></td><td>O(n log n)</td><td>O(log n)</td><td>不稳定</td></tr>
+<tr><td><strong>归并排序</strong></td><td>O(n log n)</td><td><strong>O(n log n)</strong></td><td>O(n log n)</td><td><strong>O(n)</strong></td><td><strong>稳定</strong></td></tr>
+<tr><td><strong>堆排序</strong></td><td>O(n log n)</td><td>O(n log n)</td><td>O(n log n)</td><td>O(1)</td><td>不稳定</td></tr>
+</tbody></table></div>
+
+<p>这张表里真正需要「理解后再记」的只有五格，其余都是自然结果。三条必背结论：</p>
+<div class="highlight-box green">
+<div class="hb-title">✅ 三条必背结论</div>
+<p><strong>① 稳定的排序</strong>：冒泡、插入、归并（口诀「冒插归稳」）。<strong>不稳定的排序</strong>：选择、快排、堆排。</p>
+<p style="margin-top:8px"><strong>② 只有归并排序的最差也是 O(n log n)</strong>；快排最差会退化为 O(n²)。（堆排的最差同样是 O(n log n)，但一般以归并为「恒为 O(n log n) 且稳定」的代表。）</p>
+<p style="margin-top:8px"><strong>③ 只有归并排序需要 O(n) 额外空间</strong>；快排的递归栈是 O(log n)；堆排是 O(1)。</p>
+</div>
+
+<h4>稳定性到底怎么判断</h4>
+<p>不要背结论，看「交换会不会跨越相等元素」：</p>
+<ul>
+<li><strong>冒泡</strong>：只比较相邻两个，只有「前大后小」才换。相等不换，稳定。</li>
+<li><strong>插入</strong>：把当前元素插到第一个比它大的元素<strong>之前</strong>，相等元素不会被越过，稳定。</li>
+<li><strong>归并</strong>：合并时若写 <code class="inline-code">a[i] &lt;= a[j]</code> 优先取左半，相等时左边先出，稳定。</li>
+<li><strong>选择</strong>：每轮把最小值换到前面，这个「换」是远距离交换，会把相等元素甩到后面，不稳定。</li>
+<li><strong>快排</strong>：划分时的 swap 同样跨越中间一大片，不稳定。</li>
+<li><strong>堆排</strong>：建堆与「堆顶换到末尾」都是远距离交换，不稳定。</li>
+</ul>
+
+<h4>快排为什么会退化</h4>
+<p>快排的复杂度取决于「划分得均不均」。理想情况下每次把区间对半分，递归深度 log n，每层扫一遍 O(n)，合计 O(n log n)。但如果每次选到的 pivot 都恰好是当前区间的最大值或最小值（例如数组本来就已有序、而程序固定取第一个元素当 pivot），划分就变成「1 个 + 剩下 n−1 个」，递归深度变成 n，复杂度退化为 O(n²)。</p>
+<div class="highlight-box yellow">
+<div class="hb-title">⚠ 随机化的边界</div>
+<p>随机选 pivot 或「三数取中」能极大<strong>降低</strong>退化的概率，但<strong>不能完全避免</strong>——理论上仍可能每次都抽到极端值。判断题里凡是「通过随机化可以完全避免退化」的表述，都是错的。</p>
+</div>
+
+<hr class="divider">
+
+<h3>2.2 哈希表：用函数把键压到下标</h3>
+<p><strong>基本思想</strong>：用一个哈希函数 <code class="inline-code">h(x)</code> 把键 x 映射成表的下标，从而把「查找」从「遍历整个表」变成「直接跳到某一格」，平均 O(1)。</p>
+
+<p><strong>装填因子</strong> <code class="inline-code">α = n / m</code>（n 为已存元素数，m 为表长）。α 越大，表越挤，冲突越多，平均查找长度（ASL）越大。ASL 就是「查找成功时比较次数的平均值」。</p>
+
+<h4>冲突处理的两大类</h4>
+<div class="table-wrapper"><table>
+<thead><tr><th>类别</th><th>做法</th><th>常见形式</th><th>最差查找</th></tr></thead>
+<tbody>
+<tr><td><strong>开放定址法</strong></td><td>冲突了就按某种规则找下一个空位，所有元素都住在表内</td><td>线性探测、二次探测、双散列</td><td>O(n)</td></tr>
+<tr><td><strong>链地址法</strong></td><td>每个表项挂一条链表，冲突元素都塞进同一条链</td><td>拉链、桶</td><td>O(n)（全部挤在一条链上）</td></tr>
+</tbody></table></div>
+
+<p>链地址法的<strong>平均</strong>复杂度是 <code class="inline-code">O(1 + α)</code>，但<strong>最差</strong>是 O(n)：如果所有元素都哈希到同一个下标，查找就退化成遍历一条长度 n 的链表。这是本章判断题的高频陷阱。</p>
+
+<div class="highlight-box purple">
+<div class="hb-title">📌 四条常考结论</div>
+<p><strong>① 冲突不可避免</strong>：只要可能的关键字数量 &gt; 表长，由抽屉原理必有冲突；即使表长足够，不同的键也可能映射到同一位置。</p>
+<p style="margin-top:8px"><strong>② 除余法</strong> <code class="inline-code">h(x) = x % p</code> 中，p 取<strong>素数</strong>能减少规律性冲突，但<strong>不能保证不冲突</strong>（p = 7 时 3 和 10 都落到 3）。</p>
+<p style="margin-top:8px"><strong>③ 链地址法的最差查找是 O(n)</strong>（所有元素都在同一条链上），平均是 O(1 + α)。</p>
+<p style="margin-top:8px"><strong>④ 用「子哈希表」再散列</strong>，子表内部依然可能冲突，只是把冲突概率降低了，「一定不会冲突」不成立。</p>
+</div>
+
+<hr class="divider">
+
+<h3>2.3 位运算：六种运算与真值表</h3>
+<p>以 <code class="inline-code">a = 12 = 1100₂</code>、<code class="inline-code">b = 10 = 1010₂</code> 为例：</p>
+<div class="table-wrapper"><table>
+<thead><tr><th>运算</th><th>符号</th><th>规则</th><th>例</th></tr></thead>
+<tbody>
+<tr><td>按位与</td><td><code class="inline-code">&amp;</code></td><td>两位都是 1 才得 1</td><td><code class="inline-code">12 &amp; 10 = 8</code>（1000₂）</td></tr>
+<tr><td>按位或</td><td><code class="inline-code">|</code></td><td>有一位是 1 就得 1</td><td><code class="inline-code">12 | 10 = 14</code>（1110₂）</td></tr>
+<tr><td>按位异或</td><td><code class="inline-code">^</code></td><td>两位不同才得 1</td><td><code class="inline-code">12 ^ 10 = 6</code>（0110₂）</td></tr>
+<tr><td>按位取反</td><td><code class="inline-code">~</code></td><td>0 变 1、1 变 0</td><td><code class="inline-code">~12 = −13</code></td></tr>
+<tr><td>左移</td><td><code class="inline-code">&lt;&lt;</code></td><td>整体左移，低位补 0</td><td><code class="inline-code">12 &lt;&lt; 1 = 24</code>（×2）</td></tr>
+<tr><td>右移</td><td><code class="inline-code">&gt;&gt;</code></td><td>整体右移，高位补符号位</td><td><code class="inline-code">12 &gt;&gt; 1 = 6</code>（÷2）</td></tr>
+</tbody></table></div>
+
+<h4>与、或、异或的真值表</h4>
+<div class="table-wrapper"><table>
+<thead><tr><th>a</th><th>b</th><th>a &amp; b</th><th>a | b</th><th>a ^ b</th></tr></thead>
+<tbody>
+<tr><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>0</td><td>1</td><td>0</td><td>1</td><td>1</td></tr>
+<tr><td>1</td><td>0</td><td>0</td><td>1</td><td>1</td></tr>
+<tr><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td></tr>
+</tbody></table></div>
+
+<p>三种运算的「生活性格」：与是「两个都同意才行」（取交集），或是「一个同意就行」（取并集），异或是「意见不同才算数」（可逆：<code class="inline-code">a ^ b ^ b = a</code>）。</p>
+
+<h4>lowbit：取出最低位的 1</h4>
+<div class="highlight-box">
+<div class="hb-title">📐 定义与三种等价写法</div>
+<p><code class="inline-code">lowbit(x) = x &amp; -x</code>，取出 x 的二进制中<strong>最低位的那个 1</strong>所代表的值。</p>
+<p style="margin-top:8px">等价写法：<code class="inline-code">(x ^ (x - 1)) &amp; x</code>、<code class="inline-code">((((x - 1) ^ x) + 1) &gt;&gt; 1)</code>。</p>
+<p style="margin-top:8px">例：<code class="inline-code">x = 12 = 1100₂</code>，<code class="inline-code">lowbit = 4 = 0100₂</code>；<code class="inline-code">x - lowbit = 8 = 1000₂</code>，最低位的 1 被消掉了。</p>
+</div>
+
+<hr class="divider">
+
+<h3>2.4 进制转换：三种情形、三套方法</h3>
+<div class="table-wrapper"><table>
+<thead><tr><th>转换方向</th><th>方法</th><th>例</th></tr></thead>
+<tbody>
+<tr><td>k 进制 → 十进制</td><td>按位权展开求和</td><td><code class="inline-code">235₇ = 2×7² + 3×7¹ + 5×7⁰ = 98 + 21 + 5 = 124</code></td></tr>
+<tr><td>十进制 → k 进制</td><td>不断除以 k 取余，余数<strong>倒序</strong>排列</td><td><code class="inline-code">124 → 11121₃</code></td></tr>
+<tr><td>二进制小数 → 十进制</td><td>小数点后第 i 位的权是 2 的 −i 次方</td><td><code class="inline-code">100.001₂ = 4 + 1/8 = 4.125</code></td></tr>
+</tbody></table></div>
+
+<p>一个常见的偷懒办法：<strong>转两次比一次省事</strong>。七进制转三进制没有直接公式，但先转十进制（一次位权展开）再转三进制（几次除法）就不容易错。上面 235₇ → 124 → 11121₃ 走的正是这条路。</p>
+
+<hr class="divider">
+
+<h3>2.5 数论基础：唯一分解、欧拉函数、互质</h3>
+<p><strong>算术基本定理（唯一分解定理）</strong>：每个大于 1 的整数都能唯一地分解为若干质因数的乘积（不计顺序）。例如 <code class="inline-code">12 = 2² × 3</code>、<code class="inline-code">360 = 2³ × 3² × 5</code>。</p>
+
+<p><strong>欧拉函数 φ(n)</strong>：小于或等于 n 且与 n 互质的正整数个数。四条常用公式：</p>
+<div class="highlight-box yellow">
+<div class="hb-title">📐 欧拉函数的四个值</div>
+<p>n 为质数 p：<code class="inline-code">φ(p) = p − 1</code>（1 到 p−1 都与 p 互质）</p>
+<p style="margin-top:6px">n = p 的 k 次方：<code class="inline-code">φ(p^k) = p^k − p^(k−1)</code></p>
+<p style="margin-top:6px">n = p × q（p、q 为不同质数）：<code class="inline-code">φ(n) = (p−1)(q−1)</code></p>
+<p style="margin-top:6px">通式：<code class="inline-code">φ(n) = n × Π(1 − 1/pᵢ)</code>，pᵢ 取遍 n 的所有质因子</p>
+</div>
+
+<p><strong>互质的三个常见结论</strong>：</p>
+<ul>
+<li>两个<strong>不同</strong>的质数一定互质（公因数只有 1）。</li>
+<li>相邻的两个整数一定互质（<code class="inline-code">gcd(n, n+1) = 1</code>）。</li>
+<li>相邻的两个质数当然也互质——所以「相邻的两个质数不一定互质」是<strong>错的</strong>。</li>
+</ul>
+
+<p><strong>中国剩余定理（孙子定理）</strong>：解一次同余方程组的方法，最早见于南北朝《孙子算经》，又称中国余数定理。它是一道纯史实题，记住「孙子算经 + 南北朝 + 一次同余方程组」三个关键词即可。</p>
+
+<hr class="divider">
+
+<h3>2.6 栈、队列与链表</h3>
+<div class="table-wrapper"><table>
+<thead><tr><th>结构</th><th>特点</th><th>常考结论</th></tr></thead>
+<tbody>
+<tr><td><strong>栈</strong></td><td>后进先出（LIFO）</td><td>n 个元素依次入栈的合法出栈序列数 = 卡特兰数 Cat(n)</td></tr>
+<tr><td><strong>循环队列</strong></td><td>用取模把数组首尾相连</td><td>牺牲一个存储单元区分队空与队满</td></tr>
+<tr><td><strong>单链表</strong></td><td>只能单向遍历</td><td>查找 O(n)</td></tr>
+<tr><td><strong>双向链表</strong></td><td>可前后遍历</td><td>查找仍是 O(n)，只是常数不同</td></tr>
+</tbody></table></div>
+
+<h4>循环队列为什么要牺牲一个单元</h4>
+<p>若用 <code class="inline-code">front == rear</code> 表示队空，那么队满时（所有位置都被占、rear 绕回 front）也会出现 <code class="inline-code">front == rear</code>，两种状态无法区分。两种解决办法：</p>
+<ul>
+<li><strong>牺牲一个单元</strong>：队满条件写成 <code class="inline-code">(rear + 1) % maxSize == front</code>，此时最多只能存 maxSize − 1 个元素。</li>
+<li><strong>加一个计数变量</strong> size 记录元素个数，用 size 判断空满。</li>
+</ul>
+<p>教材与考试<strong>默认第 ① 种</strong>。所以「循环队列通过牺牲一个存储单元，可以区分队空和队满」是正确的表述。</p>
+
+<h4>出栈序列的判定规则</h4>
+<div class="highlight-box red">
+<div class="hb-title">🔎 一条规则判所有</div>
+<p>若出栈序列中某个元素之后出现了<strong>比它小</strong>的元素，那么这些较小元素必须按<strong>降序</strong>出现——因为它们在栈里本来就是倒序存放的。</p>
+<p style="margin-top:8px">例：入栈 1,2,3,4，看 3,1,2,4。3 出栈后栈内是 [1,2]（顶为 2），下一个只能是 2，不可能是 1。所以 3,1,2,4 不合法。</p>
+</div>
+
+</section>
+
+<section id="step3">
+<h2 class="section-num"><span class="num-badge">3</span> 三、算法与语法详解</h2>
+
+<p>这一节把四个「必须能手写」的片段摆出来。排序的三段代码同时承担一个任务：<strong>让你看清两套区间约定（左闭右开 / 左闭右闭）的差别</strong>，这是八级归并填空题唯一的陷阱。</p>
+
+<h3>3.1 快速排序的 partition：为什么要返回 j 而不是 i</h3>
+<p>下面的代码解决的是一件事：把区间 <code class="inline-code">[l, r]</code> 以 <code class="inline-code">a[l]</code> 为基准切成两半，让基准落到它最终该在的位置上。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;algorithm&gt;
+using namespace std;
+
+int partition(int a[], int l, int r) {
+    int pivot = a[l], i = l + 1, j = r;
+    while (i &lt;= j) {
+        while (i &lt;= j &amp;&amp; a[j] &gt;= pivot)
+            j--;                       // 从右往左找第一个小于 pivot 的
+        while (i &lt;= j &amp;&amp; a[i] &lt;= pivot)
+            i++;                       // 从左往右找第一个大于 pivot 的
+        if (i &lt; j)
+            swap(a[i], a[j]);          // 一大一小，交换后各归各位
+    }
+    swap(a[l], a[j]);                  // 第一处：把 pivot 换到分界点
+    return j;                          // 第二处：分界点是 j，不是 i
+}
+
+void quick_sort(int a[], int l, int r) {
+    if (l &gt;= r) return;                // 元素少于 2 个，天然有序
+    int p = partition(a, l, r);
+    quick_sort(a, l, p - 1);           // 左闭右闭，左侧到 p-1 止
+    quick_sort(a, p + 1, r);           // 右侧从 p+1 起
+}
+
+int main() {
+    int a[] = {5, 3, 8, 1, 9, 2, 7};
+    int n = sizeof(a) / sizeof(a[0]);
+    quick_sort(a, 0, n - 1);
+    for (int k = 0; k &lt; n; k++) cout &lt;&lt; a[k] &lt;&lt; " ";
+    cout &lt;&lt; endl;                       // 输出 1 2 3 5 7 8 9
+    return 0;
+}</code></pre></div>
+
+<div class="highlight-box purple">
+<div class="hb-title">💡 为什么是 j</div>
+<p>循环结束时，j 停在「从右往左第一个小于 pivot 的位置」，也就是<strong>最后一个 ≤ pivot 的元素</strong>的下标；而 i 已经越到了 j 的右边（i = j + 1）。把 <code class="inline-code">a[l]</code>（即 pivot）与 <code class="inline-code">a[j]</code> 交换后，左边全部 ≤ pivot、右边全部 &gt; pivot，分界点确实是 j。</p>
+<p style="margin-top:8px">考试里四个选项就是 <code class="inline-code">swap(a[l], a[i])</code> 与 <code class="inline-code">swap(a[l], a[j])</code>、返回 <code class="inline-code">i</code> 与返回 <code class="inline-code">j</code> 的排列组合，正确答案是「换 j、返 j」。</p>
+</div>
+
+<hr class="divider">
+
+<h3>3.2 归并排序：两套写法必须分清</h3>
+<p>归并的分治部分只有三行，但「右半从哪里开始」完全由区间约定决定。下面把两套约定并排写出来，注意对比 <code class="inline-code">mid</code> 与 <code class="inline-code">mid + 1</code>。</p>
+
+<h4>写法一：左闭右开 [left, right)</h4>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;vector&gt;
+using namespace std;
+
+// 区间约定：左闭右开 [left, right)
+void merge_sort(vector&lt;int&gt; &amp; arr, int left, int right) {
+    if (right - left &lt;= 1)
+        return;                        // 区间里不足 2 个元素，天然有序
+    int mid = (left + right) / 2;
+    merge_sort(arr, left, mid);        // 左半 [left, mid)
+    merge_sort(arr, mid, right);       // 右半 [mid, right)——注意不是 mid+1
+
+    vector&lt;int&gt; temp(right - left);
+    int i = left, j = mid, k = 0;
+    while (i &lt; mid &amp;&amp; j &lt; right)        // 两个指针都用 &lt; 作边界
+        if (arr[i] &lt;= arr[j])          // 相等时优先取左边，保证稳定
+            temp[k++] = arr[i++];
+        else
+            temp[k++] = arr[j++];
+    while (i &lt; mid) temp[k++] = arr[i++];
+    while (j &lt; right) temp[k++] = arr[j++];
+    for (i = left, k = 0; i &lt; right; ++i, ++k)
+        arr[i] = temp[k];              // 拷回原数组
+}
+
+int main() {
+    vector&lt;int&gt; v = {5, 2, 9, 1, 7, 3};
+    merge_sort(v, 0, (int)v.size());
+    for (int x : v) cout &lt;&lt; x &lt;&lt; " ";
+    cout &lt;&lt; endl;                       // 输出 1 2 3 5 7 9
+    return 0;
+}</code></pre></div>
+
+<h4>写法二：左闭右闭 [left, right]</h4>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">// 区间约定：左闭右闭 [left, right]
+void merge_sort2(int a[], int left, int right) {
+    if (left &gt;= right) return;         // 终止条件是 left &gt;= right
+    int mid = (left + right) / 2;
+    merge_sort2(a, left, mid);         // 左半 [left, mid]
+    merge_sort2(a, mid + 1, right);    // 右半 [mid+1, right]——这里要 +1
+    // 合并：i 从 left 到 mid，j 从 mid+1 到 right
+    int temp[100], i = left, j = mid + 1, k = 0;
+    while (i &lt;= mid &amp;&amp; j &lt;= right) {
+        if (a[i] &lt;= a[j]) temp[k++] = a[i++];
+        else              temp[k++] = a[j++];
+    }
+    while (i &lt;= mid)   temp[k++] = a[i++];
+    while (j &lt;= right) temp[k++] = a[j++];
+    for (i = left, k = 0; i &lt;= right; ++i, ++k)
+        a[i] = temp[k];
+}</code></pre></div>
+
+<div class="tip-box">
+<div class="tip-title">🧭 填空题的判据：先看终止条件</div>
+<p><strong>看到 <code class="inline-code">right - left &lt;= 1</code> 或 <code class="inline-code">i &lt; right</code></strong> → 左闭右开，右半写 <code class="inline-code">mid, right</code>。</p>
+<p style="margin-top:6px"><strong>看到 <code class="inline-code">left &gt;= right</code> 或 <code class="inline-code">i &lt;= right</code></strong> → 左闭右闭，右半写 <code class="inline-code">mid + 1, right</code>。</p>
+<p style="margin-top:6px">两套约定混用，中间那个元素就会被跳过或算两次。这是归并填空题的唯一陷阱。</p>
+</div>
+
+<hr class="divider">
+
+<h3>3.3 lowbit 与 popcount：数一个整数里有几个 1</h3>
+<p>这段代码解决三件事：取出最低位的 1、统计二进制中 1 的个数、判断一个数是不是 2 的幂。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+
+int lowbit(int x) {
+    return x &amp; -x;                     // 取出最低位的 1
+}
+
+int popcount_1(int x) {
+    int cnt = 0;
+    while (x != 0) {
+        x -= lowbit(x);                // 每次消掉一个最低位的 1
+        cnt++;                         // 消掉几次，就有几个 1
+    }
+    return cnt;
+}
+
+bool isPowerOfTwo(int x) {
+    return x &gt; 0 &amp;&amp; (x &amp; (x - 1)) == 0; // 2 的幂只有一个 1，减 1 后全变 0
+}
+
+int main() {
+    cout &lt;&lt; lowbit(12) &lt;&lt; endl;         // 4    12 = 1100
+    cout &lt;&lt; popcount_1(2023) &lt;&lt; endl;   // 9    2023 = 11111100111
+    cout &lt;&lt; isPowerOfTwo(1024) &lt;&lt; endl; // 1
+    cout &lt;&lt; isPowerOfTwo(1000) &lt;&lt; endl; // 0
+    return 0;
+}</code></pre></div>
+
+<p>为什么 <code class="inline-code">x &amp; -x</code> 能取出最低位的 1？在补码表示下，<code class="inline-code">-x</code> 等于「x 按位取反再加 1」。取反把最低位那个 1 变成了 0、它右边的 0 全变成 1，再加 1 又一路进位，最终只有最低位那个 1 的位置两边都是 1，与运算后就只剩它自己。</p>
+
+<hr class="divider">
+
+<h3>3.4 进制转换的两段代码</h3>
+<p>下面两个函数把「十进制 ↔ 任意 k 进制」补齐。注意转出时余数是<strong>倒序</strong>的，所以要 reverse 一次。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;string&gt;
+#include &lt;algorithm&gt;
+#include &lt;cctype&gt;
+using namespace std;
+
+// 十进制 n 转 k 进制（2 &lt;= k &lt;= 16），返回字符串
+string toBase(int n, int k) {
+    if (n == 0) return "0";
+    const char* digit = "0123456789ABCDEF";
+    string s;
+    while (n &gt; 0) {
+        s += digit[n % k];             // 取余数，先得到低位
+        n /= k;
+    }
+    reverse(s.begin(), s.end());       // 余数倒序才是答案
+    return s;
+}
+
+// k 进制字符串转十进制，按位权展开：v = v * k + d
+int toDecimal(const string &amp; s, int k) {
+    int v = 0;
+    for (char ch : s) {
+        int d = isdigit(ch) ? ch - '0' : ch - 'A' + 10;
+        v = v * k + d;                 // 每读一位，前面所有位整体左移一格
+    }
+    return v;
+}
+
+int main() {
+    cout &lt;&lt; toBase(124, 3) &lt;&lt; endl;     // 11121
+    cout &lt;&lt; toDecimal("235", 7) &lt;&lt; endl; // 124
+    cout &lt;&lt; toBase(toDecimal("235", 7), 3) &lt;&lt; endl; // 11121，先转十进制再转三进制
+    return 0;
+}</code></pre></div>
+
+<div class="highlight-box green">
+<div class="hb-title">✅ 代码里藏着的三个考点</div>
+<p>① <code class="inline-code">toDecimal</code> 里的 <code class="inline-code">v = v * k + d</code> 就是「按位权展开」的循环写法——比死记公式更好用。</p>
+<p style="margin-top:6px">② 余数必须<strong>倒序</strong>，忘了 reverse 会得到 12111，正好是选择题里的干扰项。</p>
+<p style="margin-top:6px">③ 二进制小数的权是 2 的负幂，<code class="inline-code">100.001₂ = 4.125</code> 而不是 4.1 或 4.5。</p>
+</div>
+
+</section>
+
+<section id="step4">
+<h2 class="section-num"><span class="num-badge">4</span> 四、手工模拟</h2>
+
+<p>这一节的三个模拟，分别对应三类必考的计算题：进制转换、lowbit 计数、出栈序列判定。每一个都要能在草稿纸上独立复现。</p>
+
+<h3>4.1 把 124 转成三进制：除 3 取余</h3>
+<p>方法是「不断除以 3，记下余数，最后把余数从下往上读」。注意最后一步必须除到商为 0 才停。</p>
+<div class="table-wrapper"><table>
+<thead><tr><th>步骤</th><th>被除数</th><th>÷ 3 的商</th><th>余数</th><th>余数的位权</th></tr></thead>
+<tbody>
+<tr><td>第 1 次</td><td>124</td><td>41</td><td><strong>1</strong></td><td>3⁰（个位）</td></tr>
+<tr><td>第 2 次</td><td>41</td><td>13</td><td><strong>2</strong></td><td>3¹</td></tr>
+<tr><td>第 3 次</td><td>13</td><td>4</td><td><strong>1</strong></td><td>3²</td></tr>
+<tr><td>第 4 次</td><td>4</td><td>1</td><td><strong>1</strong></td><td>3³</td></tr>
+<tr><td>第 5 次</td><td>1</td><td>0</td><td><strong>1</strong></td><td>3⁴（最高位）</td></tr>
+</tbody></table></div>
+
+<p>余数按<strong>从下往上</strong>的顺序连起来是 1 1 1 2 1，即 <code class="inline-code">124 = 11121₃</code>。</p>
+
+<div class="highlight-box yellow">
+<div class="hb-title">🔍 验算（一定要做，只要 5 秒）</div>
+<p><code class="inline-code">1×81 + 1×27 + 1×9 + 2×3 + 1×1 = 81 + 27 + 9 + 6 + 1 = 124</code> ✓</p>
+<p style="margin-top:8px">注意最高位是 <strong>1</strong> 而不是 0：如果某一步除完商已经是 0 却还往下写，就会多出一个假的前导 0，选项里往往没有这种答案，反而会让人怀疑自己算错。</p>
+</div>
+
+<p>把这个过程套到整道真题上：<strong>七进制的 235 转成三进制</strong>。先按位权展开得到十进制：<code class="inline-code">2×49 + 3×7 + 5 = 98 + 21 + 5 = 124</code>；再把 124 按上表转成 11121₃。所以答案是 11121。</p>
+
+<hr class="divider">
+
+<h3>4.2 用 lowbit 消掉 2023 的每一个 1</h3>
+<p>先把 2023 拆成 2 的幂之和，确认一共有几个 1：</p>
+<div class="highlight-box purple">
+<div class="hb-title">📐 2023 的二进制</div>
+<p><code class="inline-code">2023 = 1024 + 512 + 256 + 128 + 64 + 32 + 4 + 2 + 1</code></p>
+<p style="margin-top:6px"><code class="inline-code">= 2¹⁰ + 2⁹ + 2⁸ + 2⁷ + 2⁶ + 2⁵ + 2² + 2¹ + 2⁰ = 11111100111₂</code></p>
+<p style="margin-top:6px">数一数：高 6 位连着 6 个 1，低位 3 个 1，共 <strong>9 个 1</strong>。</p>
+</div>
+
+<p>下面用 <code class="inline-code">x -= x &amp; -x</code> 一步一步真的删一遍。每次循环做两件事：算出 lowbit、从 x 里减去它。</p>
+<div class="table-wrapper"><table>
+<thead><tr><th>轮次</th><th>当前 x</th><th>x 的二进制</th><th>lowbit = x &amp; -x</th><th>减去后 x</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>2023</td><td>11111100111</td><td>1</td><td>2022</td></tr>
+<tr><td>2</td><td>2022</td><td>11111100110</td><td>2</td><td>2020</td></tr>
+<tr><td>3</td><td>2020</td><td>11111100100</td><td>4</td><td>2016</td></tr>
+<tr><td>4</td><td>2016</td><td>11111100000</td><td>32</td><td>1984</td></tr>
+<tr><td>5</td><td>1984</td><td>11111000000</td><td>64</td><td>1920</td></tr>
+<tr><td>6</td><td>1920</td><td>11110000000</td><td>128</td><td>1792</td></tr>
+<tr><td>7</td><td>1792</td><td>11100000000</td><td>256</td><td>1536</td></tr>
+<tr><td>8</td><td>1536</td><td>11000000000</td><td>512</td><td>1024</td></tr>
+<tr><td>9</td><td>1024</td><td>10000000000</td><td>1024</td><td><strong>0</strong></td></tr>
+</tbody></table></div>
+
+<p>第 9 轮之后 x 变成 0，循环结束，共执行 <strong>9 次</strong>，说明 2023 的二进制里有 9 个 1。所以程序输出 9。</p>
+
+<div class="tip-box">
+<div class="tip-title">💡 考试速算技巧</div>
+<p>不用真的减 9 次。拆成 2 的幂之和以后数项数就行：<code class="inline-code">2023 = 1024+512+256+128+64+32+4+2+1</code>，共 9 项，答案就是 9。选项里的 7、8、11 分别对应「漏数最高位」「把 2016 当终点」「把 2¹¹ 也算进去」这三种常见错法。</p>
+</div>
+
+<hr class="divider">
+
+<h3>4.3 出栈序列 3,1,2,4 为什么不可能</h3>
+<p>入栈顺序固定为 1,2,3,4，过程中可以随时出栈。要得到 3,1,2,4，第一个出栈的必须是 3，于是前面只能一路入栈、不出栈。</p>
+<div class="table-wrapper"><table>
+<thead><tr><th>操作序号</th><th>动作</th><th>栈内状态（左为栈底，右为栈顶）</th><th>已输出的序列</th></tr></thead>
+<tbody>
+<tr><td>①</td><td>1 入栈</td><td>[1]</td><td>—</td></tr>
+<tr><td>②</td><td>2 入栈</td><td>[1, 2]</td><td>—</td></tr>
+<tr><td>③</td><td>3 入栈</td><td>[1, 2, 3]</td><td>—</td></tr>
+<tr><td>④</td><td>3 出栈</td><td>[1, 2]</td><td>3</td></tr>
+<tr><td>⑤</td><td>想输出 1？栈顶是 2</td><td>[1, 2]</td><td>3</td></tr>
+</tbody></table></div>
+
+<p>第 ⑤ 步卡住了：栈是后进先出，3 出去以后栈顶是 2，要拿到 1 必须先让 2 出栈。所以 3 之后只能出现 2，绝不可能是 1。<strong>3,1,2,4 不合法。</strong></p>
+
+<p>用「降序规则」一眼判断更快：3 之后出现了比它小的 1 和 2，而它们是<strong>升序</strong>（1 在前、2 在后），违反「较小元素必须降序出现」。矛盾，判错。</p>
+
+<p>对照三个合法序列，各给一个可达的操作序列：</p>
+<div class="table-wrapper"><table>
+<thead><tr><th>目标序列</th><th>操作序列</th><th>结论</th></tr></thead>
+<tbody>
+<tr><td>1, 2, 3, 4</td><td>入 1 出 1，入 2 出 2，入 3 出 3，入 4 出 4</td><td>合法（入一个出一个）</td></tr>
+<tr><td>2, 1, 4, 3</td><td>入 1 入 2，出 2 出 1；入 3 入 4，出 4 出 3</td><td>合法（成对翻转）</td></tr>
+<tr><td>3, 2, 1, 4</td><td>入 1 入 2 入 3，出 3 出 2 出 1；入 4 出 4</td><td>合法（整段倒序）</td></tr>
+</tbody></table></div>
+
+</section>
+
+<section id="step5">
+<h2 class="section-num"><span class="num-badge">5</span> 五、常见陷阱</h2>
+
+<p>本章的错题几乎全部来自「把两个正确的结论记混」，或者「把一句半对的话当成全对」。下面五个陷阱，每一个都对应至少一道真题。</p>
+
+<div class="warning-box">
+<div class="wb-title">🚨 陷阱一：快排「不稳定」和「最差 O(n²)」是两件事，别记成一件事</div>
+<p>很多人背成「快排最差、不稳定」，于是看到「快速排序最坏情况下的时间复杂度为 O(n log n)」时，脑子里只有一个模糊的「快排不好」，判断不出来。必须把两句话分开存：<strong>稳定性</strong>是「相等元素会不会被打乱」，快排不稳定；<strong>复杂度</strong>是「最坏要花多少时间」，快排最差是 O(n²)。</p>
+<p style="margin-top:8px">连带的第二个错：以为「随机化可以完全避免退化」。随机化只能让退化概率变得极低，理论上仍可能每次抽到极端值，所以「完全避免」是错的。</p>
+</div>
+
+<div class="warning-box">
+<div class="wb-title">🚨 陷阱二：堆排序不稳定</div>
+<p>「堆」听起来整整齐齐，容易让人误以为它稳定。实际上建堆时的下沉、以及「堆顶与末尾交换」都是<strong>远距离交换</strong>，会把相等元素甩到彼此之后，破坏相对次序。</p>
+<p style="margin-top:8px">稳定的只有三个：<strong>冒泡、插入、归并</strong>（冒插归稳）。选择、快排、堆排这三个都不稳定。</p>
+</div>
+
+<div class="warning-box">
+<div class="wb-title">🚨 陷阱三：链地址法的「最差」是 O(n)，不是 O(1)</div>
+<p>题目说「在哈希表项内设置链表存储冲突元素，则查找元素的最差时间复杂度为 O(1)」——这是错的。O(1) 是<strong>平均</strong>情况（装填因子合理、链短）。最差情况是<strong>所有元素都哈希到同一条链上</strong>，查找退化成遍历链表，复杂度 O(n)。</p>
+<p style="margin-top:8px">看到「最差」「最坏」两个字，就要立刻警惕：哈希的平均是 O(1)，最差是 O(n)。</p>
+</div>
+
+<div class="warning-box">
+<div class="wb-title">🚨 陷阱四：取素数只能「减少」冲突，不能「保证不冲突」</div>
+<p>除余法 <code class="inline-code">h(x) = x % p</code> 中让 p 取素数，是为了让分布更均匀、减少规律性冲突（例如 p 取偶数时所有偶数键都落到偶数位）。但它<strong>不保证</strong>不碰撞：p = 7 时，x = 3 与 x = 10 都映射到 3。</p>
+<p style="margin-top:8px">只要键的可能取值多于 p 个，由抽屉原理必有碰撞。同理，「每个表项再建一个子哈希表」也只是把冲突概率降低，子表内部依然可能冲突。</p>
+</div>
+
+<div class="warning-box">
+<div class="wb-title">🚨 陷阱五：^ 不是乘方；字符参与位运算得到 int</div>
+<p>C++ 里 <code class="inline-code">^</code> 是<strong>按位异或</strong>，不是数学上的乘方（乘方用 <code class="inline-code">pow</code> 或自己写快速幂）。所以 <code class="inline-code">2 ^ 3</code> 的结果是 1（10 与 11 异或得 01），不是 8。</p>
+<p style="margin-top:8px">第二个坑：字符参与位运算时，先被提升为它的 ASCII 码（int），结果也是 int。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">'3' &amp; 1     // '3' = 51 = 110011，51 &amp; 1 = 1   → 结果是 int 的 1，不是字符 '1'
+'9' ^ 3     // '9' = 57 = 111001，57 ^ 3 = 58   → 结果是 int 的 58
+9 | 12      // 1001 | 1100 = 1101 = 13         → 结果是 int 的 13</code></pre></div>
+<p>判断题喜欢写成「<code class="inline-code">'3' &amp; 1</code> 的结果为 <code class="inline-code">'1'</code>」或者「<code class="inline-code">'9' ^ 3</code> 的结果为 <code class="inline-code">'999'</code>」——数值可能看起来对，但<strong>类型一定是错的</strong>，而且 <code class="inline-code">^</code> 绝不会「重复字符」。</p>
+</div>
+
+</section>
+
+<section id="step6">
+<h2 class="section-num"><span class="num-badge">6</span> 六、真题实战</h2>
+
+<div class="card primary">
+<div class="card-title">📊 本讲真题概览</div>
+<p style="margin-bottom:4px">覆盖 2023年12月 ~ 2026年12月 共 <strong>13 场</strong>考试，含 <strong>12 道选择题</strong> + <strong>21 道判断题</strong>，共 33 题。其中排序 14 题、位运算与进制 8 题、哈希 4 题、数论 3 题、栈队列链表 4 题。</p>
+<p style="margin:0;font-size:14px;color:var(--text-tertiary)">提示：点击「显示答案」按钮查看答案及详细解析。判断题为 √ / × 两种答案，建议先自己判一遍再展开。</p>
+</div>
+
+<div class="card flat" style="border-left:4px solid var(--purple);background:var(--purple-light)">
+<div class="card-title" style="color:var(--purple-dark)">🔹 考点一：排序算法的性质与填空</div>
+<p>本组共 14 题，考查六种排序的复杂度与稳定性、快排 partition 的返回值和退化条件、归并分治的区间约定。做题要点：稳定性只看「相等元素会不会被跨过」，区间看「终止条件」定左闭右开还是左闭右闭。</p>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 1（2024年9月判断第3题）</div>
+<p>冒泡排序一般是不稳定的。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：×</strong><br>解析：冒泡排序是<strong>稳定</strong>的——只有当相邻两元素「前大后小」时才交换，相等元素不会被交换，相对次序保持不变。不稳定的典型是选择排序、快排、堆排。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 2（2024年12月第14题）</div>
+<p>下面的快速排序程序中，两处横线处分别应填入的是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">void quick_sort(int a[], int n) {
+    if (n &lt;= 1)
+        return;
+    int pivot = 0, l = 0, r = n - 1;
+    while (________) {  // 在此处填入选项
+        while (r &gt; pivot &amp;&amp; a[r] &gt;= a[pivot])
+            r--;
+        if (r &gt; pivot) {
+            int temp = a[pivot];
+            a[pivot] = a[r];
+            a[r] = temp;
+            pivot = r;
+        }
+        while (l &lt; pivot &amp;&amp; a[l] &lt;= a[pivot])
+            l++;
+        if (l &lt; pivot) {
+            int temp = a[pivot];
+            a[pivot] = a[l];
+            a[l] = temp;
+            pivot = l;
+        }
+    }
+    quick_sort(a, pivot);
+    quick_sort(________);  // 在此处填入选项
+}</code></pre></div>
+<p>A. <code class="inline-code">l &lt; r</code> / <code class="inline-code">a + pivot + 1, n - pivot - 1</code></p>
+<p>B. <code class="inline-code">l &lt; r</code> / <code class="inline-code">a + pivot + 1, n - pivot</code></p>
+<p>C. <code class="inline-code">l &lt;= r</code> / <code class="inline-code">a + pivot + 1, n - pivot - 1</code></p>
+<p>D. <code class="inline-code">l &lt;= r</code> / <code class="inline-code">a + pivot + 1, n - pivot</code></p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：A</strong><br>解析：① 外层循环条件：l 与 r 从两端向中间收缩，相遇（l == r）时说明已经划分完毕，应退出，故填 <code class="inline-code">l &lt; r</code>。若写 <code class="inline-code">l &lt;= r</code>，相遇后两个内层 while 都不动、也没有可交换的元素，会陷入死循环。<br>② 右半区间的长度：pivot 是分界点，右半从 <code class="inline-code">a + pivot + 1</code> 开始，元素个数为 <code class="inline-code">n - (pivot + 1) = n - pivot - 1</code>。故 A。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 3（2024年12月判断第3题）</div>
+<p>对 n 个元素的数组进行排序，快速排序和归并排序的平均时间复杂度都为 O(n log n)。但快速排序存在退化情况，使得时间复杂度升高至 O(n²)；归并排序需要额外的空间开销。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：√</strong><br>解析：三句话都对。快排平均 O(n log n)、最差 O(n²)（极端划分）；归并最差也是 O(n log n) 但需 O(n) 辅助数组。这正是「快排省空间、归并保稳定」的经典对比。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 4（2025年3月判断第3题）</div>
+<p>插入排序一般是稳定的。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：√</strong><br>解析：插入排序把当前元素插入到「已排序部分」中第一个比它大的元素之前，相等元素不会被越过，因此稳定。（若实现成「插入到所有相等元素之后」也是稳定的；只有插入到相等元素之前才会破坏稳定性。）</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 5（2025年6月第12题）</div>
+<p>下面 quick_sort 函数试图实现快速排序算法，两处横线处分别应该填入的是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">void swap(int &amp; a, int &amp; b) {
+    int temp = a; a = b; b = temp;
+}
+int partition(int a[], int l, int r) {
+    int pivot = a[l], i = l + 1, j = r;
+    while (i &lt;= j) {
+        while (i &lt;= j &amp;&amp; a[j] &gt;= pivot)
+            j--;
+        while (i &lt;= j &amp;&amp; a[i] &lt;= pivot)
+            i++;
+        if (i &lt; j)
+            swap(a[i], a[j]);
+    }
+    ________;         // 在此处填入选项
+    return ________;  // 在此处填入选项
+}
+void quick_sort(int a[], int l, int r) {
+    if (l &lt; r) {
+        int pivot = partition(a, l, r);
+        quick_sort(a, l, pivot - 1);
+        quick_sort(a, pivot + 1, r);
+    }
+}</code></pre></div>
+<p>A. <code class="inline-code">swap(a[l], a[i])</code> / <code class="inline-code">i</code></p>
+<p>B. <code class="inline-code">swap(a[l], a[j])</code> / <code class="inline-code">i</code></p>
+<p>C. <code class="inline-code">swap(a[l], a[i])</code> / <code class="inline-code">j</code></p>
+<p>D. <code class="inline-code">swap(a[l], a[j])</code> / <code class="inline-code">j</code></p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：D</strong><br>解析：循环结束时，j 停在「从右往左第一个小于 pivot 的位置」（即最后一个 ≤ pivot 的元素），i 停在 j 的右边。把 a[l]（pivot）与 a[j] 交换，pivot 落到正确位置，左边全部 ≤ pivot、右边全部 &gt; pivot。所以交换对象是 <code class="inline-code">a[l]</code> 与 <code class="inline-code">a[j]</code>，返回值是 <code class="inline-code">j</code>。选 D。<br>注意调用方用的是左闭右闭区间（<code class="inline-code">quick_sort(a, l, pivot - 1)</code>），与真题 7 那道左闭右开的归并不同。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 6（2025年6月判断第3题）</div>
+<p>对 n 个元素的数组进行归并排序，最差情况的时间复杂度为 O(n log n)。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：√</strong><br>解析：归并排序的划分总是均分（mid 取中点），与数据无关，递归深度恒为 log n，每层合并 O(n)，故最好、平均、最差都是 O(n log n)。这是它相对于快排的最大优势。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 7（2025年9月第13题）</div>
+<p>下面 merge_sort 函数试图实现归并排序算法，横线处应该填入的是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">void merge_sort(vector&lt;int&gt; &amp; arr, int left, int right) {
+    if (right - left &lt;= 1)
+        return;
+
+    int mid = (left + right) / 2;
+    merge_sort(________); // 在此处填入选项
+    merge_sort(________); // 在此处填入选项
+
+    vector&lt;int&gt; temp(right - left);
+    int i = left, j = mid, k = 0;
+    while (i &lt; mid &amp;&amp; j &lt; right)
+        if (arr[i] &lt;= arr[j])
+            temp[k++] = arr[i++];
+        else
+            temp[k++] = arr[j++];
+    while (i &lt; mid)
+        temp[k++] = arr[i++];
+    while (j &lt; right)
+        temp[k++] = arr[j++];
+    for (i = left, k = 0; i &lt; right; ++i, ++k)
+        arr[i] = temp[k];
+}</code></pre></div>
+<p>A. <code class="inline-code">arr, left, mid</code> / <code class="inline-code">arr, mid, right</code></p>
+<p>B. <code class="inline-code">arr, left, mid + 1</code> / <code class="inline-code">arr, mid + 1, right</code></p>
+<p>C. <code class="inline-code">arr, left, mid</code> / <code class="inline-code">arr, mid + 1, right</code></p>
+<p>D. <code class="inline-code">arr, left, mid + 1</code> / <code class="inline-code">arr, mid + 1, right + 1</code></p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：A</strong><br>解析：判断区间约定看两处——终止条件 <code class="inline-code">right - left &lt;= 1</code> 且合并时 <code class="inline-code">j = mid</code> 起、<code class="inline-code">j &lt; right</code> 止，都说明区间是<strong>左闭右开</strong> <code class="inline-code">[left, right)</code>。所以左半是 <code class="inline-code">[left, mid)</code>、右半是 <code class="inline-code">[mid, right)</code>，即 A。<br>若写成 <code class="inline-code">mid + 1</code>，中间那个元素会被跳过（左闭右开时 mid 属于右半）。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 8（2025年9月判断第3题）</div>
+<p>对 n 个元素的数组进行排序，最差情况的时间复杂度为 O(n²)。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：×</strong><br>解析：这句话作为「排序问题」的一般结论是错的。基于比较的排序下界是 O(n log n)，而归并排序、堆排序的最差都能做到 O(n log n)，所以「排序的最差复杂度是 O(n²)」不成立。只有快排、冒泡、插入、选择这几个才是 O(n²)。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 9（2025年12月第2题）</div>
+<p>下列代码实现了归并排序（Merge Sort）的分治部分。为了正确地将数组 a 的 [left, right] 区间进行排序，横线处应该填入的是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">void merge_sort(int a[], int left, int right) {
+    if (left &gt;= right) return;
+    int mid = (left + right) / 2;
+    merge_sort(a, left, mid);
+    ________; // 在此处填入选项
+    merge(a, left, mid, right); // 合并操作
+}</code></pre></div>
+<p>A. <code class="inline-code">merge_sort(a, mid, right)</code></p>
+<p>B. <code class="inline-code">merge_sort(a, mid + 1, right)</code></p>
+<p>C. <code class="inline-code">merge_sort(a, left, mid + 1)</code></p>
+<p>D. <code class="inline-code">merge_sort(a, mid - 1, right)</code></p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：本题是左闭右闭区间（终止条件 <code class="inline-code">left &gt;= right</code>、合并调用 <code class="inline-code">merge(a, left, mid, right)</code>），右半必须从 <code class="inline-code">mid + 1</code> 开始，故 B。<br>与真题 7 对照：左闭右开用 <code class="inline-code">mid</code>，左闭右闭用 <code class="inline-code">mid + 1</code>。同一份算法、两种约定，先看终止条件再填。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 10（2025年12月判断第3题）</div>
+<p>快速排序和归并排序的平均时间复杂度都是 O(n log n)，但快速排序是不稳定的排序算法，归并排序是稳定的排序算法。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：√</strong><br>解析：两句话都对。快排的交换会跨越相等元素，破坏相对次序；归并的合并过程中若用 <code class="inline-code">arr[i] &lt;= arr[j]</code> 取左半（相等时优先左边），则稳定。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 11（2025年12月判断第8题）</div>
+<p>快速排序在最坏情况下的时间复杂度为 O(n log n)，可以通过随机化选择基准值（pivot）的方法完全避免退化。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：×</strong><br>解析：两处错。① 快排最坏是 O(n²)，不是 O(n log n)；② 随机化只能让退化的<strong>概率</strong>变得极低，不能「完全避免」——理论上仍可能每次抽到极端值。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 12（2026年3月判断第5题）</div>
+<p>使用快速排序对 n 个元素进行排序时，无论最好、最坏还是平均情况，时间复杂度均为 O(n log n)。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：×</strong><br>解析：快排最坏情况（每次划分极不平衡）是 O(n²)。「三种情况都是 O(n log n)」的是归并排序和堆排序，不是快排。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 13（2026年6月判断第10题）</div>
+<p>归并排序是一种稳定排序算法，常见实现的时间复杂度为 O(n log n)。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：√</strong><br>解析：两个结论都正确。归并排序在合并时若规定「相等时先取左半的元素」，即可保持稳定性；时间复杂度恒为 O(n log n)。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 14（2026年9月判断第5题）</div>
+<p>堆排序是一种稳定的排序算法。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：×</strong><br>解析：堆排序不稳定。建堆与「堆顶与末尾交换」的过程会把相等元素交换到彼此之后，破坏相对次序。</div></div>
+</div>
+
+<div class="card flat" style="border-left:4px solid var(--teal);background:var(--teal-light)">
+<div class="card-title" style="color:var(--teal-dark)">🔹 考点二：哈希表与冲突处理</div>
+<p>本组共 4 题，全部是判断题，考的是「冲突能不能被彻底消灭」。做题要点：凡是出现「一定不会冲突」「保证不发生碰撞」「最差 O(1)」，先默认它是错的，再找反例。</p>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 15（2023年12月判断第5题）</div>
+<p>如果待查找的元素确定，只要哈希表的大小不小于查找元素的个数，就一定存在不会产生冲突的哈希函数。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：√</strong><br>解析：若表长 m ≥ 元素个数 n，理论上可以构造一个「单射」的哈希函数（把每个键映射到不同位置），例如直接定址法 h(x) = x 再取模并配合完美哈希设计。命题的前提是「表足够大 + 存在性」，在这个前提下确实存在无冲突的哈希函数。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 16（2024年3月判断第5题）</div>
+<p>为解决哈希函数冲突，在哈希表项内设置链表存储该项内的所有冲突元素，则该哈希表内查找元素的最差时间复杂度为 O(1)。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：×</strong><br>解析：链地址法的最差情况是所有元素都哈希到同一条链上，查找退化为遍历链表，O(n)。O(1) 是<strong>平均</strong>情况（装填因子合理时）。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 17（2024年6月判断第9题）</div>
+<p>为解决哈希函数冲突，可以使用不同的哈希函数为每个表项各建立一个子哈希表，用来管理该表项的所有冲突元素。这些子哈希表一定不会发生冲突。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：×</strong><br>解析：子哈希表内部仍然是哈希，仍然可能冲突，只是把冲突概率降低了。「一定不会」不成立——只要子表的槽位数小于其中的元素数，由抽屉原理必有冲突。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 18（2024年12月判断第7题）</div>
+<p>使用哈希函数 f(x) = x % p 建立键值为 int 类型的哈希表，只要 p 取小于等于哈希表大小的素数，可保证不发生碰撞。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：×</strong><br>解析：取素数只能让分布更均匀、减少规律性冲突，不能「保证」不碰撞。反例：p = 7 时，x = 3 与 x = 10 都映射到 3。只要键的可能取值多于 p 个，由抽屉原理必有碰撞。</div></div>
+</div>
+
+<div class="card flat" style="border-left:4px solid var(--orange);background:var(--orange-light)">
+<div class="card-title" style="color:var(--orange-dark)">🔹 考点三：位运算与进制转换</div>
+<p>本组共 8 题，含 6 道选择题与 2 道判断题，考查进制互转、lowbit 的等价写法、位运算的结果类型。做题要点：进制题先转十进制、余数记得倒序；位运算题先算值、再判类型。</p>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 19（2024年6月第2题）</div>
+<p>7 进制数 235 转换成 3 进制数是（　　）。</p>
+<p>A. 11121</p>
+<p>B. 11122</p>
+<p>C. 11211</p>
+<p>D. 11112</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：A</strong><br>解析：先转十进制：<code class="inline-code">235₇ = 2×49 + 3×7 + 5 = 98 + 21 + 5 = 124</code>。<br>再转三进制（除 3 取余，倒序）：<code class="inline-code">124 = 81 + 27 + 9 + 6 + 1 = 3⁴ + 3³ + 3² + 2×3 + 1</code> → <code class="inline-code">11121₃</code>。<br>验算：81 + 27 + 9 + 6 + 1 = 124 ✓</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 20（2024年6月第7题）</div>
+<p>二进制数 100.001 转换成十进制数是（　　）。</p>
+<p>A. 4.25</p>
+<p>B. 4.125</p>
+<p>C. 4.5</p>
+<p>D. 4.75</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：整数部分 <code class="inline-code">100₂ = 4</code>；小数部分 <code class="inline-code">0.001₂ = 0×1/2 + 0×1/4 + 1×1/8 = 0.125</code>。合计 4.125。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 21（2024年9月判断第1题）</div>
+<p>表达式 <code class="inline-code">'3' &amp; 1</code> 的结果为 <code class="inline-code">'1'</code>。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：×</strong><br>解析：<code class="inline-code">'3'</code> 的 ASCII 是 51 = 110011₂，<code class="inline-code">51 &amp; 1 = 1</code>。结果是整数 <code class="inline-code">1</code>，不是字符 <code class="inline-code">'1'</code>（后者 ASCII 为 49）。值恰好「看起来对」，类型却错了。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 22（2024年12月第9题）</div>
+<p>在下面的程序中，使用整数表示一种组合。整数二进制表示的某一位为 1，表示该位对应的数被选中，反之为 0 表示未选中。例如，从 0-5 这 6 个数中选出 3 个，则 0b111000 代表选中 3, 4, 5 三个数，0b011001 代表选中 0, 3, 4 三个数。zuhe_next 函数按组合对应的整数由大到小的顺序，求出组合 c 的下一个组合。横线处可以填入的是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int intlow2(int c) {
+    return ________;  // 在此处填入选项
+}
+int zuhe_next_incur(int c, int n, int l) {
+    if (n == 1) return c;
+    if ((c &amp; (1 &lt;&lt; l)) == 0) {
+        int d = intlow2(c);
+        c = (c &amp; ~d);
+        c = (c | (d &gt;&gt; 1));
+    } else {
+        c = (c &amp; ~(1 &lt;&lt; l));
+        c = zuhe_next_incur(c, n - 1, l + 1);
+        int d = intlow2(c);
+        c = (c | (d &gt;&gt; 1));
+    }
+    return c;
+}
+int zuhe_next(int c, int n, int m) {
+    return zuhe_next_incur(c, n, 0);
+}</code></pre></div>
+<p>A. <code class="inline-code">((c - 1) ^ c)</code></p>
+<p>B. <code class="inline-code">(((c - 1) ^ c) + 1)</code></p>
+<p>C. <code class="inline-code">(((c - 1) ^ c) &gt;&gt; 1)</code></p>
+<p>D. <code class="inline-code">((((c - 1) ^ c) + 1) &gt;&gt; 1)</code></p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：D</strong><br>解析：函数名 <code class="inline-code">intlow2</code> 暗示「取出最低位的 1」。<code class="inline-code">(c - 1) ^ c</code> 得到「从最低位 1 开始的全 1 掩码」（如 c = 1100 时得 0111），加 1 得「最低位 1 的那一位」（1000），再右移 1 得 0100 —— 这正是 lowbit 的另一种表示。<br>另有等价写法 <code class="inline-code">c &amp; -c</code> 与 <code class="inline-code">(c ^ (c - 1)) &amp; c</code>。四个选项中，A 少了「加 1 再右移」，得的是掩码；B 少了右移，得的是 2 倍 lowbit；C 少了「加 1」这一步，只把掩码右移得到 0011；只有 D 完整地做了「掩码 + 1 再右移 1」，得到 0100。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 23（2025年6月判断第1题）</div>
+<p>C++ 语言中，表达式 <code class="inline-code">9 | 12</code> 的结果类型为 int、值为 13。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：√</strong><br>解析：9 = 1001₂，12 = 1100₂，按位或得 1101₂ = 13，类型 int。正确。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 24（2025年9月判断第1题）</div>
+<p>C++ 语言中，表达式 <code class="inline-code">'9' ^ 3</code> 的结果值为 <code class="inline-code">'999'</code>。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：×</strong><br>解析：<code class="inline-code">'9'</code> 的 ASCII 是 57，<code class="inline-code">57 ^ 3</code> = 58（因为 57 = 111001₂，3 = 000011₂，异或得 111010₂ = 58），是整数 58，不是字符串 <code class="inline-code">'999'</code>。<code class="inline-code">^</code> 是按位异或，不会「重复字符」。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 25（2025年12月第14题）</div>
+<p>当输入 2023 时，下列程序的输出结果为（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int x, ans = 0;
+    cin &gt;&gt; x;
+    while (x != 0) {
+        x -= x &amp; -x;
+        ans++;
+    }
+    cout &lt;&lt; ans &lt;&lt; endl;
+    return 0;
+}</code></pre></div>
+<p>A. 7</p>
+<p>B. 8</p>
+<p>C. 9</p>
+<p>D. 11</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：C</strong><br>解析：<code class="inline-code">x &amp; -x</code> 取出最低位的 1，<code class="inline-code">x -= x &amp; -x</code> 把它消掉，循环次数就是二进制中 1 的个数。<br>2023 = 1024 + 512 + 256 + 128 + 64 + 32 + 4 + 2 + 1 = 2¹⁰ + 2⁹ + 2⁸ + 2⁷ + 2⁶ + 2⁵ + 2² + 2¹ + 2⁰，共 9 个 1。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 32（2026年12月第3题）</div>
+<p>对于满足 0 ≤ x ≤ 31 的整数 x，若按位运算表达式 (x &amp; 10) == 2 成立（其中 &amp; 为按位与），则符合条件的整数 x 共有（　　）个。</p>
+<p>A. 8</p>
+<p>B. 4</p>
+<p>C. 16</p>
+<p>D. 6</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：A</strong><br>解析：10 = 1010₂，<code class="inline-code">(x &amp; 10) == 2</code> 要求 x 的第 3 位（权 8）为 0、第 1 位（权 2）为 1，其余位任意。x ∈ [0, 31] 只有 5 个二进制位：第 4、2、0 位各 2 种，共 2³ = 8 个，即 2、3、6、7、18、19、22、23。选项 16 是漏掉「第 3 位必须为 0」按 4 位自由算的，4 是把第 4 位也当成固定值。</div></div>
+</div>
+
+<div class="card flat" style="border-left:4px solid var(--indigo);background:var(--indigo-light)">
+<div class="card-title" style="color:var(--indigo-dark)">🔹 考点四：数论基础</div>
+<p>本组共 3 题，含 1 道选择题与 2 道判断题，考查欧拉函数、互质的判定、算术基本定理与中国剩余定理的史实。做题要点：质数与质数必互质、相邻整数必互质，这两条能秒掉大部分选项。</p>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 26（2024年3月判断第3题）</div>
+<p>孙子定理是求解一次同余方程组的方法，最早见于中国南北朝时期（公元5世纪）的数学著作《孙子算经》。又称中国余数定理，是中国数学史上的一项伟大成就。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：√</strong><br>解析：史实题。《孙子算经》中的「物不知数」问题（今有物不知其数，三三数之剩二……）就是同余方程组的原型，其解法后世称孙子定理或中国剩余定理。注意与杨辉三角混淆：后者出自南宋杨辉《详解九章算法》（1261 年）。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 27（2024年6月第10题）</div>
+<p>小于或等于给定正整数 n 的数中，与 n 互质的数的个数，我们称为欧拉函数，记作 φ(n)。下面说法错误的是（　　）。</p>
+<p>A. 如果 n 是质数，那么 φ(n) = n − 1。</p>
+<p>B. 两个质数一定是互质数。</p>
+<p>C. 两个相邻的数一定是互质数。</p>
+<p>D. 相邻的两个质数不一定是互质数。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：D</strong><br>解析：D 错。两个不同的质数公因数只有 1，必然互质，「相邻的两个质数」当然也互质，不存在<code class="inline-code">不一定</code>。<br>A 正确（1 到 n−1 都与质数 n 互质）；B 正确；C 正确（gcd(n, n+1) = 1）。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 28（2026年9月判断第6题）</div>
+<p>每个大于 1 的整数都可以唯一地分解为若干个质因数的乘积（不考虑因子顺序）。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：√</strong><br>解析：这就是算术基本定理（唯一分解定理）。例如 360 = 2³ × 3² × 5，除顺序外分解方式唯一。</div></div>
+</div>
+
+<div class="card flat" style="border-left:4px solid var(--pink);background:var(--pink-light)">
+<div class="card-title" style="color:var(--pink-dark)">🔹 考点五：栈、队列与链表</div>
+<p>本组共 4 题，含 2 道选择题与 2 道判断题，考查出栈序列的合法性、循环队列的判空判满、单链表与双向链表的查找复杂度。做题要点：栈内元素是倒序的，循环队列少用一个单元。</p>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 29（2024年6月判断第8题）</div>
+<p>使用单链表和使用双向链表，查找元素的时间复杂度相同。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：√</strong><br>解析：两者查找都要从头（或尾）逐个比较，时间复杂度都是 O(n)。双向链表的优势在于「已知结点指针时能 O(1) 找到前驱」以及删除操作更方便，但<strong>查找某个值</strong>仍要遍历。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 30（2026年6月第15题）</div>
+<p>将 4 个元素按 1, 2, 3, 4 的顺序入栈，在该过程中可随时插入出栈操作。下列序列中不可能作为出栈序列的是（　　）。</p>
+<p>A. {1, 2, 3, 4}</p>
+<p>B. {2, 1, 4, 3}</p>
+<p>C. {3, 2, 1, 4}</p>
+<p>D. {3, 1, 2, 4}</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：D</strong><br>解析：判断方法——若出栈序列中某元素之后出现了比它小的元素，这些较小元素必须按降序出现（它们在栈中是倒序存放的）。<br>D 中 3 之后出现了 1、2，而 1、2 是升序，矛盾：3 出栈时栈内自底向顶是 [1,2]，只能先出 2 再出 1。故 D 不可能。<br>A 是「入一个出一个」；B 是 1,2 入栈→2,1 出，3,4 入栈→4,3 出；C 是 1,2,3 入栈→3,2,1 出，再入 4 出 4。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 31（2026年9月判断第7题）</div>
+<p>循环队列通过牺牲一个存储单元，可以区分队空和队满两种状态。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：√</strong><br>解析：若用 <code class="inline-code">front == rear</code> 表示队空，则在队满时（数组被占满、rear 绕回 front）也会出现 <code class="inline-code">front == rear</code>，两种状态无法区分。少用一个单元后，队满条件变为 <code class="inline-code">(rear + 1) % maxSize == front</code>，与队空条件区分开。</div></div>
+</div>
+
+<div class="card success">
+<div class="card-title">📝 真题 33（2026年12月第6题）</div>
+<p>某后缀表达式为 15 2 1 3 + * - 6 2 / +（各数字与运算符之间以空格分隔，/ 表示整数除法）。用初始为空的栈从左到右扫描求值：遇数字直接入栈，遇二元运算符则依次弹出栈顶的右操作数与次栈顶的左操作数，运算后将结果压回栈中。整个求值过程最终得到的结果以及栈中同时存放元素个数的最大值分别为（　　）。</p>
+<p>A. 10, 3</p>
+<p>B. 14, 4</p>
+<p>C. 4, 4</p>
+<p>D. 10, 4</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：D</strong><br>解析：模拟：入 15、2、1、3（此时栈内有 4 个元素，峰值就是 4）；遇 <code class="inline-code">+</code> 弹出 3 与 1 得 4 → [15, 2, 4]；遇 <code class="inline-code">*</code> 得 2 × 4 = 8 → [15, 8]；遇 <code class="inline-code">-</code> 得 15 − 8 = 7 → [7]；入 6、2 再遇 <code class="inline-code">/</code> 得 3 → [7, 3]；遇 <code class="inline-code">+</code> 得 10。对应中缀 15 − 2 × (1 + 3) + 6 / 2 = 10。选项 A 的 10, 3 是漏数了压入 <code class="inline-code">+</code> 结果前栈里已有的 4 个元素。</div></div>
+</div>
+
+<hr class="divider">
+
+<h3>本章核心结论汇总</h3>
+<p>把 33 道题压缩成下面这张表。考前只看这一张，能覆盖九成以上的判断题。</p>
+<div class="table-wrapper"><table>
+<thead><tr><th>考点</th><th>正确结论</th><th>常见错说法</th></tr></thead>
+<tbody>
+<tr><td>稳定排序</td><td>冒泡、插入、归并（冒插归稳）</td><td>「冒泡不稳定」「堆排稳定」</td></tr>
+<tr><td>不稳定排序</td><td>选择、快排、堆排</td><td>「选择排序稳定」</td></tr>
+<tr><td>最差复杂度</td><td>归并、堆排最差都是 O(n log n)；快排最差 O(n²)</td><td>「排序最差 O(n²)」「快排最差 O(n log n)」</td></tr>
+<tr><td>额外空间</td><td>归并 O(n)、快排 O(log n)、堆排 O(1)</td><td>「归并原地排序」</td></tr>
+<tr><td>快排退化</td><td>pivot 每次都取到极值时退化为 O(n²)；随机化只降概率</td><td>「随机化可完全避免退化」</td></tr>
+<tr><td>快排 partition</td><td>返回 j（不是 i），交换 a[l] 与 a[j]</td><td>「返回 i」「交换 a[l] 与 a[i]」</td></tr>
+<tr><td>归并区间</td><td>左闭右开用 mid，左闭右闭用 mid+1</td><td>两套约定混用，漏掉中间元素</td></tr>
+<tr><td>哈希冲突</td><td>只要键多于槽位就必冲突；素数只能减少规律性冲突</td><td>「取素数可保证不碰撞」「子表一定不冲突」</td></tr>
+<tr><td>哈希复杂度</td><td>平均 O(1 + α)，链地址法最差 O(n)</td><td>「链地址法最差 O(1)」</td></tr>
+<tr><td>lowbit</td><td>x &amp; -x 取出最低位的 1；x -= lowbit 消掉一个 1</td><td>「lowbit 取出最高位的 1」</td></tr>
+<tr><td>位运算类型</td><td>char 与 int 参与位运算，结果一定是 int</td><td>「'3' &amp; 1 得字符 '1'」</td></tr>
+<tr><td>进制转换</td><td>转十进制按位权展开；转 k 进制除 k 取余、余数倒序</td><td>余数不倒序（得到 12111）</td></tr>
+<tr><td>欧拉函数</td><td>φ(p) = p − 1；两个质数必互质；相邻整数必互质</td><td>「相邻的两个质数不一定互质」</td></tr>
+<tr><td>循环队列</td><td>牺牲一个单元，队满为 (rear+1)%maxSize == front</td><td>「队满也是 front == rear」</td></tr>
+<tr><td>链表查找</td><td>单链表与双向链表查找都是 O(n)</td><td>「双向链表查找 O(1)」</td></tr>
+</tbody></table></div>
+
+</section>
+
+<section id="cheatsheet"><hr class="divider">
+<h2 class="section-num"><span class="num-badge">📋</span> 知识速查卡</h2>
+
+<h3>看到什么关键词 → 用什么结论</h3>
+<div class="table-wrapper"><table>
+<thead><tr><th>题面关键词</th><th>立刻反应</th></tr></thead>
+<tbody>
+<tr><td>「稳定的排序」</td><td>冒泡、插入、归并；选择/快排/堆排不算</td></tr>
+<tr><td>「最坏也是 O(n log n)」</td><td>归并排序（还有堆排）</td></tr>
+<tr><td>「需要 O(n) 额外空间」</td><td>归并排序</td></tr>
+<tr><td>「快排最坏」</td><td>O(n²)；数组已有序且固定取首元素做 pivot 时最典型</td></tr>
+<tr><td>「随机化/三数取中」</td><td>降低退化概率，不能完全避免</td></tr>
+<tr><td>「partition 返回值」</td><td>返回 j，交换 a[l] 与 a[j]</td></tr>
+<tr><td>「终止条件 right - left &lt;= 1」</td><td>左闭右开，右半写 mid, right</td></tr>
+<tr><td>「终止条件 left &gt;= right」</td><td>左闭右闭，右半写 mid+1, right</td></tr>
+<tr><td>「哈希 + 保证不冲突」</td><td>错；只有「表长 ≥ 元素数 + 存在性」才是对的</td></tr>
+<tr><td>「链地址法最差」</td><td>O(n)；平均 O(1 + α)</td></tr>
+<tr><td>「h(x) = x % p，p 取素数」</td><td>减少规律性冲突，不保证不冲突</td></tr>
+<tr><td>「子哈希表」</td><td>内部仍可能冲突，「一定不会」是错的</td></tr>
+<tr><td>「取出最低位的 1」</td><td>x &amp; -x，也写作 (x ^ (x-1)) &amp; x</td></tr>
+<tr><td>「二进制中 1 的个数」</td><td>循环 x -= x &amp; -x；或拆成 2 的幂数项数</td></tr>
+<tr><td>「2 的幂」</td><td>x &gt; 0 &amp;&amp; (x &amp; (x-1)) == 0</td></tr>
+<tr><td>「字符 + 位运算」</td><td>先转 ASCII，结果是 int，不是字符</td></tr>
+<tr><td>「^ 是乘方吗」</td><td>不是，是按位异或</td></tr>
+<tr><td>「k 进制转十进制」</td><td>按位权展开：235₇ = 2×7²+3×7+5 = 124</td></tr>
+<tr><td>「十进制转 k 进制」</td><td>除 k 取余，余数倒序</td></tr>
+<tr><td>「二进制小数」</td><td>第 i 位权为 2 的 −i 次方；100.001₂ = 4.125</td></tr>
+<tr><td>「φ(n) / 欧拉函数」</td><td>φ(p) = p−1；φ(pq) = (p−1)(q−1)；φ(p^k) = p^k − p^(k−1)</td></tr>
+<tr><td>「互质」</td><td>两不同质数必互质；相邻整数必互质</td></tr>
+<tr><td>「孙子定理」</td><td>中国剩余定理，《孙子算经》，南北朝，解一次同余方程组</td></tr>
+<tr><td>「唯一分解」</td><td>算术基本定理，大于 1 的整数分解为质因数乘积且唯一</td></tr>
+<tr><td>「出栈序列是否合法」</td><td>某元素之后更小的元素必须降序出现</td></tr>
+<tr><td>「循环队列」</td><td>牺牲一个单元，队满 (rear+1)%maxSize == front</td></tr>
+<tr><td>「单链表 vs 双向链表查找」</td><td>都是 O(n)</td></tr>
+</tbody></table></div>
+
+<h3>六种排序一页纸</h3>
+<div class="table-wrapper"><table>
+<thead><tr><th>算法</th><th>平均</th><th>最差</th><th>最好</th><th>空间</th><th>稳定</th><th>一句话</th></tr></thead>
+<tbody>
+<tr><td>冒泡</td><td>n²</td><td>n²</td><td>n</td><td>1</td><td>稳</td><td>相邻交换，相等不换</td></tr>
+<tr><td>插入</td><td>n²</td><td>n²</td><td>n</td><td>1</td><td>稳</td><td>插到第一个更大元素之前</td></tr>
+<tr><td>选择</td><td>n²</td><td>n²</td><td>n²</td><td>1</td><td>不稳</td><td>远距离换最小值</td></tr>
+<tr><td>快排</td><td>n log n</td><td>n²</td><td>n log n</td><td>log n</td><td>不稳</td><td>pivot 极端就退化成链</td></tr>
+<tr><td>归并</td><td>n log n</td><td>n log n</td><td>n log n</td><td>n</td><td>稳</td><td>均分 + 相等取左</td></tr>
+<tr><td>堆排</td><td>n log n</td><td>n log n</td><td>n log n</td><td>1</td><td>不稳</td><td>堆顶换末尾，远距离</td></tr>
+</tbody></table></div>
+
+<h3>位运算与 lowbit 一页纸</h3>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int lowbit(int x) { return x &amp; -x; }              // 最低位的 1
+int popcount(int x) {                              // 1 的个数
+    int c = 0;
+    while (x) { x -= x &amp; -x; c++; }
+    return c;
+}
+bool isPow2(int x) { return x &gt; 0 &amp;&amp; (x &amp; (x - 1)) == 0; }
+// 12 &amp; 10 = 8   12 | 10 = 14   12 ^ 10 = 6   ~12 = -13
+// 12 &lt;&lt; 1 = 24   12 &gt;&gt; 1 = 6
+// '3' &amp; 1 = 1（int）   '9' ^ 3 = 58（int）   9 | 12 = 13（int）</code></pre></div>
+
+<div class="highlight-box green">
+<div class="hb-title">✅ 三句话带走这一讲</div>
+<p><strong>排序</strong>：背下六行表，「冒插归稳」，只有归并最差仍 O(n log n) 且要 O(n) 空间，快排最差 O(n²)。</p>
+<p style="margin-top:6px"><strong>哈希</strong>：冲突消灭不了，素数只减小规律性冲突，链地址法最差 O(n)。</p>
+<p style="margin-top:6px"><strong>位运算</strong>：lowbit = x &amp; -x，字符参与运算得 int，^ 不是乘方；进制转换除 k 取余记得倒序。</p>
+</div>
+
+<hr class="divider dashed" style="margin-top:40px">
+<p style="text-align:center;color:var(--text-tertiary);font-size:14px">下一讲预告：图论与最短路 · 从邻接表到 Dijkstra</p>
+</section>
+</div></main>
+<button class="back-to-top" id="backToTop">↑</button>
+<script>
+const navLinks=document.querySelectorAll('.nav-link');const secs=[];
+navLinks.forEach(l=>{const h=l.getAttribute('href');if(h&&h.startsWith('#')){const e=document.getElementById(h.slice(1));if(e)secs.push({el:e,link:l})}});
+function updateActive(){const sy=window.scrollY+80;let cur=secs[0];for(const s of secs){if(s.el.offsetTop<=sy)cur=s}for(const s of secs)s.link.classList.remove('active');if(cur)cur.link.classList.add('active')}
+window.addEventListener('scroll',updateActive);window.addEventListener('load',updateActive);
+const b=document.getElementById('backToTop');window.addEventListener('scroll',()=>b.classList.toggle('visible',window.scrollY>500));b.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+const mt=document.getElementById('menuToggle'),sb=document.getElementById('sidebar');mt.addEventListener('click',()=>{sb.classList.toggle('open');mt.textContent=sb.classList.contains('open')?'✕':'☰'});navLinks.forEach(l=>{l.addEventListener('click',()=>{if(window.innerWidth<=900){sb.classList.remove('open');mt.textContent='☰'}})});
+function toggleAnswer(b){const c=b.nextElementSibling;const o=c.classList.contains('open');if(o){c.classList.remove('open');b.classList.remove('open');b.innerHTML='<span class=\"arrow\">▶</span> 显示答案'}else{c.classList.add('open');b.classList.add('open');b.innerHTML='<span class=\"arrow\">▶</span> 隐藏答案'}}
+
+// Card Color Cycling
+document.addEventListener('DOMContentLoaded',function(){const colors=['purple','pink','teal','indigo','orange'];const cards=document.querySelectorAll('#step6>.card.success');cards.forEach((card,i)=>{card.classList.remove('success');card.classList.add(colors[i%colors.length])})});
+</script>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    document.querySelectorAll('pre code').forEach(function(block) {
+        hljs.highlightElement(block);
+    });
+});
+</script>
+
+</body></html>

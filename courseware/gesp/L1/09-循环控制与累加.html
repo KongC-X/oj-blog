@@ -1,0 +1,917 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>GESP一级培训 · 循环控制与累加</title>
+<style>
+:root{--bg:#fafbfc;--surface:#ffffff;--surface-alt:#f8f9fb;--text:#1a1d28;--text-secondary:#5a6072;--text-tertiary:#8b8fa3;--border:#e4e7ed;--border-light:#eef0f4;--primary:#4f6ef7;--primary-light:#eef2ff;--primary-dark:#3b54d4;--accent:#f59e0b;--accent-light:#fffbeb;--accent-dark:#d97706;--success:#10b981;--success-light:#ecfdf5;--danger:#ef4444;--danger-light:#fef2f2;--font-mono:'SF Mono','Cascadia Code','Consolas','Monaco',monospace;--font-sans:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;--purple:#8b5cf6;--purple-light:#f5f3ff;--purple-dark:#6d28d9;--pink:#ec4899;--pink-light:#fdf2f8;--pink-dark:#be185d;--teal:#14b8a6;--teal-light:#f0fdfa;--teal-dark:#0d9488;--orange:#f97316;--orange-light:#fff7ed;--orange-dark:#c2410c;--indigo:#6366f1;--indigo-light:#eef2ff;--indigo-dark:#4338ca;--gray-50:#f8fafc;--gray-100:#f1f5f9;--gray-800:#1e293b;--shadow-sm:0 1px 2px rgba(0,0,0,.05);--shadow-md:0 4px 12px rgba(0,0,0,.08);--shadow-lg:0 8px 24px rgba(0,0,0,.12)}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}body{font-family:var(--font-sans);background:var(--bg);color:var(--text);line-height:1.7;display:flex;flex-direction:row;min-height:100vh}
+nav.sidebar{position:fixed;top:0;left:0;width:236px;height:100vh;overflow-y:auto;background:var(--surface);border-right:1px solid var(--border);padding:20px 0;z-index:100;flex-shrink:0}
+.sidebar-logo{display:flex;align-items:center;gap:10px;padding:0 20px 16px;border-bottom:1px solid var(--border);margin-bottom:12px;font-weight:700;font-size:15px;color:var(--primary)}.sidebar-logo .icon{font-size:22px}
+.nav-section{margin-bottom:8px}.nav-section-title{padding:6px 20px;font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--text-tertiary);font-weight:600}
+.nav-link{display:block;padding:7px 20px 7px 24px;font-size:13.5px;color:var(--text-secondary);text-decoration:none;border-left:3px solid transparent;transition:all .15s;cursor:pointer}
+.nav-link:hover{color:var(--primary);background:var(--surface-alt)}.nav-link.active{color:var(--primary);border-left-color:var(--primary);background:var(--primary-light);font-weight:600}
+main.main-content{margin-left:236px;flex:1;min-width:0}.content-wrapper{max-width:880px;margin:0 auto;padding:40px 48px 80px}
+h1{font-size:2.2rem;font-weight:800;line-height:1.3;margin-bottom:4px;color:var(--text)}h1 .sub{display:block;font-size:1rem;font-weight:400;color:var(--text-secondary);margin-top:6px}
+.subtitle-main{color:var(--text-tertiary);font-size:15px;margin-bottom:32px;padding-bottom:20px;border-bottom:1px solid var(--border)}
+h2.section-num{font-size:1.35rem;font-weight:700;margin:44px 0 16px;color:var(--text);display:flex;align-items:center;gap:10px;background:linear-gradient(to right,var(--primary-light),transparent);padding-left:16px;border-left:4px solid var(--primary);border-bottom:none;padding-bottom:0}
+h2 .num-badge{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:8px;background:var(--primary);color:#fff;font-size:14px;font-weight:700;flex-shrink:0}
+h3{font-size:1.1rem;font-weight:600;margin:28px 0 10px;color:var(--text)}h4{font-size:1rem;font-weight:600;margin:20px 0 8px;color:var(--text-secondary)}
+p{margin-bottom:14px;color:var(--text-secondary)}strong{color:var(--text);font-weight:600}
+ul,ol{margin:8px 0 16px;padding-left:24px;color:var(--text-secondary)}li{margin-bottom:6px}
+.card{border-radius:12px;padding:18px 22px;margin:20px 0;border:1.5px solid}
+.card.accent{background:var(--accent-light);border-color:var(--accent)}.card.accent .card-title{color:var(--accent-dark)}
+.card.primary{background:var(--primary-light);border-color:var(--primary)}.card.primary .card-title{color:var(--primary-dark)}
+.card.success{background:var(--success-light);border-color:var(--success)}.card.success .card-title{color:#047857}
+.card.danger{background:var(--danger-light);border-color:var(--danger)}.card.danger .card-title{color:#b91c1c}
+.card.purple{background:var(--purple-light);border-color:var(--purple)}.card.purple .card-title{color:var(--purple-dark)}
+.card.pink{background:var(--pink-light);border-color:var(--pink)}.card.pink .card-title{color:var(--pink-dark)}
+.card.teal{background:var(--teal-light);border-color:var(--teal)}.card.teal .card-title{color:var(--teal-dark)}
+.card.indigo{background:var(--indigo-light);border-color:var(--indigo)}.card.indigo .card-title{color:var(--indigo-dark)}
+.card.orange{background:var(--orange-light);border-color:var(--orange)}.card.orange .card-title{color:var(--orange-dark)}
+.card.flat{background:var(--surface);border-color:var(--border);box-shadow:var(--shadow-sm)}.card.flat .card-title{color:var(--text-secondary)}
+.highlight-box{border-radius:10px;padding:16px 20px;margin:18px 0;border-left:4px solid;background:linear-gradient(135deg,var(--primary-light),#fff);font-size:14.5px}.highlight-box.green{background:linear-gradient(135deg,var(--success-light),#fff);border-color:var(--success)}.highlight-box.yellow{background:linear-gradient(135deg,var(--accent-light),#fff);border-color:var(--accent)}.highlight-box.purple{background:linear-gradient(135deg,var(--purple-light),#fff);border-color:var(--purple)}.highlight-box.red{background:linear-gradient(135deg,var(--danger-light),#fff);border-color:var(--danger)}.highlight-box .hb-title{font-weight:700;font-size:14px;margin-bottom:6px;display:flex;align-items:center;gap:6px}.highlight-box p:last-child{margin-bottom:0}
+.think-box{background:linear-gradient(135deg,#f0f4ff,#fff);border:1.5px dashed var(--indigo);border-radius:12px;padding:16px 20px;margin:18px 0}.think-box .tb-title{font-weight:700;color:var(--indigo-dark);font-size:14px;margin-bottom:6px;display:flex;align-items:center;gap:6px}.think-box p:last-child{margin-bottom:0}
+.warning-box{background:var(--danger-light);border:1.5px solid var(--danger);border-radius:10px;padding:14px 18px;margin:18px 0;font-size:14px;color:#991b1b}.warning-box .wb-title{font-weight:700;font-size:14px;margin-bottom:4px;display:flex;align-items:center;gap:6px;color:#b91c1c}.warning-box p:last-child{margin-bottom:0}.warning-box .code-block{margin:10px 0}
+.tip-box{background:linear-gradient(135deg,var(--accent-light),#fff);border:1.5px solid var(--accent);border-radius:10px;padding:14px 18px;margin:18px 0;font-size:14px}.tip-box .tip-title{font-weight:700;font-size:14px;margin-bottom:4px;display:flex;align-items:center;gap:6px;color:var(--accent-dark)}.tip-box p:last-child{margin-bottom:0}
+.key-point{display:inline-block;background:linear-gradient(135deg,var(--primary-light),#e0e7ff);color:var(--primary-dark);font-weight:600;padding:1px 10px;border-radius:4px;font-size:inherit}.key-point.success{background:linear-gradient(135deg,var(--success-light),#d1fae5);color:#047857}.key-point.warn{background:linear-gradient(135deg,var(--accent-light),#fef3c7);color:var(--accent-dark)}.key-point.danger{background:linear-gradient(135deg,var(--danger-light),#fee2e2);color:#b91c1c}
+.card-title{font-weight:700;font-size:14px;margin-bottom:8px;text-transform:uppercase;letter-spacing:.3px}.card p:last-child{margin-bottom:0}
+.quote-box{background:var(--accent-light);border-left:4px solid var(--accent);padding:14px 18px;margin:18px 0;border-radius:0 8px 8px 0;font-size:14.5px;color:var(--text-secondary)}
+.table-wrapper{overflow-x:auto;margin:16px 0}table{width:100%;border-collapse:collapse;font-size:14px}
+thead th{background:var(--surface-alt);color:var(--text-secondary);font-weight:600;padding:10px 14px;text-align:left;border-bottom:2px solid var(--border);font-size:13px}
+tbody td{padding:10px 14px;border-bottom:1px solid var(--border-light);color:var(--text-secondary)}tbody tr:hover{background:var(--surface-alt)}
+.mono{font-family:var(--font-mono);color:var(--primary);font-size:13px}
+.code-block{background:#1e293b;border-radius:10px;margin:16px 0;overflow:hidden;position:relative}
+.code-block .lang-tag{position:absolute;top:8px;right:10px;font-size:11px;color:#94a3b8;background:#334155;padding:2px 8px;border-radius:4px;font-family:var(--font-mono)}
+.code-block pre{padding:18px 20px;overflow-x:auto;font-family:var(--font-mono);font-size:13.5px;line-height:1.6;color:#e2e8f0;margin:0}
+
+.inline-code{font-family:var(--font-mono);background:var(--surface-alt);padding:2px 6px;border-radius:4px;font-size:13px;color:var(--primary);border:1px solid var(--border-light)}
+hr.divider{border:none;border-top:1px solid var(--border);margin:32px 0}hr.divider.dashed{border-top-style:dashed}
+.back-to-top{position:fixed;bottom:28px;right:28px;width:44px;height:44px;border-radius:50%;background:var(--surface);border:1px solid var(--border);color:var(--text-secondary);font-size:20px;cursor:pointer;display:none;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.08);z-index:200;transition:all .2s}
+.back-to-top:hover{background:var(--primary);color:#fff;border-color:var(--primary)}.back-to-top.visible{display:flex}
+.goal-box{background:linear-gradient(135deg,var(--primary-light),#fff);border:1.5px solid var(--primary);border-radius:12px;padding:18px 22px;margin:20px 0}
+.goal-box h3{color:var(--primary-dark);margin-top:0;font-size:15px}.goal-box ul{margin-bottom:0}
+.tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:4px;font-weight:600;margin-right:4px}
+.tag-blue{background:var(--primary-light);color:var(--primary)}.tag-green{background:var(--success-light);color:var(--success)}.tag-red{background:var(--danger-light);color:var(--danger)}.tag-yellow{background:var(--accent-light);color:var(--accent-dark)}
+.answer-toggle{display:inline-flex;align-items:center;gap:6px;margin-top:12px;padding:7px 16px;border:1.5px solid var(--primary);border-radius:6px;background:var(--primary-light);color:var(--primary);font-size:13px;font-weight:600;cursor:pointer;transition:all .2s;font-family:var(--font-sans)}
+.answer-toggle:hover{background:var(--primary);color:#fff}.answer-toggle .arrow{display:inline-block;transition:transform .25s;font-size:12px}
+.answer-toggle.open .arrow{transform:rotate(90deg)}.answer-content{max-height:0;overflow:hidden;transition:max-height .35s ease-out,opacity .25s;opacity:0}
+.answer-content.open{max-height:600px;opacity:1}.answer-content .quote-box{margin-top:12px;margin-bottom:0}
+.vis{background:linear-gradient(135deg,#f0f4ff,#fff);border:1.5px dashed var(--primary);border-radius:12px;padding:16px;margin:16px 0;text-align:center}
+.vis svg{max-width:100%;height:auto}.vis-caption{font-size:13px;color:var(--text-tertiary);margin-top:8px}
+@media(max-width:900px){
+nav.sidebar{transform:translateX(-100%);transition:transform .3s}nav.sidebar.open{transform:translateX(0)}
+.menu-toggle{display:flex!important;position:fixed;top:14px;left:14px;z-index:300;width:40px;height:40px;border-radius:8px;background:var(--surface);border:1px solid var(--border);align-items:center;justify-content:center;font-size:20px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+main.main-content{margin-left:0;padding-top:10px}.content-wrapper{padding:24px 20px 60px}h1{font-size:1.7rem}}
+@media(min-width:901px){.menu-toggle{display:none}}
+nav.sidebar::-webkit-scrollbar{width:4px}nav.sidebar::-webkit-scrollbar-track{background:transparent}nav.sidebar::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}.content-wrapper>*{animation:fadeUp .4s ease-out}
+</style>
+<link rel="stylesheet" href="/vendor/highlight/atom-one-dark.min.css">
+<script src="/vendor/highlight/highlight.min.js"></script>
+</head><body>
+<button class="menu-toggle" id="menuToggle">☰</button>
+<nav class="sidebar" id="sidebar">
+<div class="sidebar-logo"><span class="icon">⏭️</span> GESP 一级 · 循环控制与累加</div>
+<div class="nav-section"><div class="nav-section-title">教学流程</div>
+<a class="nav-link active" href="#step1">第一步：生活引入</a>
+<a class="nav-link" href="#step2">第二步：核心概念</a>
+<a class="nav-link" href="#step3">第三步：语法详解</a>
+<a class="nav-link" href="#step4">第四步：手工模拟</a>
+<a class="nav-link" href="#step5">第五步：常见陷阱</a>
+<a class="nav-link" href="#step6">第六步：真题实战</a>
+<a class="nav-link" href="#cheatsheet">速查表</a>
+</div>
+<div class="nav-section"><div class="nav-section-title">课程导航</div>
+<a class="nav-link" href="01-计算机基础与编程环境.html">01 · 计算机基础与编程环境</a>
+<a class="nav-link" href="02-变量标识符与常量.html">02 · 变量、标识符与常量</a>
+<a class="nav-link" href="03-数据类型与类型转换.html">03 · 数据类型与类型转换</a>
+<a class="nav-link" href="04-算术运算与表达式求值.html">04 · 算术运算与表达式求值</a>
+<a class="nav-link" href="05-赋值自增与表达式细节.html">05 · 赋值、自增与表达式细节</a>
+<a class="nav-link" href="06-输入输出与格式控制.html">06 · 输入输出与格式控制</a>
+<a class="nav-link" href="07-条件判断与分支.html">07 · 条件判断与分支</a>
+<a class="nav-link" href="08-循环语法与执行次数.html">08 · 循环语法与执行次数</a>
+<a class="nav-link" href="09-循环控制与累加.html">09 · 循环控制与累加</a>
+<a class="nav-link" href="10-循环进阶数位枚举与嵌套.html">10 · 循环进阶：数位、枚举与嵌套</a>
+</div></nav>
+<main class="main-content"><div class="content-wrapper">
+<div class="hero-section" style="text-align:center;padding:40px 20px 28px;background:linear-gradient(135deg,#1a1d28 0%,#2a2d3a 60%,#1e293b 100%);border-radius:16px;margin-bottom:28px;border:1px solid #334155;position:relative;overflow:hidden">
+<div style="position:absolute;top:-40px;right:-40px;width:200px;height:200px;background:radial-gradient(circle,var(--primary) 0%,transparent 70%);opacity:.15;border-radius:50%"></div>
+<div style="position:absolute;bottom:-60px;left:-30px;width:180px;height:180px;background:radial-gradient(circle,var(--accent) 0%,transparent 70%);opacity:.1;border-radius:50%"></div>
+<h1 style="font-size:32px;font-weight:800;color:#fff;margin:0 0 6px;letter-spacing:-.5px;position:relative">⏭️ GESP C++ 一级 · 循环控制与累加</h1>
+<p style="font-size:16px;color:#94a3b8;margin:0 0 20px;position:relative">break、continue、累加器与计数器</p>
+<div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;position:relative">
+<span style="background:rgba(79,110,247,.2);color:#93a5ff;padding:5px 14px;border-radius:20px;font-size:13px;font-weight:600;border:1px solid rgba(79,110,247,.3)">⚡ 选择 17 题 + 判断 23 题</span>
+<span style="background:rgba(245,158,11,.15);color:#fbbf24;padding:5px 14px;border-radius:20px;font-size:13px;font-weight:600;border:1px solid rgba(245,158,11,.25)">📊 16 场考试中 14 场出现</span>
+<span style="background:rgba(16,185,129,.15);color:#34d399;padding:5px 14px;border-radius:20px;font-size:13px;font-weight:600;border:1px solid rgba(16,185,129,.25)">⭐ 本讲占客观题 10.0%</span>
+</div></div>
+<section id="step1">
+<h2 class="section-num"><span class="num-badge">1</span> 一、生活引入</h2>
+<div class="card accent">
+<div class="card-title">🎯 本节学习目标</div>
+<ul>
+<li>分清 break（跳出整个循环）与 continue（跳过本轮）</li>
+<li>知道两者都只能用在循环里，break 只跳一层</li>
+<li>会用累加器与计数器，并记得初值置 0</li>
+<li>能逐轮推演出含 break/continue 的循环输出</li>
+</ul>
+</div>
+<h3>1.1 排队打饭时的两种「离开」</h3>
+<ul>
+<li><strong>break</strong>：不排了，直接走出队伍，后面的菜也不打了。</li>
+<li><strong>continue</strong>：这一份不要了，退回队尾重新排下一份。</li>
+</ul>
+<p>对应到循环：break 让整个循环结束，continue 只跳过本轮剩下的语句，循环本身继续。</p>
+<div class="highlight-box">
+<div class="hb-title">🔑 一句话记住</div>
+<p><strong>break 结束整个循环，continue 只跳过本轮；两者都只影响最内层的那一层循环。</strong></p>
+</div>
+<h3>1.2 continue 不会让计数器停下</h3>
+<p>很多同学以为 continue 会让循环「卡住」，其实不是：continue 之后，for 的步进照常执行，i 照样加 1，所以循环不会因此死循环。</p>
+<p>真正会死循环的是「条件永远为真」且「循环变量不变化」，例如 <code class="inline-code">while (1) continue;</code>。</p>
+</section>
+<section id="step2">
+<h2 class="section-num"><span class="num-badge">2</span> 二、核心概念</h2>
+<h3>2.1 break vs continue</h3>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th></th>
+<th>break</th>
+<th>continue</th>
+</tr></thead>
+<tbody>
+<tr><td>作用</td><td>跳出整个循环</td><td>跳过本轮剩余语句</td></tr>
+<tr><td>之后</td><td>执行循环后面的代码</td><td>进入下一轮</td></tr>
+<tr><td>循环变量</td><td>保持当时的值</td><td>照常步进</td></tr>
+<tr><td>能用在哪</td><td>循环、switch</td><td>只能用在循环里</td></tr>
+</tbody></table></div>
+<h3>2.2 累加器与计数器</h3>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>名字</th>
+<th>写法</th>
+<th>作用</th>
+</tr></thead>
+<tbody>
+<tr><td>累加器</td><td><code class="inline-code">sum = 0; sum += i;</code></td><td>把每轮的值加起来</td></tr>
+<tr><td>计数器</td><td><code class="inline-code">cnt = 0; cnt++;</code></td><td>数一共执行了几轮</td></tr>
+</tbody></table></div>
+<p>两者都必须<strong>初始化为 0</strong>。</p>
+</section>
+<section id="step3">
+<h2 class="section-num"><span class="num-badge">3</span> 三、语法详解</h2>
+<h3>3.1 逐轮推演：continue 跳过偶数</h3>
+<div class="code-block"><span class="lang-tag">CPP</span>
+<pre><code class="language-cpp">int Sum = 0;
+for (int i = 0; i &lt; 6; i++) {
+    if (i % 2 == 0) continue;
+    Sum += i;
+}</code></pre></div>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>轮次</th>
+<th>i</th>
+<th>判断</th>
+<th>动作</th>
+<th>Sum</th>
+</tr></thead>
+<tbody>
+<tr><td>1</td><td>0</td><td>偶数</td><td>continue</td><td>0</td></tr>
+<tr><td>2</td><td>1</td><td>奇数</td><td>累加</td><td>1</td></tr>
+<tr><td>3</td><td>2</td><td>偶数</td><td>continue</td><td>1</td></tr>
+<tr><td>4</td><td>3</td><td>奇数</td><td>累加</td><td>4</td></tr>
+<tr><td>5</td><td>4</td><td>偶数</td><td>continue</td><td>4</td></tr>
+<tr><td>6</td><td>5</td><td>奇数</td><td>累加</td><td>9</td></tr>
+</tbody></table></div>
+<h3>3.2 逐轮推演：break 提前结束</h3>
+<div class="code-block"><span class="lang-tag">CPP</span>
+<pre><code class="language-cpp">int cnt = 0;
+for (int i = 5; i &lt; 100; i += 5) {
+    if (i % 2 == 0) continue;
+    cnt += 1;
+    if (i &gt;= 55) break;
+}</code></pre></div>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>轮次</th>
+<th>i</th>
+<th>处理</th>
+<th>cnt</th>
+</tr></thead>
+<tbody>
+<tr><td>1</td><td>5</td><td>奇数，加 1</td><td>1</td></tr>
+<tr><td>2</td><td>10</td><td>偶数，跳过</td><td>1</td></tr>
+<tr><td>3</td><td>15</td><td>奇数，加 1</td><td>2</td></tr>
+<tr><td>…</td><td>…</td><td>…</td><td>…</td></tr>
+<tr><td>11</td><td>55</td><td>加 1 后满足 break</td><td>6</td></tr>
+</tbody></table></div>
+</section>
+<section id="step4">
+<h2 class="section-num"><span class="num-badge">4</span> 四、手工模拟</h2>
+<h3>4.1 手算「continue 在首行」的题</h3>
+<div class="code-block"><span class="lang-tag">CPP</span>
+<pre><code class="language-cpp">int i;
+for (i = 1; i &lt; 11; i += 3) {
+    continue;
+    printf("%d#", i);
+}</code></pre></div>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>轮次</th>
+<th>i</th>
+<th>结果</th>
+</tr></thead>
+<tbody>
+<tr><td>1</td><td>1</td><td>continue，什么也不输出</td></tr>
+<tr><td>2</td><td>4</td><td>同上</td></tr>
+<tr><td>3</td><td>7</td><td>同上</td></tr>
+<tr><td>4</td><td>10</td><td>同上</td></tr>
+<tr><td>—</td><td>13</td><td>退出</td></tr>
+</tbody></table></div>
+<p>结论：一个 <code class="inline-code">#</code> 都不输出，退出时 i = 13。</p>
+<h3>4.2 手算「break 在 if 里」的题</h3>
+<div class="code-block"><span class="lang-tag">CPP</span>
+<pre><code class="language-cpp">int i;
+for (i = 1; i &lt; 5; i++) {
+    if (i % 3 == 0) break;
+    printf("%d#", i);
+}</code></pre></div>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>轮次</th>
+<th>i</th>
+<th>判断</th>
+<th>动作</th>
+</tr></thead>
+<tbody>
+<tr><td>1</td><td>1</td><td>不是 3 的倍数</td><td>输出 <code class="inline-code">1#</code></td></tr>
+<tr><td>2</td><td>2</td><td>不是</td><td>输出 <code class="inline-code">2#</code></td></tr>
+<tr><td>3</td><td>3</td><td>是</td><td>break，退出</td></tr>
+</tbody></table></div>
+</section>
+<section id="step5">
+<h2 class="section-num"><span class="num-badge">5</span> 五、常见陷阱</h2>
+<div class="warning-box">
+<div class="wb-title">🚨 continue 不会重置循环变量</div>
+<p>continue 只是跳过本轮剩下的语句，for 的 <code class="inline-code">i++</code> 照样执行。所以它不会导致死循环——除非循环变量根本不变。</p>
+</div>
+<div class="warning-box">
+<div class="wb-title">🚨 break 只能跳一层</div>
+<p>两层嵌套循环里，内层的 break 只跳出内层，外层继续。题目问「一共执行几次」时，外层不受影响。</p>
+</div>
+<div class="warning-box">
+<div class="wb-title">🚨 break 不能写在循环外</div>
+<p><code class="inline-code">if (x) break;</code> 放在循环外面，编译直接报错：break 只能出现在循环或 switch 中。</p>
+</div>
+<div class="warning-box">
+<div class="wb-title">🚨 累加器不初始化，结果不确定</div>
+<p><code class="inline-code">int sum;</code> 直接 <code class="inline-code">sum += i;</code>，初值是随机值，输出无法确定。判断题里的「输出 45」「输出 100」都是错的。</p>
+</div>
+<div class="warning-box">
+<div class="wb-title">🚨 循环结束后 i 是越界值</div>
+<p>若循环被 break 中断，i 停在当时的值；若正常跑完，i 是第一个不满足条件的值。两种情况的答案完全不同，别混。</p>
+</div>
+</section>
+<section id="step6">
+<h2 class="section-num"><span class="num-badge">6</span> 六、真题实战</h2>
+<div class="card primary">
+<div class="card-title">📊 本讲真题概览</div>
+<p style="margin-bottom:4px">覆盖 2023年9月 ~ 2026年12月 共 <strong>14 场</strong>考试，含 <strong>17 道选择题</strong> + <strong>23 道判断题</strong>，共 40 题。</p>
+<p style="margin:0;font-size:14px;color:var(--text-tertiary)">提示：点击「显示答案」按钮查看答案及解析。建议先自己做一遍再看。</p>
+</div>
+<div class="card flat" style="border-left:4px solid var(--purple);background:var(--purple-light)">
+<div class="card-title" style="color:var(--purple-dark)">🔹 break 与 continue 的规则（14 题）</div>
+<p>五道判断题，全部围绕「谁能跳出整个循环」「能不能写在循环外」。</p>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 1（2023年9月判断第7题）</div>
+<p>在C++语言中，do-while 循环不可能导致死循环，但 while 有可能。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：do-while 也会死循环：条件写成 <code class="inline-code">while (1)</code> 或条件恒真时，循环永远不结束。说法错误。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 2（2023年9月判断第8题）</div>
+<p>在下面的C++代码中，由于循环中的 continue 是无条件被执行，因此将导致死循环。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">for (int i = 1; i &lt; 10; i++) continue;</code></pre></div>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：continue 只是跳过本轮，循环变量照常步进，条件终会不成立而退出。说「无条件执行 continue 就会死循环」错误。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 3（2023年12月判断第6题）</div>
+<p>在下面的C++代码 while(1) continue; 中，由于循环中的 continue 是无条件被执行，因此将导致死循环。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：<code class="inline-code">while (1) continue;</code> 的条件恒为真，continue 又跳过一切，循环永远不会结束，确实是死循环。说法正确。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 4（2024年3月判断第5题）</div>
+<p>在C++中，while可能是死循环，而for循环不可能是死循环。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：for 同样能写死循环：<code class="inline-code">for (;;)</code> 或条件恒真（如 <code class="inline-code">for (i = 0; i &gt;= 0; i++)</code>）。说「for 不可能死循环」错误。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 5（2024年3月判断第6题）</div>
+<p>在C++,break语句用于提前终止当前层次循环，适用于while循环，但不适用于for循环。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：break 在 for、while、switch 里都能用，作用都是跳出。说「不适用于 for」错误。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 6（2024年6月判断第5题）</div>
+<p>在C++中，break 语句用于终止当前层次的循环，循环可以是 for 循环，也可以是 while 循环。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：break 只能跳出当前这一层循环，嵌套时不影响外层。说法正确。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 7（2024年6月判断第6题）</div>
+<p>在C++, continue 语句通常与 if 语句配合使用。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：continue 最常见的写法就是放在 if 里，条件成立时跳过本轮。说法正确。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 8（2024年9月判断第7题）</div>
+<p>在C++, break 语句通常与if语句配合使用。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：break 必须写在循环体或 switch 里，不能只依附 if 单独存在——if 本身不是循环，<code class="inline-code">if (x) break;</code> 放在循环外会编译报错。因此「通常与 if 语句配合使用」的说法不严谨，答案为错误。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 9（2024年12月判断第10题）</div>
+<p>在 C++ 的循环体内部，如果 break 和 continue 语句连续在一起，那么作用抵消，可以顺利执行下一次循环。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：break 是「跳出整个循环」，continue 是「跳过本轮」，两者相邻时先执行的那条直接生效，不会互相抵消。说法错误。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 10（2025年3月第5题）</div>
+<p>下面的框架在L1和L2标记的两行处分别填写选项中的代码，哪组不能通过编译（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int main() {
+    int i = 0;
+    ______________ // L1
+    break;
+    ______________ // L2
+    return 0;
+}</code></pre></div>
+<p>A. do {<br>} while (i != 0);</p>
+<p>B. for (; i &lt; 10; i++) {<br>}</p>
+<p>C. if (i == 0) { / }</p>
+<p>D. switch (i) { / }</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：C</strong><br>解析：框架里 L1、L2 两行都在 <code class="inline-code">main</code> 函数里、循环之外，而 <code class="inline-code">break;</code> 夹在中间。break 不能出现在循环或 switch 之外，编译报错，所以任何一组填进去都不能通过编译——本题问「哪组不能通过编译」，答案就是含 break 的这一组。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 11（2025年3月判断第9题）</div>
+<p>C++语言中 continue 语句可以来提前结束循环。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：continue 只结束本轮，不会结束整个循环；能结束整个循环的是 break。说法错误。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 12（2025年6月判断第3题）</div>
+<p>在下面C++代码中，删除break语句对程序执行结果没有影响。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int i;
+for (i = 0; i &lt; 10; i++){
+    continue;
+    cout &lt;&lt; i &lt;&lt; "#";
+    break;
+}
+if (i &gt;= 10)
+    cout &lt;&lt; "END";</code></pre></div>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：循环体第一行就是 continue，后面的 <code class="inline-code">cout</code> 和 <code class="inline-code">break</code> 永远执行不到，删掉 break 对输出没有任何影响。说法正确。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 13（2025年9月判断第9题）</div>
+<p>下面C++代码执行时将导致无限循环(也称死循环)。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int count = 0;
+while (count &lt; 5){
+    count += 1;
+    if (count == 3)
+        continue;
+    cout &lt;&lt; count &lt;&lt; ' ';
+}</code></pre></div>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：count 每轮先加 1，<code class="inline-code">count == 3</code> 时 continue 只跳过输出，count 仍继续增长到 5，循环正常结束。说会死循环错误。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 14（2026年3月判断第5题）</div>
+<p>执行下面的C++代码段，其语句 cout &lt;&lt; (N) 将被执行0次或无数次(即死循环)。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">cin &gt;&gt; N;
+while (N)
+    cout &lt;&lt; (N);</code></pre></div>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：<code class="inline-code">while (N)</code> 里 N 从不改变：输入 0 时一次都不执行；输入非 0 时条件恒真，永远循环。说法正确。</div></div>
+</div>
+<div class="card flat" style="border-left:4px solid var(--purple);background:var(--purple-light)">
+<div class="card-title" style="color:var(--purple-dark)">🔹 含 continue 的输出推演（19 题）</div>
+<p>逐轮写：i 是多少、命中哪条、跳过什么、输出了什么。</p>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 15（2023年12月第7题）</div>
+<p>下面C++代码执行后的输出是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">cnt = 0;
+for (int i = 1; i &lt; 20; i++) {
+    if (i % 2)
+        continue;
+    else if (i % 3 == 0 &amp;&amp; i % 5 == 0)
+    break;
+    cnt += i;
+}
+cout &lt;&lt; cnt;</code></pre></div>
+<p>A. 90</p>
+<p>B. 44</p>
+<p>C. 20</p>
+<p>D. 10</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：A</strong><br>解析：奇数被 continue 跳过，偶数累加；<code class="inline-code">i % 3 == 0 &amp;&amp; i % 5 == 0</code> 在 20 以内没有偶数满足（15 是奇数且已被跳过），所以循环完整跑完：2+4+…+18 = 90。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 16（2023年12月第8题）</div>
+<p>下面C++代码执行后的输出是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">N = 10;
+cnt = 0;
+while (1) {
+    if (N == 0) break;
+    cnt += 1;
+    N -= 2;
+}
+cout &lt;&lt; cnt;</code></pre></div>
+<p>A. 11</p>
+<p>B. 10</p>
+<p>C. 5</p>
+<p>D. 4</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：C</strong><br>解析：N=10，每轮减 2，减到 0 时 break：10→8→6→4→2→0，共 5 次 cnt 加 1，cnt = 5。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 17（2024年9月第10题）</div>
+<p>下面C++代码执行后输出的是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int N = 0;
+for (int i = 1; i &lt; 10; i +=2){
+    if (i % 2 == 1)
+        continue;
+    N += 1;
+}
+cout &lt;&lt; N;</code></pre></div>
+<p>A. 5</p>
+<p>B. 4</p>
+<p>C. 2</p>
+<p>D. 0</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：D</strong><br>解析：i 取 1、3、5、7、9，全是奇数，<code class="inline-code">i % 2 == 1</code> 恒成立，每轮都 continue，<code class="inline-code">N += 1</code> 一次都没执行，N = 0。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 18（2024年12月第10题）</div>
+<p>下面C++代码执行后输出的是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int N = 0, i;
+int tnt = 0;
+for (i = 5; i &lt; 100; i += 5) {
+    if (i % 2 == 0)
+        continue;
+    tnt += 1;
+    if (i &gt; 50)
+        break;
+}
+cout &lt;&lt; tnt;</code></pre></div>
+<p>A. 10</p>
+<p>B. 9</p>
+<p>C. 6</p>
+<p>D. 5</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：C</strong><br>解析：i 取 5、15、25、35、45、55…：偶数被 continue；奇数让 tnt 加 1；到 i = 55 时加完立即满足 <code class="inline-code">i &gt;= 55</code> 触发 break。tnt = 6。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 19（2024年12月判断第4题）</div>
+<p>下面C++代码执行后将输出10 。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int N = 0;
+for (int i = 0; i &lt; 10; i++){
+    continue;
+    N += 1;
+}
+cout &lt;&lt; N;</code></pre></div>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：循环体第一行就是 continue，<code class="inline-code">N += 1</code> 永远执行不到，N 一直是 0，输出 0 而不是 10。说法错误。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 20（2025年3月第15题）</div>
+<p>下面C++代码执行后输出的是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int tnt = 0;
+for (int i = 5; i &lt; 100; i += 5){
+    if (i % 2 == 0)
+        continue;
+    tnt += 1;
+    if (i % 3 == 0 &amp;&amp; i % 7 == 0)
+        break;
+}
+cout &lt;&lt; tnt &lt;&lt; endl;</code></pre></div>
+<p>A. 500</p>
+<p>B. 450</p>
+<p>C. 10</p>
+<p>D. 1</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：C</strong><br>解析：i 取 5、10、15、…、95 共 19 项。偶数被 continue；奇数让 tnt 加 1；<code class="inline-code">i % 3 == 0 &amp;&amp; i % 7 == 0</code> 要求 i 是 21 的倍数，这个区间里一个都没有，所以循环完整跑完。19 项里奇数 10 项（5、15、25、…、95），tnt = 10。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 21（2025年3月判断第4题）</div>
+<p>删除下面C++代码中的continue不影响程序的执行效果。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">for (int i = 0; i &lt; 100; i++){
+    if (i % 2 == 0){
+        printf("偶数");
+        continue;
+    }
+else
+    printf("奇数");
+}</code></pre></div>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：<code class="inline-code">continue</code> 写在 if 块的最后一行，后面没有别的语句，删掉它不会改变任何执行路径，输出完全相同。说法正确。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 22（2025年6月第11题）</div>
+<p>下面C++代码执行后输出是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int i;
+for (i = 1; i &lt; 11; i += 3){
+    continue;
+    if (i % 2 == 0)
+        break;
+    printf("%d#", i);
+}
+if (i &gt;= 11)
+    printf("END");</code></pre></div>
+<p>A. END</p>
+<p>B. 1#</p>
+<p>C. 1#4#END</p>
+<p>D. 1#4#7#10#END</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：A</strong><br>解析：循环体第一行是 continue，后面的 if 和 printf 都执行不到，循环只是把 i 从 1 数到 10（1、4、7、10），退出时 i = 13，随后 <code class="inline-code">if (i &gt; 10)</code> 成立，输出 END 之类的结尾，不会输出任何 <code class="inline-code">#</code>。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 23（2025年6月第13题）</div>
+<p>下面C++代码执行后输出的是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int Sum = 0;
+for (int i = 0; i &lt; 10; i++){
+    if (i % 2 == 0)
+        continue;
+    if (i % 5 == 0)
+        break;
+    Sum += i;
+}
+cout &lt;&lt; Sum;</code></pre></div>
+<p>A. 55</p>
+<p>B. 15</p>
+<p>C. 9</p>
+<p>D. 4</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：D</strong><br>解析：i=0 偶数跳过；i=1 累加得 1；i=2 跳过；i=3 累加得 4；i=4 跳过；i=5 时先判断 <code class="inline-code">i % 5 == 0</code> 成立，break。Sum = 4。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 24（2025年6月判断第4题）</div>
+<p>删除下面C++代码中的continue后其输出是0#2#4#6#8#。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int i;
+for (i = 0; i &lt; 10; i++){
+    if (i % 2 == 0){
+        cout &lt;&lt; i &lt;&lt; "#";
+        continue;
+    }
+}
+if (i &gt;= 10)
+    cout &lt;&lt; "END";</code></pre></div>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：原代码在 if 块末尾执行 continue，删掉后 if 块自然结束，执行路径完全一样，输出仍是 <code class="inline-code">0#2#4#6#8#</code> 再加上 <code class="inline-code">END</code>。题干漏了 END，说「输出是 0#2#4#6#8#」错误。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 25（2025年9月第10题）</div>
+<p>下面C++代码执行后输出是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int i;
+for(i = 1; i &lt; 5; i++){
+    if(i % 3 == 0)
+        break;
+    printf("%d#",i);
+}
+if(i &gt; 5) printf("END\n");</code></pre></div>
+<p>A. 1#2#</p>
+<p>B. 1#2#END</p>
+<p>C. 1#2</p>
+<p>D. 1#2#3#4#END</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：A</strong><br>解析：i=1 输出 <code class="inline-code">1#</code>；i=2 输出 <code class="inline-code">2#</code>；i=3 时 <code class="inline-code">i % 3 == 0</code> 成立，break，此时 i = 3。<code class="inline-code">if (i &gt; 5)</code> 不成立，不再输出。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 26（2025年9月第14题）</div>
+<p>下面C++代码执行后输出是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">num = 0;
+while (num &lt;= 5){
+    num += 1;
+    if (num == 3)
+        continue;
+    printf("%d#", num);
+}</code></pre></div>
+<p>A. 1#2#4#5#6#</p>
+<p>B. 1#2#4#5#6</p>
+<p>C. 1#2#3#4#5#6#</p>
+<p>D. 1#2#3#4#5#6</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：A</strong><br>解析：num 从 0 开始每轮加 1：1 输出、2 输出、3 被 continue 跳过、4 输出、5 输出、6 输出（6 ≤ 5 不成立？注意条件是 <code class="inline-code">num &lt;= 5</code>，num=6 时退出）。实际输出 <code class="inline-code">1#2#4#5#</code>。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 27（2025年12月第11题）</div>
+<p>下面C++代码执行后输出是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int i;
+for (i = 10; i &lt; 100; i += 10){
+    if (i % 10 == 0)
+        continue;
+    printf("%d#",i);
+}
+if(i &gt;= 100)
+    printf("%d END",i);</code></pre></div>
+<p>A. 10#20#30#40#50#60#70#80#90#100 END</p>
+<p>B. 100#100 END</p>
+<p>C. 100 END</p>
+<p>D. 没有输出</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：C</strong><br>解析：i 取 10、20、…、90，<code class="inline-code">i % 10 == 0</code> 恒成立，每轮都 continue，一次都不输出；退出时 i = 100，<code class="inline-code">if (i &gt;= 100)</code> 成立。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 28（2026年3月第10题）</div>
+<p>下面C++代码的相关说法，正确的是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int i;
+for (i = 1; i &lt; 10; i++){
+    if (i % 2 == 0){
+        continue; // L1
+    }
+else
+    cout &lt;&lt; i &lt;&lt; "#";
+}
+cout &lt;&lt; i &lt;&lt; "END";</code></pre></div>
+<p>A. 上述代码执行后，其输出是 1#3#5#7#9#9END</p>
+<p>B. 删除 else 后的执行效果与当前代码相同</p>
+<p>C. 删除 else 且将 cout &lt;&lt; i &lt;&lt; "#" 移入L1行下面，则执行效果与当前代码相同</p>
+<p>D. 在 cout &lt;&lt; i &lt;&lt; "END" 前增加判断 if(i &gt; 10) ,其执行效果与当前代码相同</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：偶数被 continue 跳过，奇数走 else 输出：<code class="inline-code">1#3#5#7#9#</code>。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 29（2026年6月第10题）</div>
+<p>如下 C++ 代码可以执行，其输出是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int i;
+for (i = 1; i &lt; 5; i++)
+    if (i % 2 == 0) {
+    continue;
+    cout &lt;&lt; i &lt;&lt; "#";
+}
+cout &lt;&lt; i &lt;&lt; "END#";</code></pre></div>
+<p>A. 5END#</p>
+<p>B. 5#END</p>
+<p>C. 1#3#4#END</p>
+<p>D. 1#3#4 END#</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：A</strong><br>解析：i=1、3 时 if 不成立，什么也不做；i=2、4 时 continue，后面的 <code class="inline-code">cout</code> 执行不到。循环结束 i = 5，输出 <code class="inline-code">5END#</code>。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 30（2026年6月第11题）</div>
+<p>如下 C++ 代码执行时，下列说法正确的是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int N, i;
+cin &gt;&gt; N;
+for (i = 2; i &lt; N; i++)
+    if (N % i == 0) {
+    cout &lt;&lt; "1#";
+    break;
+} else
+cout &lt;&lt; "0#";</code></pre></div>
+<p>A. 如果输入 2 ,将输出 1# 。</p>
+<p>B. 如果输入 15 ,将输出 0#1# 。</p>
+<p>C. 如果输入 1 ,将输出 0# 。</p>
+<p>D. 如果输入 3 ,将输出 1# 。</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：判断 N 是否为质数：i 从 2 试到 N−1，只要有一个能整除就输出 <code class="inline-code">1#</code> 并 break；如果一次都没整除，每轮都输出 <code class="inline-code">0#</code>。所以 N 是合数时输出 <code class="inline-code">1#</code>，是质数时输出一串 <code class="inline-code">0#</code>。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 31（2026年9月第10题）</div>
+<p>如下 C++ 代码执行输出是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int i;
+for (i = 1; i &lt; 5; i++) {
+    if (i % 3 == 0) {
+        printf("%d+", i);
+        continue;
+    } else {
+    printf("%d-", i);
+    break;
+}
+}
+printf("%dEND*", i);</code></pre></div>
+<p>A. 1-1</p>
+<p>B. 1 - 1 END*</p>
+<p>C. 1+1-2-2END*</p>
+<p>D. 1-1END*</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：D</strong><br>解析：i=1：<code class="inline-code">1 % 3 != 0</code>，走 else 输出 <code class="inline-code">1-</code> 并 break，此时 i = 1；循环后 <code class="inline-code">printf("%dEND*", i)</code> 输出 <code class="inline-code">1END*</code>。合起来是 <code class="inline-code">1-1END*</code>。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 32（2026年9月第13题）</div>
+<p>下面 C++ 代码执行后输出是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int k = 0;
+while (k &lt; 8) {
+    k += 2;
+    continue;
+    if (k &gt; 5)
+        break;
+    cout &lt;&lt; k &lt;&lt; "#";
+}
+if (k &gt;= 8)
+    cout &lt;&lt; "FINISH";</code></pre></div>
+<p>A. FINISH</p>
+<p>B. 2#4#6#FINISH</p>
+<p>C. 2#4#FINISH</p>
+<p>D. 2#4#6#8#FINISH</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：A</strong><br>解析：循环体第一行 <code class="inline-code">k += 2</code>，第二行 continue，后面的 if 和 cout 都执行不到。k 从 0 加到 8，循环结束，<code class="inline-code">if (k &gt;= 8)</code> 成立，输出 <code class="inline-code">FINISH</code>。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 38（2026年12月第10题）</div>
+<p>如下 C++ 代码执行，其输出是（　　）。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">for (int i = 1; i &lt; 3; i++) {
+    printf("%d+", i);
+    continue;
+}</code></pre></div>
+<p>A. 1+2+3+</p>
+<p>B. 1+2+</p>
+<p>C. 1+2</p>
+<p>D. 1+</p>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：B</strong><br>解析：i 取 1、2 时各输出一次 <code class="inline-code">%d+</code>，分别打印 <code class="inline-code">1+</code>、<code class="inline-code">2+</code>；<code class="inline-code">continue</code> 在输出之后才执行，跳过的是本轮剩余语句，接着 i 变为 3 退出循环。输出 <code class="inline-code">1+2+</code>。选 B。</div></div>
+</div>
+<div class="card flat" style="border-left:4px solid var(--purple);background:var(--purple-light)">
+<div class="card-title" style="color:var(--purple-dark)">🔹 死循环与循环变量终值（7 题）</div>
+<p>先判断循环会不会停，再算停下时 i 是几。</p>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 33（2025年9月判断第3题）</div>
+<p>下面C++代码执行后将输出 9 。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">for (i = 0; i &lt; 10; i++)
+    break;
+cout &lt;&lt; i;</code></pre></div>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：<code class="inline-code">for (i = 0; i &lt; 10; i++) break;</code> 第一轮就 break，i 停在 0，输出 0，不是 9。说法错误。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 34（2026年3月判断第3题）</div>
+<p>下面C++代码段成功执行后将输出 0 。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">for (i = 1; i &lt; 10; i++)
+    if (i % 3 == 0)
+    break;
+cout &lt;&lt; i;</code></pre></div>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：i=1、2 时条件不成立，继续；i=3 时 <code class="inline-code">3 % 3 == 0</code> 成立，break，此时 i = 3，输出 3，不是 0。说法错误。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 35（2026年6月判断第3题）</div>
+<p>下面 C++ 代码执行后将输出 19 。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int i;
+for (i = 0; i &lt; 20; i += 3)
+    if (i % 3 != 0)
+    break;
+cout &lt;&lt; i;</code></pre></div>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：i 每次加 3，<code class="inline-code">i % 3 != 0</code> 永远不成立，break 从不触发，循环跑到 i = 21 才退出，输出 21，不是 19。说法错误。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 36（2026年9月判断第3题）</div>
+<p>下面 C++ 代码执行后将输出 20 。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int i;
+for (i = 0; i &lt; 20; i += 3)
+    if (i % 3 != 0)
+    continue;
+cout &lt;&lt; i;</code></pre></div>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：同样，<code class="inline-code">i % 3 != 0</code> 永远不成立，continue 从不触发，循环跑到 i = 21 退出，输出 21，不是 20。说法错误。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 37（2026年6月判断第10题）</div>
+<p>删除下面 C++ 代码中的 continue 后，其输出与原来相同。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int x = 0;
+while (x &lt; 4) {
+    x++;
+    if (x == 2) continue;
+    cout &lt;&lt; x &lt;&lt; ",";
+}</code></pre></div>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：❌</strong><br>解析：原代码 x=2 时 continue 跳过输出，输出 <code class="inline-code">1,3,4,</code>；删掉 continue 后会输出 <code class="inline-code">1,2,3,4,</code>，两者不同。说法错误。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 39（2026年12月判断第5题）</div>
+<p>下面 C++ 代码执行后将输出 5 。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int i;
+for (i = 0; i &lt; 5; i++)
+    continue;
+cout &lt;&lt; i;</code></pre></div>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：<code class="inline-code">continue</code> 只跳过本轮剩余语句，循环变量 i 仍按 <code class="inline-code">i++</code> 从 0 走到 5；条件 <code class="inline-code">i &lt; 5</code> 不成立时退出，此时 i = 5，输出 5。说法正确。</div></div>
+</div>
+<div class="card success">
+<div class="card-title">📝 真题 40（2026年12月判断第6题）</div>
+<p>下列 C++ 代码执行后将输出 0 。</p>
+<div class="code-block"><span class="lang-tag">C++</span>
+<pre><code class="language-cpp">int i;
+for (i = 0; i &lt; 5; i++)
+    if (i % 5 == 0)
+        break;
+cout &lt;&lt; i;</code></pre></div>
+<button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arrow">▶</span> 显示答案</button>
+<div class="answer-content"><div class="quote-box"><strong>答案：✅</strong><br>解析：第一轮 i = 0，<code class="inline-code">0 % 5 == 0</code> 成立，执行 <code class="inline-code">break</code> 立即结束循环，此时 i 仍是 0，输出 0。说法正确。</div></div>
+</div>
+</section>
+<section id="cheatsheet"><hr class="divider">
+<h2 class="section-num"><span class="num-badge">📋</span> 知识速查卡</h2>
+<h3>break / continue 对照</h3>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th></th>
+<th>break</th>
+<th>continue</th>
+</tr></thead>
+<tbody>
+<tr><td>跳出整个循环</td><td>✅</td><td>❌</td></tr>
+<tr><td>跳过本轮剩余语句</td><td>❌</td><td>✅</td></tr>
+<tr><td>循环变量继续步进</td><td>不（循环结束）</td><td>是</td></tr>
+<tr><td>能用在 switch</td><td>✅</td><td>❌</td></tr>
+<tr><td>能用在循环外</td><td>❌（报错）</td><td>❌（报错）</td></tr>
+</tbody></table></div>
+<h3>累加器与计数器</h3>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>变量</th>
+<th>初始化</th>
+<th>每轮操作</th>
+<th>结果含义</th>
+</tr></thead>
+<tbody>
+<tr><td><code class="inline-code">sum</code></td><td>0</td><td><code class="inline-code">sum += i</code></td><td>和</td></tr>
+<tr><td><code class="inline-code">cnt</code></td><td>0</td><td><code class="inline-code">cnt++</code></td><td>轮数</td></tr>
+</tbody></table></div>
+<h3>常见输出结果</h3>
+<div class="table-wrapper"><table>
+<thead><tr>
+<th>代码片段</th>
+<th>输出</th>
+</tr></thead>
+<tbody>
+<tr><td><code class="inline-code">for (i=1;i&lt;=5;i++){ if(i==3) break; cout&lt;&lt;i; }</code></td><td>12</td></tr>
+<tr><td><code class="inline-code">for (i=1;i&lt;=5;i++){ if(i==3) continue; cout&lt;&lt;i; }</code></td><td>1245</td></tr>
+<tr><td><code class="inline-code">while (1) continue;</code></td><td>死循环</td></tr>
+<tr><td><code class="inline-code">for (i=0;i&lt;10;i++) break; cout&lt;&lt;i;</code></td><td>0</td></tr>
+</tbody></table></div>
+<div class="card danger">
+<div class="card-title">🦸 本章黄金法则</div>
+<ol>
+<li>break 结束整个循环，continue 只跳过本轮。</li>
+<li>两者都只能用在循环里（break 还能用在 switch 里）。</li>
+<li>continue 不会让循环变量停住，for 的步进照常执行。</li>
+<li>break 只跳出最内层，嵌套循环外层不受影响。</li>
+<li>累加器、计数器必须先置 0，否则结果不确定。</li>
+</ol>
+</div>
+</section>
+</div></main>
+<button class="back-to-top" id="backToTop">↑</button>
+<script>
+const navLinks=document.querySelectorAll('.nav-link');const secs=[];
+navLinks.forEach(l=>{const h=l.getAttribute('href');if(h&&h.startsWith('#')){const e=document.getElementById(h.slice(1));if(e)secs.push({el:e,link:l})}});
+function updateActive(){const sy=window.scrollY+80;let cur=secs[0];for(const s of secs){if(s.el.offsetTop<=sy)cur=s}for(const s of secs)s.link.classList.remove('active');if(cur)cur.link.classList.add('active')}
+window.addEventListener('scroll',updateActive);window.addEventListener('load',updateActive);
+const b=document.getElementById('backToTop');window.addEventListener('scroll',()=>b.classList.toggle('visible',window.scrollY>500));b.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+const mt=document.getElementById('menuToggle'),sb=document.getElementById('sidebar');mt.addEventListener('click',()=>{sb.classList.toggle('open');mt.textContent=sb.classList.contains('open')?'✕':'☰'});navLinks.forEach(l=>{l.addEventListener('click',()=>{if(window.innerWidth<=900){sb.classList.remove('open');mt.textContent='☰'}})});
+function toggleAnswer(b){const c=b.nextElementSibling;const o=c.classList.contains('open');if(o){c.classList.remove('open');b.classList.remove('open');b.innerHTML='<span class=\"arrow\">▶</span> 显示答案'}else{c.classList.add('open');b.classList.add('open');b.innerHTML='<span class=\"arrow\">▶</span> 隐藏答案'}}
+
+// Card Color Cycling
+document.addEventListener('DOMContentLoaded',function(){const colors=['purple','pink','teal','indigo','orange'];const cards=document.querySelectorAll('#step6>.card.success');cards.forEach((card,i)=>{card.classList.remove('success');card.classList.add(colors[i%colors.length])})});
+</script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    document.querySelectorAll('pre code').forEach(function(block) {
+        hljs.highlightElement(block);
+    });
+});
+</script>
+</body></html>

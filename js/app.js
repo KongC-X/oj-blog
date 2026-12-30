@@ -1194,7 +1194,7 @@
     // Tab state
     let tab = 'CSP';
     let gespLevel = '六级';
-    const GESP_LEVELS = ['一级','二级','三级','四级','五级','六级'];
+    const GESP_LEVELS = ['一级','二级','三级','四级','五级','六级','七级','八级'];
 
     function renderContent() {
       let html = `<div class="page">
