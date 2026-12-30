@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>P3029 [USACO11NOV] Cow Lineup S 题解 - 章老师的OJ题解站</title>
+<meta name="description" content="Farmer John has hired a professional photographer to take a picture of some of his cows. Since FJ's cows represent a variety of different breeds, he …">
+<link rel="canonical" href="https://zymojblog.top/p/P3029/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="章老师的OJ题解站">
+<meta property="og:title" content="P3029 [USACO11NOV] Cow Lineup S 题解 - 章老师的OJ题解站">
+<meta property="og:description" content="Farmer John has hired a professional photographer to take a picture of some of his cows. Since FJ's cows represent a variety of different breeds, he …">
+<meta property="og:url" content="https://zymojblog.top/p/P3029/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="P3029 [USACO11NOV] Cow Lineup S 题解 - 章老师的OJ题解站">
+<meta name="twitter:description" content="Farmer John has hired a professional photographer to take a picture of some of his cows. Since FJ's cows represent a variety of different breeds, he …">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="stylesheet" href="/vendor/github-dark.min.css">
+<link rel="stylesheet" href="/css/style.css?v=20261104e">
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"P3029 [USACO11NOV] Cow Lineup S","headline":"P3029 [USACO11NOV] Cow Lineup S 题解","description":"Farmer John has hired a professional photographer to take a picture of some of his cows. Since FJ's cows represent a variety of different breeds, he …","url":"https://zymojblog.top/p/P3029/","inLanguage":"zh-CN","educationalLevel":"普及","learningResourceType":"题解","about":"2011、二分、USACO、离散化、队列、双指针 two-pointer","isPartOf":{"@type":"WebSite","name":"章老师的OJ题解站","url":"https://zymojblog.top"},"author":{"@type":"Person","name":"章老师"}}</script>
+</head>
+<body>
+<a class="skip-link" href="#seoMain">跳到主要内容</a>
+<header class="seo-header">
+  <a class="seo-logo" href="/">章老师的OJ题解站</a>
+  <nav class="seo-nav">
+    <a href="/#/">全部题解</a>
+    <a href="/tags/">标签分类</a>
+    <a href="/#/about">关于</a>
+  </nav>
+</header>
+<main class="seo-main" id="seoMain">
+<div class="seo-crumb">
+  <a href="/">首页</a> /
+  <a href="/#/">洛谷</a>
+  / <a href="/d/luogu/puji/">普及</a>
+  / <span>P3029</span>
+</div>
+<h1 class="seo-title">P3029 [USACO11NOV] Cow Lineup S</h1>
+<div class="seo-meta">
+  <span class="seo-badge seo-badge-source">洛谷</span>
+  <span class="seo-badge">普及</span>
+</div>
+<div class="seo-tags"><a class="seo-tag" href="/tag/2011/">2011</a><a class="seo-tag" href="/tag/%E4%BA%8C%E5%88%86/">二分</a><a class="seo-tag" href="/tag/USACO/">USACO</a><a class="seo-tag" href="/tag/%E7%A6%BB%E6%95%A3%E5%8C%96/">离散化</a><a class="seo-tag" href="/tag/%E9%98%9F%E5%88%97/">队列</a><a class="seo-tag" href="/tag/%E5%8F%8C%E6%8C%87%E9%92%88-two-pointer/">双指针 two-pointer</a></div>
+<article class="markdown-body seo-article">
+<h1>P3029 [USACO11NOV] Cow Lineup S</h1>
+<blockquote>
+<p><strong>洛谷</strong> | 普及 | C++14 | 提交时间: 2026-11-26</p>
+</blockquote>
+<p><strong>算法标签</strong>：<code>2011</code>、<code>二分</code>、<code>USACO</code>、<code>离散化</code>、<code>队列</code>、<code>双指针 two-pointer</code></p>
+<h2>题目描述</h2>
+<p>Farmer John has hired a professional photographer to take a picture of some of his cows.  Since FJ&#39;s cows represent a variety of different breeds, he would like the photo to contain at least one cow from each distinct breed present in his herd.</p>
+<p>FJ&#39;s N cows are all standing at various positions along a line, each described by an integer position (i.e., its x coordinate) as well as an integer breed ID.  FJ plans to take a photograph of a contiguous range of cows along the line.  The cost of this photograph is equal its size -- that is, the difference between the maximum and minimum x coordinates of the cows in the range of the photograph.</p>
+<p>Please help FJ by computing the minimum cost of a photograph in which there is at least one cow of each distinct breed appearing in FJ&#39;s herd.</p>
+<h2>输入格式</h2>
+<p>* Line 1: The number of cows, N (1 &lt;= N &lt;= 50,000). </p>
+<p>* Lines 2..1+N: Each line contains two space-separated positive integers specifying the x coordinate and breed ID of a single cow.  Both numbers are at most 1 billion.</p>
+<h2>输出格式</h2>
+<p>* Line 1: The smallest cost of a photograph containing each distinct breed ID.</p>
+<h2>样例</h2>
+<p><strong>样例输入 #1</strong></p>
+<pre><code class="hljs language-cpp"><span class="hljs-number">6</span> 
+<span class="hljs-number">25</span> <span class="hljs-number">7</span> 
+<span class="hljs-number">26</span> <span class="hljs-number">1</span> 
+<span class="hljs-number">15</span> <span class="hljs-number">1</span> 
+<span class="hljs-number">22</span> <span class="hljs-number">3</span> 
+<span class="hljs-number">20</span> <span class="hljs-number">1</span> 
+<span class="hljs-number">30</span> <span class="hljs-number">1</span> </code></pre><p><strong>样例输出 #1</strong></p>
+<pre><code class="hljs language-cpp"><span class="hljs-number">4</span> </code></pre><h2>AC 代码</h2>
+<pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
+
+<span class="hljs-type">const</span> <span class="hljs-type">int</span> N = <span class="hljs-number">50010</span>;
+
+<span class="hljs-type">int</span> n, cnt, ans = INT_MAX;
+<span class="hljs-keyword">struct</span> <span class="hljs-title class_">node</span>{
+    <span class="hljs-type">int</span> x, p;
+} a[N];
+
+map&lt;<span class="hljs-type">int</span>, <span class="hljs-type">int</span>&gt; f;<span class="hljs-comment">//标记出现 </span>
+
+<span class="hljs-function"><span class="hljs-type">bool</span> <span class="hljs-title">cmp</span><span class="hljs-params">(node n1,node n2)</span></span>{
+    <span class="hljs-keyword">return</span> n1.x &lt; n2.x;
+}
+
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span> </span>{
+    cin &gt;&gt; n;
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i &lt;= n; i++) {
+        cin &gt;&gt; a[i].x &gt;&gt; a[i].p;
+        <span class="hljs-comment">//计算不同的品种的总数 </span>
+        <span class="hljs-keyword">if</span> (!f[a[i].p]) {
+            ++cnt;
+            f[a[i].p]++;<span class="hljs-comment">//标记出现 </span>
+        }
+    }
+    <span class="hljs-built_in">sort</span>(a + <span class="hljs-number">1</span>, a + n + <span class="hljs-number">1</span>,cmp);<span class="hljs-comment">//根据位置升序</span>
+     
+    <span class="hljs-type">int</span> c = <span class="hljs-number">1</span>;<span class="hljs-comment">//计算不同的种类数 </span>
+    
+    f.<span class="hljs-built_in">clear</span>(); 
+    f[a[<span class="hljs-number">1</span>].p] = <span class="hljs-number">1</span>;<span class="hljs-comment">//标记出现 </span>
+    <span class="hljs-type">int</span> r = <span class="hljs-number">1</span>; <span class="hljs-comment">//区间右端点，要使得[i,r]区间包含所有的品种 </span>
+    <span class="hljs-comment">//枚举所有的点 </span>
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i &lt;= n; i++) {
+        <span class="hljs-keyword">while</span> (c &lt; cnt &amp;&amp; r &lt; n) {
+            r++;
+            f[a[r].p]++;
+            
+            <span class="hljs-comment">//第一次出现 </span>
+            <span class="hljs-keyword">if</span> (f[a[r].p] == <span class="hljs-number">1</span>) c++;
+        }
+        <span class="hljs-keyword">if</span> (c == cnt) ans = <span class="hljs-built_in">min</span>(ans, a[r].x - a[i].x);
+        f[a[i].p]--;<span class="hljs-comment">//i要出队列</span>
+         
+        <span class="hljs-comment">//出队后该品种没有了 </span>
+        <span class="hljs-keyword">if</span> (f[a[i].p] == <span class="hljs-number">0</span>) c--;
+        
+        <span class="hljs-comment">//如果r已经到了右边界，且区间中不包含所有数，则没有必要继续</span>
+        <span class="hljs-keyword">if</span>(r == n &amp;&amp; c &lt; cnt) <span class="hljs-keyword">break</span>; 
+    }
+    
+    cout &lt;&lt; ans;
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
+} </code></pre>
+</article>
+<div class="seo-cta">
+  <a href="/#/post/P3029">在交互版中打开</a>
+  <span>支持站内搜索、标签筛选、代码复制</span>
+</div>
+
+<nav class="seo-pn" aria-label="上下篇题解">
+  <a class="seo-pn-item" href="/p/P2957/"><span class="seo-pn-label">← 上一篇</span><span class="seo-pn-title">P2957 [USACO09OCT] Barn Echoes G</span></a>
+  <a class="seo-pn-item seo-pn-next" href="/p/P3074/"><span class="seo-pn-label">下一篇 →</span><span class="seo-pn-title">P3074 [USACO13FEB] Milk Scheduling S</span></a>
+</nav>
+
+<section class="seo-related">
+  <h2 class="seo-section-title">相关题解</h2>
+  <ul class="seo-problem-list">
+  <li><a href="/p/P1003/"><span class="seo-plist-id">P1003</span><span class="seo-plist-title">[NOIP 2011 提高组] 铺地毯</span><span class="seo-plist-diff">普及-</span></a></li>
+  <li><a href="/p/P1307/"><span class="seo-plist-id">P1307</span><span class="seo-plist-title">[NOIP 2011 普及组] 数字反转</span><span class="seo-plist-diff">入门</span></a></li>
+  <li><a href="/p/P1308/"><span class="seo-plist-id">P1308</span><span class="seo-plist-title">[NOIP 2011 普及组] 统计单词数</span><span class="seo-plist-diff">普及-</span></a></li>
+</ul>
+</section>
+</main>
+<footer class="seo-footer">© 2026 章老师的OJ题解站 · 信奥赛教练的题解合集</footer>
+</body>
+</html>

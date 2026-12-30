@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>P1111 修复公路 题解 - 章老师的OJ题解站</title>
+<meta name="description" content="给出 A 地区的村庄数 ，和公路数 ，公路是双向的。并告诉你每条公路的连着哪两个村庄，并告诉你什么时候能修完这条公路。问最早什么时候任意两个村庄能够通车，即最早什么时候任意两个村庄都存在至少一条修复完成的道路（可以由多条公路连成一条道路）。">
+<link rel="canonical" href="https://zymojblog.top/p/P1111/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="章老师的OJ题解站">
+<meta property="og:title" content="P1111 修复公路 题解 - 章老师的OJ题解站">
+<meta property="og:description" content="给出 A 地区的村庄数 ，和公路数 ，公路是双向的。并告诉你每条公路的连着哪两个村庄，并告诉你什么时候能修完这条公路。问最早什么时候任意两个村庄能够通车，即最早什么时候任意两个村庄都存在至少一条修复完成的道路（可以由多条公路连成一条道路）。">
+<meta property="og:url" content="https://zymojblog.top/p/P1111/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="P1111 修复公路 题解 - 章老师的OJ题解站">
+<meta name="twitter:description" content="给出 A 地区的村庄数 ，和公路数 ，公路是双向的。并告诉你每条公路的连着哪两个村庄，并告诉你什么时候能修完这条公路。问最早什么时候任意两个村庄能够通车，即最早什么时候任意两个村庄都存在至少一条修复完成的道路（可以由多条公路连成一条道路）。">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="stylesheet" href="/vendor/github-dark.min.css">
+<link rel="stylesheet" href="/css/style.css?v=20261104e">
+<link rel="stylesheet" href="/vendor/katex/katex.min.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"P1111 修复公路","headline":"P1111 修复公路 题解","description":"给出 A 地区的村庄数 ，和公路数 ，公路是双向的。并告诉你每条公路的连着哪两个村庄，并告诉你什么时候能修完这条公路。问最早什么时候任意两个村庄能够通车，即最早什么时候任意两个村庄都存在至少一条修复完成的道路（可以由多条公路连成一条道路）。","url":"https://zymojblog.top/p/P1111/","inLanguage":"zh-CN","educationalLevel":"普及","learningResourceType":"题解","about":"二分、并查集、排序、生成树","isPartOf":{"@type":"WebSite","name":"章老师的OJ题解站","url":"https://zymojblog.top"},"author":{"@type":"Person","name":"章老师"}}</script>
+</head>
+<body>
+<a class="skip-link" href="#seoMain">跳到主要内容</a>
+<header class="seo-header">
+  <a class="seo-logo" href="/">章老师的OJ题解站</a>
+  <nav class="seo-nav">
+    <a href="/#/">全部题解</a>
+    <a href="/tags/">标签分类</a>
+    <a href="/#/about">关于</a>
+  </nav>
+</header>
+<main class="seo-main" id="seoMain">
+<div class="seo-crumb">
+  <a href="/">首页</a> /
+  <a href="/#/">洛谷</a>
+  / <a href="/d/luogu/puji/">普及</a>
+  / <span>P1111</span>
+</div>
+<h1 class="seo-title">P1111 修复公路</h1>
+<div class="seo-meta">
+  <span class="seo-badge seo-badge-source">洛谷</span>
+  <span class="seo-badge">普及</span>
+</div>
+<div class="seo-tags"><a class="seo-tag" href="/tag/%E4%BA%8C%E5%88%86/">二分</a><a class="seo-tag" href="/tag/%E5%B9%B6%E6%9F%A5%E9%9B%86/">并查集</a><a class="seo-tag" href="/tag/%E6%8E%92%E5%BA%8F/">排序</a><a class="seo-tag" href="/tag/%E7%94%9F%E6%88%90%E6%A0%91/">生成树</a></div>
+<article class="markdown-body seo-article">
+<h1>P1111 修复公路</h1>
+<blockquote>
+<p><strong>洛谷</strong> | 普及 | C++14 | 提交时间: 2026-11-05</p>
+</blockquote>
+<p><strong>算法标签</strong>：<code>二分</code>、<code>并查集</code>、<code>排序</code>、<code>生成树</code></p>
+<h2>题目背景</h2>
+<p>A 地区在地震过后，连接所有村庄的公路都造成了损坏而无法通车。政<img src="" alt="">府派人修复这些公路。</p>
+<h2>题目描述</h2>
+<p>给出 A 地区的村庄数 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi></mrow><annotation encoding="application/x-tex">N</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span></span></span></span>，和公路数 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi></mrow><annotation encoding="application/x-tex">M</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">M</span></span></span></span>，公路是双向的。并告诉你每条公路的连着哪两个村庄，并告诉你什么时候能修完这条公路。问最早什么时候任意两个村庄能够通车，即最早什么时候任意两个村庄都存在至少一条修复完成的道路（可以由多条公路连成一条道路）。</p>
+<h2>输入格式</h2>
+<p>第 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn></mrow><annotation encoding="application/x-tex">1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span> 行两个正整数 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo separator="true">,</mo><mi>M</mi></mrow><annotation encoding="application/x-tex">N,M</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">M</span></span></span></span>。</p>
+<p>下面 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi></mrow><annotation encoding="application/x-tex">M</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">M</span></span></span></span> 行，每行 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn></mrow><annotation encoding="application/x-tex">3</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">3</span></span></span></span> 个正整数 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo separator="true">,</mo><mi>y</mi><mo separator="true">,</mo><mi>t</mi></mrow><annotation encoding="application/x-tex">x,y,t</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8095em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">x</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">t</span></span></span></span>，告诉你这条公路连着 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo separator="true">,</mo><mi>y</mi></mrow><annotation encoding="application/x-tex">x,y</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">x</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span></span></span></span> 两个村庄，在时间 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi></mrow><annotation encoding="application/x-tex">t</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6151em;"></span><span class="mord mathnormal">t</span></span></span></span> 时能修复完成这条公路。</p>
+<h2>输出格式</h2>
+<p>如果全部公路修复完毕仍然存在两个村庄无法通车，则输出 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">-1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">−</span><span class="mord">1</span></span></span></span>，否则输出最早什么时候任意两个村庄能够通车。</p>
+<h2>样例</h2>
+<p><strong>样例输入 #1</strong></p>
+<pre><code class="hljs language-cpp"><span class="hljs-number">4</span> <span class="hljs-number">4</span>
+<span class="hljs-number">1</span> <span class="hljs-number">2</span> <span class="hljs-number">6</span>
+<span class="hljs-number">1</span> <span class="hljs-number">3</span> <span class="hljs-number">4</span>
+<span class="hljs-number">1</span> <span class="hljs-number">4</span> <span class="hljs-number">5</span>
+<span class="hljs-number">4</span> <span class="hljs-number">2</span> <span class="hljs-number">3</span>```
+
+**样例输出 #<span class="hljs-number">1</span>**</code></pre><p>5```</p>
+<h2>AC 代码</h2>
+<pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
+
+<span class="hljs-comment">//存储一条路连接的两端的编号 以及 修好的时间 </span>
+<span class="hljs-keyword">struct</span> <span class="hljs-title class_">node</span>{
+    <span class="hljs-type">int</span> x,y,t;
+}a[<span class="hljs-number">100100</span>]; 
+
+<span class="hljs-type">int</span> f[<span class="hljs-number">1100</span>];<span class="hljs-comment">//存储村庄之间是否有路的关系描述 </span>
+
+<span class="hljs-comment">//查:查询元素的根 </span>
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">find</span><span class="hljs-params">(<span class="hljs-type">int</span> x)</span></span>{
+    <span class="hljs-keyword">return</span> f[x]==x?x:f[x]=<span class="hljs-built_in">find</span>(f[x]);
+} 
+
+<span class="hljs-comment">//排序辅助函数:按时间升序 </span>
+<span class="hljs-function"><span class="hljs-type">bool</span> <span class="hljs-title">cmp</span><span class="hljs-params">(node n1,node n2)</span></span>{
+    <span class="hljs-keyword">return</span> n1.t &lt; n2.t;
+} 
+
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span> </span>{
+    <span class="hljs-type">int</span> n,m,i;
+    cin&gt;&gt;n&gt;&gt;m;
+    <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>;i &lt;= m;i++){
+        cin&gt;&gt;a[i].x&gt;&gt;a[i].y&gt;&gt;a[i].t;
+    }
+    
+    <span class="hljs-comment">//所有数据，按时间升序</span>
+    <span class="hljs-built_in">sort</span>(a+<span class="hljs-number">1</span>,a+<span class="hljs-number">1</span>+m,cmp);
+    
+    <span class="hljs-comment">//初始化</span>
+    <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>;i &lt;= n;i++){
+        f[i] = i;
+    } 
+    
+    <span class="hljs-comment">//合并（修路）</span>
+    <span class="hljs-type">int</span> fx,fy,c = <span class="hljs-number">0</span>;
+    <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>;i &lt;= m;i++){
+        fx = <span class="hljs-built_in">find</span>(a[i].x);
+        fy = <span class="hljs-built_in">find</span>(a[i].y);
+        
+        <span class="hljs-comment">//如果两者之间没有路</span>
+        <span class="hljs-keyword">if</span>(fx != fy){
+            f[fx] = fy;
+            c++;
+        } 
+        
+        <span class="hljs-keyword">if</span>(c == n - <span class="hljs-number">1</span>){
+            cout&lt;&lt;a[i].t;
+            <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
+        }
+    } 
+     
+    cout&lt;&lt;<span class="hljs-number">-1</span>;
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
+}
+</code></pre>
+</article>
+<div class="seo-cta">
+  <a href="/#/post/P1111">在交互版中打开</a>
+  <span>支持站内搜索、标签筛选、代码复制</span>
+</div>
+
+<nav class="seo-pn" aria-label="上下篇题解">
+  <a class="seo-pn-item" href="/p/P1109/"><span class="seo-pn-label">← 上一篇</span><span class="seo-pn-title">P1109 学生分组</span></a>
+  <a class="seo-pn-item seo-pn-next" href="/p/P1113/"><span class="seo-pn-label">下一篇 →</span><span class="seo-pn-title">P1113 [USACO02FEB] 杂务</span></a>
+</nav>
+
+<section class="seo-related">
+  <h2 class="seo-section-title">相关题解</h2>
+  <ul class="seo-problem-list">
+  <li><a href="/p/P1024/"><span class="seo-plist-id">P1024</span><span class="seo-plist-title">[NOIP 2001 提高组] 一元三次方程求解</span><span class="seo-plist-diff">普及-</span></a></li>
+  <li><a href="/p/P1102/"><span class="seo-plist-id">P1102</span><span class="seo-plist-title">A-B 数对</span><span class="seo-plist-diff">普及-</span></a></li>
+  <li><a href="/p/P1147/"><span class="seo-plist-id">P1147</span><span class="seo-plist-title">连续正整数和</span><span class="seo-plist-diff">普及-</span></a></li>
+</ul>
+</section>
+</main>
+<footer class="seo-footer">© 2026 章老师的OJ题解站 · 信奥赛教练的题解合集</footer>
+</body>
+</html>

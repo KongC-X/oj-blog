@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>4163 燃烧 题解 - 章老师的OJ题解站</title>
+<meta name="description" content="小杨有一棵包含 个节点的树，其中节点的编号从 到 。节点 的权值为 。 小杨可以选择一个初始节点引燃，每个燃烧的节点会将其相邻节点中权值严格小于自身权值的节点也引燃，⽕焰会在节点间扩散直到不会有新的节点被引燃。 小杨想知道在合理选择初始节点的情况下，最多可以燃烧多少个节点。">
+<link rel="canonical" href="https://zymojblog.top/p/4163/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="章老师的OJ题解站">
+<meta property="og:title" content="4163 燃烧 题解 - 章老师的OJ题解站">
+<meta property="og:description" content="小杨有一棵包含 个节点的树，其中节点的编号从 到 。节点 的权值为 。 小杨可以选择一个初始节点引燃，每个燃烧的节点会将其相邻节点中权值严格小于自身权值的节点也引燃，⽕焰会在节点间扩散直到不会有新的节点被引燃。 小杨想知道在合理选择初始节点的情况下，最多可以燃烧多少个节点。">
+<meta property="og:url" content="https://zymojblog.top/p/4163/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="4163 燃烧 题解 - 章老师的OJ题解站">
+<meta name="twitter:description" content="小杨有一棵包含 个节点的树，其中节点的编号从 到 。节点 的权值为 。 小杨可以选择一个初始节点引燃，每个燃烧的节点会将其相邻节点中权值严格小于自身权值的节点也引燃，⽕焰会在节点间扩散直到不会有新的节点被引燃。 小杨想知道在合理选择初始节点的情况下，最多可以燃烧多少个节点。">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="stylesheet" href="/vendor/github-dark.min.css">
+<link rel="stylesheet" href="/css/style.css?v=20261104e">
+<link rel="stylesheet" href="/vendor/katex/katex.min.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"4163 燃烧","headline":"4163 燃烧 题解","description":"小杨有一棵包含 个节点的树，其中节点的编号从 到 。节点 的权值为 。 小杨可以选择一个初始节点引燃，每个燃烧的节点会将其相邻节点中权值严格小于自身权值的节点也引燃，⽕焰会在节点间扩散直到不会有新的节点被引燃。 小杨想知道在合理选择初始节点的情况下，最多可以燃烧多少个节点。","url":"https://zymojblog.top/p/4163/","inLanguage":"zh-CN","educationalLevel":"入门","learningResourceType":"题解","about":"GESP七级、树形DP、记忆化搜索、24年12月","isPartOf":{"@type":"WebSite","name":"章老师的OJ题解站","url":"https://zymojblog.top"},"author":{"@type":"Person","name":"章老师"}}</script>
+</head>
+<body>
+<a class="skip-link" href="#seoMain">跳到主要内容</a>
+<header class="seo-header">
+  <a class="seo-logo" href="/">章老师的OJ题解站</a>
+  <nav class="seo-nav">
+    <a href="/#/">全部题解</a>
+    <a href="/tags/">标签分类</a>
+    <a href="/#/about">关于</a>
+  </nav>
+</header>
+<main class="seo-main" id="seoMain">
+<div class="seo-crumb">
+  <a href="/">首页</a> /
+  <a href="/#/">东方博宜</a>
+  / <a href="/d/dfboy/rumen/">入门</a>
+  / <span>4163</span>
+</div>
+<h1 class="seo-title">4163 燃烧</h1>
+<div class="seo-meta">
+  <span class="seo-badge seo-badge-source">东方博宜</span>
+  <span class="seo-badge">入门</span>
+</div>
+<div class="seo-tags"><a class="seo-tag" href="/tag/GESP%E4%B8%83%E7%BA%A7/">GESP七级</a><a class="seo-tag" href="/tag/%E6%A0%91%E5%BD%A2DP/">树形DP</a><a class="seo-tag" href="/tag/%E8%AE%B0%E5%BF%86%E5%8C%96%E6%90%9C%E7%B4%A2/">记忆化搜索</a><a class="seo-tag" href="/tag/24%E5%B9%B412%E6%9C%88/">24年12月</a></div>
+<article class="markdown-body seo-article">
+<h1>4163 - 燃烧</h1>
+<h2>题目描述</h2>
+<p>小杨有一棵包含 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span> 个节点的树，其中节点的编号从 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn></mrow><annotation encoding="application/x-tex">1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span> 到 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span>。节点 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi></mrow><annotation encoding="application/x-tex">i</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6595em;"></span><span class="mord mathnormal">i</span></span></span></span> 的权值为 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">a_i</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">a</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>。</p>
+<p>小杨可以选择一个初始节点引燃，每个燃烧的节点会将其相邻节点中权值<strong>严格小于</strong>自身权值的节点也引燃，⽕焰会在节点间扩散直到不会有新的节点被引燃。</p>
+<p>小杨想知道在合理选择初始节点的情况下，最多可以燃烧多少个节点。</p>
+<h2>输入</h2>
+<p>第一行包含一个正整数 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span>，代表节点数量。</p>
+<p>第二行包含 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span> 个正整数 ，代表节点权值。</p>
+<p>之后  <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n-1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span> 行，每行包含两个正整数 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>u</mi><mi>i</mi></msub><mo separator="true">,</mo><msub><mi>v</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">u_i,v_i</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal">u</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">v</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>，代表存在一条连接节点 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>u</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">u_i</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">u</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> 和 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">v_i</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">v</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> 的边。</p>
+<h2>输出</h2>
+<p>输出一个正整数，代表最多燃烧的节点个数。</p>
+<h2>AC代码</h2>
+<pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
+
+<span class="hljs-type">const</span> <span class="hljs-type">int</span> MAXN = <span class="hljs-number">100010</span>;
+vector&lt;<span class="hljs-type">int</span>&gt; g[MAXN];   <span class="hljs-comment">// g[u]: 与结点 u 相邻的所有结点（vector 邻接表）</span>
+<span class="hljs-type">int</span> n;                 <span class="hljs-comment">// n: 结点数量</span>
+<span class="hljs-type">int</span> a[MAXN];           <span class="hljs-comment">// a[i]: 结点 i 的权值</span>
+<span class="hljs-type">int</span> v[MAXN];           <span class="hljs-comment">// v[i]: 从结点 i 开始最多能燃烧的结点数（记忆化）</span>
+
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">dfs</span><span class="hljs-params">(<span class="hljs-type">int</span> x)</span> </span>{
+    <span class="hljs-keyword">if</span> (v[x] != <span class="hljs-number">0</span>) <span class="hljs-keyword">return</span> v[x];   <span class="hljs-comment">// 已经计算过，直接返回</span>
+
+    <span class="hljs-type">int</span> c = <span class="hljs-number">0</span>;   <span class="hljs-comment">// c: 所有能被引燃的邻居分支烧掉的结点总数</span>
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i &lt; g[x].<span class="hljs-built_in">size</span>(); i++) {
+        <span class="hljs-type">int</span> w = g[x][i];          <span class="hljs-comment">// w: 当前相邻结点</span>
+        <span class="hljs-keyword">if</span> (a[x] &gt; a[w]) {        <span class="hljs-comment">// 只有权值严格更小的邻居才能被引燃</span>
+            c += <span class="hljs-built_in">dfs</span>(w);          <span class="hljs-comment">// 递归统计该邻居分支能烧多少</span>
+        }
+    }
+
+    v[x] = c + <span class="hljs-number">1</span>;   <span class="hljs-comment">// 加上自己，存入记忆化数组</span>
+    <span class="hljs-keyword">return</span> v[x];
+}
+
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span> </span>{
+    <span class="hljs-comment">/*
+     * ======================================================================
+     * 题目：P11378 [GESP202412 七级] 燃烧
+     *
+     * 题意：
+     *   一棵包含 n 个结点的树，结点 i 的权值为 a[i]。
+     *   任选一个结点引燃，燃烧会沿相邻结点中权值严格更小的方向扩散，
+     *   直到没有新的结点能被引燃为止。
+     *   求合理选择起点时，最多能燃烧多少个结点。
+     *
+     * ======================================================================
+     * 【记忆化 DFS 思路】
+     *
+     * 一、核心观察
+     *   从 x 开始，只有权值严格小于 a[x] 的邻居才会被引燃；
+     *   这些邻居又会继续向更小的结点扩散。
+     *   沿路径权值严格递减，所以不会成环，递归必然终止。
+     *
+     * 二、状态定义
+     *   v[x] 表示从结点 x 开始最多能燃烧的结点数。
+     *
+     * 三、转移方程
+     *   v[x] = 1 + Σ_{a[x] &gt; a[w]} v[w]
+     *   其中 w 为 x 的邻居，1 表示 x 自己。
+     *
+     * 四、记忆化
+     *   v[x] 计算过后直接复用，保证每个结点只算一次。
+     *
+     * 五、最终答案
+     *   max{ v[i] }，i ∈ [1, n]。
+     *   因为起点可以任意选择，所以必须枚举所有结点取最大值。
+     *
+     * 六、复杂度
+     *   每个结点只计算一次，遍历其所有邻居边，总 O(n)。
+     * ======================================================================
+     */</span>
+    cin &gt;&gt; n;   <span class="hljs-comment">// 读入结点数量</span>
+
+    <span class="hljs-comment">// 读入每个结点的权值</span>
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i &lt;= n; i++) {
+        <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d&quot;</span>, &amp;a[i]);
+    }
+
+    <span class="hljs-comment">// 建树（无向图，双向加边）</span>
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i &lt; n; i++) {
+        <span class="hljs-type">int</span> u, w;   <span class="hljs-comment">// u, w: 一条边的两个端点 </span>
+        <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d%d&quot;</span>, &amp;u, &amp;w);
+        g[u].<span class="hljs-built_in">push_back</span>(w);
+        g[w].<span class="hljs-built_in">push_back</span>(u);
+    }
+
+    <span class="hljs-comment">// 枚举每个结点作为起点，取最大值</span>
+    <span class="hljs-type">int</span> ans = <span class="hljs-number">0</span>;   <span class="hljs-comment">// ans: 最多能燃烧的结点数</span>
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i &lt;= n; i++) {
+        <span class="hljs-type">int</span> t = <span class="hljs-built_in">dfs</span>(i);   <span class="hljs-comment">// t: 从 i 开始能烧掉的结点数</span>
+        ans = <span class="hljs-built_in">max</span>(ans, t);
+    }
+
+    cout &lt;&lt; ans &lt;&lt; endl;
+}</code></pre>
+</article>
+<div class="seo-cta">
+  <a href="/#/post/4163">在交互版中打开</a>
+  <span>支持站内搜索、标签筛选、代码复制</span>
+</div>
+
+<nav class="seo-pn" aria-label="上下篇题解">
+  <a class="seo-pn-item" href="/p/4161/"><span class="seo-pn-label">← 上一篇</span><span class="seo-pn-title">4161 武器购买</span></a>
+  <a class="seo-pn-item seo-pn-next" href="/p/4609/"><span class="seo-pn-label">下一篇 →</span><span class="seo-pn-title">4609 ABB</span></a>
+</nav>
+
+<section class="seo-related">
+  <h2 class="seo-section-title">相关题解</h2>
+  <ul class="seo-problem-list">
+  <li><a href="/p/3489/"><span class="seo-plist-id">3489</span><span class="seo-plist-title">商品交易</span><span class="seo-plist-diff">入门</span></a></li>
+  <li><a href="/p/3490/"><span class="seo-plist-id">3490</span><span class="seo-plist-title">纸牌游戏</span><span class="seo-plist-diff">入门</span></a></li>
+  <li><a href="/p/3677/"><span class="seo-plist-id">3677</span><span class="seo-plist-title">交流问题</span><span class="seo-plist-diff">入门</span></a></li>
+</ul>
+</section>
+</main>
+<footer class="seo-footer">© 2026 章老师的OJ题解站 · 信奥赛教练的题解合集</footer>
+</body>
+</html>

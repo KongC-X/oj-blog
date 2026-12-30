@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>P3842 [TJOI2007] 线段 题解 - 章老师的OJ题解站</title>
+<meta name="description" content="在一个 的平面上，在每一行中有一条线段，第 行的线段的左端点是 ，右端点是 。 你从 点出发，要求沿途走过所有的线段，最终到达 点，且所走的路程长度要尽量短。 更具体一些说，你在任何时候只能选择向下走一步（行数增加 ）、向左走一步（列数减少 ）或是向右走一步（列数增加 ）。当然，由于你不能向上行走…">
+<link rel="canonical" href="https://zymojblog.top/p/P3842/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="章老师的OJ题解站">
+<meta property="og:title" content="P3842 [TJOI2007] 线段 题解 - 章老师的OJ题解站">
+<meta property="og:description" content="在一个 的平面上，在每一行中有一条线段，第 行的线段的左端点是 ，右端点是 。 你从 点出发，要求沿途走过所有的线段，最终到达 点，且所走的路程长度要尽量短。 更具体一些说，你在任何时候只能选择向下走一步（行数增加 ）、向左走一步（列数减少 ）或是向右走一步（列数增加 ）。当然，由于你不能向上行走…">
+<meta property="og:url" content="https://zymojblog.top/p/P3842/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="P3842 [TJOI2007] 线段 题解 - 章老师的OJ题解站">
+<meta name="twitter:description" content="在一个 的平面上，在每一行中有一条线段，第 行的线段的左端点是 ，右端点是 。 你从 点出发，要求沿途走过所有的线段，最终到达 点，且所走的路程长度要尽量短。 更具体一些说，你在任何时候只能选择向下走一步（行数增加 ）、向左走一步（列数减少 ）或是向右走一步（列数增加 ）。当然，由于你不能向上行走…">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="stylesheet" href="/vendor/github-dark.min.css">
+<link rel="stylesheet" href="/css/style.css?v=20261104e">
+<link rel="stylesheet" href="/vendor/katex/katex.min.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"P3842 [TJOI2007] 线段","headline":"P3842 [TJOI2007] 线段 题解","description":"在一个 的平面上，在每一行中有一条线段，第 行的线段的左端点是 ，右端点是 。 你从 点出发，要求沿途走过所有的线段，最终到达 点，且所走的路程长度要尽量短。 更具体一些说，你在任何时候只能选择向下走一步（行数增加 ）、向左走一步（列数减少 ）或是向右走一步（列数增加 ）。当然，由于你不能向上行走…","url":"https://zymojblog.top/p/P3842/","inLanguage":"zh-CN","educationalLevel":"普及","learningResourceType":"题解","about":"动态规划 DP、2007、各省省选、天津","isPartOf":{"@type":"WebSite","name":"章老师的OJ题解站","url":"https://zymojblog.top"},"author":{"@type":"Person","name":"章老师"}}</script>
+</head>
+<body>
+<a class="skip-link" href="#seoMain">跳到主要内容</a>
+<header class="seo-header">
+  <a class="seo-logo" href="/">章老师的OJ题解站</a>
+  <nav class="seo-nav">
+    <a href="/#/">全部题解</a>
+    <a href="/tags/">标签分类</a>
+    <a href="/#/about">关于</a>
+  </nav>
+</header>
+<main class="seo-main" id="seoMain">
+<div class="seo-crumb">
+  <a href="/">首页</a> /
+  <a href="/#/">洛谷</a>
+  / <a href="/d/luogu/puji/">普及</a>
+  / <span>P3842</span>
+</div>
+<h1 class="seo-title">P3842 [TJOI2007] 线段</h1>
+<div class="seo-meta">
+  <span class="seo-badge seo-badge-source">洛谷</span>
+  <span class="seo-badge">普及</span>
+</div>
+<div class="seo-tags"><a class="seo-tag" href="/tag/%E5%8A%A8%E6%80%81%E8%A7%84%E5%88%92-DP/">动态规划 DP</a><a class="seo-tag" href="/tag/2007/">2007</a><a class="seo-tag" href="/tag/%E5%90%84%E7%9C%81%E7%9C%81%E9%80%89/">各省省选</a><a class="seo-tag" href="/tag/%E5%A4%A9%E6%B4%A5/">天津</a></div>
+<article class="markdown-body seo-article">
+<h1>P3842 [TJOI2007] 线段</h1>
+<blockquote>
+<p><strong>洛谷</strong> | 普及 | C++14 | 提交时间: 2026-12-24</p>
+</blockquote>
+<p><strong>算法标签</strong>：<code>动态规划 DP</code>、<code>2007</code>、<code>各省省选</code>、<code>天津</code></p>
+<h2>题目描述</h2>
+<p>在一个 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>×</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">n \times n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span> 的平面上，在每一行中有一条线段，第 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi></mrow><annotation encoding="application/x-tex">i</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6595em;"></span><span class="mord mathnormal">i</span></span></span></span> 行的线段的左端点是 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mi>i</mi><mo separator="true">,</mo><msub><mi>L</mi><mi>i</mi></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(i, L_{i})</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord mathnormal">i</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">L</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">i</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span>，右端点是 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mi>i</mi><mo separator="true">,</mo><msub><mi>R</mi><mi>i</mi></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(i, R_{i})</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord mathnormal">i</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0077em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">i</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span>。</p>
+<p>你从 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>1</mn><mo separator="true">,</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(1,1)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">1</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">1</span><span class="mclose">)</span></span></span></span> 点出发，要求沿途走过所有的线段，最终到达 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mi>n</mi><mo separator="true">,</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(n,n)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span> 点，且所走的路程长度要尽量短。</p>
+<p>更具体一些说，你在任何时候只能选择向下走一步（行数增加 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn></mrow><annotation encoding="application/x-tex">1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span>）、向左走一步（列数减少 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn></mrow><annotation encoding="application/x-tex">1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span>）或是向右走一步（列数增加 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn></mrow><annotation encoding="application/x-tex">1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span>）。当然，由于你不能向上行走，因此在从任何一行向下走到另一行的时候，你必须保证已经走完本行的那条线段。</p>
+<h2>输入格式</h2>
+<p>第一行有一个整数 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span>。</p>
+<p>以下 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span> 行，在第 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi></mrow><annotation encoding="application/x-tex">i</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6595em;"></span><span class="mord mathnormal">i</span></span></span></span> 行（总第 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mi>i</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(i+1)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord mathnormal">i</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1</span><span class="mclose">)</span></span></span></span> 行）的两个整数表示 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">L_i</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">L</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> 和 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">R_i</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0077em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>。</p>
+<h2>输出格式</h2>
+<p>仅包含一个整数，你选择的最短路程的长度。</p>
+<h2>样例</h2>
+<p><strong>样例输入 #1</strong></p>
+<pre><code class="hljs language-cpp"><span class="hljs-number">6</span>
+<span class="hljs-number">2</span> <span class="hljs-number">6</span>
+<span class="hljs-number">3</span> <span class="hljs-number">4</span>
+<span class="hljs-number">1</span> <span class="hljs-number">3</span>
+<span class="hljs-number">1</span> <span class="hljs-number">2</span>
+<span class="hljs-number">3</span> <span class="hljs-number">6</span>
+<span class="hljs-number">4</span> <span class="hljs-number">5</span>```
+
+**样例输出 #<span class="hljs-number">1</span>**</code></pre><p>24```</p>
+<h2>AC 代码</h2>
+<pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
+
+<span class="hljs-type">const</span> <span class="hljs-type">int</span> MAXN = <span class="hljs-number">20010</span>;   <span class="hljs-comment">// n 最大 20000，多开 10 个</span>
+
+<span class="hljs-type">int</span> l[MAXN];              <span class="hljs-comment">// l[i]: 第 i 行线段的左端点</span>
+<span class="hljs-type">int</span> r[MAXN];              <span class="hljs-comment">// r[i]: 第 i 行线段的右端点</span>
+<span class="hljs-type">long</span> <span class="hljs-type">long</span> dp[MAXN][<span class="hljs-number">2</span>];    <span class="hljs-comment">// dp[i][0]: 走完前 i 行停在左端点的最短路程</span>
+                          <span class="hljs-comment">// dp[i][1]: 走完前 i 行停在右端点的最短路程</span>
+
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span> </span>{
+    <span class="hljs-comment">/*
+     * 题目：P3842 [TJOI2007] 线段
+     * 题意：n 行，每行有一条线段 [l[i], r[i]]。从 (1,1) 出发，
+     *       只能向下、向左、向右走，必须走完每行线段，最后到达 (n,n)，求最短路程。
+     * 算法：线性 DP
+     * 思路：每行走完后，最优位置只可能是左端点或右端点。
+     *       用 dp[i][0/1] 记录走完前 i 行并停在第 i 行左/右端点的最短路程。
+     * 状态定义：
+     *   dp[i][0] = 走完前 i 行，停在第 i 行左端点 l[i] 的最短路程
+     *   dp[i][1] = 走完前 i 行，停在第 i 行右端点 r[i] 的最短路程
+     * 状态转移方程：
+     *   dp[i][0] = min(
+     *       dp[i-1][0] + 1 + abs(l[i-1] - r[i]) + (r[i] - l[i]),
+     *       dp[i-1][1] + 1 + abs(r[i-1] - r[i]) + (r[i] - l[i])
+     *   )
+     *   dp[i][1] = min(
+     *       dp[i-1][0] + 1 + abs(l[i-1] - l[i]) + (r[i] - l[i]),
+     *       dp[i-1][1] + 1 + abs(r[i-1] - l[i]) + (r[i] - l[i])
+     *   )
+     * 初始条件：
+     *   dp[1][0] = (r[1] - 1) + (r[1] - l[1])
+     *   dp[1][1] = r[1] - 1
+     * 最终答案：
+     *   min(dp[n][0] + n - l[n], dp[n][1] + n - r[n])
+     * 时间复杂度：O(n)
+     * 空间复杂度：O(n)
+     */</span>
+    <span class="hljs-type">int</span> n;   <span class="hljs-comment">// n: 行数</span>
+    cin &gt;&gt; n;
+
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i &lt;= n; i++) {
+        cin &gt;&gt; l[i] &gt;&gt; r[i];   <span class="hljs-comment">// 读入第 i 行的线段左右端点</span>
+    }
+
+    <span class="hljs-comment">// 第 1 行：从 (1,1) 出发</span>
+    dp[<span class="hljs-number">1</span>][<span class="hljs-number">0</span>] = (r[<span class="hljs-number">1</span>] - <span class="hljs-number">1</span>) + (r[<span class="hljs-number">1</span>] - l[<span class="hljs-number">1</span>]);   <span class="hljs-comment">// 先到右端，再回到左端</span>
+    dp[<span class="hljs-number">1</span>][<span class="hljs-number">1</span>] = r[<span class="hljs-number">1</span>] - <span class="hljs-number">1</span>;                     <span class="hljs-comment">// 直接走到右端</span>
+
+    <span class="hljs-comment">// 从第 2 行开始逐行转移</span>
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">2</span>; i &lt;= n; i++) {
+        <span class="hljs-comment">// 本行停在左端点：先到右端点，再回到左端点</span>
+        dp[i][<span class="hljs-number">0</span>] = <span class="hljs-built_in">min</span>(
+            dp[i - <span class="hljs-number">1</span>][<span class="hljs-number">0</span>] + <span class="hljs-number">1</span> + <span class="hljs-built_in">abs</span>(l[i - <span class="hljs-number">1</span>] - r[i]) + (r[i] - l[i]),
+            dp[i - <span class="hljs-number">1</span>][<span class="hljs-number">1</span>] + <span class="hljs-number">1</span> + <span class="hljs-built_in">abs</span>(r[i - <span class="hljs-number">1</span>] - r[i]) + (r[i] - l[i])
+        );
+
+        <span class="hljs-comment">// 本行停在右端点：先到左端点，再到右端点</span>
+        dp[i][<span class="hljs-number">1</span>] = <span class="hljs-built_in">min</span>(
+            dp[i - <span class="hljs-number">1</span>][<span class="hljs-number">0</span>] + <span class="hljs-number">1</span> + <span class="hljs-built_in">abs</span>(l[i - <span class="hljs-number">1</span>] - l[i]) + (r[i] - l[i]),
+            dp[i - <span class="hljs-number">1</span>][<span class="hljs-number">1</span>] + <span class="hljs-number">1</span> + <span class="hljs-built_in">abs</span>(r[i - <span class="hljs-number">1</span>] - l[i]) + (r[i] - l[i])
+        );
+    }
+
+    <span class="hljs-comment">// 最后从第 n 行的端点走到 (n,n)</span>
+    <span class="hljs-type">long</span> <span class="hljs-type">long</span> ans = <span class="hljs-built_in">min</span>(
+        dp[n][<span class="hljs-number">0</span>] + (n - l[n]),   <span class="hljs-comment">// 从左端点走到第 n 列</span>
+        dp[n][<span class="hljs-number">1</span>] + (n - r[n])    <span class="hljs-comment">// 从右端点走到第 n 列</span>
+    );
+
+    cout &lt;&lt; ans &lt;&lt; endl;
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
+}</code></pre>
+</article>
+<div class="seo-cta">
+  <a href="/#/post/P3842">在交互版中打开</a>
+  <span>支持站内搜索、标签筛选、代码复制</span>
+</div>
+
+<nav class="seo-pn" aria-label="上下篇题解">
+  <a class="seo-pn-item" href="/p/P3817/"><span class="seo-pn-label">← 上一篇</span><span class="seo-pn-title">P3817 小A的糖果</span></a>
+  <a class="seo-pn-item seo-pn-next" href="/p/P3853/"><span class="seo-pn-label">下一篇 →</span><span class="seo-pn-title">P3853 [TJOI2007] 路标设置</span></a>
+</nav>
+
+<section class="seo-related">
+  <h2 class="seo-section-title">相关题解</h2>
+  <ul class="seo-problem-list">
+  <li><a href="/p/P1002/"><span class="seo-plist-id">P1002</span><span class="seo-plist-title">[NOIP 2002 普及组] 过河卒</span><span class="seo-plist-diff">普及-</span></a></li>
+  <li><a href="/p/P1019/"><span class="seo-plist-id">P1019</span><span class="seo-plist-title">[NOIP 2000 提高组] 单词接龙（疑似错题）</span><span class="seo-plist-diff">普及</span></a></li>
+  <li><a href="/p/P1025/"><span class="seo-plist-id">P1025</span><span class="seo-plist-title">[NOIP 2001 提高组] 数的划分</span><span class="seo-plist-diff">普及</span></a></li>
+</ul>
+</section>
+</main>
+<footer class="seo-footer">© 2026 章老师的OJ题解站 · 信奥赛教练的题解合集</footer>
+</body>
+</html>

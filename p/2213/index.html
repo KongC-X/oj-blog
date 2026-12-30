@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2213 相同数的合并 题解 - 章老师的OJ题解站</title>
+<meta name="description" content="给定一个 的地图，在里面合并数字，每次可以合并相邻两个相同的数（数值范围 ），问序列中出现的最大数字的值是多少。 注意合并后的数值并非加倍而是 ，例如 与 合并后的数值为 。">
+<link rel="canonical" href="https://zymojblog.top/p/2213/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="章老师的OJ题解站">
+<meta property="og:title" content="2213 相同数的合并 题解 - 章老师的OJ题解站">
+<meta property="og:description" content="给定一个 的地图，在里面合并数字，每次可以合并相邻两个相同的数（数值范围 ），问序列中出现的最大数字的值是多少。 注意合并后的数值并非加倍而是 ，例如 与 合并后的数值为 。">
+<meta property="og:url" content="https://zymojblog.top/p/2213/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="2213 相同数的合并 题解 - 章老师的OJ题解站">
+<meta name="twitter:description" content="给定一个 的地图，在里面合并数字，每次可以合并相邻两个相同的数（数值范围 ），问序列中出现的最大数字的值是多少。 注意合并后的数值并非加倍而是 ，例如 与 合并后的数值为 。">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="stylesheet" href="/vendor/github-dark.min.css">
+<link rel="stylesheet" href="/css/style.css?v=20261104e">
+<link rel="stylesheet" href="/vendor/katex/katex.min.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"2213 相同数的合并","headline":"2213 相同数的合并 题解","description":"给定一个 的地图，在里面合并数字，每次可以合并相邻两个相同的数（数值范围 ），问序列中出现的最大数字的值是多少。 注意合并后的数值并非加倍而是 ，例如 与 合并后的数值为 。","url":"https://zymojblog.top/p/2213/","inLanguage":"zh-CN","educationalLevel":"入门","learningResourceType":"题解","about":"usaco、区间动规","isPartOf":{"@type":"WebSite","name":"章老师的OJ题解站","url":"https://zymojblog.top"},"author":{"@type":"Person","name":"章老师"}}</script>
+</head>
+<body>
+<a class="skip-link" href="#seoMain">跳到主要内容</a>
+<header class="seo-header">
+  <a class="seo-logo" href="/">章老师的OJ题解站</a>
+  <nav class="seo-nav">
+    <a href="/#/">全部题解</a>
+    <a href="/tags/">标签分类</a>
+    <a href="/#/about">关于</a>
+  </nav>
+</header>
+<main class="seo-main" id="seoMain">
+<div class="seo-crumb">
+  <a href="/">首页</a> /
+  <a href="/#/">东方博宜</a>
+  / <a href="/d/dfboy/rumen/">入门</a>
+  / <span>2213</span>
+</div>
+<h1 class="seo-title">2213 相同数的合并</h1>
+<div class="seo-meta">
+  <span class="seo-badge seo-badge-source">东方博宜</span>
+  <span class="seo-badge">入门</span>
+</div>
+<div class="seo-tags"><a class="seo-tag" href="/tag/usaco/">usaco</a><a class="seo-tag" href="/tag/%E5%8C%BA%E9%97%B4%E5%8A%A8%E8%A7%84/">区间动规</a></div>
+<article class="markdown-body seo-article">
+<h1>2213 - 相同数的合并</h1>
+<h2>题目描述</h2>
+<p>给定一个 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>×</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">1 \times n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span> 的地图，在里面合并数字，每次可以合并相邻两个相同的数（数值范围 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>∼</mo><mn>40</mn></mrow><annotation encoding="application/x-tex">1 \sim 40</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∼</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">40</span></span></span></span>），问序列中出现的最大数字的值是多少。</p>
+<p>注意合并后的数值并非加倍而是<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">+1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">+</span><span class="mord">1</span></span></span></span>，例如 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn></mrow><annotation encoding="application/x-tex">2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">2</span></span></span></span> 与 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn></mrow><annotation encoding="application/x-tex">2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">2</span></span></span></span> 合并后的数值为 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn></mrow><annotation encoding="application/x-tex">3</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">3</span></span></span></span>。</p>
+<h2>输入</h2>
+<p>第 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn></mrow><annotation encoding="application/x-tex">1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span> 行有一个整数 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span> (<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>≤</mo><mi>N</mi><mo>≤</mo><mn>248</mn></mrow><annotation encoding="application/x-tex">2≤N≤248</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7804em;vertical-align:-0.136em;"></span><span class="mord">2</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8193em;vertical-align:-0.136em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">248</span></span></span></span>)。</p>
+<p>接下来 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span> 行，每行有 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn></mrow><annotation encoding="application/x-tex">1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span> 个整数。</p>
+<h2>输出</h2>
+<p>输出一个整数，代表能得到的最大的整数。</p>
+<h2>AC代码</h2>
+<pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
+
+<span class="hljs-comment">// 合并相邻的两个相同的数</span>
+<span class="hljs-comment">// 合并后的数值是+1而不是加倍</span>
+<span class="hljs-comment">// 求序列中出现的最大数字是多少</span>
+<span class="hljs-comment">// 合并条件：f[l,k] == f[k+1,r]</span>
+<span class="hljs-comment">// 状态转移方程：f[l,r] = max(f[l,r],[l,k] + 1)</span>
+<span class="hljs-comment">// 边界条件：f[i][j] = 0</span>
+<span class="hljs-comment">// f[i][i] = a[i] 合并自己的最大值是自己，而不是0，注意区分</span>
+
+<span class="hljs-type">int</span> a[<span class="hljs-number">260</span>],f[<span class="hljs-number">260</span>][<span class="hljs-number">260</span>];
+<span class="hljs-type">int</span> n,s;
+
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span> </span>{
+    cin &gt;&gt; n;
+    <span class="hljs-built_in">memset</span>(f, <span class="hljs-number">0</span>, <span class="hljs-built_in">sizeof</span>(f)); <span class="hljs-comment">// 初始化为0或者-0x3f</span>
+
+    <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i &lt;= n; i++) {
+        cin &gt;&gt; a[i];
+        f[i][i] = a[i];
+    }
+    
+    <span class="hljs-comment">// 穷举所有可能的长度</span>
+    <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> len = <span class="hljs-number">2</span>;len &lt;= n;len++) {
+        <span class="hljs-comment">// 穷举区间可能的出发点</span>
+        <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>;i + len - <span class="hljs-number">1</span> &lt;= n;i++) {
+            <span class="hljs-type">int</span> j = i + len - <span class="hljs-number">1</span>; <span class="hljs-comment">// 区间终点</span>
+            <span class="hljs-comment">// 穷举区间可能的断点</span>
+            <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> k = i;k &lt; j;k++) {
+                <span class="hljs-keyword">if</span>(f[i][k] == f[k + <span class="hljs-number">1</span>][j]) {
+                    f[i][j] = <span class="hljs-built_in">max</span>(f[i][j], f[i][k] + <span class="hljs-number">1</span>);
+                    s = <span class="hljs-built_in">max</span>(s, f[i][j]);
+                }
+            }   
+        }
+    }
+    cout &lt;&lt; s &lt;&lt; endl;
+}</code></pre>
+</article>
+<div class="seo-cta">
+  <a href="/#/post/2213">在交互版中打开</a>
+  <span>支持站内搜索、标签筛选、代码复制</span>
+</div>
+
+<nav class="seo-pn" aria-label="上下篇题解">
+  <a class="seo-pn-item" href="/p/2211/"><span class="seo-pn-label">← 上一篇</span><span class="seo-pn-title">2211 求任意两点之间的最短路</span></a>
+  <a class="seo-pn-item seo-pn-next" href="/p/2216/"><span class="seo-pn-label">下一篇 →</span><span class="seo-pn-title">2216 找数字</span></a>
+</nav>
+
+<section class="seo-related">
+  <h2 class="seo-section-title">相关题解</h2>
+  <ul class="seo-problem-list">
+  <li><a href="/p/2199/"><span class="seo-plist-id">2199</span><span class="seo-plist-title">Milk Visits</span><span class="seo-plist-diff">入门</span></a></li>
+  <li><a href="/p/2457/"><span class="seo-plist-id">2457</span><span class="seo-plist-title">牛文匹配</span><span class="seo-plist-diff">入门</span></a></li>
+  <li><a href="/p/2057/"><span class="seo-plist-id">2057</span><span class="seo-plist-title">合并石子</span><span class="seo-plist-diff">入门</span></a></li>
+</ul>
+</section>
+</main>
+<footer class="seo-footer">© 2026 章老师的OJ题解站 · 信奥赛教练的题解合集</footer>
+</body>
+</html>

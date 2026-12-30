@@ -53,7 +53,64 @@
 <p>输入共一行，包含三个整数 n， i， j，每两个整数之间用一个空格隔开，分别表示矩阵大小、 待求的数所在的行号和列号。</p>
 <h2>输出</h2>
 <p>输出共一行，包含一个整数，表示相应矩阵中第 i 行第 j 列的数。</p>
+<h2>AC代码</h2>
+<pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span> </span>{
+    <span class="hljs-comment">/*
+      思路：按圈从外向内剥离
+      当前这一圈的边长为 L，初始 L = n。
+      目标点 (i, j) 是相对于当前圈左上角的坐标，范围 1~L。
+
+      如果目标在当前圈的四条边上，直接根据所在边计算偏移：
+        上边 (i == 1)       ：本圈第 j 个          → ans += j
+        右边 (j == L)       ：上边 L 个之后再数   → ans += L + (i - 1)
+        下边 (i == L)       ：从右往左数           → ans += 3*L - 1 - j
+        左边 (j == 1)       ：从下往上数           → ans += 4*L - i - 2
+
+      如果目标不在当前圈边上，说明它在更内层：
+        当前圈一共有 4*(L-1) 个格子，先累加，
+        然后进入下一圈：i--, j--, L -= 2。
+
+      最多循环 n/2 次，时间复杂度 O(n)，空间 O(1)。
+    */</span>
+
+    <span class="hljs-type">long</span> <span class="hljs-type">long</span> n, i, j;          <span class="hljs-comment">// n: 矩阵大小, i,j: 目标行列</span>
+    cin &gt;&gt; n &gt;&gt; i &gt;&gt; j;
+
+    <span class="hljs-type">long</span> <span class="hljs-type">long</span> L = n;            <span class="hljs-comment">// L: 当前圈的边长</span>
+    <span class="hljs-type">long</span> <span class="hljs-type">long</span> ans = <span class="hljs-number">0</span>;          <span class="hljs-comment">// ans: 当前圈之前已经填了多少个数</span>
+
+    <span class="hljs-keyword">while</span> (<span class="hljs-literal">true</span>) {
+        <span class="hljs-keyword">if</span> (i == <span class="hljs-number">1</span>) {
+            <span class="hljs-comment">// 目标在当前圈的上边</span>
+            ans += j;
+            <span class="hljs-keyword">break</span>;
+        } <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (j == L) {
+            <span class="hljs-comment">// 目标在当前圈的右边</span>
+            ans += L + (i - <span class="hljs-number">1</span>);
+            <span class="hljs-keyword">break</span>;
+        } <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (i == L) {
+            <span class="hljs-comment">// 目标在当前圈的下边</span>
+            ans += <span class="hljs-number">3</span> * L - <span class="hljs-number">1</span> - j;
+            <span class="hljs-keyword">break</span>;
+        } <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (j == <span class="hljs-number">1</span>) {
+            <span class="hljs-comment">// 目标在当前圈的左边</span>
+            ans += <span class="hljs-number">4</span> * L - i - <span class="hljs-number">2</span>;
+            <span class="hljs-keyword">break</span>;
+        } <span class="hljs-keyword">else</span> {
+            <span class="hljs-comment">// 目标不在当前圈边上，跳过整圈，进入内层</span>
+            ans += <span class="hljs-number">4</span> * (L - <span class="hljs-number">1</span>);
+            i--;
+            j--;
+            L -= <span class="hljs-number">2</span>;
+        }
+    }
+
+    cout &lt;&lt; ans &lt;&lt; endl;
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
+}</code></pre>
 </article>
 <div class="seo-cta">
   <a href="/#/post/1992">在交互版中打开</a>

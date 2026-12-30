@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2362 前缀和后缀 题解 - 章老师的OJ题解站</title>
+<meta name="description" content="给定若干由小写字母组成的字符串（这些字符串总长 ），在每个字符串中求出所有既是前缀又是后缀的子串长度。 例如： ，既是前缀又是后缀的： ， ， ， 。">
+<link rel="canonical" href="https://zymojblog.top/p/2362/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="章老师的OJ题解站">
+<meta property="og:title" content="2362 前缀和后缀 题解 - 章老师的OJ题解站">
+<meta property="og:description" content="给定若干由小写字母组成的字符串（这些字符串总长 ），在每个字符串中求出所有既是前缀又是后缀的子串长度。 例如： ，既是前缀又是后缀的： ， ， ， 。">
+<meta property="og:url" content="https://zymojblog.top/p/2362/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="2362 前缀和后缀 题解 - 章老师的OJ题解站">
+<meta name="twitter:description" content="给定若干由小写字母组成的字符串（这些字符串总长 ），在每个字符串中求出所有既是前缀又是后缀的子串长度。 例如： ，既是前缀又是后缀的： ， ， ， 。">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="stylesheet" href="/vendor/github-dark.min.css">
+<link rel="stylesheet" href="/css/style.css?v=20261104e">
+<link rel="stylesheet" href="/vendor/katex/katex.min.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"2362 前缀和后缀","headline":"2362 前缀和后缀 题解","description":"给定若干由小写字母组成的字符串（这些字符串总长 ），在每个字符串中求出所有既是前缀又是后缀的子串长度。 例如： ，既是前缀又是后缀的： ， ， ， 。","url":"https://zymojblog.top/p/2362/","inLanguage":"zh-CN","educationalLevel":"入门","learningResourceType":"题解","about":"哈希、KMP","isPartOf":{"@type":"WebSite","name":"章老师的OJ题解站","url":"https://zymojblog.top"},"author":{"@type":"Person","name":"章老师"}}</script>
+</head>
+<body>
+<a class="skip-link" href="#seoMain">跳到主要内容</a>
+<header class="seo-header">
+  <a class="seo-logo" href="/">章老师的OJ题解站</a>
+  <nav class="seo-nav">
+    <a href="/#/">全部题解</a>
+    <a href="/tags/">标签分类</a>
+    <a href="/#/about">关于</a>
+  </nav>
+</header>
+<main class="seo-main" id="seoMain">
+<div class="seo-crumb">
+  <a href="/">首页</a> /
+  <a href="/#/">东方博宜</a>
+  / <a href="/d/dfboy/rumen/">入门</a>
+  / <span>2362</span>
+</div>
+<h1 class="seo-title">2362 前缀和后缀</h1>
+<div class="seo-meta">
+  <span class="seo-badge seo-badge-source">东方博宜</span>
+  <span class="seo-badge">入门</span>
+</div>
+<div class="seo-tags"><a class="seo-tag" href="/tag/%E5%93%88%E5%B8%8C/">哈希</a><a class="seo-tag" href="/tag/KMP/">KMP</a></div>
+<article class="markdown-body seo-article">
+<h1>2362 - 前缀和后缀</h1>
+<h2>题目描述</h2>
+<p>给定若干由小写字母组成的字符串（这些字符串总长 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>≤</mo><mn>4</mn><mo>×</mo><msup><mn>10</mn><mn>5</mn></msup></mrow><annotation encoding="application/x-tex">\le 4 \times 10^5</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7719em;vertical-align:-0.136em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">4</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8141em;"></span><span class="mord">1</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">5</span></span></span></span></span></span></span></span></span></span></span> ），在每个字符串中求出所有既是前缀又是后缀的子串长度。</p>
+<p>例如：<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mi>b</mi><mi>a</mi><mi>b</mi><mi>c</mi><mi>a</mi><mi>b</mi><mi>a</mi><mi>b</mi><mi>a</mi><mi>b</mi><mi>a</mi><mi>b</mi><mi>c</mi><mi>a</mi><mi>b</mi><mi>a</mi><mi>b</mi></mrow><annotation encoding="application/x-tex">ababcababababcabab</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal">abab</span><span class="mord mathnormal">c</span><span class="mord mathnormal">abababab</span><span class="mord mathnormal">c</span><span class="mord mathnormal">abab</span></span></span></span>，既是前缀又是后缀的：<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mi>b</mi></mrow><annotation encoding="application/x-tex">ab</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal">ab</span></span></span></span>，<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mi>b</mi><mi>a</mi><mi>b</mi></mrow><annotation encoding="application/x-tex">abab</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal">abab</span></span></span></span>，<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mi>b</mi><mi>a</mi><mi>b</mi><mi>c</mi><mi>a</mi><mi>b</mi><mi>a</mi><mi>b</mi></mrow><annotation encoding="application/x-tex">ababcabab</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal">abab</span><span class="mord mathnormal">c</span><span class="mord mathnormal">abab</span></span></span></span>，<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mi>b</mi><mi>a</mi><mi>b</mi><mi>c</mi><mi>a</mi><mi>b</mi><mi>a</mi><mi>b</mi><mi>a</mi><mi>b</mi><mi>a</mi><mi>b</mi><mi>c</mi><mi>a</mi><mi>b</mi><mi>a</mi><mi>b</mi></mrow><annotation encoding="application/x-tex">ababcababababcabab</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal">abab</span><span class="mord mathnormal">c</span><span class="mord mathnormal">abababab</span><span class="mord mathnormal">c</span><span class="mord mathnormal">abab</span></span></span></span> 。</p>
+<h2>输入</h2>
+<p>输入若干行，每行一个字符串。</p>
+<h2>输出</h2>
+<p>对于每个字符串，输出一行，包含若干个递增的整数，表示所有既是前缀又是后缀的子串长度。</p>
+<h2>AC代码</h2>
+<pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
+
+<span class="hljs-type">const</span> <span class="hljs-type">int</span> N = <span class="hljs-number">4e5</span> + <span class="hljs-number">10</span>;
+<span class="hljs-keyword">typedef</span> <span class="hljs-type">unsigned</span> <span class="hljs-type">long</span> <span class="hljs-type">long</span> ULL;
+ULL h[N],p[N],P = <span class="hljs-number">131</span>;
+<span class="hljs-type">char</span> s[N];
+
+<span class="hljs-function">ULL <span class="hljs-title">get</span><span class="hljs-params">(<span class="hljs-type">int</span> l,<span class="hljs-type">int</span> r)</span></span>{
+    <span class="hljs-keyword">return</span> h[r] - h[l<span class="hljs-number">-1</span>] * p[r-l+<span class="hljs-number">1</span>];
+}
+
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span></span>{
+    <span class="hljs-keyword">while</span>(<span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%s&quot;</span>,s+<span class="hljs-number">1</span>)!=EOF){
+        p[<span class="hljs-number">0</span>] = <span class="hljs-number">1</span>;
+        <span class="hljs-type">int</span> len = <span class="hljs-built_in">strlen</span>(s+<span class="hljs-number">1</span>);
+        <span class="hljs-comment">//预处理字符串前缀哈希值 和 p的次方</span>
+        <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i &lt;= len; i++){
+            p[i] = p[i<span class="hljs-number">-1</span>] * P;
+            h[i] = h[i<span class="hljs-number">-1</span>] * P + (s[i]-<span class="hljs-string">&#x27;a&#x27;</span>+<span class="hljs-number">1</span>);
+        }
+
+        <span class="hljs-comment">//计算所有可能的长度</span>
+        <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>;i &lt;= len;i++){
+            <span class="hljs-keyword">if</span>(<span class="hljs-built_in">get</span>(<span class="hljs-number">1</span>,i) == <span class="hljs-built_in">get</span>(len-i+<span class="hljs-number">1</span>,len)) <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%d &quot;</span>,i);
+        }
+        <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;\n&quot;</span>);
+    }
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
+}</code></pre>
+</article>
+<div class="seo-cta">
+  <a href="/#/post/2362">在交互版中打开</a>
+  <span>支持站内搜索、标签筛选、代码复制</span>
+</div>
+
+<nav class="seo-pn" aria-label="上下篇题解">
+  <a class="seo-pn-item" href="/p/2361/"><span class="seo-pn-label">← 上一篇</span><span class="seo-pn-title">2361 图书管理</span></a>
+  <a class="seo-pn-item seo-pn-next" href="/p/2363/"><span class="seo-pn-label">下一篇 →</span><span class="seo-pn-title">2363 书号管理</span></a>
+</nav>
+
+<section class="seo-related">
+  <h2 class="seo-section-title">相关题解</h2>
+  <ul class="seo-problem-list">
+  <li><a href="/p/1915/"><span class="seo-plist-id">1915</span><span class="seo-plist-title">子串判重</span><span class="seo-plist-diff">入门</span></a></li>
+  <li><a href="/p/2337/"><span class="seo-plist-id">2337</span><span class="seo-plist-title">字符串匹配</span><span class="seo-plist-diff">入门</span></a></li>
+  <li><a href="/p/2360/"><span class="seo-plist-id">2360</span><span class="seo-plist-title">最多子串重复次数</span><span class="seo-plist-diff">入门</span></a></li>
+</ul>
+</section>
+</main>
+<footer class="seo-footer">© 2026 章老师的OJ题解站 · 信奥赛教练的题解合集</footer>
+</body>
+</html>

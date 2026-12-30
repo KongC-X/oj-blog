@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>P1807 最长路 题解 - 章老师的OJ题解站</title>
+<meta name="description" content="设 为有 个顶点的带权有向无环图， 中各顶点的编号为 到 ，请设计算法，计算图 中 间的最长路径。">
+<link rel="canonical" href="https://zymojblog.top/p/P1807/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="章老师的OJ题解站">
+<meta property="og:title" content="P1807 最长路 题解 - 章老师的OJ题解站">
+<meta property="og:description" content="设 为有 个顶点的带权有向无环图， 中各顶点的编号为 到 ，请设计算法，计算图 中 间的最长路径。">
+<meta property="og:url" content="https://zymojblog.top/p/P1807/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="P1807 最长路 题解 - 章老师的OJ题解站">
+<meta name="twitter:description" content="设 为有 个顶点的带权有向无环图， 中各顶点的编号为 到 ，请设计算法，计算图 中 间的最长路径。">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="stylesheet" href="/vendor/github-dark.min.css">
+<link rel="stylesheet" href="/css/style.css?v=20261104e">
+<link rel="stylesheet" href="/vendor/katex/katex.min.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"P1807 最长路","headline":"P1807 最长路 题解","description":"设 为有 个顶点的带权有向无环图， 中各顶点的编号为 到 ，请设计算法，计算图 中 间的最长路径。","url":"https://zymojblog.top/p/P1807/","inLanguage":"zh-CN","educationalLevel":"普及","learningResourceType":"题解","about":"动态规划 DP、图论、NOI 导刊、广度优先搜索 BFS、拓扑排序、最短路","isPartOf":{"@type":"WebSite","name":"章老师的OJ题解站","url":"https://zymojblog.top"},"author":{"@type":"Person","name":"章老师"}}</script>
+</head>
+<body>
+<a class="skip-link" href="#seoMain">跳到主要内容</a>
+<header class="seo-header">
+  <a class="seo-logo" href="/">章老师的OJ题解站</a>
+  <nav class="seo-nav">
+    <a href="/#/">全部题解</a>
+    <a href="/tags/">标签分类</a>
+    <a href="/#/about">关于</a>
+  </nav>
+</header>
+<main class="seo-main" id="seoMain">
+<div class="seo-crumb">
+  <a href="/">首页</a> /
+  <a href="/#/">洛谷</a>
+  / <a href="/d/luogu/puji/">普及</a>
+  / <span>P1807</span>
+</div>
+<h1 class="seo-title">P1807 最长路</h1>
+<div class="seo-meta">
+  <span class="seo-badge seo-badge-source">洛谷</span>
+  <span class="seo-badge">普及</span>
+</div>
+<div class="seo-tags"><a class="seo-tag" href="/tag/%E5%8A%A8%E6%80%81%E8%A7%84%E5%88%92-DP/">动态规划 DP</a><a class="seo-tag" href="/tag/%E5%9B%BE%E8%AE%BA/">图论</a><a class="seo-tag" href="/tag/NOI-%E5%AF%BC%E5%88%8A/">NOI 导刊</a><a class="seo-tag" href="/tag/%E5%B9%BF%E5%BA%A6%E4%BC%98%E5%85%88%E6%90%9C%E7%B4%A2-BFS/">广度优先搜索 BFS</a><a class="seo-tag" href="/tag/%E6%8B%93%E6%89%91%E6%8E%92%E5%BA%8F/">拓扑排序</a><a class="seo-tag" href="/tag/%E6%9C%80%E7%9F%AD%E8%B7%AF/">最短路</a></div>
+<article class="markdown-body seo-article">
+<h1>P1807 最长路</h1>
+<blockquote>
+<p><strong>洛谷</strong> | 普及 | C++14 | 提交时间: 2026-12-13</p>
+</blockquote>
+<p><strong>算法标签</strong>：<code>动态规划 DP</code>、<code>图论</code>、<code>NOI 导刊</code>、<code>广度优先搜索 BFS</code>、<code>拓扑排序</code>、<code>最短路</code></p>
+<h2>题目描述</h2>
+<p>设 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi></mrow><annotation encoding="application/x-tex">G</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal">G</span></span></span></span> 为有 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span> 个顶点的带权有向无环图，<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi></mrow><annotation encoding="application/x-tex">G</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal">G</span></span></span></span> 中各顶点的编号为 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn></mrow><annotation encoding="application/x-tex">1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span> 到 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span>，请设计算法，计算图 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi></mrow><annotation encoding="application/x-tex">G</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal">G</span></span></span></span> 中 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo separator="true">,</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">1, n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8389em;vertical-align:-0.1944em;"></span><span class="mord">1</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">n</span></span></span></span> 间的最长路径。</p>
+<h2>输入格式</h2>
+<p>输入的第一行有两个整数，分别代表图的点数 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span> 和边数 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi></mrow><annotation encoding="application/x-tex">m</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">m</span></span></span></span>。</p>
+<p>第 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn></mrow><annotation encoding="application/x-tex">2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">2</span></span></span></span> 到第 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mi>m</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(m + 1)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord mathnormal">m</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1</span><span class="mclose">)</span></span></span></span> 行，每行 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn></mrow><annotation encoding="application/x-tex">3</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">3</span></span></span></span> 个整数 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo separator="true">,</mo><mi>v</mi><mo separator="true">,</mo><mi>w</mi></mrow><annotation encoding="application/x-tex">u, v, w</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">u</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">v</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0269em;">w</span></span></span></span>（<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>&lt;</mo><mi>v</mi></mrow><annotation encoding="application/x-tex">u&lt;v</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.5782em;vertical-align:-0.0391em;"></span><span class="mord mathnormal">u</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">&lt;</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">v</span></span></span></span>），代表存在一条从 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi></mrow><annotation encoding="application/x-tex">u</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">u</span></span></span></span> 到  <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi></mrow><annotation encoding="application/x-tex">v</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">v</span></span></span></span> 边权为 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi></mrow><annotation encoding="application/x-tex">w</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0269em;">w</span></span></span></span> 的边。</p>
+<h2>输出格式</h2>
+<p>输出一行一个整数，代表 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn></mrow><annotation encoding="application/x-tex">1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span> 到 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span> 的最长路。</p>
+<p>若 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn></mrow><annotation encoding="application/x-tex">1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span> 无法到达 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span>，请输出 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">-1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">−</span><span class="mord">1</span></span></span></span>。</p>
+<h2>样例</h2>
+<p><strong>样例输入 #1</strong></p>
+<pre><code class="hljs language-cpp"><span class="hljs-number">2</span> <span class="hljs-number">1</span>
+<span class="hljs-number">1</span> <span class="hljs-number">2</span> <span class="hljs-number">1</span>```
+
+**样例输出 #<span class="hljs-number">1</span>**</code></pre><p>1```</p>
+<h2>AC 代码</h2>
+<pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
+
+<span class="hljs-type">const</span> <span class="hljs-type">int</span> MAXN = <span class="hljs-number">1510</span>;      <span class="hljs-comment">// 最大点数（多开 10 个）</span>
+<span class="hljs-type">const</span> <span class="hljs-type">int</span> MAXM = <span class="hljs-number">50010</span>;     <span class="hljs-comment">// 最大边数（多开 10 个）</span>
+<span class="hljs-type">const</span> <span class="hljs-type">long</span> <span class="hljs-type">long</span> NEG = <span class="hljs-number">-1e18</span>; <span class="hljs-comment">// 表示不可达</span>
+
+<span class="hljs-keyword">struct</span> <span class="hljs-title class_">edge</span> {
+    <span class="hljs-type">int</span> from, to, next, len;   <span class="hljs-comment">// 起点、终点、下一条边、边权</span>
+} a[MAXM];
+
+<span class="hljs-type">int</span> pre[MAXN];     <span class="hljs-comment">// pre[x]: 以 x 为起点的最新一条边的编号</span>
+<span class="hljs-type">int</span> k = <span class="hljs-number">0</span>;         <span class="hljs-comment">// 边计数器</span>
+<span class="hljs-type">int</span> n, m;
+<span class="hljs-type">long</span> <span class="hljs-type">long</span> f[MAXN]; <span class="hljs-comment">// f[i]: 从 1 到 i 的最长路径长度</span>
+
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">add</span><span class="hljs-params">(<span class="hljs-type">int</span> x, <span class="hljs-type">int</span> y, <span class="hljs-type">int</span> l)</span> </span>{
+    k++;
+    a[k].from = x;
+    a[k].to = y;
+    a[k].len = l;
+    a[k].next = pre[x];
+    pre[x] = k;
+}
+
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span> </span>{
+    <span class="hljs-comment">/*
+     * ======================================================================
+     * 题目：P1807 最长路
+     *
+     * 题意：
+     *   有向无环图，n 个点 m 条边，边权可能为负。
+     *   求从 1 到 n 的最长路径长度。
+     *   若 1 无法到达 n，输出 -1。
+     *
+     * ======================================================================
+     * 【动态规划设计】（DAG 最长路）
+     *
+     * 一、状态定义
+     *   f[i] 表示从 1 号点到 i 号点的最长路径长度。
+     *
+     * 二、状态转移方程
+     *   对每条有向边 u -&gt; v，边权为 w：
+     *
+     *        f[v] = max(f[v], f[u] + w)
+     *
+     *   含义：所有到达 u 的路径，都可以再走边 u -&gt; v 到达 v，
+     *         路径长度增加 w。
+     *
+     * 三、初始条件
+     *   f[1] = 0（起点到自己的路径长度为 0）。
+     *   其余 f[i] = NEG（不可达）。
+     *
+     * 四、为什么可以按编号从小到大直接 DP
+     *   题目保证每条边 u -&gt; v 都有 u &lt; v，
+     *   所以编号本身就是 DAG 的拓扑序。
+     *   按 i = 1..n 处理时，所有指向 i 的边都来自更小的点，
+     *   f[i] 已经最终确定，可以直接用它去松弛出边。
+     *
+     * 五、最终答案
+     *   若 f[n] 仍为 NEG，说明 1 无法到达 n，输出 -1；
+     *   否则输出 f[n]。
+     *
+     * 六、复杂度
+     *   每个点遍历一次出边，每条边松弛一次。
+     *   时间复杂度 O(n + m)，空间复杂度 O(n + m)。
+     *   n ≤ 1500, m ≤ 5×10^4，完全可行。
+     * ======================================================================
+     */</span>
+
+    <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d%d&quot;</span>, &amp;n, &amp;m);
+
+    <span class="hljs-comment">// 建图（有向边 u -&gt; v）</span>
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i &lt;= m; i++) {
+        <span class="hljs-type">int</span> u, v, w;   <span class="hljs-comment">// u: 起点, v: 终点, w: 边权</span>
+        <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d%d%d&quot;</span>, &amp;u, &amp;v, &amp;w);
+        <span class="hljs-built_in">add</span>(u, v, w);
+    }
+
+    <span class="hljs-comment">// 初始化：只有起点 1 可达，距离为 0</span>
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i &lt;= n; i++) {
+        f[i] = NEG;
+    }
+    f[<span class="hljs-number">1</span>] = <span class="hljs-number">0</span>;
+
+    <span class="hljs-comment">// 按编号从小到大 DP（编号就是拓扑序）</span>
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> u = <span class="hljs-number">1</span>; u &lt;= n; u++) {
+        <span class="hljs-keyword">if</span> (f[u] == NEG) <span class="hljs-keyword">continue</span>;   <span class="hljs-comment">// 不可达，无法松弛</span>
+
+        <span class="hljs-comment">// 遍历 u 的所有出边，用 f[u] 去更新 f[v]</span>
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> j = pre[u]; j != <span class="hljs-number">0</span>; j = a[j].next) {
+            <span class="hljs-type">int</span> v = a[j].to;
+            <span class="hljs-type">int</span> w = a[j].len;
+
+            f[v] = <span class="hljs-built_in">max</span>(f[v], f[u] + w);
+        }
+    }
+
+    <span class="hljs-comment">// 输出答案</span>
+    <span class="hljs-keyword">if</span> (f[n] == NEG) {
+        <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;-1\n&quot;</span>);
+    } <span class="hljs-keyword">else</span> {
+        <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%lld\n&quot;</span>, f[n]);
+    }
+
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
+}</code></pre>
+</article>
+<div class="seo-cta">
+  <a href="/#/post/P1807">在交互版中打开</a>
+  <span>支持站内搜索、标签筛选、代码复制</span>
+</div>
+
+<nav class="seo-pn" aria-label="上下篇题解">
+  <a class="seo-pn-item" href="/p/P1803/"><span class="seo-pn-label">← 上一篇</span><span class="seo-pn-title">P1803 凌乱的yyy / 线段覆盖</span></a>
+  <a class="seo-pn-item seo-pn-next" href="/p/P1809/"><span class="seo-pn-label">下一篇 →</span><span class="seo-pn-title">P1809 过河问题</span></a>
+</nav>
+
+<section class="seo-related">
+  <h2 class="seo-section-title">相关题解</h2>
+  <ul class="seo-problem-list">
+  <li><a href="/p/P1002/"><span class="seo-plist-id">P1002</span><span class="seo-plist-title">[NOIP 2002 普及组] 过河卒</span><span class="seo-plist-diff">普及-</span></a></li>
+  <li><a href="/p/P1019/"><span class="seo-plist-id">P1019</span><span class="seo-plist-title">[NOIP 2000 提高组] 单词接龙（疑似错题）</span><span class="seo-plist-diff">普及</span></a></li>
+  <li><a href="/p/P1025/"><span class="seo-plist-id">P1025</span><span class="seo-plist-title">[NOIP 2001 提高组] 数的划分</span><span class="seo-plist-diff">普及</span></a></li>
+</ul>
+</section>
+</main>
+<footer class="seo-footer">© 2026 章老师的OJ题解站 · 信奥赛教练的题解合集</footer>
+</body>
+</html>

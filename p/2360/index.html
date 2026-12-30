@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2360 最多子串重复次数 题解 - 章老师的OJ题解站</title>
+<meta name="description" content="给定若干个长度 的字符串，询问每个字符串最多是由多少个相同的子字符串重复连接而成的。如： 则最多有 个 连接而成。">
+<link rel="canonical" href="https://zymojblog.top/p/2360/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="章老师的OJ题解站">
+<meta property="og:title" content="2360 最多子串重复次数 题解 - 章老师的OJ题解站">
+<meta property="og:description" content="给定若干个长度 的字符串，询问每个字符串最多是由多少个相同的子字符串重复连接而成的。如： 则最多有 个 连接而成。">
+<meta property="og:url" content="https://zymojblog.top/p/2360/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="2360 最多子串重复次数 题解 - 章老师的OJ题解站">
+<meta name="twitter:description" content="给定若干个长度 的字符串，询问每个字符串最多是由多少个相同的子字符串重复连接而成的。如： 则最多有 个 连接而成。">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="stylesheet" href="/vendor/github-dark.min.css">
+<link rel="stylesheet" href="/css/style.css?v=20261104e">
+<link rel="stylesheet" href="/vendor/katex/katex.min.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"2360 最多子串重复次数","headline":"2360 最多子串重复次数 题解","description":"给定若干个长度 的字符串，询问每个字符串最多是由多少个相同的子字符串重复连接而成的。如： 则最多有 个 连接而成。","url":"https://zymojblog.top/p/2360/","inLanguage":"zh-CN","educationalLevel":"入门","learningResourceType":"题解","about":"哈希、KMP","isPartOf":{"@type":"WebSite","name":"章老师的OJ题解站","url":"https://zymojblog.top"},"author":{"@type":"Person","name":"章老师"}}</script>
+</head>
+<body>
+<a class="skip-link" href="#seoMain">跳到主要内容</a>
+<header class="seo-header">
+  <a class="seo-logo" href="/">章老师的OJ题解站</a>
+  <nav class="seo-nav">
+    <a href="/#/">全部题解</a>
+    <a href="/tags/">标签分类</a>
+    <a href="/#/about">关于</a>
+  </nav>
+</header>
+<main class="seo-main" id="seoMain">
+<div class="seo-crumb">
+  <a href="/">首页</a> /
+  <a href="/#/">东方博宜</a>
+  / <a href="/d/dfboy/rumen/">入门</a>
+  / <span>2360</span>
+</div>
+<h1 class="seo-title">2360 最多子串重复次数</h1>
+<div class="seo-meta">
+  <span class="seo-badge seo-badge-source">东方博宜</span>
+  <span class="seo-badge">入门</span>
+</div>
+<div class="seo-tags"><a class="seo-tag" href="/tag/%E5%93%88%E5%B8%8C/">哈希</a><a class="seo-tag" href="/tag/KMP/">KMP</a></div>
+<article class="markdown-body seo-article">
+<h1>2360 - 最多子串重复次数</h1>
+<h2>题目描述</h2>
+<p>给定若干个长度 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>≤</mo><msup><mn>10</mn><mn>6</mn></msup></mrow><annotation encoding="application/x-tex">≤10^6</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7719em;vertical-align:-0.136em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8141em;"></span><span class="mord">1</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">6</span></span></span></span></span></span></span></span></span></span></span> 的字符串，询问每个字符串最多是由多少个相同的子字符串重复连接而成的。如：<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mi>b</mi><mi>a</mi><mi>b</mi><mi>a</mi><mi>b</mi></mrow><annotation encoding="application/x-tex">ababab</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal">ababab</span></span></span></span> 则最多有 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn></mrow><annotation encoding="application/x-tex">3</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">3</span></span></span></span> 个 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mi>b</mi></mrow><annotation encoding="application/x-tex">ab</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal">ab</span></span></span></span> 连接而成。</p>
+<h2>输入</h2>
+<p>输入若干行（所有行的字符串的长度之和<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>≤</mo><msup><mn>10</mn><mn>7</mn></msup></mrow><annotation encoding="application/x-tex">≤10^7</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7719em;vertical-align:-0.136em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8141em;"></span><span class="mord">1</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">7</span></span></span></span></span></span></span></span></span></span></span>），每行有一个字符串，字符串仅含英语小写字母。特别的，字符串可能为 <code>.</code> 即一个半角句号，此时输入结束。</p>
+<h2>输出</h2>
+<p>对于每行输入，输出一个整数，代表计算的结果。</p>
+<h2>AC代码</h2>
+<pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
+
+<span class="hljs-keyword">typedef</span> <span class="hljs-type">unsigned</span> <span class="hljs-type">long</span> <span class="hljs-type">long</span> ull; <span class="hljs-comment">// 使用 unsigned long long 存储哈希值，防止溢出</span>
+<span class="hljs-type">const</span> <span class="hljs-type">int</span> N = <span class="hljs-number">1e6</span>+<span class="hljs-number">10</span>,P = <span class="hljs-number">131</span>;
+<span class="hljs-comment">// h[i] 表示1 ～ i 位置的字符串的哈希值</span>
+<span class="hljs-comment">// p[i] 表示 P 的 i 次方</span>
+ull h[N],p[N];
+<span class="hljs-type">char</span> s[N]; <span class="hljs-comment">// 方便从1开始存储字符串，同时速度更快，在 1e6 规模下差个几百毫秒</span>
+
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">gethash</span><span class="hljs-params">()</span></span>{
+    p[<span class="hljs-number">0</span>] = <span class="hljs-number">1</span>;
+    <span class="hljs-type">int</span> len = <span class="hljs-built_in">strlen</span>(s + <span class="hljs-number">1</span>);
+    <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i &lt;= len; i++){
+        h[i] = h[i<span class="hljs-number">-1</span>] * P + s[i];
+        p[i] = p[i<span class="hljs-number">-1</span>] * P;
+    }
+}
+
+<span class="hljs-comment">// 计算区间 [l,r] 的哈希值</span>
+<span class="hljs-function">ull <span class="hljs-title">get</span><span class="hljs-params">(<span class="hljs-type">int</span> l,<span class="hljs-type">int</span> r)</span></span>{
+    <span class="hljs-keyword">return</span> h[r] - h[l<span class="hljs-number">-1</span>] * p[r-l+<span class="hljs-number">1</span>];
+}
+
+<span class="hljs-comment">// 计算字符串可能由最长多长的子串重复得到</span>
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">getlen</span><span class="hljs-params">()</span></span>{
+    <span class="hljs-type">int</span> len = <span class="hljs-built_in">strlen</span>(s + <span class="hljs-number">1</span>);
+    <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>;i &lt;= len;i++) {
+        <span class="hljs-comment">// 如果由长度为 i 的子串重复能得到父串</span>
+        <span class="hljs-keyword">if</span>(len % i == <span class="hljs-number">0</span>) {
+            ull t = h[i];
+            <span class="hljs-type">bool</span> f = <span class="hljs-literal">true</span>;
+            <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> j = i + <span class="hljs-number">1</span>;j &lt;= len;j += i){
+                <span class="hljs-keyword">if</span>(<span class="hljs-built_in">get</span>(j,j+i<span class="hljs-number">-1</span>) != t){
+                    f = <span class="hljs-literal">false</span>;
+                    <span class="hljs-keyword">break</span>;
+                }
+            }
+            <span class="hljs-keyword">if</span>(f){
+                <span class="hljs-keyword">return</span> len/i;
+            }
+        }
+    }
+}
+
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span> </span>{
+    <span class="hljs-keyword">while</span>(<span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%s&quot;</span>,s + <span class="hljs-number">1</span>) &amp;&amp; s[<span class="hljs-number">1</span>] != <span class="hljs-string">&#x27;.&#x27;</span>) {
+        <span class="hljs-built_in">gethash</span>(); <span class="hljs-comment">// 计算字符串s的哈希值</span>
+        <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%d\n&quot;</span>,<span class="hljs-built_in">getlen</span>());
+    }
+}</code></pre>
+</article>
+<div class="seo-cta">
+  <a href="/#/post/2360">在交互版中打开</a>
+  <span>支持站内搜索、标签筛选、代码复制</span>
+</div>
+
+<nav class="seo-pn" aria-label="上下篇题解">
+  <a class="seo-pn-item" href="/p/2358/"><span class="seo-pn-label">← 上一篇</span><span class="seo-pn-title">2358 A+B 问题</span></a>
+  <a class="seo-pn-item seo-pn-next" href="/p/2361/"><span class="seo-pn-label">下一篇 →</span><span class="seo-pn-title">2361 图书管理</span></a>
+</nav>
+
+<section class="seo-related">
+  <h2 class="seo-section-title">相关题解</h2>
+  <ul class="seo-problem-list">
+  <li><a href="/p/1915/"><span class="seo-plist-id">1915</span><span class="seo-plist-title">子串判重</span><span class="seo-plist-diff">入门</span></a></li>
+  <li><a href="/p/2337/"><span class="seo-plist-id">2337</span><span class="seo-plist-title">字符串匹配</span><span class="seo-plist-diff">入门</span></a></li>
+  <li><a href="/p/2362/"><span class="seo-plist-id">2362</span><span class="seo-plist-title">前缀和后缀</span><span class="seo-plist-diff">入门</span></a></li>
+</ul>
+</section>
+</main>
+<footer class="seo-footer">© 2026 章老师的OJ题解站 · 信奥赛教练的题解合集</footer>
+</body>
+</html>

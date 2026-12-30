@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>P2725 [USACO3.1] 邮票 Stamps 题解 - 章老师的OJ题解站</title>
+<meta name="description" content="给定 种邮票的面值（每种邮票的数量无限）和一个上限 —— 表示信封上最多能够贴 张邮票。请求出最大的正整数 ，满足从 到 的每一个整数面值，都可以用不超过 张邮票组合出来。">
+<link rel="canonical" href="https://zymojblog.top/p/P2725/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="章老师的OJ题解站">
+<meta property="og:title" content="P2725 [USACO3.1] 邮票 Stamps 题解 - 章老师的OJ题解站">
+<meta property="og:description" content="给定 种邮票的面值（每种邮票的数量无限）和一个上限 —— 表示信封上最多能够贴 张邮票。请求出最大的正整数 ，满足从 到 的每一个整数面值，都可以用不超过 张邮票组合出来。">
+<meta property="og:url" content="https://zymojblog.top/p/P2725/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="P2725 [USACO3.1] 邮票 Stamps 题解 - 章老师的OJ题解站">
+<meta name="twitter:description" content="给定 种邮票的面值（每种邮票的数量无限）和一个上限 —— 表示信封上最多能够贴 张邮票。请求出最大的正整数 ，满足从 到 的每一个整数面值，都可以用不超过 张邮票组合出来。">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="stylesheet" href="/vendor/github-dark.min.css">
+<link rel="stylesheet" href="/css/style.css?v=20261104e">
+<link rel="stylesheet" href="/vendor/katex/katex.min.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"P2725 [USACO3.1] 邮票 Stamps","headline":"P2725 [USACO3.1] 邮票 Stamps 题解","description":"给定 种邮票的面值（每种邮票的数量无限）和一个上限 —— 表示信封上最多能够贴 张邮票。请求出最大的正整数 ，满足从 到 的每一个整数面值，都可以用不超过 张邮票组合出来。","url":"https://zymojblog.top/p/P2725/","inLanguage":"zh-CN","educationalLevel":"普及","learningResourceType":"题解","about":"模拟、动态规划 DP、搜索、贪心、USACO、背包 DP","isPartOf":{"@type":"WebSite","name":"章老师的OJ题解站","url":"https://zymojblog.top"},"author":{"@type":"Person","name":"章老师"}}</script>
+</head>
+<body>
+<a class="skip-link" href="#seoMain">跳到主要内容</a>
+<header class="seo-header">
+  <a class="seo-logo" href="/">章老师的OJ题解站</a>
+  <nav class="seo-nav">
+    <a href="/#/">全部题解</a>
+    <a href="/tags/">标签分类</a>
+    <a href="/#/about">关于</a>
+  </nav>
+</header>
+<main class="seo-main" id="seoMain">
+<div class="seo-crumb">
+  <a href="/">首页</a> /
+  <a href="/#/">洛谷</a>
+  / <a href="/d/luogu/puji/">普及</a>
+  / <span>P2725</span>
+</div>
+<h1 class="seo-title">P2725 [USACO3.1] 邮票 Stamps</h1>
+<div class="seo-meta">
+  <span class="seo-badge seo-badge-source">洛谷</span>
+  <span class="seo-badge">普及</span>
+</div>
+<div class="seo-tags"><a class="seo-tag" href="/tag/%E6%A8%A1%E6%8B%9F/">模拟</a><a class="seo-tag" href="/tag/%E5%8A%A8%E6%80%81%E8%A7%84%E5%88%92-DP/">动态规划 DP</a><a class="seo-tag" href="/tag/%E6%90%9C%E7%B4%A2/">搜索</a><a class="seo-tag" href="/tag/%E8%B4%AA%E5%BF%83/">贪心</a><a class="seo-tag" href="/tag/USACO/">USACO</a><a class="seo-tag" href="/tag/%E8%83%8C%E5%8C%85-DP/">背包 DP</a></div>
+<article class="markdown-body seo-article">
+<h1>P2725 [USACO3.1] 邮票 Stamps</h1>
+<blockquote>
+<p><strong>洛谷</strong> | 普及 | C++14 | 提交时间: 2026-11-26</p>
+</blockquote>
+<p><strong>算法标签</strong>：<code>模拟</code>、<code>动态规划 DP</code>、<code>搜索</code>、<code>贪心</code>、<code>USACO</code>、<code>背包 DP</code></p>
+<h2>题目描述</h2>
+<p>给定 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span> 种邮票的面值（每种邮票的数量无限）和一个上限 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span></span></span></span> —— 表示信封上最多能够贴 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span></span></span></span> 张邮票。请求出最大的正整数 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi></mrow><annotation encoding="application/x-tex">m</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">m</span></span></span></span>，满足从 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn></mrow><annotation encoding="application/x-tex">1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span> 到 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi></mrow><annotation encoding="application/x-tex">m</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">m</span></span></span></span> 的每一个整数面值，都可以用不超过 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span></span></span></span> 张邮票组合出来。</p>
+<h2>输入格式</h2>
+<p>输入的第一行是两个整数，分别代表贴邮票的张数上限 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span></span></span></span> 和邮票的面值种数 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span>。</p>
+<p>第二行到最后一行，共有 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span> 个整数，第 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi></mrow><annotation encoding="application/x-tex">i</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6595em;"></span><span class="mord mathnormal">i</span></span></span></span> 个整数代表第 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi></mrow><annotation encoding="application/x-tex">i</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6595em;"></span><span class="mord mathnormal">i</span></span></span></span> 种邮票的面值 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">a_i</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">a</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>。除最后一行外，每行恰好 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>15</mn></mrow><annotation encoding="application/x-tex">15</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">15</span></span></span></span> 个整数，最后一行包含不超过 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>15</mn></mrow><annotation encoding="application/x-tex">15</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">15</span></span></span></span> 个整数。即，输入 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">a_i</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">a</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> 时，输入文件中每 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>15</mn></mrow><annotation encoding="application/x-tex">15</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">15</span></span></span></span> 个整数后有一个换行。</p>
+<h2>输出格式</h2>
+<p>输出一行一个整数代表 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi></mrow><annotation encoding="application/x-tex">m</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">m</span></span></span></span>。若 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi></mrow><annotation encoding="application/x-tex">m</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">m</span></span></span></span> 不存在请输出 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn></mrow><annotation encoding="application/x-tex">0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span>。</p>
+<h2>样例</h2>
+<p><strong>样例输入 #1</strong></p>
+<pre><code class="hljs language-cpp"><span class="hljs-number">5</span> <span class="hljs-number">2</span>
+<span class="hljs-number">1</span> <span class="hljs-number">3</span>```
+
+**样例输出 #<span class="hljs-number">1</span>**</code></pre><p>13```</p>
+<h2>AC 代码</h2>
+<pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span>
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
+
+<span class="hljs-type">int</span> x[<span class="hljs-number">105</span>];                   <span class="hljs-comment">// 邮票面值</span>
+<span class="hljs-type">int</span> dp[<span class="hljs-number">2000005</span>];<span class="hljs-comment">// dp[i] 表示组成邮资 i 需要的最少邮票张数</span>
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span> </span>{
+    ios::<span class="hljs-built_in">sync_with_stdio</span>(<span class="hljs-literal">false</span>);
+    cin.<span class="hljs-built_in">tie</span>(<span class="hljs-number">0</span>);
+
+    <span class="hljs-type">int</span> n, m;                     <span class="hljs-comment">// n: 最多贴的邮票张数, m: 邮票种数</span>
+    cin &gt;&gt; n &gt;&gt; m;
+
+    <span class="hljs-type">int</span> maxv = <span class="hljs-number">0</span>;                 <span class="hljs-comment">// 最大面值</span>
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i &lt; m; i++) {
+        cin &gt;&gt; x[i];
+        <span class="hljs-keyword">if</span> (x[i] &gt; maxv) maxv = x[i];
+    }
+
+    <span class="hljs-type">int</span> maxVal = n * maxv;        <span class="hljs-comment">// 可能组成的最大邮资</span>
+    <span class="hljs-type">const</span> <span class="hljs-type">int</span> INF = n + <span class="hljs-number">1</span>;        <span class="hljs-comment">// 不可达标记</span>
+               
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i &lt;= maxVal; i++) dp[i] = INF;
+    dp[<span class="hljs-number">0</span>] = <span class="hljs-number">0</span>;
+
+    <span class="hljs-comment">// 完全背包：每种邮票可用多次，总张数不超过 n</span>
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i &lt; m; i++) {
+        <span class="hljs-type">int</span> v = x[i];
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> j = v; j &lt;= maxVal; j++) {
+            <span class="hljs-keyword">if</span> (dp[j - v] + <span class="hljs-number">1</span> &lt; dp[j]) {
+                dp[j] = dp[j - v] + <span class="hljs-number">1</span>;
+            }
+        }
+    }
+
+    <span class="hljs-comment">// 从 1 开始检查连续可组成的邮资</span>
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i &lt;= maxVal; i++) {
+        <span class="hljs-keyword">if</span> (dp[i] &gt; n) {          <span class="hljs-comment">// 需要张数超过 n，无法组成</span>
+            cout &lt;&lt; i - <span class="hljs-number">1</span> &lt;&lt; <span class="hljs-string">&#x27;\n&#x27;</span>;
+            <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
+        }
+    }
+
+    <span class="hljs-comment">// 所有 1..maxVal 都可组成</span>
+    cout &lt;&lt; maxVal &lt;&lt; <span class="hljs-string">&#x27;\n&#x27;</span>;
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
+}</code></pre>
+</article>
+<div class="seo-cta">
+  <a href="/#/post/P2725">在交互版中打开</a>
+  <span>支持站内搜索、标签筛选、代码复制</span>
+</div>
+
+<nav class="seo-pn" aria-label="上下篇题解">
+  <a class="seo-pn-item" href="/p/P2708/"><span class="seo-pn-label">← 上一篇</span><span class="seo-pn-title">P2708 硬币翻转</span></a>
+  <a class="seo-pn-item seo-pn-next" href="/p/P2731/"><span class="seo-pn-label">下一篇 →</span><span class="seo-pn-title">P2731 [USACO3.3] 骑马修栅栏 Riding the Fences</span></a>
+</nav>
+
+<section class="seo-related">
+  <h2 class="seo-section-title">相关题解</h2>
+  <ul class="seo-problem-list">
+  <li><a href="/p/P1001/"><span class="seo-plist-id">P1001</span><span class="seo-plist-title">A+B Problem</span><span class="seo-plist-diff">入门</span></a></li>
+  <li><a href="/p/P1003/"><span class="seo-plist-id">P1003</span><span class="seo-plist-title">[NOIP 2011 提高组] 铺地毯</span><span class="seo-plist-diff">普及-</span></a></li>
+  <li><a href="/p/P1007/"><span class="seo-plist-id">P1007</span><span class="seo-plist-title">独木桥</span><span class="seo-plist-diff">普及</span></a></li>
+</ul>
+</section>
+</main>
+<footer class="seo-footer">© 2026 章老师的OJ题解站 · 信奥赛教练的题解合集</footer>
+</body>
+</html>

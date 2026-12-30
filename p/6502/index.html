@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>6502 连续亮灯（lights） 题解 - 章老师的OJ题解站</title>
+<meta name="description" content="一排灯用长度为 的序列表示， 表示亮灯， 表示灭灯。 你可以将至多 盏灭灯点亮。求操作后，最长连续亮灯段的长度。如果没有亮灯，输出 。">
+<link rel="canonical" href="https://zymojblog.top/p/6502/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="章老师的OJ题解站">
+<meta property="og:title" content="6502 连续亮灯（lights） 题解 - 章老师的OJ题解站">
+<meta property="og:description" content="一排灯用长度为 的序列表示， 表示亮灯， 表示灭灯。 你可以将至多 盏灭灯点亮。求操作后，最长连续亮灯段的长度。如果没有亮灯，输出 。">
+<meta property="og:url" content="https://zymojblog.top/p/6502/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="6502 连续亮灯（lights） 题解 - 章老师的OJ题解站">
+<meta name="twitter:description" content="一排灯用长度为 的序列表示， 表示亮灯， 表示灭灯。 你可以将至多 盏灭灯点亮。求操作后，最长连续亮灯段的长度。如果没有亮灯，输出 。">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="stylesheet" href="/vendor/github-dark.min.css">
+<link rel="stylesheet" href="/css/style.css?v=20261104e">
+<link rel="stylesheet" href="/vendor/katex/katex.min.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"6502 连续亮灯（lights）","headline":"6502 连续亮灯（lights） 题解","description":"一排灯用长度为 的序列表示， 表示亮灯， 表示灭灯。 你可以将至多 盏灭灯点亮。求操作后，最长连续亮灯段的长度。如果没有亮灯，输出 。","url":"https://zymojblog.top/p/6502/","inLanguage":"zh-CN","educationalLevel":"入门","learningResourceType":"题解","about":"双指针、尺取法","isPartOf":{"@type":"WebSite","name":"章老师的OJ题解站","url":"https://zymojblog.top"},"author":{"@type":"Person","name":"章老师"}}</script>
+</head>
+<body>
+<a class="skip-link" href="#seoMain">跳到主要内容</a>
+<header class="seo-header">
+  <a class="seo-logo" href="/">章老师的OJ题解站</a>
+  <nav class="seo-nav">
+    <a href="/#/">全部题解</a>
+    <a href="/tags/">标签分类</a>
+    <a href="/#/about">关于</a>
+  </nav>
+</header>
+<main class="seo-main" id="seoMain">
+<div class="seo-crumb">
+  <a href="/">首页</a> /
+  <a href="/#/">东方博宜</a>
+  / <a href="/d/dfboy/rumen/">入门</a>
+  / <span>6502</span>
+</div>
+<h1 class="seo-title">6502 连续亮灯（lights）</h1>
+<div class="seo-meta">
+  <span class="seo-badge seo-badge-source">东方博宜</span>
+  <span class="seo-badge">入门</span>
+</div>
+<div class="seo-tags"><a class="seo-tag" href="/tag/%E5%8F%8C%E6%8C%87%E9%92%88/">双指针</a><a class="seo-tag" href="/tag/%E5%B0%BA%E5%8F%96%E6%B3%95/">尺取法</a></div>
+<article class="markdown-body seo-article">
+<h1>6502 - 连续亮灯（lights）</h1>
+<h2>题目描述</h2>
+<p>一排灯用长度为 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span> 的序列表示，<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn></mrow><annotation encoding="application/x-tex">1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span> 表示亮灯，<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn></mrow><annotation encoding="application/x-tex">0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span> 表示灭灯。</p>
+<p>你可以将<strong>至多 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span></span></span></span> 盏灭灯点亮</strong>。求操作后，<strong>最长连续亮灯段</strong>的长度。如果没有亮灯，输出 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn></mrow><annotation encoding="application/x-tex">0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span>。</p>
+<h2>输入</h2>
+<p>第一行输入两个整数 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo separator="true">,</mo><mi>k</mi></mrow><annotation encoding="application/x-tex">n,k</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">n</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span></span></span></span>。第二行输入 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span> 个整数 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mn>1</mn></msub><mo separator="true">,</mo><msub><mi>a</mi><mn>2</mn></msub><mo separator="true">,</mo><mo>…</mo><mo separator="true">,</mo><msub><mi>a</mi><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">a_1,a_2,\ldots,a_n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal">a</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">a</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner">…</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">a</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">n</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>，表示每盏灯的状态。</p>
+<h2>输出</h2>
+<p>输出一个整数，表示最长连续亮灯段的长度。</p>
+<h2>AC代码</h2>
+<pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
+
+<span class="hljs-type">const</span> <span class="hljs-type">int</span> N = <span class="hljs-number">1e5</span> + <span class="hljs-number">10</span>;
+<span class="hljs-type">int</span> a[N];<span class="hljs-comment">//存储每盏灯的状态</span>
+<span class="hljs-type">int</span> n, k, l, r, s, ans;<span class="hljs-comment">//s：区间中0的个数</span>
+
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span> </span>{
+    cin &gt;&gt; n &gt;&gt; k;
+    <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i &lt;= n; i++) cin &gt;&gt; a[i];
+
+    <span class="hljs-comment">//不能点亮任何灯，直接找最长连续1段</span>
+    <span class="hljs-keyword">if</span>(k == <span class="hljs-number">0</span>) {
+        s = <span class="hljs-number">0</span>;
+        <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i &lt;= n; i++) {
+            <span class="hljs-keyword">if</span>(a[i] == <span class="hljs-number">1</span>) s++;
+            <span class="hljs-keyword">else</span> s = <span class="hljs-number">0</span>;
+            ans = <span class="hljs-built_in">max</span>(ans, s);
+        }
+        cout &lt;&lt; ans;
+        <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
+    }
+
+    <span class="hljs-comment">//给区间初始化，默认放入第1盏灯</span>
+    l = <span class="hljs-number">1</span>, r = <span class="hljs-number">1</span>;
+    s = (a[<span class="hljs-number">1</span>] == <span class="hljs-number">0</span>);
+
+    <span class="hljs-keyword">while</span>(l &lt;= n &amp;&amp; r &lt;= n) {
+        <span class="hljs-comment">//下一个位置没有越界，且加入后0的个数不超过k</span>
+        <span class="hljs-keyword">while</span>(r + <span class="hljs-number">1</span> &lt;= n &amp;&amp; s + (a[r + <span class="hljs-number">1</span>] == <span class="hljs-number">0</span>) &lt;= k) {
+            r++;
+            <span class="hljs-keyword">if</span>(a[r] == <span class="hljs-number">0</span>) s++;
+        }
+
+        ans = <span class="hljs-built_in">max</span>(ans, r - l + <span class="hljs-number">1</span>);
+
+        <span class="hljs-comment">//移动l之前，先移除第l盏灯的影响</span>
+        <span class="hljs-keyword">if</span>(a[l] == <span class="hljs-number">0</span>) s--;
+        l++;
+    }
+
+    cout &lt;&lt; ans;
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
+}</code></pre>
+</article>
+<div class="seo-cta">
+  <a href="/#/post/6502">在交互版中打开</a>
+  <span>支持站内搜索、标签筛选、代码复制</span>
+</div>
+
+<nav class="seo-pn" aria-label="上下篇题解">
+  <a class="seo-pn-item" href="/p/6333/"><span class="seo-pn-label">← 上一篇</span><span class="seo-pn-title">6333 括号序列</span></a>
+  <a class="seo-pn-item seo-pn-next" href="/p/6503/"><span class="seo-pn-label">下一篇 →</span><span class="seo-pn-title">6503 数值靠近（close）</span></a>
+</nav>
+
+<section class="seo-related">
+  <h2 class="seo-section-title">相关题解</h2>
+  <ul class="seo-problem-list">
+  <li><a href="/p/1484/"><span class="seo-plist-id">1484</span><span class="seo-plist-title">纪念品分组</span><span class="seo-plist-diff">基础</span></a></li>
+  <li><a href="/p/1537/"><span class="seo-plist-id">1537</span><span class="seo-plist-title">小 X 玩游戏(game)</span><span class="seo-plist-diff">入门</span></a></li>
+  <li><a href="/p/1769/"><span class="seo-plist-id">1769</span><span class="seo-plist-title">美食街</span><span class="seo-plist-diff">入门</span></a></li>
+</ul>
+</section>
+</main>
+<footer class="seo-footer">© 2026 章老师的OJ题解站 · 信奥赛教练的题解合集</footer>
+</body>
+</html>

@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>P10287 [GESP样题 七级] 最长不下降子序列 题解 - 章老师的OJ题解站</title>
+<meta name="description" content="小杨有个包含 个节点 条边的有向无环图，其中节点的编号为 到 。 对于编号为 的节点，其权值为 。对于图中的一条路径，根据路径上的经过节点的先后顺序可以得到一个节点权值的序列，小杨想知道图中所有可能序列中最长不下降子序列的最大长度。 注：给定一个序列 ，其最长不下降子序列 是原序列中的如下子序列：…">
+<link rel="canonical" href="https://zymojblog.top/p/P10287/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="章老师的OJ题解站">
+<meta property="og:title" content="P10287 [GESP样题 七级] 最长不下降子序列 题解 - 章老师的OJ题解站">
+<meta property="og:description" content="小杨有个包含 个节点 条边的有向无环图，其中节点的编号为 到 。 对于编号为 的节点，其权值为 。对于图中的一条路径，根据路径上的经过节点的先后顺序可以得到一个节点权值的序列，小杨想知道图中所有可能序列中最长不下降子序列的最大长度。 注：给定一个序列 ，其最长不下降子序列 是原序列中的如下子序列：…">
+<meta property="og:url" content="https://zymojblog.top/p/P10287/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="P10287 [GESP样题 七级] 最长不下降子序列 题解 - 章老师的OJ题解站">
+<meta name="twitter:description" content="小杨有个包含 个节点 条边的有向无环图，其中节点的编号为 到 。 对于编号为 的节点，其权值为 。对于图中的一条路径，根据路径上的经过节点的先后顺序可以得到一个节点权值的序列，小杨想知道图中所有可能序列中最长不下降子序列的最大长度。 注：给定一个序列 ，其最长不下降子序列 是原序列中的如下子序列：…">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="stylesheet" href="/vendor/github-dark.min.css">
+<link rel="stylesheet" href="/css/style.css?v=20261104e">
+<link rel="stylesheet" href="/vendor/katex/katex.min.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"P10287 [GESP样题 七级] 最长不下降子序列","headline":"P10287 [GESP样题 七级] 最长不下降子序列 题解","description":"小杨有个包含 个节点 条边的有向无环图，其中节点的编号为 到 。 对于编号为 的节点，其权值为 。对于图中的一条路径，根据路径上的经过节点的先后顺序可以得到一个节点权值的序列，小杨想知道图中所有可能序列中最长不下降子序列的最大长度。 注：给定一个序列 ，其最长不下降子序列 是原序列中的如下子序列：…","url":"https://zymojblog.top/p/P10287/","inLanguage":"zh-CN","educationalLevel":"普及","learningResourceType":"题解","about":"动态规划 DP、拓扑排序、GESP","isPartOf":{"@type":"WebSite","name":"章老师的OJ题解站","url":"https://zymojblog.top"},"author":{"@type":"Person","name":"章老师"}}</script>
+</head>
+<body>
+<a class="skip-link" href="#seoMain">跳到主要内容</a>
+<header class="seo-header">
+  <a class="seo-logo" href="/">章老师的OJ题解站</a>
+  <nav class="seo-nav">
+    <a href="/#/">全部题解</a>
+    <a href="/tags/">标签分类</a>
+    <a href="/#/about">关于</a>
+  </nav>
+</header>
+<main class="seo-main" id="seoMain">
+<div class="seo-crumb">
+  <a href="/">首页</a> /
+  <a href="/#/">洛谷</a>
+  / <a href="/d/luogu/puji/">普及</a>
+  / <span>P10287</span>
+</div>
+<h1 class="seo-title">P10287 [GESP样题 七级] 最长不下降子序列</h1>
+<div class="seo-meta">
+  <span class="seo-badge seo-badge-source">洛谷</span>
+  <span class="seo-badge">普及</span>
+</div>
+<div class="seo-tags"><a class="seo-tag" href="/tag/%E5%8A%A8%E6%80%81%E8%A7%84%E5%88%92-DP/">动态规划 DP</a><a class="seo-tag" href="/tag/%E6%8B%93%E6%89%91%E6%8E%92%E5%BA%8F/">拓扑排序</a><a class="seo-tag" href="/tag/GESP/">GESP</a></div>
+<article class="markdown-body seo-article">
+<h1>P10287 [GESP样题 七级] 最长不下降子序列</h1>
+<blockquote>
+<p><strong>洛谷</strong> | 普及 | C++14 | 提交时间: 2026-12-08</p>
+</blockquote>
+<p><strong>算法标签</strong>：<code>动态规划 DP</code>、<code>拓扑排序</code>、<code>GESP</code></p>
+<h2>题目背景</h2>
+<p>对应的选择、判断题：<a href="https://ti.luogu.com.cn/problemset/1107">https://ti.luogu.com.cn/problemset/1107</a></p>
+<h2>题目描述</h2>
+<p>小杨有个包含 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span> 个节点 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi></mrow><annotation encoding="application/x-tex">m</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">m</span></span></span></span> 条边的有向无环图，其中节点的编号为 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn></mrow><annotation encoding="application/x-tex">1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span> 到 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span>。</p>
+<p>对于编号为 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi></mrow><annotation encoding="application/x-tex">i</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6595em;"></span><span class="mord mathnormal">i</span></span></span></span> 的节点，其权值为 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">A_i</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">A</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>。对于图中的一条路径，根据路径上的经过节点的先后顺序可以得到一个节点权值的序列，小杨想知道图中所有可能序列中最长不下降子序列的最大长度。</p>
+<p>注：给定一个序列 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi></mrow><annotation encoding="application/x-tex">S</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">S</span></span></span></span>，其最长不下降子序列 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>S</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup></mrow><annotation encoding="application/x-tex">S&#x27;</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7519em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0576em;">S</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7519em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">′</span></span></span></span></span></span></span></span></span></span></span></span> 是原序列中的如下子序列：整个子序列 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>S</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup></mrow><annotation encoding="application/x-tex">S&#x27;</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7519em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0576em;">S</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7519em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">′</span></span></span></span></span></span></span></span></span></span></span></span> 单调不降，并且是序列中最长的单调不降子序列。例如，给定序列 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>=</mo><mo stretchy="false">[</mo><mn>11</mn><mo separator="true">,</mo><mn>12</mn><mo separator="true">,</mo><mn>13</mn><mo separator="true">,</mo><mn>9</mn><mo separator="true">,</mo><mn>8</mn><mo separator="true">,</mo><mn>17</mn><mo separator="true">,</mo><mn>19</mn><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">S = [11,12,13,9,8,17,19]</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">S</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">[</span><span class="mord">11</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">12</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">13</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">9</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">8</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">17</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">19</span><span class="mclose">]</span></span></span></span>，其最长不下降子序列为 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>S</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo>=</mo><mo stretchy="false">[</mo><mn>11</mn><mo separator="true">,</mo><mn>12</mn><mo separator="true">,</mo><mn>13</mn><mo separator="true">,</mo><mn>17</mn><mo separator="true">,</mo><mn>19</mn><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">S&#x27;=[11,12,13,17,19]</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7519em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0576em;">S</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7519em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">′</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">[</span><span class="mord">11</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">12</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">13</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">17</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">19</span><span class="mclose">]</span></span></span></span>，长度为 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5</mn></mrow><annotation encoding="application/x-tex">5</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">5</span></span></span></span>。</p>
+<h2>输入格式</h2>
+<p>第一行包含两个正整数 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo separator="true">,</mo><mi>m</mi></mrow><annotation encoding="application/x-tex">n,m</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">n</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">m</span></span></span></span>，表示节点数和边数。 </p>
+<p>第二行包含 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span> 个正整数 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mn>1</mn></msub><mo separator="true">,</mo><msub><mi>A</mi><mn>2</mn></msub><mo separator="true">,</mo><mo>…</mo><msub><mi>A</mi><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">A_1, A_2, \dots A_n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal">A</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">A</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner">…</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">A</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">n</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>，表示节点 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn></mrow><annotation encoding="application/x-tex">1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span> 到 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span> 的点权。  </p>
+<p>之后 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi></mrow><annotation encoding="application/x-tex">m</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">m</span></span></span></span> 行每行包含两个正整数 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>u</mi><mi>i</mi></msub><mo separator="true">,</mo><msub><mi>v</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">u_i, v_i</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal">u</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">v</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>，表示第 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi></mrow><annotation encoding="application/x-tex">i</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6595em;"></span><span class="mord mathnormal">i</span></span></span></span> 条边连接节点 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>u</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">u_i</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">u</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> 和 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">v_i</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">v</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>，方向为从 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>u</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">u_i</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">u</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> 到 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">v_i</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">v</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>。</p>
+<h2>输出格式</h2>
+<p>输出一行一个整数表示答案。</p>
+<h2>样例</h2>
+<p><strong>样例输入 #1</strong></p>
+<pre><code class="hljs language-cpp"><span class="hljs-number">5</span> <span class="hljs-number">4</span>
+<span class="hljs-number">2</span> <span class="hljs-number">10</span> <span class="hljs-number">6</span> <span class="hljs-number">3</span> <span class="hljs-number">1</span>
+<span class="hljs-number">5</span> <span class="hljs-number">2</span>
+<span class="hljs-number">2</span> <span class="hljs-number">3</span>
+<span class="hljs-number">3</span> <span class="hljs-number">1</span>
+<span class="hljs-number">1</span> <span class="hljs-number">4</span>```
+
+**样例输出 #<span class="hljs-number">1</span>**</code></pre><p>3```</p>
+<p><strong>样例输入 #2</strong></p>
+<pre><code class="hljs language-cpp"><span class="hljs-number">6</span> <span class="hljs-number">11</span>
+<span class="hljs-number">1</span> <span class="hljs-number">1</span> <span class="hljs-number">2</span> <span class="hljs-number">1</span> <span class="hljs-number">1</span> <span class="hljs-number">2</span>
+<span class="hljs-number">3</span> <span class="hljs-number">2</span>
+<span class="hljs-number">3</span> <span class="hljs-number">1</span>
+<span class="hljs-number">5</span> <span class="hljs-number">3</span>
+<span class="hljs-number">4</span> <span class="hljs-number">2</span>
+<span class="hljs-number">2</span> <span class="hljs-number">6</span>
+<span class="hljs-number">3</span> <span class="hljs-number">6</span>
+<span class="hljs-number">1</span> <span class="hljs-number">6</span>
+<span class="hljs-number">4</span> <span class="hljs-number">6</span>
+<span class="hljs-number">1</span> <span class="hljs-number">2</span>
+<span class="hljs-number">5</span> <span class="hljs-number">1</span>
+<span class="hljs-number">5</span> <span class="hljs-number">4</span>```
+
+**样例输出 #<span class="hljs-number">2</span>**</code></pre><p>4```</p>
+<p><strong>样例输入 #3</strong></p>
+<pre><code class="hljs language-cpp"><span class="hljs-number">6</span> <span class="hljs-number">11</span>
+<span class="hljs-number">5</span> <span class="hljs-number">9</span> <span class="hljs-number">10</span> <span class="hljs-number">5</span> <span class="hljs-number">1</span> <span class="hljs-number">6</span>
+<span class="hljs-number">5</span> <span class="hljs-number">4</span>
+<span class="hljs-number">5</span> <span class="hljs-number">2</span>
+<span class="hljs-number">4</span> <span class="hljs-number">2</span>
+<span class="hljs-number">3</span> <span class="hljs-number">1</span>
+<span class="hljs-number">5</span> <span class="hljs-number">3</span>
+<span class="hljs-number">6</span> <span class="hljs-number">1</span>
+<span class="hljs-number">4</span> <span class="hljs-number">1</span>
+<span class="hljs-number">4</span> <span class="hljs-number">3</span>
+<span class="hljs-number">5</span> <span class="hljs-number">1</span>
+<span class="hljs-number">2</span> <span class="hljs-number">3</span>
+<span class="hljs-number">2</span> <span class="hljs-number">1</span>```
+
+**样例输出 #<span class="hljs-number">3</span>**</code></pre><p>4```</p>
+<h2>AC 代码</h2>
+<pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
+
+<span class="hljs-type">const</span> <span class="hljs-type">int</span> N = <span class="hljs-number">100005</span>;   <span class="hljs-comment">// 最大节点数</span>
+<span class="hljs-type">const</span> <span class="hljs-type">int</span> M = <span class="hljs-number">100005</span>;   <span class="hljs-comment">// 最大边数</span>
+<span class="hljs-type">const</span> <span class="hljs-type">int</span> V = <span class="hljs-number">10</span>;       <span class="hljs-comment">// 权值最大值</span>
+
+<span class="hljs-keyword">struct</span> <span class="hljs-title class_">edge</span> {
+    <span class="hljs-type">int</span> from, to, next, len;   <span class="hljs-comment">// 起点、终点、下一条边、权值</span>
+} a[M];
+
+<span class="hljs-type">int</span> pre[N];        <span class="hljs-comment">// pre[x]: 以 x 为起点的最新一条边的编号</span>
+<span class="hljs-type">int</span> k = <span class="hljs-number">0</span>;         <span class="hljs-comment">// 边计数器</span>
+<span class="hljs-type">int</span> n, m;
+<span class="hljs-type">int</span> w[N];          <span class="hljs-comment">// w[i]: 节点 i 的权值（1~10）</span>
+<span class="hljs-type">int</span> d[N];          <span class="hljs-comment">// d[i]: 节点 i 的入度</span>
+<span class="hljs-type">int</span> b[N][V + <span class="hljs-number">1</span>];   <span class="hljs-comment">// b[u][v]: 到达 u 且不包含 u 时，以 v 结尾的最长不下降子序列长度</span>
+<span class="hljs-type">int</span> f[N][V + <span class="hljs-number">1</span>];   <span class="hljs-comment">// f[u][v]: 到达 u 且包含 u 后，以 v 结尾的最长不下降子序列长度</span>
+<span class="hljs-type">int</span> q[N];          <span class="hljs-comment">// 拓扑排序队列</span>
+
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">add</span><span class="hljs-params">(<span class="hljs-type">int</span> x, <span class="hljs-type">int</span> y, <span class="hljs-type">int</span> l)</span> </span>{
+    k++;
+    a[k].from = x;
+    a[k].to = y;
+    a[k].len = l;
+    a[k].next = pre[x];
+    pre[x] = k;
+}
+
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span> </span>{
+    <span class="hljs-comment">/*
+     * ======================================================================
+     * 题目：P10287 [GESP样题 七级] 最长不下降子序列
+     *
+     * 题意：
+     *   有向无环图（DAG），每个节点有权值 w[i]（1 ≤ w[i] ≤ 10）。
+     *   对于所有可能的路径，取路径上节点权值组成的序列，
+     *   求这些序列的最长不下降子序列（LNDS）长度的最大值。
+     *
+     * ======================================================================
+     * 【动态规划设计】
+     *
+     * 一、核心观察
+     *   权值范围非常小（只有 1~10），所以可以针对每个可能的“结尾值”分别记录
+     *   最长不下降子序列的长度。
+     *
+     * 二、状态定义
+     *   对于每个节点 u，维护两个长度为 11 的数组（下标 1~10）：
+     *
+     *     b[u][v]：
+     *       所有以 u 结尾（或到达 u）的路径，在“还没把 u 算入子序列”时，
+     *       以权值 v 结尾的最长不下降子序列的最大长度。
+     *       可以理解为：u 之前的那段前缀路径能提供的最佳状态。
+     *
+     *     f[u][v]：
+     *       所有以 u 结尾（或到达 u）的路径，在“已经考虑 u 是否加入子序列”之后，
+     *       以权值 v 结尾的最长不下降子序列的最大长度。
+     *
+     *   对于没有前驱的节点（入度为 0），b 全为 0，表示路径可以从 u 开始。
+     *
+     * 三、状态转移方程
+     *
+     *   1. 前缀最大值：
+     *        mx[t] = max_{1 ≤ p ≤ t} b[u][p]
+     *      表示结尾值不超过 t 时，能达到的最大子序列长度。
+     *
+     *   2. 计算 f[u]：
+     *        若 v == w[u]：
+     *            f[u][v] = max( b[u][v], 1 + mx[w[u]] )
+     *          含义：
+     *            - 不把 u 加入子序列，继承 b[u][v]；
+     *            - 把 u 接在结尾值 ≤ w[u] 的最长子序列后面，长度 +1。
+     *
+     *        若 v ≠ w[u]：
+     *            f[u][v] = b[u][v]
+     *          含义：u 的值不是 v，所以以 v 结尾的子序列不可能包含 u，直接继承。
+     *
+     *   3. 向出边转移：
+     *        对于 u 的每条出边 u -&gt; v，以及每个结尾值 t：
+     *            b[v][t] = max( b[v][t], f[u][t] )
+     *        即：到达 v 之前，所有前驱提供的最佳状态取最大值。
+     *
+     * 四、初始条件
+     *   b 和 f 全部初始化为 0。
+     *   入度为 0 的节点，b 全 0，出队时 f[u][w[u]] 至少为 1。
+     *
+     * 五、最终答案
+     *   所有节点 u、所有结尾值 v 的 f[u][v] 的最大值。
+     *   因为路径可以停在任意节点，所以取全局最大值。
+     *
+     * 六、复杂度
+     *   每个节点出队时：
+     *     - 计算 f[u]：O(V)
+     *     - 遍历出边，每条边更新 V 个值：O(V * outdeg[u])
+     *   总复杂度 O(V * (n + m))，V = 10，n, m ≤ 1e5，约 2e6 次运算，非常快。
+     * ======================================================================
+     */</span>
+
+    <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d%d&quot;</span>, &amp;n, &amp;m);
+
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i &lt;= n; i++) {
+        <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d&quot;</span>, &amp;w[i]);
+    }
+
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i &lt;= m; i++) {
+        <span class="hljs-type">int</span> u, v;
+        <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d%d&quot;</span>, &amp;u, &amp;v);
+        <span class="hljs-built_in">add</span>(u, v, <span class="hljs-number">1</span>);   <span class="hljs-comment">// 有向边 u -&gt; v</span>
+        d[v]++;
+    }
+
+    <span class="hljs-comment">// 拓扑排序初始化：所有入度为 0 的节点入队</span>
+    <span class="hljs-type">int</span> head = <span class="hljs-number">0</span>, tail = <span class="hljs-number">0</span>;
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i &lt;= n; i++) {
+        <span class="hljs-keyword">if</span> (d[i] == <span class="hljs-number">0</span>) {
+            q[tail++] = i;
+        }
+    }
+
+    <span class="hljs-type">int</span> ans = <span class="hljs-number">0</span>;   <span class="hljs-comment">// ans: 全局最长不下降子序列长度</span>
+
+    <span class="hljs-keyword">while</span> (head &lt; tail) {
+        <span class="hljs-type">int</span> u = q[head++];
+
+        <span class="hljs-comment">// 1. 计算前缀最大值 mx[t] = max_{p&lt;=t} b[u][p]</span>
+        <span class="hljs-type">int</span> mx[V + <span class="hljs-number">1</span>];
+        mx[<span class="hljs-number">0</span>] = <span class="hljs-number">0</span>;
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> t = <span class="hljs-number">1</span>; t &lt;= V; t++) {
+            mx[t] = <span class="hljs-built_in">max</span>(mx[t - <span class="hljs-number">1</span>], b[u][t]);
+        }
+
+        <span class="hljs-comment">// 2. 计算 f[u]</span>
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> v = <span class="hljs-number">1</span>; v &lt;= V; v++) {
+            <span class="hljs-keyword">if</span> (v == w[u]) {
+                <span class="hljs-comment">// 可以把 u 接在结尾值 &lt;= w[u] 的最长子序列后面</span>
+                f[u][v] = <span class="hljs-built_in">max</span>(b[u][v], <span class="hljs-number">1</span> + mx[w[u]]);
+            } <span class="hljs-keyword">else</span> {
+                <span class="hljs-comment">// 以 v 结尾的子序列不包含 u</span>
+                f[u][v] = b[u][v];
+            }
+            <span class="hljs-keyword">if</span> (f[u][v] &gt; ans) ans = f[u][v];
+        }
+
+        <span class="hljs-comment">// 3. 向出边转移</span>
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> j = pre[u]; j != <span class="hljs-number">0</span>; j = a[j].next) {
+            <span class="hljs-type">int</span> v = a[j].to;
+
+            <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> t = <span class="hljs-number">1</span>; t &lt;= V; t++) {
+                b[v][t] = <span class="hljs-built_in">max</span>(b[v][t], f[u][t]);
+            }
+
+            d[v]--;
+            <span class="hljs-keyword">if</span> (d[v] == <span class="hljs-number">0</span>) {
+                q[tail++] = v;
+            }
+        }
+    }
+
+    cout &lt;&lt; ans &lt;&lt; endl;
+}</code></pre>
+</article>
+<div class="seo-cta">
+  <a href="/#/post/P10287">在交互版中打开</a>
+  <span>支持站内搜索、标签筛选、代码复制</span>
+</div>
+
+<nav class="seo-pn" aria-label="上下篇题解">
+  <a class="seo-pn-item" href="/p/P10265/"><span class="seo-pn-label">← 上一篇</span><span class="seo-pn-title">P10265 [GESP样题 七级] 迷宫统计</span></a>
+  <a class="seo-pn-item seo-pn-next" href="/p/P10376/"><span class="seo-pn-label">下一篇 →</span><span class="seo-pn-title">P10376 [GESP202403 六级] 游戏</span></a>
+</nav>
+
+<section class="seo-related">
+  <h2 class="seo-section-title">相关题解</h2>
+  <ul class="seo-problem-list">
+  <li><a href="/p/P1002/"><span class="seo-plist-id">P1002</span><span class="seo-plist-title">[NOIP 2002 普及组] 过河卒</span><span class="seo-plist-diff">普及-</span></a></li>
+  <li><a href="/p/P1019/"><span class="seo-plist-id">P1019</span><span class="seo-plist-title">[NOIP 2000 提高组] 单词接龙（疑似错题）</span><span class="seo-plist-diff">普及</span></a></li>
+  <li><a href="/p/P1025/"><span class="seo-plist-id">P1025</span><span class="seo-plist-title">[NOIP 2001 提高组] 数的划分</span><span class="seo-plist-diff">普及</span></a></li>
+</ul>
+</section>
+</main>
+<footer class="seo-footer">© 2026 章老师的OJ题解站 · 信奥赛教练的题解合集</footer>
+</body>
+</html>

@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>P10723 [GESP202406 七级] 黑白翻转 题解 - 章老师的OJ题解站</title>
+<meta name="description" content="小杨有一棵包含 个节点的树，这棵树上的任意一个节点要么是白色，要么是黑色。小杨认为一棵树是美丽树当且仅当在删除所有白色节点之后，剩余节点仍然组成一棵树。 小杨每次操作可以选择一个白色节点将它的颜色变为黑色，他想知道自己最少要执行多少次操作可以使得这棵树变为美丽树。">
+<link rel="canonical" href="https://zymojblog.top/p/P10723/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="章老师的OJ题解站">
+<meta property="og:title" content="P10723 [GESP202406 七级] 黑白翻转 题解 - 章老师的OJ题解站">
+<meta property="og:description" content="小杨有一棵包含 个节点的树，这棵树上的任意一个节点要么是白色，要么是黑色。小杨认为一棵树是美丽树当且仅当在删除所有白色节点之后，剩余节点仍然组成一棵树。 小杨每次操作可以选择一个白色节点将它的颜色变为黑色，他想知道自己最少要执行多少次操作可以使得这棵树变为美丽树。">
+<meta property="og:url" content="https://zymojblog.top/p/P10723/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="P10723 [GESP202406 七级] 黑白翻转 题解 - 章老师的OJ题解站">
+<meta name="twitter:description" content="小杨有一棵包含 个节点的树，这棵树上的任意一个节点要么是白色，要么是黑色。小杨认为一棵树是美丽树当且仅当在删除所有白色节点之后，剩余节点仍然组成一棵树。 小杨每次操作可以选择一个白色节点将它的颜色变为黑色，他想知道自己最少要执行多少次操作可以使得这棵树变为美丽树。">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="stylesheet" href="/vendor/github-dark.min.css">
+<link rel="stylesheet" href="/css/style.css?v=20261104e">
+<link rel="stylesheet" href="/vendor/katex/katex.min.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"P10723 [GESP202406 七级] 黑白翻转","headline":"P10723 [GESP202406 七级] 黑白翻转 题解","description":"小杨有一棵包含 个节点的树，这棵树上的任意一个节点要么是白色，要么是黑色。小杨认为一棵树是美丽树当且仅当在删除所有白色节点之后，剩余节点仍然组成一棵树。 小杨每次操作可以选择一个白色节点将它的颜色变为黑色，他想知道自己最少要执行多少次操作可以使得这棵树变为美丽树。","url":"https://zymojblog.top/p/P10723/","inLanguage":"zh-CN","educationalLevel":"普及+/提高-","learningResourceType":"题解","about":"2024、树形 DP、拓扑排序、树的遍历、GESP","isPartOf":{"@type":"WebSite","name":"章老师的OJ题解站","url":"https://zymojblog.top"},"author":{"@type":"Person","name":"章老师"}}</script>
+</head>
+<body>
+<a class="skip-link" href="#seoMain">跳到主要内容</a>
+<header class="seo-header">
+  <a class="seo-logo" href="/">章老师的OJ题解站</a>
+  <nav class="seo-nav">
+    <a href="/#/">全部题解</a>
+    <a href="/tags/">标签分类</a>
+    <a href="/#/about">关于</a>
+  </nav>
+</header>
+<main class="seo-main" id="seoMain">
+<div class="seo-crumb">
+  <a href="/">首页</a> /
+  <a href="/#/">洛谷</a>
+  / <a href="/d/luogu/puji-plus/">普及+/提高-</a>
+  / <span>P10723</span>
+</div>
+<h1 class="seo-title">P10723 [GESP202406 七级] 黑白翻转</h1>
+<div class="seo-meta">
+  <span class="seo-badge seo-badge-source">洛谷</span>
+  <span class="seo-badge">普及+/提高-</span>
+</div>
+<div class="seo-tags"><a class="seo-tag" href="/tag/2024/">2024</a><a class="seo-tag" href="/tag/%E6%A0%91%E5%BD%A2-DP/">树形 DP</a><a class="seo-tag" href="/tag/%E6%8B%93%E6%89%91%E6%8E%92%E5%BA%8F/">拓扑排序</a><a class="seo-tag" href="/tag/%E6%A0%91%E7%9A%84%E9%81%8D%E5%8E%86/">树的遍历</a><a class="seo-tag" href="/tag/GESP/">GESP</a></div>
+<article class="markdown-body seo-article">
+<h1>P10723 [GESP202406 七级] 黑白翻转</h1>
+<blockquote>
+<p><strong>洛谷</strong> | 普及+/提高- | C++14 | 提交时间: 2026-12-08</p>
+</blockquote>
+<p><strong>算法标签</strong>：<code>2024</code>、<code>树形 DP</code>、<code>拓扑排序</code>、<code>树的遍历</code>、<code>GESP</code></p>
+<h2>题目背景</h2>
+<p>对应的选择、判断题：<a href="https://ti.luogu.com.cn/problemset/1155">https://ti.luogu.com.cn/problemset/1155</a></p>
+<h2>题目描述</h2>
+<p>小杨有一棵包含 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span> 个节点的树，这棵树上的任意一个节点要么是白色，要么是黑色。小杨认为一棵树是美丽树当且仅当在删除所有白色节点之后，剩余节点仍然组成一棵树。</p>
+<p>小杨每次操作可以选择一个白色节点将它的颜色变为黑色，他想知道自己最少要执行多少次操作可以使得这棵树变为美丽树。</p>
+<h2>输入格式</h2>
+<p>第一行包含一个正整数 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span>，代表树的节点数。</p>
+<p>第二行包含 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span> 个非负整数 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mn>1</mn></msub><mo separator="true">,</mo><msub><mi>a</mi><mn>2</mn></msub><mo separator="true">,</mo><mo>…</mo><mo separator="true">,</mo><msub><mi>a</mi><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">a_1,a_2,\ldots,a_n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal">a</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">a</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner">…</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">a</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">n</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>，其中如果 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mi>i</mi></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">a_i=0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">a</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span>，则节点 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi></mrow><annotation encoding="application/x-tex">i</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6595em;"></span><span class="mord mathnormal">i</span></span></span></span> 的颜色为白色，否则为黑色。</p>
+<p>之后 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n-1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span> 行，每行包含两个正整数 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mi>i</mi></msub><mo separator="true">,</mo><msub><mi>y</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">x_i,y_i</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>，代表存在一条连接节点 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">x_i</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> 和 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>y</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">y_i</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> 的边。</p>
+<h2>输出格式</h2>
+<p>输出一个整数，代表最少执行的操作次数。</p>
+<h2>样例</h2>
+<p><strong>样例输入 #1</strong></p>
+<pre><code class="hljs language-cpp"><span class="hljs-number">5</span>
+<span class="hljs-number">0</span> <span class="hljs-number">1</span> <span class="hljs-number">0</span> <span class="hljs-number">1</span> <span class="hljs-number">0</span>
+<span class="hljs-number">1</span> <span class="hljs-number">2</span>
+<span class="hljs-number">1</span> <span class="hljs-number">3</span>
+<span class="hljs-number">3</span> <span class="hljs-number">4</span>
+<span class="hljs-number">3</span> <span class="hljs-number">5</span></code></pre><p><strong>样例输出 #1</strong></p>
+<pre><code class="hljs language-cpp"><span class="hljs-number">2</span>```
+
+## AC 代码
+
+```cpp
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
+
+<span class="hljs-type">const</span> <span class="hljs-type">int</span> MAXN = <span class="hljs-number">100010</span>; 
+<span class="hljs-type">const</span> <span class="hljs-type">int</span> MAXM = <span class="hljs-number">200010</span>;
+
+<span class="hljs-keyword">struct</span> <span class="hljs-title class_">edge</span> {
+    <span class="hljs-type">int</span> from, to, next, len;   <span class="hljs-comment">// 起点、终点、下一条边、权值</span>
+} a[MAXM];
+
+<span class="hljs-type">int</span> pre[MAXN];     <span class="hljs-comment">// pre[x]: 以 x 为起点的最新一条边的编号</span>
+<span class="hljs-type">int</span> k = <span class="hljs-number">0</span>;         <span class="hljs-comment">// 边计数器</span>
+<span class="hljs-type">int</span> c[MAXN];       <span class="hljs-comment">// c[i]: 节点 i 的颜色，0 白 1 黑</span>
+<span class="hljs-type">int</span> fa[MAXN];      <span class="hljs-comment">// fa[i]: BFS 中节点 i 的父节点</span>
+<span class="hljs-type">int</span> q[MAXN];       <span class="hljs-comment">// BFS 队列</span>
+<span class="hljs-type">bool</span> need[MAXN];   <span class="hljs-comment">// need[i]: 节点 i 是否在最小连通子树中</span>
+
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">add</span><span class="hljs-params">(<span class="hljs-type">int</span> x, <span class="hljs-type">int</span> y, <span class="hljs-type">int</span> l)</span> </span>{
+    k++;
+    a[k].from = x;
+    a[k].to = y;
+    a[k].len = l;
+    a[k].next = pre[x];
+    pre[x] = k;
+}
+
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span> </span>{
+    <span class="hljs-comment">/*
+     * ======================================================================
+     * 题目：P10723 [GESP202406 七级] 黑白翻转
+     *
+     * 题意：
+     *   树中节点有黑白两色。每次可将一个白点变黑。
+     *   要求删除所有白点后，剩余黑点仍组成一棵树（即黑点连通）。
+     *   求最少操作次数。
+     *
+     * ======================================================================
+     * 【核心思路】
+     *
+     *   要让所有初始黑点连通，必须把连接这些黑点的所有路径上的节点都变黑。
+     *   这些路径的并集就是“包含所有初始黑点的最小连通子树”。
+     *   该子树中原本为白色的节点数量，就是最少操作次数。
+     *
+     * 【算法】
+     *   1. 任选一个初始黑点作为根，BFS 得到父节点和遍历顺序。
+     *   2. 逆序遍历，标记 need[u]：如果 u 本身是黑点，或子树中有黑点，
+     *      则 need[u] = true。
+     *   3. 统计 need[u] 为 true 且 c[u] == 0 的节点数量。
+     *
+     * 【状态转移方程】
+     *   need[u] = (c[u] == 1) 或 (存在子节点 v 使 need[v] 为 true)
+     *
+     * 【初始条件】
+     *   need[u] = (c[u] == 1)
+     *
+     * 【最终答案】
+     *   所有 need[u] = true 且 c[u] = 0 的节点数量。
+     *
+     * 【特判】
+     *   若没有初始黑点，则至少需要把一个白点变黑，答案 1。
+     *
+     * 【复杂度】
+     *   时间复杂度 O(n)，空间复杂度 O(n)。
+     * ======================================================================
+     */</span>
+    <span class="hljs-type">int</span> n;
+    <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d&quot;</span>, &amp;n);
+
+    <span class="hljs-type">int</span> root = <span class="hljs-number">-1</span>;   <span class="hljs-comment">// root: 任选一个黑点作为根</span>
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i &lt;= n; i++) {
+        <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d&quot;</span>, &amp;c[i]);
+        <span class="hljs-keyword">if</span> (c[i] != <span class="hljs-number">0</span> &amp;&amp; root == <span class="hljs-number">-1</span>) root = i;
+    }
+
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i &lt; n; i++) {
+        <span class="hljs-type">int</span> u, v;
+        <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d%d&quot;</span>, &amp;u, &amp;v);
+        <span class="hljs-built_in">add</span>(u, v, <span class="hljs-number">1</span>);   <span class="hljs-comment">// 无向图，双向加边</span>
+        <span class="hljs-built_in">add</span>(v, u, <span class="hljs-number">1</span>);
+    }
+
+    <span class="hljs-keyword">if</span> (root == <span class="hljs-number">-1</span>) {
+        <span class="hljs-comment">// 删除所有白点后剩余空集，而空集也算树，所以全白本身就是美丽树，0 次操作。</span>
+        cout &lt;&lt; <span class="hljs-number">0</span> &lt;&lt; endl;
+        <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
+    }
+
+    <span class="hljs-comment">// BFS 从 root 开始，确定父节点和遍历顺序</span>
+    <span class="hljs-type">int</span> head = <span class="hljs-number">0</span>, tail = <span class="hljs-number">0</span>;
+    q[tail++] = root;
+    fa[root] = <span class="hljs-number">0</span>;
+
+    <span class="hljs-keyword">while</span> (head &lt; tail) {
+        <span class="hljs-type">int</span> u = q[head++];
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> j = pre[u]; j != <span class="hljs-number">0</span>; j = a[j].next) {
+            <span class="hljs-type">int</span> v = a[j].to;
+            <span class="hljs-keyword">if</span> (v == fa[u]) <span class="hljs-keyword">continue</span>; <span class="hljs-comment">// 跳过父节点</span>
+            fa[v] = u; <span class="hljs-comment">// 记录子节点的父节点</span>
+            q[tail++] = v; 
+        }
+    }
+
+    <span class="hljs-comment">// 初始化 need</span>
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i &lt;= n; i++) {
+        need[i] = (c[i] != <span class="hljs-number">0</span>);
+    }
+
+    <span class="hljs-comment">// 逆序传播：如果子树中有黑点，则父节点也需要保留</span>
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = n - <span class="hljs-number">1</span>; i &gt;= <span class="hljs-number">1</span>; i--) {
+        <span class="hljs-type">int</span> u = q[i];
+        <span class="hljs-keyword">if</span> (need[u] &amp;&amp; fa[u] != <span class="hljs-number">0</span>) {
+            need[fa[u]] = <span class="hljs-literal">true</span>;
+        }
+    }
+
+    <span class="hljs-comment">// 统计需要变黑的白点数量</span>
+    <span class="hljs-type">int</span> ans = <span class="hljs-number">0</span>;
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i &lt;= n; i++) {
+        <span class="hljs-keyword">if</span> (need[i] &amp;&amp; c[i] == <span class="hljs-number">0</span>) {
+            ans++;
+        }
+    }
+
+    cout &lt;&lt; ans &lt;&lt; endl;
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
+}</code></pre>
+</article>
+<div class="seo-cta">
+  <a href="/#/post/P10723">在交互版中打开</a>
+  <span>支持站内搜索、标签筛选、代码复制</span>
+</div>
+
+<nav class="seo-pn" aria-label="上下篇题解">
+  <a class="seo-pn-item" href="/p/P10722/"><span class="seo-pn-label">← 上一篇</span><span class="seo-pn-title">P10722 [GESP202406 六级] 二叉树</span></a>
+  <a class="seo-pn-item seo-pn-next" href="/p/P10724/"><span class="seo-pn-label">下一篇 →</span><span class="seo-pn-title">P10724 [GESP202406 七级] 区间乘积</span></a>
+</nav>
+
+<section class="seo-related">
+  <h2 class="seo-section-title">相关题解</h2>
+  <ul class="seo-problem-list">
+  <li><a href="/p/P1749/"><span class="seo-plist-id">P1749</span><span class="seo-plist-title">[入门赛 #19] 分饼干 II</span><span class="seo-plist-diff">入门</span></a></li>
+  <li><a href="/p/B3913/"><span class="seo-plist-id">B3913</span><span class="seo-plist-title">[语言月赛 202401] 装满葡萄汁的酒杯</span><span class="seo-plist-diff">入门</span></a></li>
+  <li><a href="/p/B3914/"><span class="seo-plist-id">B3914</span><span class="seo-plist-title">[语言月赛 202401] 分饼干 I</span><span class="seo-plist-diff">入门</span></a></li>
+</ul>
+</section>
+</main>
+<footer class="seo-footer">© 2026 章老师的OJ题解站 · 信奥赛教练的题解合集</footer>
+</body>
+</html>

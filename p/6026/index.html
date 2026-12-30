@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>6026 子序列(3) 题解 - 章老师的OJ题解站</title>
+<meta name="description" content="给定两个整数序列 和 ，长度分别为 和 。 现在需要在序列 中选取一个连续子数组： 要求该连续子数组满足： 序列 是该子数组的一个子序列（即：将该子数组中删除若干元素，但不改变顺序，可以得到序列 ）。 请你在所有满足条件的连续子数组中，找出长度最短的一个，并输出其长度。 如果不存在这样的子数组，请…">
+<link rel="canonical" href="https://zymojblog.top/p/6026/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="章老师的OJ题解站">
+<meta property="og:title" content="6026 子序列(3) 题解 - 章老师的OJ题解站">
+<meta property="og:description" content="给定两个整数序列 和 ，长度分别为 和 。 现在需要在序列 中选取一个连续子数组： 要求该连续子数组满足： 序列 是该子数组的一个子序列（即：将该子数组中删除若干元素，但不改变顺序，可以得到序列 ）。 请你在所有满足条件的连续子数组中，找出长度最短的一个，并输出其长度。 如果不存在这样的子数组，请…">
+<meta property="og:url" content="https://zymojblog.top/p/6026/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="6026 子序列(3) 题解 - 章老师的OJ题解站">
+<meta name="twitter:description" content="给定两个整数序列 和 ，长度分别为 和 。 现在需要在序列 中选取一个连续子数组： 要求该连续子数组满足： 序列 是该子数组的一个子序列（即：将该子数组中删除若干元素，但不改变顺序，可以得到序列 ）。 请你在所有满足条件的连续子数组中，找出长度最短的一个，并输出其长度。 如果不存在这样的子数组，请…">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="stylesheet" href="/vendor/github-dark.min.css">
+<link rel="stylesheet" href="/css/style.css?v=20261104e">
+<link rel="stylesheet" href="/vendor/katex/katex.min.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"6026 子序列(3)","headline":"6026 子序列(3) 题解","description":"给定两个整数序列 和 ，长度分别为 和 。 现在需要在序列 中选取一个连续子数组： 要求该连续子数组满足： 序列 是该子数组的一个子序列（即：将该子数组中删除若干元素，但不改变顺序，可以得到序列 ）。 请你在所有满足条件的连续子数组中，找出长度最短的一个，并输出其长度。 如果不存在这样的子数组，请…","url":"https://zymojblog.top/p/6026/","inLanguage":"zh-CN","educationalLevel":"入门","learningResourceType":"题解","about":"双指针","isPartOf":{"@type":"WebSite","name":"章老师的OJ题解站","url":"https://zymojblog.top"},"author":{"@type":"Person","name":"章老师"}}</script>
+</head>
+<body>
+<a class="skip-link" href="#seoMain">跳到主要内容</a>
+<header class="seo-header">
+  <a class="seo-logo" href="/">章老师的OJ题解站</a>
+  <nav class="seo-nav">
+    <a href="/#/">全部题解</a>
+    <a href="/tags/">标签分类</a>
+    <a href="/#/about">关于</a>
+  </nav>
+</header>
+<main class="seo-main" id="seoMain">
+<div class="seo-crumb">
+  <a href="/">首页</a> /
+  <a href="/#/">东方博宜</a>
+  / <a href="/d/dfboy/rumen/">入门</a>
+  / <span>6026</span>
+</div>
+<h1 class="seo-title">6026 子序列(3)</h1>
+<div class="seo-meta">
+  <span class="seo-badge seo-badge-source">东方博宜</span>
+  <span class="seo-badge">入门</span>
+</div>
+<div class="seo-tags"><a class="seo-tag" href="/tag/%E5%8F%8C%E6%8C%87%E9%92%88/">双指针</a></div>
+<article class="markdown-body seo-article">
+<h1>6026 - 子序列(3)</h1>
+<h2>题目描述</h2>
+<p>给定两个整数序列 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">A</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal">A</span></span></span></span> 和 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi></mrow><annotation encoding="application/x-tex">B</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0502em;">B</span></span></span></span>，长度分别为 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span> 和 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi></mrow><annotation encoding="application/x-tex">m</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">m</span></span></span></span>。</p>
+<p>现在需要在序列 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">A</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal">A</span></span></span></span> 中选取一个<strong>连续子数组</strong>：</p>
+<p>要求该连续子数组满足：</p>
+<ul>
+<li>序列 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi></mrow><annotation encoding="application/x-tex">B</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0502em;">B</span></span></span></span> 是该子数组的一个<strong>子序列</strong>（即：将该子数组中删除若干元素，但不改变顺序，可以得到序列 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi></mrow><annotation encoding="application/x-tex">B</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0502em;">B</span></span></span></span>）。</li>
+</ul>
+<p>请你在所有满足条件的连续子数组中，找出<strong>长度最短的一个</strong>，并输出其长度。</p>
+<p>如果不存在这样的子数组，请输出 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">-1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">−</span><span class="mord">1</span></span></span></span>。</p>
+<h2>输入</h2>
+<p>输入共三行：</p>
+<p>第一行包含两个整数 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo separator="true">,</mo><mi>m</mi></mrow><annotation encoding="application/x-tex">n, m</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">n</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">m</span></span></span></span>。</p>
+<p>第二行包含 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span> 个整数，表示序列 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">A</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal">A</span></span></span></span>。</p>
+<p>第三行包含 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi></mrow><annotation encoding="application/x-tex">m</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">m</span></span></span></span> 个整数，表示序列 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi></mrow><annotation encoding="application/x-tex">B</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0502em;">B</span></span></span></span>。</p>
+<h2>输出</h2>
+<p>输出一个整数，表示满足条件的最短连续子数组长度；若不存在，则输出 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">-1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">−</span><span class="mord">1</span></span></span></span>。</p>
+<h2>AC代码</h2>
+<pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span>
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
+
+<span class="hljs-type">const</span> <span class="hljs-type">int</span> MAXN = <span class="hljs-number">1005</span>;            <span class="hljs-comment">// n,m 最大 1000，多开几个</span>
+<span class="hljs-type">int</span> a[MAXN];                      <span class="hljs-comment">// 序列 A</span>
+<span class="hljs-type">int</span> b[MAXN];                      <span class="hljs-comment">// 序列 B</span>
+<span class="hljs-type">int</span> n, m, l, r, j, s;
+
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span> </span>{
+    <span class="hljs-comment">/*
+      思路：枚举左端点 + 贪心匹配
+
+      对于每个左端点 l，用贪心找最小的 r，
+      使得 B 是 A[l..r] 的子序列。
+      贪心：从 l 开始按顺序在 A 中找 B[0]、B[1]……每次都取最靠前的，
+      这样匹配结束的位置 r 一定是最小的。
+
+      注意：这道题不能像滑动窗口那样&quot;左端点移出窗口后继续用原来的 r&quot;，
+      因为 B 是有顺序的子序列，A[l] 可能正是 B 的第一个元素，
+      左端点一移，之前的匹配可能全部失效，必须重新匹配。
+      所以外层每换一个 l，内层都从 l-1 开始重新扩展 r。
+
+      时间复杂度 O(n^2)，n ≤ 1000，约 1e6 次，完全可行。
+    */</span>
+
+    cin &gt;&gt; n &gt;&gt; m;
+
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i &lt;= n; i++) {
+        cin &gt;&gt; a[i];
+    }
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i &lt;= m; i++) {
+        cin &gt;&gt; b[i];
+    }
+
+    s = <span class="hljs-number">-1</span>;                       <span class="hljs-comment">// 答案，-1 表示不存在</span>
+
+    l = <span class="hljs-number">1</span>;
+    <span class="hljs-keyword">while</span> (l &lt;= n) {
+        j = <span class="hljs-number">1</span>;                    <span class="hljs-comment">// j: B 中当前要匹配的下标（1-based）</span>
+        r = l - <span class="hljs-number">1</span>;                <span class="hljs-comment">// r: A 中当前扫描位置</span>
+
+        <span class="hljs-comment">// r 从 l 开始向右扩展，直到 B 全部匹配或到达 A 末尾</span>
+        <span class="hljs-keyword">while</span> (r + <span class="hljs-number">1</span> &lt;= n &amp;&amp; j &lt;= m) {
+            r++;
+            <span class="hljs-keyword">if</span> (a[r] == b[j]) {
+                j++;              <span class="hljs-comment">// 匹配到 B[j]，继续匹配下一个</span>
+            }
+        }
+
+        <span class="hljs-comment">// j &gt; m 说明 B 全部匹配成功</span>
+        <span class="hljs-keyword">if</span> (j &gt; m) {
+            <span class="hljs-type">int</span> len = r - l + <span class="hljs-number">1</span>;
+            <span class="hljs-keyword">if</span> (s == <span class="hljs-number">-1</span> || len &lt; s) {
+                s = len;
+            }
+        }
+
+        l++;                      <span class="hljs-comment">// 换下一个左端点，重新匹配</span>
+    }
+
+    cout &lt;&lt; s &lt;&lt; endl;
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
+}</code></pre>
+</article>
+<div class="seo-cta">
+  <a href="/#/post/6026">在交互版中打开</a>
+  <span>支持站内搜索、标签筛选、代码复制</span>
+</div>
+
+<nav class="seo-pn" aria-label="上下篇题解">
+  <a class="seo-pn-item" href="/p/5948/"><span class="seo-pn-label">← 上一篇</span><span class="seo-pn-title">5948 相等序列</span></a>
+  <a class="seo-pn-item seo-pn-next" href="/p/6032/"><span class="seo-pn-label">下一篇 →</span><span class="seo-pn-title">6032 密码强度</span></a>
+</nav>
+
+<section class="seo-related">
+  <h2 class="seo-section-title">相关题解</h2>
+  <ul class="seo-problem-list">
+  <li><a href="/p/1484/"><span class="seo-plist-id">1484</span><span class="seo-plist-title">纪念品分组</span><span class="seo-plist-diff">基础</span></a></li>
+  <li><a href="/p/1537/"><span class="seo-plist-id">1537</span><span class="seo-plist-title">小 X 玩游戏(game)</span><span class="seo-plist-diff">入门</span></a></li>
+  <li><a href="/p/1769/"><span class="seo-plist-id">1769</span><span class="seo-plist-title">美食街</span><span class="seo-plist-diff">入门</span></a></li>
+</ul>
+</section>
+</main>
+<footer class="seo-footer">© 2026 章老师的OJ题解站 · 信奥赛教练的题解合集</footer>
+</body>
+</html>

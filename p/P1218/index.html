@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>P1218 [USACO1.5] 特殊的质数肋骨 Superprime Rib 题解 - 章老师的OJ题解站</title>
+<meta name="description" content="Butchering Farmer John's cows always yields the best prime rib. You can tell prime ribs by looking at the digits lovingly stamped across them, one by…">
+<link rel="canonical" href="https://zymojblog.top/p/P1218/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="章老师的OJ题解站">
+<meta property="og:title" content="P1218 [USACO1.5] 特殊的质数肋骨 Superprime Rib 题解 - 章老师的OJ题解站">
+<meta property="og:description" content="Butchering Farmer John's cows always yields the best prime rib. You can tell prime ribs by looking at the digits lovingly stamped across them, one by…">
+<meta property="og:url" content="https://zymojblog.top/p/P1218/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="P1218 [USACO1.5] 特殊的质数肋骨 Superprime Rib 题解 - 章老师的OJ题解站">
+<meta name="twitter:description" content="Butchering Farmer John's cows always yields the best prime rib. You can tell prime ribs by looking at the digits lovingly stamped across them, one by…">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="stylesheet" href="/vendor/github-dark.min.css">
+<link rel="stylesheet" href="/css/style.css?v=20261104e">
+<link rel="stylesheet" href="/vendor/katex/katex.min.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"P1218 [USACO1.5] 特殊的质数肋骨 Superprime Rib","headline":"P1218 [USACO1.5] 特殊的质数肋骨 Superprime Rib 题解","description":"Butchering Farmer John's cows always yields the best prime rib. You can tell prime ribs by looking at the digits lovingly stamped across them, one by…","url":"https://zymojblog.top/p/P1218/","inLanguage":"zh-CN","educationalLevel":"普及-","learningResourceType":"题解","about":"搜索、数学、递推、USACO、深度优先搜索 DFS、素数判断","isPartOf":{"@type":"WebSite","name":"章老师的OJ题解站","url":"https://zymojblog.top"},"author":{"@type":"Person","name":"章老师"}}</script>
+</head>
+<body>
+<a class="skip-link" href="#seoMain">跳到主要内容</a>
+<header class="seo-header">
+  <a class="seo-logo" href="/">章老师的OJ题解站</a>
+  <nav class="seo-nav">
+    <a href="/#/">全部题解</a>
+    <a href="/tags/">标签分类</a>
+    <a href="/#/about">关于</a>
+  </nav>
+</header>
+<main class="seo-main" id="seoMain">
+<div class="seo-crumb">
+  <a href="/">首页</a> /
+  <a href="/#/">洛谷</a>
+  / <a href="/d/luogu/puji-jian/">普及-</a>
+  / <span>P1218</span>
+</div>
+<h1 class="seo-title">P1218 [USACO1.5] 特殊的质数肋骨 Superprime Rib</h1>
+<div class="seo-meta">
+  <span class="seo-badge seo-badge-source">洛谷</span>
+  <span class="seo-badge">普及-</span>
+</div>
+<div class="seo-tags"><a class="seo-tag" href="/tag/%E6%90%9C%E7%B4%A2/">搜索</a><a class="seo-tag" href="/tag/%E6%95%B0%E5%AD%A6/">数学</a><a class="seo-tag" href="/tag/%E9%80%92%E6%8E%A8/">递推</a><a class="seo-tag" href="/tag/USACO/">USACO</a><a class="seo-tag" href="/tag/%E6%B7%B1%E5%BA%A6%E4%BC%98%E5%85%88%E6%90%9C%E7%B4%A2-DFS/">深度优先搜索 DFS</a><a class="seo-tag" href="/tag/%E7%B4%A0%E6%95%B0%E5%88%A4%E6%96%AD/">素数判断</a></div>
+<article class="markdown-body seo-article">
+<h1>P1218 [USACO1.5] 特殊的质数肋骨 Superprime Rib</h1>
+<blockquote>
+<p><strong>洛谷</strong> | 普及- | C++14 | 提交时间: 2026-11-18</p>
+</blockquote>
+<p><strong>算法标签</strong>：<code>搜索</code>、<code>数学</code>、<code>递推</code>、<code>USACO</code>、<code>深度优先搜索 DFS</code>、<code>素数判断</code></p>
+<h2>题目描述</h2>
+<p>Butchering Farmer John&#39;s cows always yields the best prime rib. You can tell prime ribs by looking at the digits lovingly stamped across them, one by one, by Farmer John and the USDA. Farmer John ensures that a purchaser of his prime ribs gets really prime ribs because when sliced from the right, the numbers on the ribs continue to stay prime right down to the last rib, for example:</p>
+<pre><code class="hljs language-cpp">     <span class="hljs-number">7</span>  <span class="hljs-number">3</span>  <span class="hljs-number">3</span>  <span class="hljs-number">1</span></code></pre><p>The set of ribs denoted by <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>7331</mn></mrow><annotation encoding="application/x-tex">7331</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">7331</span></span></span></span> is prime; the three ribs <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>733</mn></mrow><annotation encoding="application/x-tex">733</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">733</span></span></span></span> are prime; the two ribs <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>73</mn></mrow><annotation encoding="application/x-tex">73</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">73</span></span></span></span> are prime, and the last rib, <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>7</mn></mrow><annotation encoding="application/x-tex">7</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">7</span></span></span></span>, is prime. The number <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>7331</mn></mrow><annotation encoding="application/x-tex">7331</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">7331</span></span></span></span> is called a superprime of length <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn></mrow><annotation encoding="application/x-tex">4</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">4</span></span></span></span>.</p>
+<p>Write a program that accepts a number <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi></mrow><annotation encoding="application/x-tex">N</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span></span></span></span> (<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>≤</mo><mi>N</mi><mo>≤</mo><mn>8</mn></mrow><annotation encoding="application/x-tex">1 \le N \le 8</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7804em;vertical-align:-0.136em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8193em;vertical-align:-0.136em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">8</span></span></span></span>) of ribs and prints all the superprimes of that length.</p>
+<p>The number <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn></mrow><annotation encoding="application/x-tex">1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span> by itself is not a prime number.</p>
+<h2>输入格式</h2>
+<p>A single line with the number <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi></mrow><annotation encoding="application/x-tex">N</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span></span></span></span>.</p>
+<h2>输出格式</h2>
+<p>The superprime ribs of length <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi></mrow><annotation encoding="application/x-tex">N</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span></span></span></span>, printed in ascending order one per line.</p>
+<h2>样例</h2>
+<p><strong>样例输入 #1</strong></p>
+<pre><code class="hljs language-cpp"><span class="hljs-number">4</span></code></pre><p><strong>样例输出 #1</strong></p>
+<pre><code class="hljs language-cpp"><span class="hljs-number">2333</span>
+<span class="hljs-number">2339</span>
+<span class="hljs-number">2393</span>
+<span class="hljs-number">2399</span>
+<span class="hljs-number">2939</span>
+<span class="hljs-number">3119</span>
+<span class="hljs-number">3137</span>
+<span class="hljs-number">3733</span>
+<span class="hljs-number">3739</span>
+<span class="hljs-number">3793</span>
+<span class="hljs-number">3797</span>
+<span class="hljs-number">5939</span>
+<span class="hljs-number">7193</span>
+<span class="hljs-number">7331</span>
+<span class="hljs-number">7333</span>
+<span class="hljs-number">7393</span></code></pre><h2>AC 代码</h2>
+<pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
+
+<span class="hljs-type">int</span> a[<span class="hljs-number">5</span>] = {<span class="hljs-number">1</span>,<span class="hljs-number">3</span>,<span class="hljs-number">7</span>,<span class="hljs-number">9</span>};<span class="hljs-comment">//非首位的数</span>
+<span class="hljs-type">int</span> num[<span class="hljs-number">5</span>] = {<span class="hljs-number">2</span>,<span class="hljs-number">3</span>,<span class="hljs-number">5</span>,<span class="hljs-number">7</span>};<span class="hljs-comment">//首位可能的数 </span>
+<span class="hljs-type">int</span> n; 
+
+<span class="hljs-function"><span class="hljs-type">bool</span> <span class="hljs-title">prime</span><span class="hljs-params">(<span class="hljs-type">int</span> n)</span></span>{
+    <span class="hljs-keyword">if</span>(n &lt;= <span class="hljs-number">2</span>) <span class="hljs-keyword">return</span> <span class="hljs-literal">false</span>;
+    <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i = <span class="hljs-number">2</span>;i &lt;= <span class="hljs-built_in">sqrt</span>(n);i++){
+        <span class="hljs-keyword">if</span>(n % i == <span class="hljs-number">0</span>){
+            <span class="hljs-keyword">return</span> <span class="hljs-literal">false</span>;
+        } 
+    }
+    <span class="hljs-keyword">return</span> <span class="hljs-literal">true</span>;
+}
+
+<span class="hljs-comment">//当前这个数及位数 </span>
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">dfs</span><span class="hljs-params">(<span class="hljs-type">int</span> num,<span class="hljs-type">int</span> cnt)</span></span>{
+    <span class="hljs-keyword">if</span>(cnt == n){
+        cout&lt;&lt;num&lt;&lt;endl;
+        <span class="hljs-keyword">return</span>;
+    }
+    
+    <span class="hljs-comment">//可以向当前数上追加的数</span>
+    <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>;i &lt; <span class="hljs-number">4</span>;i++){
+        <span class="hljs-comment">//如果追加上来是素数 </span>
+        <span class="hljs-keyword">if</span>(<span class="hljs-built_in">prime</span>(num * <span class="hljs-number">10</span> + a[i])){
+            <span class="hljs-built_in">dfs</span>(num*<span class="hljs-number">10</span>+a[i],cnt+<span class="hljs-number">1</span>);
+        }
+    } 
+}
+
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span> </span>{
+    cin&gt;&gt;n;
+    <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>;i &lt; <span class="hljs-number">4</span>;i++){
+        <span class="hljs-built_in">dfs</span>(num[i],<span class="hljs-number">1</span>);<span class="hljs-comment">//当前这个数，当前这个数的位数 </span>
+    }
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
+}</code></pre>
+</article>
+<div class="seo-cta">
+  <a href="/#/post/P1218">在交互版中打开</a>
+  <span>支持站内搜索、标签筛选、代码复制</span>
+</div>
+
+<nav class="seo-pn" aria-label="上下篇题解">
+  <a class="seo-pn-item" href="/p/P1217/"><span class="seo-pn-label">← 上一篇</span><span class="seo-pn-title">P1217 [USACO1.5] Prime Palindromes</span></a>
+  <a class="seo-pn-item seo-pn-next" href="/p/P1219/"><span class="seo-pn-label">下一篇 →</span><span class="seo-pn-title">P1219 [USACO1.5] 八皇后 Checker Challenge</span></a>
+</nav>
+
+<section class="seo-related">
+  <h2 class="seo-section-title">相关题解</h2>
+  <ul class="seo-problem-list">
+  <li><a href="/p/P1019/"><span class="seo-plist-id">P1019</span><span class="seo-plist-title">[NOIP 2000 提高组] 单词接龙（疑似错题）</span><span class="seo-plist-diff">普及</span></a></li>
+  <li><a href="/p/P1025/"><span class="seo-plist-id">P1025</span><span class="seo-plist-title">[NOIP 2001 提高组] 数的划分</span><span class="seo-plist-diff">普及</span></a></li>
+  <li><a href="/p/P1032/"><span class="seo-plist-id">P1032</span><span class="seo-plist-title">[NOIP 2002 提高组] 字串变换（疑似错题）</span><span class="seo-plist-diff">普及+/提高-</span></a></li>
+</ul>
+</section>
+</main>
+<footer class="seo-footer">© 2026 章老师的OJ题解站 · 信奥赛教练的题解合集</footer>
+</body>
+</html>

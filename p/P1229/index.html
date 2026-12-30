@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>P1229 遍历问题 题解 - 章老师的OJ题解站</title>
+<meta name="description" content="我们都很熟悉二叉树的前序、中序、后序遍历，在数据结构中常提出这样的问题：已知一棵二叉树的前序和中序遍历，求它的后序遍历，相应的，已知一棵二叉树的后序遍历和中序遍历序列你也能求出它的前序遍历。然而给定一棵二叉树的前序和后序遍历，你却不能确定其中序遍历序列，考虑如下图中的几棵二叉树： 所有这些二叉树都…">
+<link rel="canonical" href="https://zymojblog.top/p/P1229/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="章老师的OJ题解站">
+<meta property="og:title" content="P1229 遍历问题 题解 - 章老师的OJ题解站">
+<meta property="og:description" content="我们都很熟悉二叉树的前序、中序、后序遍历，在数据结构中常提出这样的问题：已知一棵二叉树的前序和中序遍历，求它的后序遍历，相应的，已知一棵二叉树的后序遍历和中序遍历序列你也能求出它的前序遍历。然而给定一棵二叉树的前序和后序遍历，你却不能确定其中序遍历序列，考虑如下图中的几棵二叉树： 所有这些二叉树都…">
+<meta property="og:url" content="https://zymojblog.top/p/P1229/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="P1229 遍历问题 题解 - 章老师的OJ题解站">
+<meta name="twitter:description" content="我们都很熟悉二叉树的前序、中序、后序遍历，在数据结构中常提出这样的问题：已知一棵二叉树的前序和中序遍历，求它的后序遍历，相应的，已知一棵二叉树的后序遍历和中序遍历序列你也能求出它的前序遍历。然而给定一棵二叉树的前序和后序遍历，你却不能确定其中序遍历序列，考虑如下图中的几棵二叉树： 所有这些二叉树都…">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="stylesheet" href="/vendor/github-dark.min.css">
+<link rel="stylesheet" href="/css/style.css?v=20261104e">
+<link rel="stylesheet" href="/vendor/katex/katex.min.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"P1229 遍历问题","headline":"P1229 遍历问题 题解","description":"我们都很熟悉二叉树的前序、中序、后序遍历，在数据结构中常提出这样的问题：已知一棵二叉树的前序和中序遍历，求它的后序遍历，相应的，已知一棵二叉树的后序遍历和中序遍历序列你也能求出它的前序遍历。然而给定一棵二叉树的前序和后序遍历，你却不能确定其中序遍历序列，考虑如下图中的几棵二叉树： 所有这些二叉树都…","url":"https://zymojblog.top/p/P1229/","inLanguage":"zh-CN","educationalLevel":"普及","learningResourceType":"题解","about":"树形数据结构","isPartOf":{"@type":"WebSite","name":"章老师的OJ题解站","url":"https://zymojblog.top"},"author":{"@type":"Person","name":"章老师"}}</script>
+</head>
+<body>
+<a class="skip-link" href="#seoMain">跳到主要内容</a>
+<header class="seo-header">
+  <a class="seo-logo" href="/">章老师的OJ题解站</a>
+  <nav class="seo-nav">
+    <a href="/#/">全部题解</a>
+    <a href="/tags/">标签分类</a>
+    <a href="/#/about">关于</a>
+  </nav>
+</header>
+<main class="seo-main" id="seoMain">
+<div class="seo-crumb">
+  <a href="/">首页</a> /
+  <a href="/#/">洛谷</a>
+  / <a href="/d/luogu/puji/">普及</a>
+  / <span>P1229</span>
+</div>
+<h1 class="seo-title">P1229 遍历问题</h1>
+<div class="seo-meta">
+  <span class="seo-badge seo-badge-source">洛谷</span>
+  <span class="seo-badge">普及</span>
+</div>
+<div class="seo-tags"><a class="seo-tag" href="/tag/%E6%A0%91%E5%BD%A2%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84/">树形数据结构</a></div>
+<article class="markdown-body seo-article">
+<h1>P1229 遍历问题</h1>
+<blockquote>
+<p><strong>洛谷</strong> | 普及 | C++14 | 提交时间: 2026-12-09</p>
+</blockquote>
+<p><strong>算法标签</strong>：<code>树形数据结构</code></p>
+<h2>题目描述</h2>
+<p>我们都很熟悉二叉树的前序、中序、后序遍历，在数据结构中常提出这样的问题：已知一棵二叉树的前序和中序遍历，求它的后序遍历，相应的，已知一棵二叉树的后序遍历和中序遍历序列你也能求出它的前序遍历。然而给定一棵二叉树的前序和后序遍历，你却不能确定其中序遍历序列，考虑如下图中的几棵二叉树：</p>
+<p><img src="https://cdn.luogu.com.cn/upload/image_hosting/w75s9yip.png" alt=""></p>
+<p>所有这些二叉树都有着相同的前序遍历和后序遍历，但中序遍历却不相同。</p>
+<h2>输入格式</h2>
+<p>共两行，第一行表示该二叉树的前序遍历结果 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>s</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">s_1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">s</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>，第二行表示该二叉树的后序遍历结果 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>s</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">s_2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">s</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>。</p>
+<p>保证至少存在一棵二叉树满足给出的信息，<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>s</mi><mn>1</mn></msub><mo separator="true">,</mo><msub><mi>s</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">s _ 1, s _ 2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal">s</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">s</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> 中只含小写字母，且在某个字符串中不存在相同的字母。</p>
+<h2>输出格式</h2>
+<p>输出可能的中序遍历序列的总数，结果不超过 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mn>63</mn></msup><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">2^{63}-1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8974em;vertical-align:-0.0833em;"></span><span class="mord"><span class="mord">2</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">63</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span>。</p>
+<h2>样例</h2>
+<p><strong>样例输入 #1</strong></p>
+<pre><code class="hljs language-cpp">abc                           
+cba</code></pre><p><strong>样例输出 #1</strong></p>
+<pre><code class="hljs language-cpp"><span class="hljs-number">4</span>```
+
+## AC 代码
+
+```cpp
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
+
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span> </span>{
+    <span class="hljs-comment">/*
+     * ======================================================================
+     * 题目：P1229 遍历问题
+     *
+     * 题意：
+     *   给定二叉树的前序遍历 s1 和后序遍历 s2，
+     *   求可能的中序遍历序列的总数。
+     *
+     * ======================================================================
+     * 【核心结论】
+     *
+     *   1. 如果某个节点有两个孩子，那么它的左孩子和右孩子不同，
+     *      前序和后序中的相对位置唯一确定，中序遍历唯一。
+     *
+     *   2. 如果某个节点只有一个孩子，那么无论这个孩子是左还是右，
+     *      前序和后序都完全相同，因此中序遍历会多出 2 种可能。
+     *
+     *   所以答案 = 2^(只有一个孩子的节点数量)。
+     *
+     * 【如何判断只有一个孩子】
+     *   在前序遍历中，若 s1[i] 后面紧接 s1[i+1]。
+     *   在后序遍历中，若 s1[i+1] 紧挨在 s1[i] 的前面，
+     *   即 s2 中 s1[i] 的前一个字符正好是 s1[i+1]，
+     *   则 s1[i] 只有一个孩子。
+     *
+     * 【算法】
+     *   1. 记录后序遍历中每个字符的位置。
+     *   2. 遍历前序中相邻的两个字符 s1[i], s1[i+1]。
+     *   3. 若 s1[i] 在后序中的前一个字符是 s1[i+1]，
+     *      则说明 s1[i] 只有一个孩子，答案乘 2。
+     *   4. 输出答案。
+     *
+     * 【复杂度】
+     *   时间复杂度 O(n)，空间复杂度 O(26)。
+     * ======================================================================
+     */</span>
+    string a, b;   <span class="hljs-comment">// a: 前序遍历, b: 后序遍历</span>
+    cin &gt;&gt; a &gt;&gt; b;
+
+    <span class="hljs-type">int</span> n = a.<span class="hljs-built_in">size</span>();
+
+    <span class="hljs-type">int</span> p[<span class="hljs-number">26</span>];   <span class="hljs-comment">// p[c]: 字母 c 在后序遍历 b 中的位置</span>
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i &lt; n; i++) {
+        p[b[i] - <span class="hljs-string">&#x27;a&#x27;</span>] = i;
+    }
+
+    <span class="hljs-type">long</span> <span class="hljs-type">long</span> ans = <span class="hljs-number">1</span>;   <span class="hljs-comment">// ans: 可能的中序遍历数量</span>
+
+    <span class="hljs-comment">// 枚举前序中相邻的两个节点</span>
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i &lt; n - <span class="hljs-number">1</span>; i++) {
+        <span class="hljs-type">int</span> x = a[i] - <span class="hljs-string">&#x27;a&#x27;</span>;       <span class="hljs-comment">// x: 前一个节点</span>
+        <span class="hljs-type">int</span> pos = p[x];           <span class="hljs-comment">// pos: x 在后序中的位置</span>
+
+        <span class="hljs-comment">// 若后序中 x 的前一个字符正好是 a[i+1]，</span>
+        <span class="hljs-comment">// 说明 x 只有一个孩子，中序遍历多 2 种可能</span>
+        <span class="hljs-keyword">if</span> (pos &gt; <span class="hljs-number">0</span> &amp;&amp; b[pos - <span class="hljs-number">1</span>] == a[i + <span class="hljs-number">1</span>]) {
+            ans *= <span class="hljs-number">2</span>;
+        }
+    }
+
+    cout &lt;&lt; ans &lt;&lt; endl;
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
+}</code></pre>
+</article>
+<div class="seo-cta">
+  <a href="/#/post/P1229">在交互版中打开</a>
+  <span>支持站内搜索、标签筛选、代码复制</span>
+</div>
+
+<nav class="seo-pn" aria-label="上下篇题解">
+  <a class="seo-pn-item" href="/p/P1228/"><span class="seo-pn-label">← 上一篇</span><span class="seo-pn-title">P1228 地毯填补问题</span></a>
+  <a class="seo-pn-item seo-pn-next" href="/p/P1236/"><span class="seo-pn-label">下一篇 →</span><span class="seo-pn-title">P1236 算24点</span></a>
+</nav>
+
+<section class="seo-related">
+  <h2 class="seo-section-title">相关题解</h2>
+  <ul class="seo-problem-list">
+  <li><a href="/p/P1030/"><span class="seo-plist-id">P1030</span><span class="seo-plist-title">[NOIP 2001 普及组] 求先序排列</span><span class="seo-plist-diff">普及-</span></a></li>
+  <li><a href="/p/P1087/"><span class="seo-plist-id">P1087</span><span class="seo-plist-title">[NOIP 2004 普及组] FBI 树</span><span class="seo-plist-diff">普及-</span></a></li>
+  <li><a href="/p/P1305/"><span class="seo-plist-id">P1305</span><span class="seo-plist-title">新二叉树</span><span class="seo-plist-diff">普及-</span></a></li>
+</ul>
+</section>
+</main>
+<footer class="seo-footer">© 2026 章老师的OJ题解站 · 信奥赛教练的题解合集</footer>
+</body>
+</html>
